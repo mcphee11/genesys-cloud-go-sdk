@@ -1,0 +1,1501 @@
+package journey
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
+)
+
+// DeleteJourneyActionmap: Delete single action map.
+func DeleteJourneyActionmap(
+	ctx context.Context,
+	c *client.Client,
+	actionMapId string,
+) error {
+	path := "/api/v2/journey/actionmaps/{actionMapId}"
+	path = strings.ReplaceAll(path, "{"+"actionMapId"+"}", url.PathEscape(fmt.Sprint(actionMapId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteJourneyActiontemplate: Delete a single action template.
+func DeleteJourneyActiontemplate(
+	ctx context.Context,
+	c *client.Client,
+	actionTemplateId string,
+	hardDelete bool,
+) error {
+	path := "/api/v2/journey/actiontemplates/{actionTemplateId}"
+	path = strings.ReplaceAll(path, "{"+"actionTemplateId"+"}", url.PathEscape(fmt.Sprint(actionTemplateId)))
+
+	query := url.Values{}
+	query.Set("hardDelete", fmt.Sprint(hardDelete))
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteJourneyExternaleventsConfiguration: Delete an external events configuration.
+func DeleteJourneyExternaleventsConfiguration(
+	ctx context.Context,
+	c *client.Client,
+	configId string,
+) error {
+	path := "/api/v2/journey/externalevents/configurations/{configId}"
+	path = strings.ReplaceAll(path, "{"+"configId"+"}", url.PathEscape(fmt.Sprint(configId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteJourneyExternaleventsSchema: Delete a schema
+func DeleteJourneyExternaleventsSchema(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+) error {
+	path := "/api/v2/journey/externalevents/schemas/{schemaId}"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteJourneyOutcome: Deprecated. Delete an outcome.
+func DeleteJourneyOutcome(
+	ctx context.Context,
+	c *client.Client,
+	outcomeId string,
+) error {
+	path := "/api/v2/journey/outcomes/{outcomeId}"
+	path = strings.ReplaceAll(path, "{"+"outcomeId"+"}", url.PathEscape(fmt.Sprint(outcomeId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteJourneyOutcomesPredictor: Deprecated. Delete an outcome predictor.
+func DeleteJourneyOutcomesPredictor(
+	ctx context.Context,
+	c *client.Client,
+	predictorId string,
+) error {
+	path := "/api/v2/journey/outcomes/predictors/{predictorId}"
+	path = strings.ReplaceAll(path, "{"+"predictorId"+"}", url.PathEscape(fmt.Sprint(predictorId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteJourneySegment: Delete a segment.
+func DeleteJourneySegment(
+	ctx context.Context,
+	c *client.Client,
+	segmentId string,
+) error {
+	path := "/api/v2/journey/segments/{segmentId}"
+	path = strings.ReplaceAll(path, "{"+"segmentId"+"}", url.PathEscape(fmt.Sprint(segmentId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteJourneyView: Delete a Journey View by ID
+func DeleteJourneyView(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+) error {
+	path := "/api/v2/journey/views/{viewId}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteJourneyViewSchedules: Delete the Schedule of a JourneyView
+func DeleteJourneyViewSchedules(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+) (*JourneyViewSchedule, error) {
+	path := "/api/v2/journey/views/{viewId}/schedules"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+
+	query := url.Values{}
+	var out *JourneyViewSchedule
+	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyActionmap: Retrieve a single action map.
+func GetJourneyActionmap(
+	ctx context.Context,
+	c *client.Client,
+	actionMapId string,
+) (*ActionMap, error) {
+	path := "/api/v2/journey/actionmaps/{actionMapId}"
+	path = strings.ReplaceAll(path, "{"+"actionMapId"+"}", url.PathEscape(fmt.Sprint(actionMapId)))
+
+	query := url.Values{}
+	var out *ActionMap
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyActionmaps: Retrieve all action maps.
+func GetJourneyActionmaps(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+	sortBy string,
+	filterField string,
+	filterValue string,
+	actionMapIds []string,
+	queryFields []string,
+	queryValue string,
+) (*ActionMapListing, error) {
+	path := "/api/v2/journey/actionmaps"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortBy", fmt.Sprint(sortBy))
+	query.Set("filterField", fmt.Sprint(filterField))
+	query.Set("filterValue", fmt.Sprint(filterValue))
+	query.Set("actionMapIds", fmt.Sprint(actionMapIds))
+	query.Set("queryFields", fmt.Sprint(queryFields))
+	query.Set("queryValue", fmt.Sprint(queryValue))
+	var out *ActionMapListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyActionmapsEstimatesJob: Deprecated. Get status of job.
+func GetJourneyActionmapsEstimatesJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (string, error) {
+	path := "/api/v2/journey/actionmaps/estimates/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out string
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyActionmapsEstimatesJobResults: Deprecated. Get estimates from completed job.
+func GetJourneyActionmapsEstimatesJobResults(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*ActionMapEstimateResult, error) {
+	path := "/api/v2/journey/actionmaps/estimates/jobs/{jobId}/results"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ActionMapEstimateResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyActiontarget: Deprecated. Retrieve a single action target.
+func GetJourneyActiontarget(
+	ctx context.Context,
+	c *client.Client,
+	actionTargetId string,
+) (*ActionTarget, error) {
+	path := "/api/v2/journey/actiontargets/{actionTargetId}"
+	path = strings.ReplaceAll(path, "{"+"actionTargetId"+"}", url.PathEscape(fmt.Sprint(actionTargetId)))
+
+	query := url.Values{}
+	var out *ActionTarget
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyActiontargets: Deprecated. Retrieve all action targets.
+func GetJourneyActiontargets(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+) (*ActionTargetListing, error) {
+	path := "/api/v2/journey/actiontargets"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *ActionTargetListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyActiontemplate: Retrieve a single action template.
+func GetJourneyActiontemplate(
+	ctx context.Context,
+	c *client.Client,
+	actionTemplateId string,
+) (*ActionTemplate, error) {
+	path := "/api/v2/journey/actiontemplates/{actionTemplateId}"
+	path = strings.ReplaceAll(path, "{"+"actionTemplateId"+"}", url.PathEscape(fmt.Sprint(actionTemplateId)))
+
+	query := url.Values{}
+	var out *ActionTemplate
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyActiontemplates: Retrieve all action templates.
+func GetJourneyActiontemplates(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+	sortBy string,
+	mediaType string,
+	state string,
+	queryFields []string,
+	queryValue string,
+) (*ActionTemplateListing, error) {
+	path := "/api/v2/journey/actiontemplates"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortBy", fmt.Sprint(sortBy))
+	query.Set("mediaType", fmt.Sprint(mediaType))
+	query.Set("state", fmt.Sprint(state))
+	query.Set("queryFields", fmt.Sprint(queryFields))
+	query.Set("queryValue", fmt.Sprint(queryValue))
+	var out *ActionTemplateListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyDeploymentCustomerPing: Send a ping.
+func GetJourneyDeploymentCustomerPing(
+	ctx context.Context,
+	c *client.Client,
+	deploymentId string,
+	customerCookieId string,
+	dl string,
+	dt string,
+	appNamespace string,
+	sessionId string,
+	sinceLastBeaconMilliseconds int64,
+) (*DeploymentPing, error) {
+	path := "/api/v2/journey/deployments/{deploymentId}/customers/{customerCookieId}/ping"
+	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
+	path = strings.ReplaceAll(path, "{"+"customerCookieId"+"}", url.PathEscape(fmt.Sprint(customerCookieId)))
+
+	query := url.Values{}
+	query.Set("dl", fmt.Sprint(dl))
+	query.Set("dt", fmt.Sprint(dt))
+	query.Set("appNamespace", fmt.Sprint(appNamespace))
+	query.Set("sessionId", fmt.Sprint(sessionId))
+	query.Set("sinceLastBeaconMilliseconds", fmt.Sprint(sinceLastBeaconMilliseconds))
+	var out *DeploymentPing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsConfiguration: Get an external events configuration
+func GetJourneyExternaleventsConfiguration(
+	ctx context.Context,
+	c *client.Client,
+	configId string,
+) (*ExternalEventsConfiguration, error) {
+	path := "/api/v2/journey/externalevents/configurations/{configId}"
+	path = strings.ReplaceAll(path, "{"+"configId"+"}", url.PathEscape(fmt.Sprint(configId)))
+
+	query := url.Values{}
+	var out *ExternalEventsConfiguration
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsConfigurations: Get all external event configurations.
+func GetJourneyExternaleventsConfigurations(
+	ctx context.Context,
+	c *client.Client,
+	pageSize int,
+	pageNumber int,
+) (*ExternalEventsConfigurationListing, error) {
+	path := "/api/v2/journey/externalevents/configurations"
+
+	query := url.Values{}
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	var out *ExternalEventsConfigurationListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsSchema: Get a schema
+func GetJourneyExternaleventsSchema(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+) (*JourneyExternalEventsSchema, error) {
+	path := "/api/v2/journey/externalevents/schemas/{schemaId}"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+
+	query := url.Values{}
+	var out *JourneyExternalEventsSchema
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsSchemaVersion: Get a specific version of a schema
+func GetJourneyExternaleventsSchemaVersion(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+	versionId string,
+) (*JourneyExternalEventsSchema, error) {
+	path := "/api/v2/journey/externalevents/schemas/{schemaId}/versions/{versionId}"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *JourneyExternalEventsSchema
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsSchemaVersions: Get all versions of a External Events schema
+func GetJourneyExternaleventsSchemaVersions(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+) (*JourneyExternalEventsSchemaListing, error) {
+	path := "/api/v2/journey/externalevents/schemas/{schemaId}/versions"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+
+	query := url.Values{}
+	var out *JourneyExternalEventsSchemaListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsSchemas: Get a list of schemas.
+func GetJourneyExternaleventsSchemas(
+	ctx context.Context,
+	c *client.Client,
+) (*JourneyExternalEventsSchemaListing, error) {
+	path := "/api/v2/journey/externalevents/schemas"
+
+	query := url.Values{}
+	var out *JourneyExternalEventsSchemaListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsSchemasCoretype: Get a core type from which all schemas are built
+func GetJourneyExternaleventsSchemasCoretype(
+	ctx context.Context,
+	c *client.Client,
+	coreTypeName string,
+) (*Coretype, error) {
+	path := "/api/v2/journey/externalevents/schemas/coretypes/{coreTypeName}"
+	path = strings.ReplaceAll(path, "{"+"coreTypeName"+"}", url.PathEscape(fmt.Sprint(coreTypeName)))
+
+	query := url.Values{}
+	var out *Coretype
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsSchemasCoretypes: Get the list of core types enabled for a specific namespace.
+func GetJourneyExternaleventsSchemasCoretypes(
+	ctx context.Context,
+	c *client.Client,
+) (*CoretypeListing, error) {
+	path := "/api/v2/journey/externalevents/schemas/coretypes"
+
+	query := url.Values{}
+	var out *CoretypeListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyExternaleventsSchemasLimits: Get quantitative limits on schemas
+func GetJourneyExternaleventsSchemasLimits(
+	ctx context.Context,
+	c *client.Client,
+) (*SchemaQuantityLimits, error) {
+	path := "/api/v2/journey/externalevents/schemas/limits"
+
+	query := url.Values{}
+	var out *SchemaQuantityLimits
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyOutcome: Deprecated. Retrieve a single outcome.
+func GetJourneyOutcome(
+	ctx context.Context,
+	c *client.Client,
+	outcomeId string,
+) (*Outcome, error) {
+	path := "/api/v2/journey/outcomes/{outcomeId}"
+	path = strings.ReplaceAll(path, "{"+"outcomeId"+"}", url.PathEscape(fmt.Sprint(outcomeId)))
+
+	query := url.Values{}
+	var out *Outcome
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyOutcomes: Deprecated. Retrieve all outcomes.
+func GetJourneyOutcomes(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+	sortBy string,
+	outcomeIds []string,
+	queryFields []string,
+	queryValue string,
+) (*OutcomeListing, error) {
+	path := "/api/v2/journey/outcomes"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortBy", fmt.Sprint(sortBy))
+	query.Set("outcomeIds", fmt.Sprint(outcomeIds))
+	query.Set("queryFields", fmt.Sprint(queryFields))
+	query.Set("queryValue", fmt.Sprint(queryValue))
+	var out *OutcomeListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyOutcomesPredictor: Deprecated. Retrieve a single outcome predictor.
+func GetJourneyOutcomesPredictor(
+	ctx context.Context,
+	c *client.Client,
+	predictorId string,
+) (*OutcomePredictor, error) {
+	path := "/api/v2/journey/outcomes/predictors/{predictorId}"
+	path = strings.ReplaceAll(path, "{"+"predictorId"+"}", url.PathEscape(fmt.Sprint(predictorId)))
+
+	query := url.Values{}
+	var out *OutcomePredictor
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyOutcomesPredictors: Deprecated. Retrieve all outcome predictors.
+func GetJourneyOutcomesPredictors(
+	ctx context.Context,
+	c *client.Client,
+) (*OutcomePredictorListing, error) {
+	path := "/api/v2/journey/outcomes/predictors"
+
+	query := url.Values{}
+	var out *OutcomePredictorListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneySegment: Retrieve a single segment.
+func GetJourneySegment(
+	ctx context.Context,
+	c *client.Client,
+	segmentId string,
+) (*JourneySegment, error) {
+	path := "/api/v2/journey/segments/{segmentId}"
+	path = strings.ReplaceAll(path, "{"+"segmentId"+"}", url.PathEscape(fmt.Sprint(segmentId)))
+
+	query := url.Values{}
+	var out *JourneySegment
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneySegments: Retrieve all segments.
+func GetJourneySegments(
+	ctx context.Context,
+	c *client.Client,
+	sortBy string,
+	pageSize int,
+	pageNumber int,
+	isActive bool,
+	segmentIds []string,
+	queryFields []string,
+	queryValue string,
+	displayNames []string,
+) (*SegmentListing, error) {
+	path := "/api/v2/journey/segments"
+
+	query := url.Values{}
+	query.Set("sortBy", fmt.Sprint(sortBy))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("isActive", fmt.Sprint(isActive))
+	query.Set("segmentIds", fmt.Sprint(segmentIds))
+	query.Set("queryFields", fmt.Sprint(queryFields))
+	query.Set("queryValue", fmt.Sprint(queryValue))
+	query.Set("displayNames", fmt.Sprint(displayNames))
+	var out *SegmentListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneySession: Retrieve a single session.
+func GetJourneySession(
+	ctx context.Context,
+	c *client.Client,
+	sessionId string,
+) (*Session, error) {
+	path := "/api/v2/journey/sessions/{sessionId}"
+	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
+
+	query := url.Values{}
+	var out *Session
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneySessionEvents: Retrieve all events for a given session.
+func GetJourneySessionEvents(
+	ctx context.Context,
+	c *client.Client,
+	sessionId string,
+	pageSize string,
+	after string,
+	eventType string,
+) (*EventListing, error) {
+	path := "/api/v2/journey/sessions/{sessionId}/events"
+	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
+
+	query := url.Values{}
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("after", fmt.Sprint(after))
+	query.Set("eventType", fmt.Sprint(eventType))
+	var out *EventListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneySessionOutcomescores: Deprecated. Retrieve latest outcome score associated with a session for all outcomes.
+func GetJourneySessionOutcomescores(
+	ctx context.Context,
+	c *client.Client,
+	sessionId string,
+) (*OutcomeScoresResult, error) {
+	path := "/api/v2/journey/sessions/{sessionId}/outcomescores"
+	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
+
+	query := url.Values{}
+	var out *OutcomeScoresResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyView: Get a Journey View by ID
+func GetJourneyView(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+) (*JourneyView, error) {
+	path := "/api/v2/journey/views/{viewId}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+
+	query := url.Values{}
+	var out *JourneyView
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewSchedules: Get the Schedule for a JourneyView
+func GetJourneyViewSchedules(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+) (*JourneyViewSchedule, error) {
+	path := "/api/v2/journey/views/{viewId}/schedules"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+
+	query := url.Values{}
+	var out *JourneyViewSchedule
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewVersion: Get a Journey View by ID and version
+func GetJourneyViewVersion(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	versionId string,
+) (*JourneyView, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{versionId}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *JourneyView
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewVersionChart: Get a Chart by ID
+func GetJourneyViewVersionChart(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	journeyViewVersion string,
+	chartId string,
+) (*JourneyViewChart, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{journeyViewVersion}/charts/{chartId}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"journeyViewVersion"+"}", url.PathEscape(fmt.Sprint(journeyViewVersion)))
+	path = strings.ReplaceAll(path, "{"+"chartId"+"}", url.PathEscape(fmt.Sprint(chartId)))
+
+	query := url.Values{}
+	var out *JourneyViewChart
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewVersionChartVersion: Get a Chart by ID and version
+func GetJourneyViewVersionChartVersion(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	journeyViewVersion string,
+	chartId string,
+	chartVersion string,
+) (*JourneyViewChart, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{journeyViewVersion}/charts/{chartId}/versions/{chartVersion}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"journeyViewVersion"+"}", url.PathEscape(fmt.Sprint(journeyViewVersion)))
+	path = strings.ReplaceAll(path, "{"+"chartId"+"}", url.PathEscape(fmt.Sprint(chartId)))
+	path = strings.ReplaceAll(path, "{"+"chartVersion"+"}", url.PathEscape(fmt.Sprint(chartVersion)))
+
+	query := url.Values{}
+	var out *JourneyViewChart
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewVersionJob: Get the job for a journey view version.
+func GetJourneyViewVersionJob(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	journeyVersionId string,
+	jobId string,
+) (*JourneyViewJob, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"journeyVersionId"+"}", url.PathEscape(fmt.Sprint(journeyVersionId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *JourneyViewJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewVersionJobResults: Get the result of a job for a journey view version.
+func GetJourneyViewVersionJobResults(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	journeyViewVersion string,
+	jobId string,
+) (*JourneyViewResult, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{journeyViewVersion}/jobs/{jobId}/results"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"journeyViewVersion"+"}", url.PathEscape(fmt.Sprint(journeyViewVersion)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *JourneyViewResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewVersionJobResultsChart: Get the chart result associated with a journey view job.
+func GetJourneyViewVersionJobResultsChart(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	journeyVersionId string,
+	jobId string,
+	chartId string,
+) (*JourneyViewChartResult, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/{jobId}/results/charts/{chartId}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"journeyVersionId"+"}", url.PathEscape(fmt.Sprint(journeyVersionId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+	path = strings.ReplaceAll(path, "{"+"chartId"+"}", url.PathEscape(fmt.Sprint(chartId)))
+
+	query := url.Values{}
+	var out *JourneyViewChartResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewVersionJobsLatest: Get the latest job of a journey view version.
+func GetJourneyViewVersionJobsLatest(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	journeyVersionId string,
+) (*JourneyViewJob, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/latest"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"journeyVersionId"+"}", url.PathEscape(fmt.Sprint(journeyVersionId)))
+
+	query := url.Values{}
+	var out *JourneyViewJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViews: Get a list of Journey Views
+func GetJourneyViews(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+	nameOrCreatedBy string,
+	expand string,
+	id string,
+) (*JourneyViewListing, error) {
+	path := "/api/v2/journey/views"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("nameOrCreatedBy", fmt.Sprint(nameOrCreatedBy))
+	query.Set("expand", fmt.Sprint(expand))
+	query.Set("id", fmt.Sprint(id))
+	var out *JourneyViewListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewsDataDetails: Get details about the data available for journey queries including oldest and newest event dates
+func GetJourneyViewsDataDetails(
+	ctx context.Context,
+	c *client.Client,
+) (*DataRange, error) {
+	path := "/api/v2/journey/views/data/details"
+
+	query := url.Values{}
+	var out *DataRange
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewsEventdefinition: Get an Event Definition
+func GetJourneyViewsEventdefinition(
+	ctx context.Context,
+	c *client.Client,
+	eventDefinitionId string,
+) (*JourneyEventDefinition, error) {
+	path := "/api/v2/journey/views/eventdefinitions/{eventDefinitionId}"
+	path = strings.ReplaceAll(path, "{"+"eventDefinitionId"+"}", url.PathEscape(fmt.Sprint(eventDefinitionId)))
+
+	query := url.Values{}
+	var out *JourneyEventDefinition
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewsEventdefinitions: Get a list of Event Definitions
+func GetJourneyViewsEventdefinitions(
+	ctx context.Context,
+	c *client.Client,
+) (*JourneyEventDefinitionListing, error) {
+	path := "/api/v2/journey/views/eventdefinitions"
+
+	query := url.Values{}
+	var out *JourneyEventDefinitionListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewsEventdefinitionsExternal: Get external events for journey views
+func GetJourneyViewsEventdefinitionsExternal(
+	ctx context.Context,
+	c *client.Client,
+) (*GetExternalEventsResponse, error) {
+	path := "/api/v2/journey/views/eventdefinitions/external"
+
+	query := url.Values{}
+	var out *GetExternalEventsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewsEventdefinitionsExternalChanges: Get changes in external event definitions
+func GetJourneyViewsEventdefinitionsExternalChanges(
+	ctx context.Context,
+	c *client.Client,
+) (*ExternalEventChangesResponse, error) {
+	path := "/api/v2/journey/views/eventdefinitions/external/changes"
+
+	query := url.Values{}
+	var out *ExternalEventChangesResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewsJobs: Get the jobs for an organization.
+func GetJourneyViewsJobs(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+	interval string,
+	statuses string,
+) (*JourneyViewJobListing, error) {
+	path := "/api/v2/journey/views/jobs"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("interval", fmt.Sprint(interval))
+	query.Set("statuses", fmt.Sprint(statuses))
+	var out *JourneyViewJobListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewsJobsMe: Get my jobs
+func GetJourneyViewsJobsMe(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+	interval string,
+	statuses string,
+) (*JourneyViewJobListing, error) {
+	path := "/api/v2/journey/views/jobs/me"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("interval", fmt.Sprint(interval))
+	query.Set("statuses", fmt.Sprint(statuses))
+	var out *JourneyViewJobListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetJourneyViewsSchedules: Get the journey schedules for an organization.
+func GetJourneyViewsSchedules(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+) (*JourneyViewScheduleListing, error) {
+	path := "/api/v2/journey/views/schedules"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *JourneyViewScheduleListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchJourneyActionmap: Update single action map.
+func PatchJourneyActionmap(
+	ctx context.Context,
+	c *client.Client,
+	actionMapId string,
+	body *PatchActionMap,
+) (*ActionMap, error) {
+	path := "/api/v2/journey/actionmaps/{actionMapId}"
+	path = strings.ReplaceAll(path, "{"+"actionMapId"+"}", url.PathEscape(fmt.Sprint(actionMapId)))
+
+	query := url.Values{}
+	var out *ActionMap
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchJourneyActiontemplate: Update a single action template.
+func PatchJourneyActiontemplate(
+	ctx context.Context,
+	c *client.Client,
+	actionTemplateId string,
+	body *PatchActionTemplate,
+) (*ActionTemplate, error) {
+	path := "/api/v2/journey/actiontemplates/{actionTemplateId}"
+	path = strings.ReplaceAll(path, "{"+"actionTemplateId"+"}", url.PathEscape(fmt.Sprint(actionTemplateId)))
+
+	query := url.Values{}
+	var out *ActionTemplate
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchJourneyExternaleventsConfiguration: Update an external events configuration.
+func PatchJourneyExternaleventsConfiguration(
+	ctx context.Context,
+	c *client.Client,
+	configId string,
+	body *UpdateExternalEventsConfigurationRequest,
+) (*ExternalEventsConfiguration, error) {
+	path := "/api/v2/journey/externalevents/configurations/{configId}"
+	path = strings.ReplaceAll(path, "{"+"configId"+"}", url.PathEscape(fmt.Sprint(configId)))
+
+	query := url.Values{}
+	var out *ExternalEventsConfiguration
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchJourneyOutcome: Deprecated. Update an outcome.
+func PatchJourneyOutcome(
+	ctx context.Context,
+	c *client.Client,
+	outcomeId string,
+	body *PatchOutcome,
+) (*Outcome, error) {
+	path := "/api/v2/journey/outcomes/{outcomeId}"
+	path = strings.ReplaceAll(path, "{"+"outcomeId"+"}", url.PathEscape(fmt.Sprint(outcomeId)))
+
+	query := url.Values{}
+	var out *Outcome
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchJourneySegment: Update a segment.
+func PatchJourneySegment(
+	ctx context.Context,
+	c *client.Client,
+	segmentId string,
+	body *PatchSegment,
+) (*JourneySegment, error) {
+	path := "/api/v2/journey/segments/{segmentId}"
+	path = strings.ReplaceAll(path, "{"+"segmentId"+"}", url.PathEscape(fmt.Sprint(segmentId)))
+
+	query := url.Values{}
+	var out *JourneySegment
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchJourneyViewVersionJob: Update the job for a journey view version. Only the status can be changed and only to Cancelled
+func PatchJourneyViewVersionJob(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	journeyVersionId string,
+	jobId string,
+	body *JourneyViewJob,
+) (*JourneyViewJob, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"journeyVersionId"+"}", url.PathEscape(fmt.Sprint(journeyVersionId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *JourneyViewJob
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyActionmaps: Create an action map.
+func PostJourneyActionmaps(
+	ctx context.Context,
+	c *client.Client,
+	body *ActionMap,
+) (*ActionMap, error) {
+	path := "/api/v2/journey/actionmaps"
+
+	query := url.Values{}
+	var out *ActionMap
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyActionmapsEstimatesJobs: Deprecated. Query for estimates
+func PostJourneyActionmapsEstimatesJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *ActionMapEstimateRequest,
+) error {
+	path := "/api/v2/journey/actionmaps/estimates/jobs"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostJourneyActiontemplates: Create a single action template.
+func PostJourneyActiontemplates(
+	ctx context.Context,
+	c *client.Client,
+	body *ActionTemplate,
+) (*ActionTemplate, error) {
+	path := "/api/v2/journey/actiontemplates"
+
+	query := url.Values{}
+	var out *ActionTemplate
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyDeploymentActionevent: Sends an action event, which is used for changing the state of actions that have been offered to the user.
+func PostJourneyDeploymentActionevent(
+	ctx context.Context,
+	c *client.Client,
+	deploymentId string,
+	body *ActionEventRequest,
+) error {
+	path := "/api/v2/journey/deployments/{deploymentId}/actionevent"
+	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostJourneyDeploymentAppevents: Send a journey app event, used for tracking customer activity on an application.
+func PostJourneyDeploymentAppevents(
+	ctx context.Context,
+	c *client.Client,
+	deploymentId string,
+	body *AppEventRequest,
+) (*AppEventResponse, error) {
+	path := "/api/v2/journey/deployments/{deploymentId}/appevents"
+	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
+
+	query := url.Values{}
+	var out *AppEventResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyDeploymentWebevents: Send a journey web event, used for tracking customer activity on a website.
+func PostJourneyDeploymentWebevents(
+	ctx context.Context,
+	c *client.Client,
+	deploymentId string,
+	body *WebEventRequest,
+) (*WebEventResponse, error) {
+	path := "/api/v2/journey/deployments/{deploymentId}/webevents"
+	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
+
+	query := url.Values{}
+	var out *WebEventResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyExternaleventsConfigurationEvents: Create external events
+func PostJourneyExternaleventsConfigurationEvents(
+	ctx context.Context,
+	c *client.Client,
+	configurationId string,
+	body *ExternalEventsRequest,
+) (*ExternalEventsResponse, error) {
+	path := "/api/v2/journey/externalevents/configurations/{configurationId}/events"
+	path = strings.ReplaceAll(path, "{"+"configurationId"+"}", url.PathEscape(fmt.Sprint(configurationId)))
+
+	query := url.Values{}
+	var out *ExternalEventsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyExternaleventsConfigurations: Create an external events configuration.
+func PostJourneyExternaleventsConfigurations(
+	ctx context.Context,
+	c *client.Client,
+	body *CreateExternalEventsConfigurationRequest,
+) (*ExternalEventsConfiguration, error) {
+	path := "/api/v2/journey/externalevents/configurations"
+
+	query := url.Values{}
+	var out *ExternalEventsConfiguration
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyExternaleventsSchemas: Create a schema
+func PostJourneyExternaleventsSchemas(
+	ctx context.Context,
+	c *client.Client,
+	body *JourneyJsonSchemaRequest,
+) (*JourneyExternalEventsSchema, error) {
+	path := "/api/v2/journey/externalevents/schemas"
+
+	query := url.Values{}
+	var out *JourneyExternalEventsSchema
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyFlowsPathsQuery: Query for flow paths.
+func PostJourneyFlowsPathsQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *FlowPathsQuery,
+) (*FlowPaths, error) {
+	path := "/api/v2/journey/flows/paths/query"
+
+	query := url.Values{}
+	var out *FlowPaths
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyOutcomes: Deprecated. Create an outcome.
+func PostJourneyOutcomes(
+	ctx context.Context,
+	c *client.Client,
+	body *OutcomeRequest,
+) (*Outcome, error) {
+	path := "/api/v2/journey/outcomes"
+
+	query := url.Values{}
+	var out *Outcome
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyOutcomesPredictors: Deprecated. Create an outcome predictor.
+func PostJourneyOutcomesPredictors(
+	ctx context.Context,
+	c *client.Client,
+	body *OutcomePredictorRequest,
+) (*OutcomePredictor, error) {
+	path := "/api/v2/journey/outcomes/predictors"
+
+	query := url.Values{}
+	var out *OutcomePredictor
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneySegments: Create a segment.
+func PostJourneySegments(
+	ctx context.Context,
+	c *client.Client,
+	body *JourneySegmentRequest,
+) (*JourneySegment, error) {
+	path := "/api/v2/journey/segments"
+
+	query := url.Values{}
+	var out *JourneySegment
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyViewSchedules: Add a new Schedule to a JourneyView
+func PostJourneyViewSchedules(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	body *JourneyViewSchedule,
+) (*JourneyViewSchedule, error) {
+	path := "/api/v2/journey/views/{viewId}/schedules"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+
+	query := url.Values{}
+	var out *JourneyViewSchedule
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyViewVersionJobs: Submit a job request for a journey view version.
+func PostJourneyViewVersionJobs(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	journeyVersionId string,
+) error {
+	path := "/api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"journeyVersionId"+"}", url.PathEscape(fmt.Sprint(journeyVersionId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, nil, nil)
+}
+
+// PostJourneyViewVersions: Update a Journey View by ID
+func PostJourneyViewVersions(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	body *JourneyView,
+) (*JourneyView, error) {
+	path := "/api/v2/journey/views/{viewId}/versions"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+
+	query := url.Values{}
+	var out *JourneyView
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyViews: Create a new Journey View
+func PostJourneyViews(
+	ctx context.Context,
+	c *client.Client,
+	body *JourneyView,
+) (*JourneyView, error) {
+	path := "/api/v2/journey/views"
+
+	query := url.Values{}
+	var out *JourneyView
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostJourneyViewsEncodingsValidate: Validate whether an encoding exist for a label/value combination.
+func PostJourneyViewsEncodingsValidate(
+	ctx context.Context,
+	c *client.Client,
+	body []*Label,
+) (*EntityListing, error) {
+	path := "/api/v2/journey/views/encodings/validate"
+
+	query := url.Values{}
+	var out *EntityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutJourneyExternaleventsSchema: Update a schema
+func PutJourneyExternaleventsSchema(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+	body *JourneySchemaUpdateRequest,
+) (*JourneyExternalEventsSchema, error) {
+	path := "/api/v2/journey/externalevents/schemas/{schemaId}"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+
+	query := url.Values{}
+	var out *JourneyExternalEventsSchema
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutJourneyViewSchedules: Update the Schedule for a JourneyView
+func PutJourneyViewSchedules(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	body *JourneyViewSchedule,
+) (*JourneyViewSchedule, error) {
+	path := "/api/v2/journey/views/{viewId}/schedules"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+
+	query := url.Values{}
+	var out *JourneyViewSchedule
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutJourneyViewVersion: Update a Journey View by ID and version
+func PutJourneyViewVersion(
+	ctx context.Context,
+	c *client.Client,
+	viewId string,
+	versionId string,
+	body *JourneyView,
+) (*JourneyView, error) {
+	path := "/api/v2/journey/views/{viewId}/versions/{versionId}"
+	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *JourneyView
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutJourneyViewsEventdefinition: Update external event for journey views
+func PutJourneyViewsEventdefinition(
+	ctx context.Context,
+	c *client.Client,
+	eventDefinitionId string,
+	body *UpdateExternalEventRequest,
+) (*UpdateExternalEventResponse, error) {
+	path := "/api/v2/journey/views/eventdefinitions/{eventDefinitionId}"
+	path = strings.ReplaceAll(path, "{"+"eventDefinitionId"+"}", url.PathEscape(fmt.Sprint(eventDefinitionId)))
+
+	query := url.Values{}
+	var out *UpdateExternalEventResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutJourneyViewsEventdefinitionActivate: Activate external event for journey views
+func PutJourneyViewsEventdefinitionActivate(
+	ctx context.Context,
+	c *client.Client,
+	eventDefinitionId string,
+	body *ActivateExternalEventRequest,
+) (*ActivateExternalEventResponse, error) {
+	path := "/api/v2/journey/views/eventdefinitions/{eventDefinitionId}/activate"
+	path = strings.ReplaceAll(path, "{"+"eventDefinitionId"+"}", url.PathEscape(fmt.Sprint(eventDefinitionId)))
+
+	query := url.Values{}
+	var out *ActivateExternalEventResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}

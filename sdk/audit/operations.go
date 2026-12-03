@@ -1,0 +1,134 @@
+package audit
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
+)
+
+// GetAuditsQueryRealtimeServicemapping: Get service mapping information used in realtime audits.
+func GetAuditsQueryRealtimeServicemapping(
+	ctx context.Context,
+	c *client.Client,
+) (*AuditQueryServiceMapping, error) {
+	path := "/api/v2/audits/query/realtime/servicemapping"
+
+	query := url.Values{}
+	var out *AuditQueryServiceMapping
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetAuditsQueryServicemapping: Get service mapping information used in audits.
+func GetAuditsQueryServicemapping(
+	ctx context.Context,
+	c *client.Client,
+) (*AuditQueryServiceMapping, error) {
+	path := "/api/v2/audits/query/servicemapping"
+
+	query := url.Values{}
+	var out *AuditQueryServiceMapping
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetAuditsQueryTransactionId: Get status of audit query execution
+func GetAuditsQueryTransactionId(
+	ctx context.Context,
+	c *client.Client,
+	transactionId string,
+) (*AuditQueryExecutionStatusResponse, error) {
+	path := "/api/v2/audits/query/{transactionId}"
+	path = strings.ReplaceAll(path, "{"+"transactionId"+"}", url.PathEscape(fmt.Sprint(transactionId)))
+
+	query := url.Values{}
+	var out *AuditQueryExecutionStatusResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetAuditsQueryTransactionIdResults: Get results of audit query
+func GetAuditsQueryTransactionIdResults(
+	ctx context.Context,
+	c *client.Client,
+	transactionId string,
+	cursor string,
+	pageSize int,
+	expand []string,
+	allowRedirect bool,
+) (*AuditQueryExecutionResultsResponse, error) {
+	path := "/api/v2/audits/query/{transactionId}/results"
+	path = strings.ReplaceAll(path, "{"+"transactionId"+"}", url.PathEscape(fmt.Sprint(transactionId)))
+
+	query := url.Values{}
+	query.Set("cursor", fmt.Sprint(cursor))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("expand", fmt.Sprint(expand))
+	query.Set("allowRedirect", fmt.Sprint(allowRedirect))
+	var out *AuditQueryExecutionResultsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostAuditsQuery: Create audit query execution
+func PostAuditsQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *AuditQueryRequest,
+) (*AuditQueryExecutionStatusResponse, error) {
+	path := "/api/v2/audits/query"
+
+	query := url.Values{}
+	var out *AuditQueryExecutionStatusResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostAuditsQueryRealtime: This endpoint will only retrieve 14 days worth of audits for certain services. Please use /query to get a full list and older audits.
+func PostAuditsQueryRealtime(
+	ctx context.Context,
+	c *client.Client,
+	expand []string,
+	body *AuditRealtimeQueryRequest,
+) (*AuditRealtimeQueryResultsResponse, error) {
+	path := "/api/v2/audits/query/realtime"
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *AuditRealtimeQueryResultsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostAuditsQueryRealtimeRelated: Often a single action results in multiple audits. The endpoint retrieves all audits created by the same action as the given audit id.
+func PostAuditsQueryRealtimeRelated(
+	ctx context.Context,
+	c *client.Client,
+	expand []string,
+	body *AuditRealtimeRelatedRequest,
+) (*AuditRealtimeRelatedResultsResponse, error) {
+	path := "/api/v2/audits/query/realtime/related"
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *AuditRealtimeRelatedResultsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}

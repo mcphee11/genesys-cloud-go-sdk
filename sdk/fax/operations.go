@@ -1,0 +1,157 @@
+package fax
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
+)
+
+// DeleteFaxDocument: Delete a fax document.
+func DeleteFaxDocument(
+	ctx context.Context,
+	c *client.Client,
+	documentId string,
+) error {
+	path := "/api/v2/fax/documents/{documentId}"
+	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// GetFaxDocument: Get a document.
+func GetFaxDocument(
+	ctx context.Context,
+	c *client.Client,
+	documentId string,
+) (*FaxDocument, error) {
+	path := "/api/v2/fax/documents/{documentId}"
+	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
+
+	query := url.Values{}
+	var out *FaxDocument
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetFaxDocumentContent: Download a fax document.
+func GetFaxDocumentContent(
+	ctx context.Context,
+	c *client.Client,
+	documentId string,
+) (*DownloadResponse, error) {
+	path := "/api/v2/fax/documents/{documentId}/content"
+	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
+
+	query := url.Values{}
+	var out *DownloadResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetFaxDocuments: Get a list of fax documents.
+func GetFaxDocuments(
+	ctx context.Context,
+	c *client.Client,
+	pageSize int,
+	pageNumber int,
+) (*FaxDocumentEntityListing, error) {
+	path := "/api/v2/fax/documents"
+
+	query := url.Values{}
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	var out *FaxDocumentEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetFaxFaxIdStatus: Get fax status
+func GetFaxFaxIdStatus(
+	ctx context.Context,
+	c *client.Client,
+	faxId string,
+) (*OutboundFaxStatus, error) {
+	path := "/api/v2/fax/{faxId}/status"
+	path = strings.ReplaceAll(path, "{"+"faxId"+"}", url.PathEscape(fmt.Sprint(faxId)))
+
+	query := url.Values{}
+	var out *OutboundFaxStatus
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetFaxSettings: Get organization config for given organization
+func GetFaxSettings(
+	ctx context.Context,
+	c *client.Client,
+) (*FaxConfig, error) {
+	path := "/api/v2/fax/settings"
+
+	query := url.Values{}
+	var out *FaxConfig
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetFaxSummary: Get fax summary
+func GetFaxSummary(
+	ctx context.Context,
+	c *client.Client,
+) (*FaxSummary, error) {
+	path := "/api/v2/fax/summary"
+
+	query := url.Values{}
+	var out *FaxSummary
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutFaxDocument: Update a fax document.
+func PutFaxDocument(
+	ctx context.Context,
+	c *client.Client,
+	documentId string,
+	body *FaxDocument,
+) (*FaxDocument, error) {
+	path := "/api/v2/fax/documents/{documentId}"
+	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
+
+	query := url.Values{}
+	var out *FaxDocument
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutFaxSettings: Update/write organization config for given organization
+func PutFaxSettings(
+	ctx context.Context,
+	c *client.Client,
+	body *FaxConfig,
+) (*FaxConfig, error) {
+	path := "/api/v2/fax/settings"
+
+	query := url.Values{}
+	var out *FaxConfig
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}

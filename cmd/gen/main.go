@@ -1,0 +1,875 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"go/format"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"text/template"
+)
+
+// --- Minimal Swagger 2.0 Schema Types ---
+
+type SwaggerSpec struct {
+	Paths       map[string]map[string]Operation `json:"paths"`
+	Definitions map[string]Schema               `json:"definitions"`
+}
+
+type Operation struct {
+	Tags        []string            `json:"tags"`
+	OperationID string              `json:"operationId"`
+	Summary     string              `json:"summary"`
+	Parameters  []Parameter         `json:"parameters"`
+	Responses   map[string]Response `json:"responses"`
+}
+
+type Parameter struct {
+	Name     string  `json:"name"`
+	In       string  `json:"in"` // "path", "query", "body", "header"
+	Required bool    `json:"required"`
+	Type     string  `json:"type"`
+	Format   string  `json:"format"`
+	Schema   *Schema `json:"schema"`
+	Items    *Items  `json:"items"`
+}
+
+type Response struct {
+	Description string  `json:"description"`
+	Schema      *Schema `json:"schema"`
+}
+
+type Schema struct {
+	Ref        string            `json:"$ref"`
+	Type       string            `json:"type"`
+	Format     string            `json:"format"`
+	Items      *Schema           `json:"items"`
+	Properties map[string]Schema `json:"properties"`
+	AllOf      []Schema          `json:"allOf"`
+	Enum       []any             `json:"enum"`
+}
+
+type Items struct {
+	Type   string `json:"type"`
+	Format string `json:"format"`
+	Ref    string `json:"$ref"`
+}
+
+// --- Intermediate Model for Templates ---
+
+type EndpointData struct {
+	FuncName    string
+	Method      string
+	Path        string
+	PathParams  []ParamData
+	QueryParams []ParamData
+	BodyType    string // empty if no body
+	ReturnType  string // empty if 204/no content
+	Summary     string
+}
+
+type ParamData struct {
+	GoName   string
+	WireName string
+	GoType   string
+	Required bool
+}
+
+type StructFieldData struct {
+	GoName   string
+	JSONName string
+	GoType   string
+}
+
+type StructData struct {
+	GoName string
+	Fields []StructFieldData
+}
+
+type PackageData struct {
+	ModuleName  string
+	PkgName     string
+	UsesFmt     bool
+	UsesStrings bool
+	Endpoints   []EndpointData
+	Structs     []StructData
+}
+
+func main() {
+	specPath := flag.String("spec", "swagger.json", "path to Genesys Cloud swagger.json")
+	outDir := flag.String("out", "./sdk", "output directory for generated SDK")
+	moduleName := flag.String("module", "github.com/mcphee11/genesys-cloud-go-sdk", "Go module path")
+	tagsCSV := flag.String("tags", "", "comma-separated Swagger tags to generate (empty = all)")
+	flag.Parse()
+
+	raw, err := os.ReadFile(*specPath)
+	if err != nil {
+		fatalf("read spec: %v", err)
+	}
+
+	var spec SwaggerSpec
+	if err := json.Unmarshal(raw, &spec); err != nil {
+		fatalf("parse spec: %v", err)
+	}
+
+	allowedTags := parseTagFilter(*tagsCSV)
+
+	if err := os.MkdirAll(*outDir, 0o755); err != nil {
+		fatalf("mkdir out: %v", err)
+	}
+
+	if err := writeClientPackage(filepath.Join(*outDir, "client"), *moduleName); err != nil {
+		fatalf("write client package: %v", err)
+	}
+
+	opsByTag := make(map[string][]EndpointData)
+	refsByTag := make(map[string]map[string]bool)
+
+	for path, methods := range spec.Paths {
+		for method, op := range methods {
+			httpMethod := strings.ToUpper(method)
+			if !isHTTPMethod(httpMethod) {
+				continue
+			}
+
+			tag := "default"
+			if len(op.Tags) > 0 {
+				tag = op.Tags[0]
+			}
+			if len(allowedTags) > 0 && !allowedTags[strings.ToLower(tag)] {
+				continue
+			}
+
+			pkgName := sanitizePkgName(tag)
+			if refsByTag[pkgName] == nil {
+				refsByTag[pkgName] = make(map[string]bool)
+			}
+
+			ep, usedDefs := buildEndpoint(httpMethod, path, op, spec.Definitions)
+			opsByTag[pkgName] = append(opsByTag[pkgName], ep)
+			for defName := range usedDefs {
+				refsByTag[pkgName][defName] = true
+			}
+		}
+	}
+
+	for pkgName, endpoints := range opsByTag {
+		closure := expandDefinitionClosure(refsByTag[pkgName], spec.Definitions)
+		structs := buildStructs(closure, spec.Definitions)
+
+		structNames := make(map[string]bool, len(structs))
+		for _, st := range structs {
+			structNames[st.GoName] = true
+		}
+
+		var usesFmt, usesStrings bool
+		for i := range endpoints {
+			if structNames[endpoints[i].FuncName] {
+				endpoints[i].FuncName = endpoints[i].FuncName + "Op"
+			}
+			if len(endpoints[i].PathParams) > 0 {
+				usesFmt = true
+				usesStrings = true
+			}
+			if len(endpoints[i].QueryParams) > 0 {
+				usesFmt = true
+			}
+		}
+
+		sort.Slice(endpoints, func(i, j int) bool {
+			return endpoints[i].FuncName < endpoints[j].FuncName
+		})
+		sort.Slice(structs, func(i, j int) bool {
+			return structs[i].GoName < structs[j].GoName
+		})
+
+		pkgDir := filepath.Join(*outDir, pkgName)
+		if err := os.MkdirAll(pkgDir, 0o755); err != nil {
+			fatalf("mkdir %s: %v", pkgDir, err)
+		}
+
+		data := PackageData{
+			ModuleName:  *moduleName,
+			PkgName:     pkgName,
+			UsesFmt:     usesFmt,
+			UsesStrings: usesStrings,
+			Endpoints:   endpoints,
+			Structs:     structs,
+		}
+
+		if err := renderToFile(filepath.Join(pkgDir, "models.go"), modelsTmpl, data); err != nil {
+			fatalf("render %s models: %v", pkgName, err)
+		}
+		if err := renderToFile(filepath.Join(pkgDir, "operations.go"), operationsTmpl, data); err != nil {
+			fatalf("render %s operations: %v", pkgName, err)
+		}
+	}
+
+	fmt.Printf("Generated %d domain packages into %s\n", len(opsByTag), *outDir)
+}
+
+func buildEndpoint(method, path string, op Operation, defs map[string]Schema) (EndpointData, map[string]bool) {
+	usedDefs := make(map[string]bool)
+	usedParams := make(map[string]bool)
+
+	ep := EndpointData{
+		FuncName: sanitizeGoIdent(op.OperationID),
+		Method:   method,
+		Path:     path,
+		Summary:  strings.ReplaceAll(op.Summary, "\n", " "),
+	}
+	if ep.FuncName == "" {
+		ep.FuncName = sanitizeGoIdent(method + "_" + path)
+	}
+
+	for _, p := range op.Parameters {
+		switch p.In {
+		case "path":
+			ep.PathParams = append(ep.PathParams, ParamData{
+				GoName:   safeParamName(p.Name, usedParams),
+				WireName: p.Name,
+				GoType:   swaggerPrimitiveToGo(p.Type, p.Format),
+				Required: true,
+			})
+		case "query":
+			goType := swaggerPrimitiveToGo(p.Type, p.Format)
+			if p.Type == "array" && p.Items != nil {
+				goType = "[]" + swaggerPrimitiveToGo(p.Items.Type, p.Items.Format)
+			}
+			ep.QueryParams = append(ep.QueryParams, ParamData{
+				GoName:   safeParamName(p.Name, usedParams),
+				WireName: p.Name,
+				GoType:   goType,
+				Required: p.Required,
+			})
+		case "body":
+			if p.Schema != nil {
+				ep.BodyType = resolveSchemaGoType(p.Schema, defs, usedDefs)
+			}
+		}
+	}
+
+	if resp, ok := op.Responses["200"]; ok && resp.Schema != nil {
+		ep.ReturnType = resolveSchemaGoType(resp.Schema, defs, usedDefs)
+	}
+
+	return ep, usedDefs
+}
+
+func resolveSchemaGoType(s *Schema, defs map[string]Schema, usedDefs map[string]bool) string {
+	if s == nil {
+		return "any"
+	}
+	if s.Ref != "" {
+		defName := refToName(s.Ref)
+		usedDefs[defName] = true
+		return "*" + sanitizeGoIdent(defName)
+	}
+	if s.Type == "array" && s.Items != nil {
+		return "[]" + resolveSchemaGoType(s.Items, defs, usedDefs)
+	}
+	return swaggerPrimitiveToGo(s.Type, s.Format)
+}
+
+func expandDefinitionClosure(seeds map[string]bool, defs map[string]Schema) map[string]bool {
+	visited := make(map[string]bool)
+	queue := make([]string, 0, len(seeds))
+	for name := range seeds {
+		if !visited[name] {
+			visited[name] = true
+			queue = append(queue, name)
+		}
+	}
+
+	for len(queue) > 0 {
+		curr := queue[0]
+		queue = queue[1:]
+
+		schema, ok := defs[curr]
+		if !ok {
+			continue
+		}
+
+		for _, childRef := range collectSchemaRefs(schema) {
+			if !visited[childRef] {
+				visited[childRef] = true
+				queue = append(queue, childRef)
+			}
+		}
+	}
+	return visited
+}
+
+func collectSchemaRefs(s Schema) []string {
+	var refs []string
+	if s.Ref != "" {
+		refs = append(refs, refToName(s.Ref))
+	}
+	if s.Items != nil {
+		refs = append(refs, collectSchemaRefs(*s.Items)...)
+	}
+	for _, prop := range s.Properties {
+		refs = append(refs, collectSchemaRefs(prop)...)
+	}
+	for _, sub := range s.AllOf {
+		refs = append(refs, collectSchemaRefs(sub)...)
+	}
+	return refs
+}
+
+func buildStructs(defNames map[string]bool, defs map[string]Schema) []StructData {
+	var out []StructData
+	for defName := range defNames {
+		schema, ok := defs[defName]
+		if !ok {
+			continue
+		}
+
+		fieldsMap := make(map[string]StructFieldData)
+		collectProperties(schema, defs, fieldsMap)
+
+		fields := make([]StructFieldData, 0, len(fieldsMap))
+		for _, f := range fieldsMap {
+			fields = append(fields, f)
+		}
+		sort.Slice(fields, func(i, j int) bool {
+			return fields[i].GoName < fields[j].GoName
+		})
+
+		out = append(out, StructData{
+			GoName: sanitizeGoIdent(defName),
+			Fields: fields,
+		})
+	}
+	return out
+}
+
+func collectProperties(s Schema, defs map[string]Schema, fields map[string]StructFieldData) {
+	for _, sub := range s.AllOf {
+		if sub.Ref != "" {
+			if parent, ok := defs[refToName(sub.Ref)]; ok {
+				collectProperties(parent, defs, fields)
+			}
+		}
+		collectProperties(sub, defs, fields)
+	}
+
+	for propName, propSchema := range s.Properties {
+		goName := sanitizeGoIdent(propName)
+		if goName == "" {
+			continue
+		}
+		goType := resolvePropertyType(propSchema, defs)
+		fields[goName] = StructFieldData{
+			GoName:   goName,
+			JSONName: propName,
+			GoType:   goType,
+		}
+	}
+}
+
+func resolvePropertyType(s Schema, defs map[string]Schema) string {
+	if s.Ref != "" {
+		return "*" + sanitizeGoIdent(refToName(s.Ref))
+	}
+	if s.Type == "array" && s.Items != nil {
+		return "[]" + resolvePropertyType(*s.Items, defs)
+	}
+	if s.Type == "object" {
+		return "map[string]any"
+	}
+	return swaggerPrimitiveToGo(s.Type, s.Format)
+}
+
+func swaggerPrimitiveToGo(swaggerType, format string) string {
+	switch swaggerType {
+	case "integer":
+		if format == "int64" {
+			return "int64"
+		}
+		return "int"
+	case "number":
+		if format == "float" {
+			return "float32"
+		}
+		return "float64"
+	case "boolean":
+		return "bool"
+	case "string":
+		return "string"
+	case "object", "":
+		return "map[string]any"
+	default:
+		return "any"
+	}
+}
+
+func refToName(ref string) string {
+	parts := strings.Split(ref, "/")
+	return parts[len(parts)-1]
+}
+
+func parseTagFilter(csv string) map[string]bool {
+	out := make(map[string]bool)
+	for _, part := range strings.Split(csv, ",") {
+		t := strings.TrimSpace(strings.ToLower(part))
+		if t != "" {
+			out[t] = true
+		}
+	}
+	return out
+}
+
+func isHTTPMethod(m string) bool {
+	switch m {
+	case "GET", "POST", "PUT", "PATCH", "DELETE":
+		return true
+	default:
+		return false
+	}
+}
+
+func sanitizePkgName(raw string) string {
+	var b strings.Builder
+	for _, r := range strings.ToLower(raw) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+		}
+	}
+	s := b.String()
+	if s == "" {
+		return "api"
+	}
+	return s
+}
+
+func sanitizeGoIdent(raw string) string {
+	var b strings.Builder
+	upperNext := true
+	for _, r := range raw {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') {
+			if upperNext {
+				b.WriteString(strings.ToUpper(string(r)))
+				upperNext = false
+			} else {
+				b.WriteRune(r)
+			}
+		} else {
+			upperNext = true
+		}
+	}
+	res := b.String()
+	if res == "" {
+		return "Field"
+	}
+	if res[0] >= '0' && res[0] <= '9' {
+		return "N" + res
+	}
+	return res
+}
+
+func sanitizeGoParam(raw string) string {
+	ident := sanitizeGoIdent(raw)
+	if ident == "" {
+		return "param"
+	}
+	param := strings.ToLower(ident[:1]) + ident[1:]
+	if isGoKeyword(param) {
+		return "p" + ident
+	}
+	return param
+}
+
+func safeParamName(raw string, used map[string]bool) string {
+	name := sanitizeGoParam(raw)
+	switch name {
+	case "ctx", "c", "path", "query", "url", "out", "body":
+		name = "p" + strings.ToUpper(name[:1]) + name[1:]
+	}
+	base := name
+	i := 2
+	for used[name] {
+		name = fmt.Sprintf("%s%d", base, i)
+		i++
+	}
+	used[name] = true
+	return name
+}
+
+func isGoKeyword(s string) bool {
+	switch s {
+	case "break", "case", "chan", "const", "continue",
+		"default", "defer", "else", "fallthrough", "for",
+		"func", "go", "goto", "if", "import",
+		"interface", "map", "package", "range", "return",
+		"select", "struct", "switch", "type", "var":
+		return true
+	default:
+		return false
+	}
+}
+
+func renderToFile(path, tmplText string, data any) error {
+	tmpl, err := template.New("gen").Parse(tmplText)
+	if err != nil {
+		return err
+	}
+	var buf bytes.Buffer
+	if err := tmpl.Execute(&buf, data); err != nil {
+		return err
+	}
+	formatted, err := format.Source(buf.Bytes())
+	if err != nil {
+		_ = os.WriteFile(path, buf.Bytes(), 0o644)
+		return fmt.Errorf("gofmt %s: %w", path, err)
+	}
+	return os.WriteFile(path, formatted, 0o644)
+}
+
+func fatalf(msg string, args ...any) {
+	fmt.Fprintf(os.Stderr, "error: "+msg+"\n", args...)
+	os.Exit(1)
+}
+
+// --- Runtime Client Package (Zero External Dependencies) ---
+
+func writeClientPackage(dir, moduleName string) error {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	_ = moduleName
+	return os.WriteFile(filepath.Join(dir, "client.go"), []byte(clientGoSource), 0o644)
+}
+
+const clientGoSource = `package client
+
+import (
+	"bytes"
+	"context"
+	"encoding/base64"
+	"encoding/json"
+	"fmt"
+	"io"
+	"math/rand/v2"
+	"net/http"
+	"net/url"
+	"strconv"
+	"sync"
+	"time"
+)
+
+type Config struct {
+	BaseURL        string // e.g., "https://api.mypurecloud.com"
+	AuthURL        string // e.g., "https://login.mypurecloud.com/oauth/token"
+	ClientID       string
+	ClientSecret   string
+	MaxRetries     int
+	MaxConcurrency int
+	HTTPClient     *http.Client
+}
+
+type Client struct {
+	cfg    Config
+	http   *http.Client
+	mu     sync.RWMutex
+	token  string
+	expiry time.Time
+	sem    chan struct{}
+}
+
+type APIError struct {
+	StatusCode int
+	Body       string
+}
+
+func (e *APIError) Error() string {
+	return fmt.Sprintf("genesys api error: status %d: %s", e.StatusCode, e.Body)
+}
+
+func New(cfg Config) *Client {
+	if cfg.BaseURL == "" {
+		cfg.BaseURL = "https://api.mypurecloud.com"
+	}
+	if cfg.AuthURL == "" {
+		cfg.AuthURL = "https://login.mypurecloud.com/oauth/token"
+	}
+	if cfg.MaxRetries <= 0 {
+		cfg.MaxRetries = 4
+	}
+	if cfg.MaxConcurrency <= 0 {
+		cfg.MaxConcurrency = 16
+	}
+
+	c := &Client{
+		cfg: cfg,
+		sem: make(chan struct{}, cfg.MaxConcurrency),
+	}
+
+	baseTransport := http.DefaultTransport
+	if cfg.HTTPClient != nil && cfg.HTTPClient.Transport != nil {
+		baseTransport = cfg.HTTPClient.Transport
+	}
+
+	c.http = &http.Client{
+		Timeout:   30 * time.Second,
+		Transport: &resilientTransport{client: c, base: baseTransport},
+	}
+	return c
+}
+
+func (c *Client) getToken(ctx context.Context) (string, error) {
+	c.mu.RLock()
+	if c.token != "" && time.Now().Add(30*time.Second).Before(c.expiry) {
+		tok := c.token
+		c.mu.RUnlock()
+		return tok, nil
+	}
+	c.mu.RUnlock()
+
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
+	if c.token != "" && time.Now().Add(30*time.Second).Before(c.expiry) {
+		return c.token, nil
+	}
+
+	form := url.Values{}
+	form.Set("grant_type", "client_credentials")
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.cfg.AuthURL, bytes.NewBufferString(form.Encode()))
+	if err != nil {
+		return "", err
+	}
+	basic := base64.StdEncoding.EncodeToString([]byte(c.cfg.ClientID + ":" + c.cfg.ClientSecret))
+	req.Header.Set("Authorization", "Basic "+basic)
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		b, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))
+		return "", &APIError{StatusCode: resp.StatusCode, Body: string(b)}
+	}
+
+	var tokenResp struct {
+		AccessToken string ` + "`json:\"access_token\"`" + `
+		ExpiresIn   int    ` + "`json:\"expires_in\"`" + `
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&tokenResp); err != nil {
+		return "", err
+	}
+
+	c.token = tokenResp.AccessToken
+	c.expiry = time.Now().Add(time.Duration(tokenResp.ExpiresIn) * time.Second)
+	return c.token, nil
+}
+
+type resilientTransport struct {
+	client *Client
+	base   http.RoundTripper
+}
+
+func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	select {
+	case t.client.sem <- struct{}{}:
+		defer func() { <-t.client.sem }()
+	case <-req.Context().Done():
+		return nil, req.Context().Err()
+	}
+
+	token, err := t.client.getToken(req.Context())
+	if err != nil {
+		return nil, err
+	}
+
+	var lastResp *http.Response
+	for attempt := 0; attempt <= t.client.cfg.MaxRetries; attempt++ {
+		cloned := req.Clone(req.Context())
+		cloned.Header.Set("Authorization", "Bearer "+token)
+
+		if attempt > 0 && req.GetBody != nil {
+			body, err := req.GetBody()
+			if err != nil {
+				return nil, err
+			}
+			cloned.Body = body
+		}
+
+		resp, err := t.base.RoundTrip(cloned)
+		if err != nil {
+			if attempt == t.client.cfg.MaxRetries {
+				return nil, err
+			}
+			if err := sleepBackoff(req.Context(), attempt, 0); err != nil {
+				return nil, err
+			}
+			continue
+		}
+
+		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500 {
+			if attempt == t.client.cfg.MaxRetries {
+				return resp, nil
+			}
+			retryAfter := parseRetryAfter(resp.Header.Get("Retry-After"))
+			_ = resp.Body.Close()
+			lastResp = resp
+			if err := sleepBackoff(req.Context(), attempt, retryAfter); err != nil {
+				return nil, err
+			}
+			continue
+		}
+
+		return resp, nil
+	}
+
+	return lastResp, nil
+}
+
+func parseRetryAfter(val string) time.Duration {
+	if val == "" {
+		return 0
+	}
+	if secs, err := strconv.Atoi(val); err == nil && secs > 0 {
+		return time.Duration(secs) * time.Second
+	}
+	return 0
+}
+
+func sleepBackoff(ctx context.Context, attempt int, retryAfter time.Duration) error {
+	delay := retryAfter
+	if delay <= 0 {
+		base := time.Duration(200*(1<<attempt)) * time.Millisecond
+		jitter := time.Duration(rand.IntN(150)) * time.Millisecond
+		delay = base + jitter
+	}
+	timer := time.NewTimer(delay)
+	defer timer.Stop()
+
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-timer.C:
+		return nil
+	}
+}
+
+func (c *Client) DoJSON(ctx context.Context, method, path string, query url.Values, payload any, out any) error {
+	fullURL := c.cfg.BaseURL + path
+	if len(query) > 0 {
+		fullURL += "?" + query.Encode()
+	}
+
+	var bodyReader io.Reader
+	if payload != nil {
+		raw, err := json.Marshal(payload)
+		if err != nil {
+			return err
+		}
+		bodyReader = bytes.NewReader(raw)
+	}
+
+	req, err := http.NewRequestWithContext(ctx, method, fullURL, bodyReader)
+	if err != nil {
+		return err
+	}
+	if payload != nil {
+		req.Header.Set("Content-Type", "application/json")
+		req.GetBody = func() (io.ReadCloser, error) {
+			raw, err := json.Marshal(payload)
+			if err != nil {
+				return nil, err
+			}
+			return io.NopCloser(bytes.NewReader(raw)), nil
+		}
+	}
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		b, _ := io.ReadAll(io.LimitReader(resp.Body, 8192))
+		return &APIError{StatusCode: resp.StatusCode, Body: string(b)}
+	}
+
+	if out != nil && resp.StatusCode != http.StatusNoContent {
+		if err := json.NewDecoder(resp.Body).Decode(out); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+`
+
+const modelsTmpl = `package {{ .PkgName }}
+{{ range .Structs }}
+type {{ .GoName }} struct {
+{{- range .Fields }}
+	{{ .GoName }} {{ .GoType }} ` + "`json:\"{{ .JSONName }},omitempty\"`" + `
+{{- end }}
+}
+{{ end }}
+`
+
+const operationsTmpl = `package {{ .PkgName }}
+
+import (
+	"context"
+{{- if .UsesFmt }}
+	"fmt"
+{{- end }}
+	"net/url"
+{{- if .UsesStrings }}
+	"strings"
+{{- end }}
+
+	"{{ .ModuleName }}/sdk/client"
+)
+
+{{ range .Endpoints }}
+// {{ .FuncName }}: {{ .Summary }}
+func {{ .FuncName }}(
+	ctx context.Context,
+	c *client.Client,
+{{- range .PathParams }}
+	{{ .GoName }} {{ .GoType }},
+{{- end }}
+{{- range .QueryParams }}
+	{{ .GoName }} {{ .GoType }},
+{{- end }}
+{{- if .BodyType }}
+	body {{ .BodyType }},
+{{- end }}
+) ({{ if .ReturnType }}{{ .ReturnType }}, {{ end }}error) {
+	path := "{{ .Path }}"
+{{- range .PathParams }}
+	path = strings.ReplaceAll(path, "{"+"{{ .WireName }}"+"}", url.PathEscape(fmt.Sprint({{ .GoName }})))
+{{- end }}
+
+	query := url.Values{}
+{{- range .QueryParams }}
+	query.Set("{{ .WireName }}", fmt.Sprint({{ .GoName }}))
+{{- end }}
+
+{{- if .ReturnType }}
+	var out {{ .ReturnType }}
+	if err := c.DoJSON(ctx, "{{ .Method }}", path, query, {{ if .BodyType }}body{{ else }}nil{{ end }}, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+{{- else }}
+	return c.DoJSON(ctx, "{{ .Method }}", path, query, {{ if .BodyType }}body{{ else }}nil{{ end }}, nil)
+{{- end }}
+}
+{{ end }}
+`

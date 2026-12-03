@@ -1,0 +1,684 @@
+package aistudio
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
+)
+
+// DeleteAgenticVirtualagentJobs: Start the deletion of a virtualAgent.
+func DeleteAgenticVirtualagentJobs(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+) (*AgenticVirtualAgentJob, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+
+	query := url.Values{}
+	var out *AgenticVirtualAgentJob
+	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// DeleteConversationsSummariesSetting: Delete a summary setting.
+func DeleteConversationsSummariesSetting(
+	ctx context.Context,
+	c *client.Client,
+	summarySettingId string,
+) error {
+	path := "/api/v2/conversations/summaries/settings/{summarySettingId}"
+	path = strings.ReplaceAll(path, "{"+"summarySettingId"+"}", url.PathEscape(fmt.Sprint(summarySettingId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteGuideJobs: Start the deletion of a guide.
+func DeleteGuideJobs(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+) (*GuideJob, error) {
+	path := "/api/v2/guides/{guideId}/jobs"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+
+	query := url.Values{}
+	var out *GuideJob
+	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetAgenticVirtualagent: Get virtual agent.
+func GetAgenticVirtualagent(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+) (*AgenticVirtualAgent, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+
+	query := url.Values{}
+	var out *AgenticVirtualAgent
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetAgenticVirtualagentJob: Get a virtualAgent job.
+func GetAgenticVirtualagentJob(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+	jobId string,
+) (*AgenticVirtualAgentJob, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AgenticVirtualAgentJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetAgenticVirtualagentVersion: Get a virtual agent version.
+func GetAgenticVirtualagentVersion(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+	versionId string,
+) (*AgenticVirtualAgentVersion, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *AgenticVirtualAgentVersion
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetAgenticVirtualagentVersionJob: Get the status of the publishing job for this virtual agent version.
+func GetAgenticVirtualagentVersionJob(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+	versionId string,
+	jobId string,
+) (*AgenticVirtualAgentVersionJob, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AgenticVirtualAgentVersionJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetAgenticVirtualagents: Get all virtual agents.
+func GetAgenticVirtualagents(
+	ctx context.Context,
+	c *client.Client,
+	name string,
+	nameContains string,
+	status string,
+	sortBy string,
+	sortOrder string,
+	pageNumber int,
+	pageSize int,
+) (*AgenticVirtualAgentEntityListing, error) {
+	path := "/api/v2/agentic/virtualagents"
+
+	query := url.Values{}
+	query.Set("name", fmt.Sprint(name))
+	query.Set("nameContains", fmt.Sprint(nameContains))
+	query.Set("status", fmt.Sprint(status))
+	query.Set("sortBy", fmt.Sprint(sortBy))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *AgenticVirtualAgentEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetConversationsSummariesSetting: Receive a summary setting.
+func GetConversationsSummariesSetting(
+	ctx context.Context,
+	c *client.Client,
+	summarySettingId string,
+) (*SummarySetting, error) {
+	path := "/api/v2/conversations/summaries/settings/{summarySettingId}"
+	path = strings.ReplaceAll(path, "{"+"summarySettingId"+"}", url.PathEscape(fmt.Sprint(summarySettingId)))
+
+	query := url.Values{}
+	var out *SummarySetting
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetConversationsSummariesSettings: Get all summary settings.
+func GetConversationsSummariesSettings(
+	ctx context.Context,
+	c *client.Client,
+	pageNumber int,
+	pageSize int,
+	name string,
+	sortOrder string,
+	language string,
+	sortBy string,
+) (*SummarySettingEntityListing, error) {
+	path := "/api/v2/conversations/summaries/settings"
+
+	query := url.Values{}
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("name", fmt.Sprint(name))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	query.Set("language", fmt.Sprint(language))
+	query.Set("sortBy", fmt.Sprint(sortBy))
+	var out *SummarySettingEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetGuide: Get guide.
+func GetGuide(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+) (*Guide, error) {
+	path := "/api/v2/guides/{guideId}"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+
+	query := url.Values{}
+	var out *Guide
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetGuideJob: Get the specified guide deletion job.
+func GetGuideJob(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+	jobId string,
+) (*GuideJob, error) {
+	path := "/api/v2/guides/{guideId}/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *GuideJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetGuideVersion: Get a guide version.
+func GetGuideVersion(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+	versionId string,
+) (*GuideVersion, error) {
+	path := "/api/v2/guides/{guideId}/versions/{versionId}"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *GuideVersion
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetGuideVersionJob: Get the status of the publishing job for this guide version.
+func GetGuideVersionJob(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+	versionId string,
+	jobId string,
+) (*GuideVersionPublishJob, error) {
+	path := "/api/v2/guides/{guideId}/versions/{versionId}/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *GuideVersionPublishJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetGuides: Get all guides.
+func GetGuides(
+	ctx context.Context,
+	c *client.Client,
+	name string,
+	nameContains string,
+	status string,
+	sortBy string,
+	sortOrder string,
+	pageNumber int,
+	pageSize int,
+) (*GuideEntityListing, error) {
+	path := "/api/v2/guides"
+
+	query := url.Values{}
+	query.Set("name", fmt.Sprint(name))
+	query.Set("nameContains", fmt.Sprint(nameContains))
+	query.Set("status", fmt.Sprint(status))
+	query.Set("sortBy", fmt.Sprint(sortBy))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *GuideEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetGuidesJob: Get the status of the guide content generation job.
+func GetGuidesJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*GuideContentGenerationJob, error) {
+	path := "/api/v2/guides/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *GuideContentGenerationJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetGuidesTranscriptsDiscoverySnapshotId: Get the status of a discovery snapshot.
+func GetGuidesTranscriptsDiscoverySnapshotId(
+	ctx context.Context,
+	c *client.Client,
+	snapshotId string,
+) (*GetDiscoveryResponse, error) {
+	path := "/api/v2/guides/transcripts/discovery/{snapshotId}"
+	path = strings.ReplaceAll(path, "{"+"snapshotId"+"}", url.PathEscape(fmt.Sprint(snapshotId)))
+
+	query := url.Values{}
+	var out *GetDiscoveryResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetGuidesTranscriptsSnapshotGenerate: Get the status of a guide generation job.
+func GetGuidesTranscriptsSnapshotGenerate(
+	ctx context.Context,
+	c *client.Client,
+	snapshotId string,
+	rfcName string,
+) (*GetGenerationResponse, error) {
+	path := "/api/v2/guides/transcripts/snapshots/{snapshotId}/generate"
+	path = strings.ReplaceAll(path, "{"+"snapshotId"+"}", url.PathEscape(fmt.Sprint(snapshotId)))
+
+	query := url.Values{}
+	query.Set("rfcName", fmt.Sprint(rfcName))
+	var out *GetGenerationResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchAgenticVirtualagent: Update a virtual agent.
+func PatchAgenticVirtualagent(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+	body *UpdateAgenticVirtualAgent,
+) (*AgenticVirtualAgent, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+
+	query := url.Values{}
+	var out *AgenticVirtualAgent
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchAgenticVirtualagentVersion: Update a virtual agent version.
+func PatchAgenticVirtualagentVersion(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+	versionId string,
+	validateOnly bool,
+	body *UpdateAgenticVirtualAgentVersion,
+) (*AgenticVirtualAgentVersion, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	query.Set("validateOnly", fmt.Sprint(validateOnly))
+	var out *AgenticVirtualAgentVersion
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchGuide: Update a guide.
+func PatchGuide(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+	body *UpdateGuide,
+) (*Guide, error) {
+	path := "/api/v2/guides/{guideId}"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+
+	query := url.Values{}
+	var out *Guide
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchGuideVersion: Update a guide version.
+func PatchGuideVersion(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+	versionId string,
+	body *UpdateGuideVersion,
+) (*GuideVersion, error) {
+	path := "/api/v2/guides/{guideId}/versions/{versionId}"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *GuideVersion
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostAgenticVirtualagentVersionJobs: Start the publishing of a virtual agent version.
+func PostAgenticVirtualagentVersionJobs(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+	versionId string,
+	body *AgenticVirtualAgentVersionPublishJobRequest,
+) (*AgenticVirtualAgentVersionPublishJob, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *AgenticVirtualAgentVersionPublishJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostAgenticVirtualagentVersions: Create a virtual agent version.
+func PostAgenticVirtualagentVersions(
+	ctx context.Context,
+	c *client.Client,
+	virtualAgentId string,
+	validateOnly bool,
+	body *CreateAgenticVirtualAgentVersion,
+) (*AgenticVirtualAgentVersion, error) {
+	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/versions"
+	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
+
+	query := url.Values{}
+	query.Set("validateOnly", fmt.Sprint(validateOnly))
+	var out *AgenticVirtualAgentVersion
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostAgenticVirtualagents: Create a virtual agent.
+func PostAgenticVirtualagents(
+	ctx context.Context,
+	c *client.Client,
+	body *CreateAgenticVirtualAgent,
+) (*AgenticVirtualAgent, error) {
+	path := "/api/v2/agentic/virtualagents"
+
+	query := url.Values{}
+	var out *AgenticVirtualAgent
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostConversationsSummariesPreview: Trigger summary preview event generation.
+func PostConversationsSummariesPreview(
+	ctx context.Context,
+	c *client.Client,
+	body *SummarySettingWithTranscript,
+) error {
+	path := "/api/v2/conversations/summaries/preview"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostConversationsSummariesSettings: Create a summary setting.
+func PostConversationsSummariesSettings(
+	ctx context.Context,
+	c *client.Client,
+	body *SummarySetting,
+) (*SummarySetting, error) {
+	path := "/api/v2/conversations/summaries/settings"
+
+	query := url.Values{}
+	var out *SummarySetting
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostGuideSessionTurns: Add a turn to a guide session.
+func PostGuideSessionTurns(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+	guideSessionId string,
+	body *GuideSessionTurnRequest,
+) (*GuideSessionTurnResponse, error) {
+	path := "/api/v2/guides/{guideId}/sessions/{guideSessionId}/turns"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+	path = strings.ReplaceAll(path, "{"+"guideSessionId"+"}", url.PathEscape(fmt.Sprint(guideSessionId)))
+
+	query := url.Values{}
+	var out *GuideSessionTurnResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostGuideVersionJobs: Start the publishing of a guide version.
+func PostGuideVersionJobs(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+	versionId string,
+	body *GuideVersionPublishJobRequest,
+) (*GuideVersionPublishJob, error) {
+	path := "/api/v2/guides/{guideId}/versions/{versionId}/jobs"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *GuideVersionPublishJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostGuideVersions: Create a guide version.
+func PostGuideVersions(
+	ctx context.Context,
+	c *client.Client,
+	guideId string,
+	body *CreateGuideVersion,
+) (*GuideVersion, error) {
+	path := "/api/v2/guides/{guideId}/versions"
+	path = strings.ReplaceAll(path, "{"+"guideId"+"}", url.PathEscape(fmt.Sprint(guideId)))
+
+	query := url.Values{}
+	var out *GuideVersion
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostGuides: Create a guide.
+func PostGuides(
+	ctx context.Context,
+	c *client.Client,
+	body *CreateGuide,
+) (*Guide, error) {
+	path := "/api/v2/guides"
+
+	query := url.Values{}
+	var out *Guide
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostGuidesJobs: Start a guide content generation job.
+func PostGuidesJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *GenerateGuideContentRequest,
+) (*GuideContentGenerationJob, error) {
+	path := "/api/v2/guides/jobs"
+
+	query := url.Values{}
+	var out *GuideContentGenerationJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostGuidesTranscriptsDiscovery: Create a discovery job.
+func PostGuidesTranscriptsDiscovery(
+	ctx context.Context,
+	c *client.Client,
+	body *DiscoveryRequest,
+) (*DiscoveryResponse, error) {
+	path := "/api/v2/guides/transcripts/discovery"
+
+	query := url.Values{}
+	var out *DiscoveryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostGuidesTranscriptsSnapshotGenerate: Create a guide generation job.
+func PostGuidesTranscriptsSnapshotGenerate(
+	ctx context.Context,
+	c *client.Client,
+	snapshotId string,
+	body *GenerateEntryRequest,
+) (*GenerateEntryResponse, error) {
+	path := "/api/v2/guides/transcripts/snapshots/{snapshotId}/generate"
+	path = strings.ReplaceAll(path, "{"+"snapshotId"+"}", url.PathEscape(fmt.Sprint(snapshotId)))
+
+	query := url.Values{}
+	var out *GenerateEntryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostGuidesUploads: Generate presigned URL for uploading a file content to generate guide
+func PostGuidesUploads(
+	ctx context.Context,
+	c *client.Client,
+	body *UploadUrlRequest,
+) (*UploadUrlResponse, error) {
+	path := "/api/v2/guides/uploads"
+
+	query := url.Values{}
+	var out *UploadUrlResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutConversationsSummariesSetting: Update a summary setting.
+func PutConversationsSummariesSetting(
+	ctx context.Context,
+	c *client.Client,
+	summarySettingId string,
+	body *SummarySetting,
+) (*SummarySetting, error) {
+	path := "/api/v2/conversations/summaries/settings/{summarySettingId}"
+	path = strings.ReplaceAll(path, "{"+"summarySettingId"+"}", url.PathEscape(fmt.Sprint(summarySettingId)))
+
+	query := url.Values{}
+	var out *SummarySetting
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}

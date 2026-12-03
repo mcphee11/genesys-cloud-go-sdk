@@ -1,0 +1,158 @@
+package usage
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
+)
+
+// GetUsageAggregatesQueryJob: Get the status and results of the usage query
+func GetUsageAggregatesQueryJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+	pageSize int,
+	after string,
+) (*OrganizationPublicApiUsageResultsResponse, error) {
+	path := "/api/v2/usage/aggregates/query/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("after", fmt.Sprint(after))
+	var out *OrganizationPublicApiUsageResultsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetUsageClientClientIdAggregatesQueryJob: Get the status and results of the usage query
+func GetUsageClientClientIdAggregatesQueryJob(
+	ctx context.Context,
+	c *client.Client,
+	clientId string,
+	jobId string,
+	pageSize int,
+	after string,
+) (*ClientPublicApiUsageResultsResponse, error) {
+	path := "/api/v2/usage/client/{clientId}/aggregates/query/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"clientId"+"}", url.PathEscape(fmt.Sprint(clientId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("after", fmt.Sprint(after))
+	var out *ClientPublicApiUsageResultsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetUsageQueryExecutionIdResults: Get the results of a usage query
+func GetUsageQueryExecutionIdResults(
+	ctx context.Context,
+	c *client.Client,
+	executionId string,
+) (*ApiUsageQueryResult, error) {
+	path := "/api/v2/usage/query/{executionId}/results"
+	path = strings.ReplaceAll(path, "{"+"executionId"+"}", url.PathEscape(fmt.Sprint(executionId)))
+
+	query := url.Values{}
+	var out *ApiUsageQueryResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetUsageSimplesearchExecutionIdResults: Get the results of a usage search. Number of records to be returned is limited to 20,000 results.
+func GetUsageSimplesearchExecutionIdResults(
+	ctx context.Context,
+	c *client.Client,
+	executionId string,
+	after string,
+	pageSize int,
+) (*ApiUsageQueryResult, error) {
+	path := "/api/v2/usage/simplesearch/{executionId}/results"
+	path = strings.ReplaceAll(path, "{"+"executionId"+"}", url.PathEscape(fmt.Sprint(executionId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *ApiUsageQueryResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostUsageAggregatesQueryJobs: Query your organization's public api usage.
+func PostUsageAggregatesQueryJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *OrganizationPublicApiUsageQueryRequest,
+) (*OrganizationUsageQueryResponse, error) {
+	path := "/api/v2/usage/aggregates/query/jobs"
+
+	query := url.Values{}
+	var out *OrganizationUsageQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostUsageClientClientIdAggregatesQueryJobs: Query your client's public api usage.
+func PostUsageClientClientIdAggregatesQueryJobs(
+	ctx context.Context,
+	c *client.Client,
+	clientId string,
+	body *ClientPublicApiUsageQueryRequest,
+) (*ClientUsageQueryResponse, error) {
+	path := "/api/v2/usage/client/{clientId}/aggregates/query/jobs"
+	path = strings.ReplaceAll(path, "{"+"clientId"+"}", url.PathEscape(fmt.Sprint(clientId)))
+
+	query := url.Values{}
+	var out *ClientUsageQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostUsageQuery: Query organization API Usage -
+func PostUsageQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *ApiUsageOrganizationQuery,
+) (*UsageExecutionResult, error) {
+	path := "/api/v2/usage/query"
+
+	query := url.Values{}
+	var out *UsageExecutionResult
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostUsageSimplesearch: Search organization API Usage
+func PostUsageSimplesearch(
+	ctx context.Context,
+	c *client.Client,
+	body *ApiUsageSimpleSearch,
+) (*UsageExecutionResult, error) {
+	path := "/api/v2/usage/simplesearch"
+
+	query := url.Values{}
+	var out *UsageExecutionResult
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}

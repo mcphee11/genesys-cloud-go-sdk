@@ -1,0 +1,7344 @@
+package workforcemanagement
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
+)
+
+// DeleteWorkforcemanagementAdherenceAdjustment: Delete an adherence adjustment for the current user
+func DeleteWorkforcemanagementAdherenceAdjustment(
+	ctx context.Context,
+	c *client.Client,
+	adjustmentId string,
+) error {
+	path := "/api/v2/workforcemanagement/adherence/adjustments/{adjustmentId}"
+	path = strings.ReplaceAll(path, "{"+"adjustmentId"+"}", url.PathEscape(fmt.Sprint(adjustmentId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunit: Delete business unit
+func DeleteWorkforcemanagementBusinessunit(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitActivitycode: Deletes an activity code
+func DeleteWorkforcemanagementBusinessunitActivitycode(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityCodeId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityCodeId"+"}", url.PathEscape(fmt.Sprint(activityCodeId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: Delete an adherence adjustment reason code for a business unit
+func DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	reasonCodeId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"reasonCodeId"+"}", url.PathEscape(fmt.Sprint(reasonCodeId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: Delete adherence adjustment reason codes in bulk for a business unit
+func DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	ids []string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("ids", fmt.Sprint(ids))
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory: Delete staffing group allocations history created for a capacity plan before the given date
+func DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+	beforeDateId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocationshistory"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	query.Set("beforeDateId", fmt.Sprint(beforeDateId))
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitPlanninggroup: Deletes the planning group
+func DeleteWorkforcemanagementBusinessunitPlanninggroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	planningGroupId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups/{planningGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"planningGroupId"+"}", url.PathEscape(fmt.Sprint(planningGroupId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitSchedulebid: Delete a schedule bid
+func DeleteWorkforcemanagementBusinessunitSchedulebid(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitSchedulebidGroup: Delete a schedule bid group by bid group Id
+func DeleteWorkforcemanagementBusinessunitSchedulebidGroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitSchedulingRun: Cancel a scheduling run
+func DeleteWorkforcemanagementBusinessunitSchedulingRun(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	runId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"runId"+"}", url.PathEscape(fmt.Sprint(runId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitServicegoaltemplate: Delete a service goal template
+func DeleteWorkforcemanagementBusinessunitServicegoaltemplate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	serviceGoalTemplateId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates/{serviceGoalTemplateId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"serviceGoalTemplateId"+"}", url.PathEscape(fmt.Sprint(serviceGoalTemplateId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitStaffinggroup: Deletes a staffing group
+func DeleteWorkforcemanagementBusinessunitStaffinggroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	staffingGroupId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"staffingGroupId"+"}", url.PathEscape(fmt.Sprint(staffingGroupId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitTimeofflimit: Deletes a time-off limit object
+func DeleteWorkforcemanagementBusinessunitTimeofflimit(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitTimeoffplan: Deletes a time-off plan
+func DeleteWorkforcemanagementBusinessunitTimeoffplan(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffPlanId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffPlanId"+"}", url.PathEscape(fmt.Sprint(timeOffPlanId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitWeekSchedule: Delete a schedule
+func DeleteWorkforcemanagementBusinessunitWeekSchedule(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+) (*BuAsyncScheduleResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *BuAsyncScheduleResponse
+	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// DeleteWorkforcemanagementBusinessunitWeekShorttermforecast: Delete a short term forecast
+func DeleteWorkforcemanagementBusinessunitWeekShorttermforecast(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitWorkplanbid: Delete a work plan bid
+func DeleteWorkforcemanagementBusinessunitWorkplanbid(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitWorkplanbidGroup: Delete a bid group by bid group Id
+func DeleteWorkforcemanagementBusinessunitWorkplanbidGroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementCalendarUrlIcs: Disable generated calendar link for the current user
+func DeleteWorkforcemanagementCalendarUrlIcs(
+	ctx context.Context,
+	c *client.Client,
+) error {
+	path := "/api/v2/workforcemanagement/calendar/url/ics"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementManagementunit: Delete management unit
+func DeleteWorkforcemanagementManagementunit(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) error {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementManagementunitTimeofflimit: Deletes a time off limit object. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
+func DeleteWorkforcemanagementManagementunitTimeofflimit(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	timeOffLimitId string,
+) error {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementManagementunitTimeoffplan: Deletes a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+func DeleteWorkforcemanagementManagementunitTimeoffplan(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	timeOffPlanId string,
+) error {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffPlanId"+"}", url.PathEscape(fmt.Sprint(timeOffPlanId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementManagementunitWorkplan: Delete a work plan
+func DeleteWorkforcemanagementManagementunitWorkplan(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanId string,
+) error {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanId"+"}", url.PathEscape(fmt.Sprint(workPlanId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementManagementunitWorkplanrotation: Delete a work plan rotation
+func DeleteWorkforcemanagementManagementunitWorkplanrotation(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanRotationId string,
+) error {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanRotationId"+"}", url.PathEscape(fmt.Sprint(workPlanRotationId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// GetWorkforcemanagementAdherence: Get a list of UserScheduleAdherence records for the requested users
+func GetWorkforcemanagementAdherence(
+	ctx context.Context,
+	c *client.Client,
+	userId []string,
+) ([]*UserScheduleAdherence, error) {
+	path := "/api/v2/workforcemanagement/adherence"
+
+	query := url.Values{}
+	query.Set("userId", fmt.Sprint(userId))
+	var out []*UserScheduleAdherence
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAdherenceAdjustment: Get an adherence adjustment for the current user
+func GetWorkforcemanagementAdherenceAdjustment(
+	ctx context.Context,
+	c *client.Client,
+	adjustmentId string,
+) (*CurrentAgentAdherenceAdjustment, error) {
+	path := "/api/v2/workforcemanagement/adherence/adjustments/{adjustmentId}"
+	path = strings.ReplaceAll(path, "{"+"adjustmentId"+"}", url.PathEscape(fmt.Sprint(adjustmentId)))
+
+	query := url.Values{}
+	var out *CurrentAgentAdherenceAdjustment
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAdherenceExplanation: Get an adherence explanation for the current user
+func GetWorkforcemanagementAdherenceExplanation(
+	ctx context.Context,
+	c *client.Client,
+	explanationId string,
+) (*AdherenceExplanationResponse, error) {
+	path := "/api/v2/workforcemanagement/adherence/explanations/{explanationId}"
+	path = strings.ReplaceAll(path, "{"+"explanationId"+"}", url.PathEscape(fmt.Sprint(explanationId)))
+
+	query := url.Values{}
+	var out *AdherenceExplanationResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAdherenceExplanationsJob: Query the status of an adherence explanation operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementAdherenceExplanationsJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*AdherenceExplanationJob, error) {
+	path := "/api/v2/workforcemanagement/adherence/explanations/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AdherenceExplanationJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAdherenceHistoricalBulkJob: Request to fetch the status of the historical adherence bulk job. Only the user who started the operation can query the status
+func GetWorkforcemanagementAdherenceHistoricalBulkJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*WfmHistoricalAdherenceBulkResponse, error) {
+	path := "/api/v2/workforcemanagement/adherence/historical/bulk/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *WfmHistoricalAdherenceBulkResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAdherenceHistoricalJob: Query the status of a historical adherence request operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementAdherenceHistoricalJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*WfmHistoricalAdherenceResponse, error) {
+	path := "/api/v2/workforcemanagement/adherence/historical/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *WfmHistoricalAdherenceResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAgentAdherenceAdjustment: Get an adherence adjustment for the requested agent
+func GetWorkforcemanagementAgentAdherenceAdjustment(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	adjustmentId string,
+) (*AdherenceAdjustment, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+	path = strings.ReplaceAll(path, "{"+"adjustmentId"+"}", url.PathEscape(fmt.Sprint(adjustmentId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustment
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAgentAdherenceExplanation: Get an adherence explanation
+func GetWorkforcemanagementAgentAdherenceExplanation(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	explanationId string,
+) (*AdherenceExplanationResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId}"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+	path = strings.ReplaceAll(path, "{"+"explanationId"+"}", url.PathEscape(fmt.Sprint(explanationId)))
+
+	query := url.Values{}
+	var out *AdherenceExplanationResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAgentManagementunit: Get the management unit to which the agent belongs
+func GetWorkforcemanagementAgentManagementunit(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+) (*AgentManagementUnitReference, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/managementunit"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	var out *AgentManagementUnitReference
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAgentsMeAdherenceHistoricalJob: Request to fetch the status of the agent adherence job. Only the user who started the operation can query the status
+func GetWorkforcemanagementAgentsMeAdherenceHistoricalJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*WfmAgentHistoricalAdherenceResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/me/adherence/historical/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *WfmAgentHistoricalAdherenceResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAgentsMeManagementunit: Get the management unit to which the currently logged in agent belongs
+func GetWorkforcemanagementAgentsMeManagementunit(
+	ctx context.Context,
+	c *client.Client,
+) (*AgentManagementUnitReference, error) {
+	path := "/api/v2/workforcemanagement/agents/me/managementunit"
+
+	query := url.Values{}
+	var out *AgentManagementUnitReference
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAlternativeshiftsOffersJob: Query the status of an alternative shift offers operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementAlternativeshiftsOffersJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*AlternativeShiftJobResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/offers/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAlternativeshiftsOffersSearchJob: Query the status of an alternative shift search offers operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementAlternativeshiftsOffersSearchJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*AlternativeShiftJobResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/offers/search/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAlternativeshiftsSettings: Get alternative shifts settings from the current logged in agent’s business unit
+func GetWorkforcemanagementAlternativeshiftsSettings(
+	ctx context.Context,
+	c *client.Client,
+) (*AlternativeShiftBuSettingsResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/settings"
+
+	query := url.Values{}
+	var out *AlternativeShiftBuSettingsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAlternativeshiftsTrade: Get my alternative shift trade by trade ID
+func GetWorkforcemanagementAlternativeshiftsTrade(
+	ctx context.Context,
+	c *client.Client,
+	tradeId string,
+) (*AlternativeShiftTradeResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/trades/{tradeId}"
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftTradeResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAlternativeshiftsTrades: Get a list of my alternative shifts trades
+func GetWorkforcemanagementAlternativeshiftsTrades(
+	ctx context.Context,
+	c *client.Client,
+	forceAsync bool,
+) (*ListAlternativeShiftTradesResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/trades"
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *ListAlternativeShiftTradesResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAlternativeshiftsTradesJob: Query the status of an alternative shift trades operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementAlternativeshiftsTradesJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*AlternativeShiftJobResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/trades/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementAlternativeshiftsTradesStateJob: Query the status of an alternative shift trade state operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementAlternativeshiftsTradesStateJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*AlternativeShiftJobResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/trades/state/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunit: Get business unit
+func GetWorkforcemanagementBusinessunit(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	expand []string,
+	includeSchedulingDefaultMessageSeverities bool,
+) (*BusinessUnitResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	query.Set("includeSchedulingDefaultMessageSeverities", fmt.Sprint(includeSchedulingDefaultMessageSeverities))
+	var out *BusinessUnitResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivitycode: Get an activity code
+func GetWorkforcemanagementBusinessunitActivitycode(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityCodeId string,
+) (*BusinessUnitActivityCode, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityCodeId"+"}", url.PathEscape(fmt.Sprint(activityCodeId)))
+
+	query := url.Values{}
+	var out *BusinessUnitActivityCode
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivitycodes: Get activity codes
+func GetWorkforcemanagementBusinessunitActivitycodes(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceDownloadService bool,
+) (*BusinessUnitActivityCodeListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *BusinessUnitActivityCodeListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplan: Get an activity plan
+func GetWorkforcemanagementBusinessunitActivityplan(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+) (*ActivityPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+
+	query := url.Values{}
+	var out *ActivityPlanResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanDeletionsJob: Gets an activity plan deletion job
+func GetWorkforcemanagementBusinessunitActivityplanDeletionsJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	jobId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/deletions/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanJobs: Gets the latest job for an activity plan in the business unit
+func GetWorkforcemanagementBusinessunitActivityplanJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanOccurrence: Get a specific occurrence for the activity plan
+func GetWorkforcemanagementBusinessunitActivityplanOccurrence(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	occurrenceId string,
+) (*ActivityPlanOccurrenceResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"occurrenceId"+"}", url.PathEscape(fmt.Sprint(occurrenceId)))
+
+	query := url.Values{}
+	var out *ActivityPlanOccurrenceResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob: Gets an occurrence deletion job
+func GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	occurrenceId string,
+	jobId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"occurrenceId"+"}", url.PathEscape(fmt.Sprint(occurrenceId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob: Gets a session users deletion job
+func GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	occurrenceId string,
+	sessionId string,
+	jobId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/{sessionId}/users/deletions/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"occurrenceId"+"}", url.PathEscape(fmt.Sprint(occurrenceId)))
+	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob: Gets an activity plan sessions deletion job
+func GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	occurrenceId string,
+	jobId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"occurrenceId"+"}", url.PathEscape(fmt.Sprint(occurrenceId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanOccurrences: Get all occurrences for an activity plan
+func GetWorkforcemanagementBusinessunitActivityplanOccurrences(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+) (*ActivityPlanOccurrenceListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+
+	query := url.Values{}
+	var out *ActivityPlanOccurrenceListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob: Gets an occurrences deletion job
+func GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	jobId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/deletions/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplanRunsJob: Gets an activity plan run job
+func GetWorkforcemanagementBusinessunitActivityplanRunsJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	jobId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/runs/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplans: Get activity plans
+func GetWorkforcemanagementBusinessunitActivityplans(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	state string,
+) (*ActivityPlanListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("state", fmt.Sprint(state))
+	var out *ActivityPlanListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitActivityplansJobs: Gets the latest job for all activity plans in the business unit
+func GetWorkforcemanagementBusinessunitActivityplansJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*ActivityPlanJobListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: Get adherence adjustments in bulk by ID for a business unit
+func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	adjustmentIds []string,
+) (*AdherenceAdjustmentsListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("adjustmentIds", fmt.Sprint(adjustmentIds))
+	var out *AdherenceAdjustmentsListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob: Query the status of an async adherence adjustments query job. Only the user who started the operation can query the status
+func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*BuAdherenceAdjustmentsQueryJob, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *BuAdherenceAdjustmentsQueryJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs: Get query job history for the logged in user.
+func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*BuAdherenceAdjustmentsQueryJobsReferenceListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuAdherenceAdjustmentsQueryJobsReferenceListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: Get an adherence adjustment reason code for a business unit
+func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	reasonCodeId string,
+) (*AdherenceAdjustmentsReasonCode, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"reasonCodeId"+"}", url.PathEscape(fmt.Sprint(reasonCodeId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustmentsReasonCode
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes: Get adherence adjustment reason codes for a business unit
+func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*AdherenceAdjustmentsReasonCodesListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustmentsReasonCodesListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: Get adherence adjustment reason codes in bulk by ID for a business unit. This API can return deleted reason codes.
+func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	ids []string,
+) (*AdherenceAdjustmentsReasonCodesListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("ids", fmt.Sprint(ids))
+	var out *AdherenceAdjustmentsReasonCodesListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings: Get adherence adjustments settings for a business unit
+func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*BuAdherenceAdjustmentsSettings, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/settings"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuAdherenceAdjustmentsSettings
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAlternativeshiftsSettings: Get alternative shifts settings for a business unit
+func GetWorkforcemanagementBusinessunitAlternativeshiftsSettings(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*AlternativeShiftBuSettingsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/settings"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftBuSettingsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAlternativeshiftsTrade: Get an alternative shifts trade in a business unit for a given trade ID
+func GetWorkforcemanagementBusinessunitAlternativeshiftsTrade(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	tradeId string,
+) (*AlternativeShiftTradeResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/{tradeId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftTradeResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob: Query the status of an alternative shift search trade operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*BuAlternativeShiftJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *BuAlternativeShiftJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitCapacityplan: Get a capacity plan
+func GetWorkforcemanagementBusinessunitCapacityplan(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+) (*CapacityPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	var out *CapacityPlanResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitCapacityplanForecast: Get a capacity plan's forecast inputs
+func GetWorkforcemanagementBusinessunitCapacityplanForecast(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+	granularity string,
+) (*CapacityPlanForecastInputsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/forecast"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	query.Set("granularity", fmt.Sprint(granularity))
+	var out *CapacityPlanForecastInputsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations: Get a capacity plan's staffing group allocations
+func GetWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+	granularity string,
+) (*CapacityPlanStaffingGroupAllocationsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocations"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	query.Set("granularity", fmt.Sprint(granularity))
+	var out *CapacityPlanStaffingGroupAllocationsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitCapacityplanStaffingrequirements: Get a capacity plan's staffing requirements
+func GetWorkforcemanagementBusinessunitCapacityplanStaffingrequirements(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+) (*CapacityPlanStaffingRequirementResult, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffingrequirements"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	var out *CapacityPlanStaffingRequirementResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecast: Get the latest long term staffing requirements for a business unit
+func GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecast(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+	granularity string,
+) (*LongTermRequirementsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplanning/longtermrequirements/automaticbestmethod/weeks/{weekDateId}/forecasts/{forecastId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	query.Set("granularity", fmt.Sprint(granularity))
+	var out *LongTermRequirementsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitCapacityplans: Get list of capacity plans for a business unit
+func GetWorkforcemanagementBusinessunitCapacityplans(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*CapacityPlansListResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *CapacityPlansListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitDecisionmetricsJob: Gets the status of the given job
+func GetWorkforcemanagementBusinessunitDecisionmetricsJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*DecisionMetricsUpdateJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *DecisionMetricsUpdateJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitIntradayPlanninggroups: Get intraday planning groups for the given date
+func GetWorkforcemanagementBusinessunitIntradayPlanninggroups(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	date string,
+) (*WfmIntradayPlanningGroupListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/intraday/planninggroups"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("date", fmt.Sprint(date))
+	var out *WfmIntradayPlanningGroupListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob: Get status of the session export job
+func GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*AggregatedSessionExportJobStatus, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/forecast/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AggregatedSessionExportJobStatus
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob: Get status of the historical export job
+func GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*AggregatedHistoricalExportJobStatus, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/historical/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AggregatedHistoricalExportJobStatus
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob: Get status of the snapshot export job
+func GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*AggregatedSnapshotExportJobStatus, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/snapshot/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *AggregatedSnapshotExportJobStatus
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitManagementunits: Get all authorized management units in the business unit
+func GetWorkforcemanagementBusinessunitManagementunits(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	feature string,
+	divisionId string,
+) (*ManagementUnitListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/managementunits"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("feature", fmt.Sprint(feature))
+	query.Set("divisionId", fmt.Sprint(divisionId))
+	var out *ManagementUnitListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitMinimumstaffingSettings: Get minimum staffing settings for a business unit
+func GetWorkforcemanagementBusinessunitMinimumstaffingSettings(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*MinimumStaffingResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/minimumstaffing/settings"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *MinimumStaffingResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitOpportunity: Get opportunity details
+func GetWorkforcemanagementBusinessunitOpportunity(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	opportunityId string,
+	expand string,
+) (*OpportunityResultWithAgentIds, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/{opportunityId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"opportunityId"+"}", url.PathEscape(fmt.Sprint(opportunityId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *OpportunityResultWithAgentIds
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitPlanninggroup: Get a planning group
+func GetWorkforcemanagementBusinessunitPlanninggroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	planningGroupId string,
+) (*PlanningGroup, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups/{planningGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"planningGroupId"+"}", url.PathEscape(fmt.Sprint(planningGroupId)))
+
+	query := url.Values{}
+	var out *PlanningGroup
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitPlanninggroups: Gets list of planning groups
+func GetWorkforcemanagementBusinessunitPlanninggroups(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*PlanningGroupList, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *PlanningGroupList
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulebid: Get a schedule bid
+func GetWorkforcemanagementBusinessunitSchedulebid(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+) (*ScheduleBid, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *ScheduleBid
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulebidGroup: Get a schedule bid group
+func GetWorkforcemanagementBusinessunitSchedulebidGroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+) (*ScheduleBidGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	var out *ScheduleBidGroupResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulebidGroupPreferences: Get agents schedule bid preferences for a bid group
+func GetWorkforcemanagementBusinessunitSchedulebidGroupPreferences(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+	forceDownloadService bool,
+	expand []string,
+) (*AdminAgentScheduleBidPreferenceResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	query.Set("expand", fmt.Sprint(expand))
+	var out *AdminAgentScheduleBidPreferenceResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulebidGroupsSummary: Get summary of bid groups that belong to a schedule bid
+func GetWorkforcemanagementBusinessunitSchedulebidGroupsSummary(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+) (*ScheduleBidGroupSummaryList, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/summary"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *ScheduleBidGroupSummaryList
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulebids: Get list of schedule bids
+func GetWorkforcemanagementBusinessunitSchedulebids(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*ScheduleBidListResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *ScheduleBidListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulerSettings: Get scheduler settings for a business unit
+func GetWorkforcemanagementBusinessunitSchedulerSettings(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*BuSchedulerSettingsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduler/settings"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuSchedulerSettingsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulingRun: Get a scheduling run
+func GetWorkforcemanagementBusinessunitSchedulingRun(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	runId string,
+) (*BuScheduleRun, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"runId"+"}", url.PathEscape(fmt.Sprint(runId)))
+
+	query := url.Values{}
+	var out *BuScheduleRun
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulingRunResult: Get the result of a rescheduling operation
+func GetWorkforcemanagementBusinessunitSchedulingRunResult(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	runId string,
+	managementUnitIds []string,
+	expand []string,
+) (*BuRescheduleResult, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId}/result"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"runId"+"}", url.PathEscape(fmt.Sprint(runId)))
+
+	query := url.Values{}
+	query.Set("managementUnitIds", fmt.Sprint(managementUnitIds))
+	query.Set("expand", fmt.Sprint(expand))
+	var out *BuRescheduleResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitSchedulingRuns: Get the list of scheduling runs
+func GetWorkforcemanagementBusinessunitSchedulingRuns(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*BuScheduleRunListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuScheduleRunListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitServicegoaltemplate: Get a service goal template
+func GetWorkforcemanagementBusinessunitServicegoaltemplate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	serviceGoalTemplateId string,
+	expand []string,
+) (*ServiceGoalTemplate, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates/{serviceGoalTemplateId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"serviceGoalTemplateId"+"}", url.PathEscape(fmt.Sprint(serviceGoalTemplateId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *ServiceGoalTemplate
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitServicegoaltemplates: Gets list of service goal templates
+func GetWorkforcemanagementBusinessunitServicegoaltemplates(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	expand []string,
+) (*ServiceGoalTemplateList, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *ServiceGoalTemplateList
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob: View results of the evaluate shift trades in a management unit per week operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*ShiftTradeEvaluateTradesBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/evaluate/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeEvaluateTradesBuJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob: View results of the query shift trades in a management unit per user operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*ShiftTradeQueryTradesBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/query/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeQueryTradesBuJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob: View results of bulk update trades states operation. Only the user who started the operation can query the status.
+func GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*ShiftTradeBulkUpdateTradeStateBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/state/bulk/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeBulkUpdateTradeStateBuJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob: View result of potential shift trade matches for the current user. Only the user who started the operation can query the status
+func GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*ShiftTradeSearchUnmatchedTradesBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/unmatched/search/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeSearchUnmatchedTradesBuJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitShifttradingWeeksSummaryJob: View results of the retrieve the summary of shift trades in a matched state per week operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementBusinessunitShifttradingWeeksSummaryJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	jobId string,
+) (*ShiftTradeQueryWeekSummariesBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/weeks/summary/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeQueryWeekSummariesBuJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitStaffinggroup: Gets a staffing group
+func GetWorkforcemanagementBusinessunitStaffinggroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	staffingGroupId string,
+) (*StaffingGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"staffingGroupId"+"}", url.PathEscape(fmt.Sprint(staffingGroupId)))
+
+	query := url.Values{}
+	var out *StaffingGroupResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitStaffinggroups: Gets a list of staffing groups
+func GetWorkforcemanagementBusinessunitStaffinggroups(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	managementUnitId string,
+	forceDownloadService bool,
+) (*StaffingGroupListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("managementUnitId", fmt.Sprint(managementUnitId))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *StaffingGroupListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitTimeofflimit: Gets a time-off limit object
+func GetWorkforcemanagementBusinessunitTimeofflimit(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+) (*BuTimeOffLimitResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *BuTimeOffLimitResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob: Query the convert time-off limit granularity job operation. Only the user who started the operation can query the status.
+func GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+	jobId string,
+) (*BuConvertTimeOffLimitGranularityJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *BuConvertTimeOffLimitGranularityJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs: Query the list of convert time-off limit granularity job operation.
+func GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+	statuses string,
+) (*BuConvertTimeOffGranularityLimitJobListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	query.Set("statuses", fmt.Sprint(statuses))
+	var out *BuConvertTimeOffGranularityLimitJobListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitTimeofflimits: Gets a list of time-off limit objects
+func GetWorkforcemanagementBusinessunitTimeofflimits(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	managementUnitId string,
+) (*BuTimeOffLimitListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("managementUnitId", fmt.Sprint(managementUnitId))
+	var out *BuTimeOffLimitListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitTimeoffplan: Gets a time-off plan
+func GetWorkforcemanagementBusinessunitTimeoffplan(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffPlanId string,
+) (*BuTimeOffPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffPlanId"+"}", url.PathEscape(fmt.Sprint(timeOffPlanId)))
+
+	query := url.Values{}
+	var out *BuTimeOffPlanResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitTimeoffplans: Gets a list of time-off plans
+func GetWorkforcemanagementBusinessunitTimeoffplans(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	managementUnitId string,
+	forceDownloadService bool,
+	expand []string,
+) (*BuTimeOffPlanListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("managementUnitId", fmt.Sprint(managementUnitId))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	query.Set("expand", fmt.Sprint(expand))
+	var out *BuTimeOffPlanListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitUsers: Get users in the business unit
+func GetWorkforcemanagementBusinessunitUsers(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	managementUnitIds []string,
+) (*BuUserListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/users"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("managementUnitIds", fmt.Sprint(managementUnitIds))
+	var out *BuUserListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekSchedule: Get the metadata for the schedule, describing which management units and agents are in the scheduleSchedule data can then be loaded with the query route
+func GetWorkforcemanagementBusinessunitWeekSchedule(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	expand string,
+) (*BuScheduleMetadata, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *BuScheduleMetadata
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekScheduleGenerationresults: Get the generation results for a generated schedule
+func GetWorkforcemanagementBusinessunitWeekScheduleGenerationresults(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+) (*ScheduleGenerationResult, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/generationresults"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *ScheduleGenerationResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekScheduleHeadcountforecast: Get the headcount forecast by planning group for the schedule
+func GetWorkforcemanagementBusinessunitWeekScheduleHeadcountforecast(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	forceDownload bool,
+) (*BuHeadcountForecastResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/headcountforecast"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	query.Set("forceDownload", fmt.Sprint(forceDownload))
+	var out *BuHeadcountForecastResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekScheduleHistoryAgent: Loads agent's schedule history.
+func GetWorkforcemanagementBusinessunitWeekScheduleHistoryAgent(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	agentId string,
+) (*BuAgentScheduleHistoryResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/history/agents/{agentId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	var out *BuAgentScheduleHistoryResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictions: Get the performance prediction for the associated schedule
+func GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictions(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+) (*PerformancePredictionResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/performancepredictions"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *PerformancePredictionResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculation: Get recalculated performance prediction result
+func GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculation(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	recalculationId string,
+) (*PerformancePredictionRecalculationResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/performancepredictions/recalculations/{recalculationId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+	path = strings.ReplaceAll(path, "{"+"recalculationId"+"}", url.PathEscape(fmt.Sprint(recalculationId)))
+
+	query := url.Values{}
+	var out *PerformancePredictionRecalculationResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekSchedules: Get the list of week schedules for the specified week
+func GetWorkforcemanagementBusinessunitWeekSchedules(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	earliestWeekDate string,
+	latestWeekDate string,
+	includeOnlyPublished bool,
+	expand string,
+) (*BuScheduleListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+
+	query := url.Values{}
+	query.Set("earliestWeekDate", fmt.Sprint(earliestWeekDate))
+	query.Set("latestWeekDate", fmt.Sprint(latestWeekDate))
+	query.Set("includeOnlyPublished", fmt.Sprint(includeOnlyPublished))
+	query.Set("expand", fmt.Sprint(expand))
+	var out *BuScheduleListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekShorttermforecast: Get a short term forecast
+func GetWorkforcemanagementBusinessunitWeekShorttermforecast(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+	expand []string,
+) (*BuShortTermForecast, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *BuShortTermForecast
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastData: Get the result of a short term forecast calculation
+func GetWorkforcemanagementBusinessunitWeekShorttermforecastData(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+	weekNumber int,
+	forceDownloadService bool,
+) (*BuForecastResultResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/data"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	query.Set("weekNumber", fmt.Sprint(weekNumber))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *BuForecastResultResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastGenerationresults: Gets the forecast generation results
+func GetWorkforcemanagementBusinessunitWeekShorttermforecastGenerationresults(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+) (*BuForecastGenerationResult, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/generationresults"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	var out *BuForecastGenerationResult
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata: Get the result of a long term forecast calculation
+func GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+	forceDownloadService bool,
+) (*LongTermForecastResultResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/longtermforecastdata"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *LongTermForecastResultResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastPlanninggroups: Gets the forecast planning group snapshot
+func GetWorkforcemanagementBusinessunitWeekShorttermforecastPlanninggroups(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+) (*ForecastPlanningGroupsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/planninggroups"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	var out *ForecastPlanningGroupsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirement: Get the staffing requirement by planning group for a forecast
+func GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirement(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+	weekNumbers []string,
+	expand []string,
+) (*BuForecastStaffingRequirementsResultResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/staffingrequirement"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	query.Set("weekNumbers", fmt.Sprint(weekNumbers))
+	query.Set("expand", fmt.Sprint(expand))
+	var out *BuForecastStaffingRequirementsResultResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWeekShorttermforecasts: Get short term forecasts
+func GetWorkforcemanagementBusinessunitWeekShorttermforecasts(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+) (*BuShortTermForecastListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+
+	query := url.Values{}
+	var out *BuShortTermForecastListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWorkplanbid: Get a work plan bid
+func GetWorkforcemanagementBusinessunitWorkplanbid(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+) (*WorkPlanBid, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *WorkPlanBid
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWorkplanbidGroup: Get a bid group by bid group Id
+func GetWorkforcemanagementBusinessunitWorkplanbidGroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+) (*WorkPlanBidGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	var out *WorkPlanBidGroupResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWorkplanbidGroupPreferences: Gets the work plan preferences of all the agents in the work plan bid group
+func GetWorkforcemanagementBusinessunitWorkplanbidGroupPreferences(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+) (*AdminAgentWorkPlanPreferenceResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId}/preferences"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	var out *AdminAgentWorkPlanPreferenceResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWorkplanbidGroupsSummary: Get summary of bid groups that belong to a work plan bid
+func GetWorkforcemanagementBusinessunitWorkplanbidGroupsSummary(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+) (*WorkPlanBidGroupSummaryList, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/summary"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *WorkPlanBidGroupSummaryList
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitWorkplanbids: Get list of work plan bids
+func GetWorkforcemanagementBusinessunitWorkplanbids(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+) (*WorkPlanBidListResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *WorkPlanBidListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunits: Get business units
+func GetWorkforcemanagementBusinessunits(
+	ctx context.Context,
+	c *client.Client,
+	feature string,
+	divisionId string,
+) (*BusinessUnitListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits"
+
+	query := url.Values{}
+	query.Set("feature", fmt.Sprint(feature))
+	query.Set("divisionId", fmt.Sprint(divisionId))
+	var out *BusinessUnitListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementBusinessunitsDivisionviews: Get business units across divisions
+func GetWorkforcemanagementBusinessunitsDivisionviews(
+	ctx context.Context,
+	c *client.Client,
+	divisionId []string,
+) (*BusinessUnitListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/divisionviews"
+
+	query := url.Values{}
+	query.Set("divisionId", fmt.Sprint(divisionId))
+	var out *BusinessUnitListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementCalendarDataIcs: Get ics formatted calendar based on shareable link
+func GetWorkforcemanagementCalendarDataIcs(
+	ctx context.Context,
+	c *client.Client,
+	calendarId string,
+) (string, error) {
+	path := "/api/v2/workforcemanagement/calendar/data/ics"
+
+	query := url.Values{}
+	query.Set("calendarId", fmt.Sprint(calendarId))
+	var out string
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementCalendarUrlIcs: Get existing calendar link for the current user
+func GetWorkforcemanagementCalendarUrlIcs(
+	ctx context.Context,
+	c *client.Client,
+) (*CalendarUrlResponse, error) {
+	path := "/api/v2/workforcemanagement/calendar/url/ics"
+
+	query := url.Values{}
+	var out *CalendarUrlResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementHistoricaldataBulkRemoveJob: Retrieves delete job status for historical data imports associated with the job id
+func GetWorkforcemanagementHistoricaldataBulkRemoveJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*HistoricalImportDeleteFilesJobResponse, error) {
+	path := "/api/v2/workforcemanagement/historicaldata/bulk/remove/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *HistoricalImportDeleteFilesJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementHistoricaldataBulkRemoveJobs: Retrieves all delete job status for historical data
+func GetWorkforcemanagementHistoricaldataBulkRemoveJobs(
+	ctx context.Context,
+	c *client.Client,
+) (*HistoricalImportOverallDeleteStatusResponse, error) {
+	path := "/api/v2/workforcemanagement/historicaldata/bulk/remove/jobs"
+
+	query := url.Values{}
+	var out *HistoricalImportOverallDeleteStatusResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementHistoricaldataImportstatus: Retrieves status of the historical data imports of the organization
+func GetWorkforcemanagementHistoricaldataImportstatus(
+	ctx context.Context,
+	c *client.Client,
+) (*HistoricalImportStatusListing, error) {
+	path := "/api/v2/workforcemanagement/historicaldata/importstatus"
+
+	query := url.Values{}
+	var out *HistoricalImportStatusListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementHistoricaldataImportstatusJobId: Retrieves status of the historical data imports associated with job id
+func GetWorkforcemanagementHistoricaldataImportstatusJobId(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*HistoricalImportStatusJobResponse, error) {
+	path := "/api/v2/workforcemanagement/historicaldata/importstatus/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *HistoricalImportStatusJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementIntegrationsHris: Get integrations
+func GetWorkforcemanagementIntegrationsHris(
+	ctx context.Context,
+	c *client.Client,
+) (*WfmIntegrationListing, error) {
+	path := "/api/v2/workforcemanagement/integrations/hris"
+
+	query := url.Values{}
+	var out *WfmIntegrationListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementIntegrationsHrisTimeofftypesJob: Query the results of time off types job
+func GetWorkforcemanagementIntegrationsHrisTimeofftypesJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*HrisTimeOffTypesJobResponse, error) {
+	path := "/api/v2/workforcemanagement/integrations/hris/timeofftypes/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *HrisTimeOffTypesJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunit: Get management unit
+func GetWorkforcemanagementManagementunit(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	expand []string,
+) (*ManagementUnit, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *ManagementUnit
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitActivitycodes: Deprecated: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes
+func GetWorkforcemanagementManagementunitActivitycodes(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) (*ActivityCodeContainer, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/activitycodes"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *ActivityCodeContainer
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitAdherence: Get a list of user schedule adherence records for the requested management unit
+func GetWorkforcemanagementManagementunitAdherence(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	forceDownloadService bool,
+) (*UserScheduleAdherenceListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/adherence"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *UserScheduleAdherenceListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitAgent: Get data for agent in the management unit
+func GetWorkforcemanagementManagementunitAgent(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	agentId string,
+	excludeCapabilities bool,
+	expand []string,
+) (*WfmAgent, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/{agentId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	query.Set("excludeCapabilities", fmt.Sprint(excludeCapabilities))
+	query.Set("expand", fmt.Sprint(expand))
+	var out *WfmAgent
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitAgentShifttrades: Gets all the shift trades for a given agent
+func GetWorkforcemanagementManagementunitAgentShifttrades(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	agentId string,
+) (*ShiftTradeListResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/{agentId}/shifttrades"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	var out *ShiftTradeListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitDecisionmetrics: Gets the decision metrics of all user in given management unit
+func GetWorkforcemanagementManagementunitDecisionmetrics(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) (*DecisionMetricsResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/decisionmetrics"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *DecisionMetricsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitSelfscheduleSettings: Get admin self-scheduling settings for a management unit
+func GetWorkforcemanagementManagementunitSelfscheduleSettings(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) (*SelfScheduleManagementUnitSettings, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/selfschedule/settings"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *SelfScheduleManagementUnitSettings
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitShifttradesMatched: Gets a summary of all shift trades in the matched state
+func GetWorkforcemanagementManagementunitShifttradesMatched(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) (*ShiftTradeMatchesSummaryResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/shifttrades/matched"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *ShiftTradeMatchesSummaryResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitShifttradesUsers: Gets list of users available for whom you can send direct shift trade requests
+func GetWorkforcemanagementManagementunitShifttradesUsers(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) (*WfmUserEntityListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/shifttrades/users"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *WfmUserEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitTimeofflimit: Gets a time off limit object
+func GetWorkforcemanagementManagementunitTimeofflimit(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	timeOffLimitId string,
+) (*TimeOffLimit, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *TimeOffLimit
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitTimeofflimits: Gets a list of time off limit objects under management unit.
+func GetWorkforcemanagementManagementunitTimeofflimits(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) (*TimeOffLimitListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *TimeOffLimitListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitTimeoffplan: Gets a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+func GetWorkforcemanagementManagementunitTimeoffplan(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	timeOffPlanId string,
+) (*TimeOffPlan, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffPlanId"+"}", url.PathEscape(fmt.Sprint(timeOffPlanId)))
+
+	query := url.Values{}
+	var out *TimeOffPlan
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitTimeoffplans: Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
+func GetWorkforcemanagementManagementunitTimeoffplans(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) (*TimeOffPlanListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *TimeOffPlanListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitUserTimeoffrequest: Get a time off request
+func GetWorkforcemanagementManagementunitUserTimeoffrequest(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	userId string,
+	timeOffRequestId string,
+) (*TimeOffRequestResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffRequestId"+"}", url.PathEscape(fmt.Sprint(timeOffRequestId)))
+
+	query := url.Values{}
+	var out *TimeOffRequestResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitUserTimeoffrequestTimeofflimits: Retrieves time off limit, allocated and waitlisted values according to specific time off request
+func GetWorkforcemanagementManagementunitUserTimeoffrequestTimeofflimits(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	userId string,
+	timeOffRequestId string,
+) (*QueryTimeOffLimitValuesResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}/timeofflimits"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffRequestId"+"}", url.PathEscape(fmt.Sprint(timeOffRequestId)))
+
+	query := url.Values{}
+	var out *QueryTimeOffLimitValuesResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitUserTimeoffrequests: Get a list of time off requests for a given user
+func GetWorkforcemanagementManagementunitUserTimeoffrequests(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	userId string,
+) (*TimeOffRequestList, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+
+	query := url.Values{}
+	var out *TimeOffRequestList
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitUsers: Get users in the management unit
+func GetWorkforcemanagementManagementunitUsers(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+) (*WfmUserEntityListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *WfmUserEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitWeekSchedule: Deprecated.  Use the equivalent business unit resource instead. Get a week schedule
+func GetWorkforcemanagementManagementunitWeekSchedule(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	weekId string,
+	scheduleId string,
+	expand string,
+	forceDownloadService bool,
+) (*WeekScheduleResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekId}/schedules/{scheduleId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *WeekScheduleResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitWeekSchedules: Deprecated.  Use the equivalent business unit resource instead. Get the list of schedules in a week in management unit
+func GetWorkforcemanagementManagementunitWeekSchedules(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	weekId string,
+	includeOnlyPublished bool,
+	earliestWeekDate string,
+	latestWeekDate string,
+) (*WeekScheduleListResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekId}/schedules"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+
+	query := url.Values{}
+	query.Set("includeOnlyPublished", fmt.Sprint(includeOnlyPublished))
+	query.Set("earliestWeekDate", fmt.Sprint(earliestWeekDate))
+	query.Set("latestWeekDate", fmt.Sprint(latestWeekDate))
+	var out *WeekScheduleListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitWeekShifttrades: Gets all the shift trades for a given week
+func GetWorkforcemanagementManagementunitWeekShifttrades(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	weekDateId string,
+	evaluateMatches bool,
+	includeCrossWeekShifts bool,
+	forceDownloadService bool,
+) (*WeekShiftTradeListResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+
+	query := url.Values{}
+	query.Set("evaluateMatches", fmt.Sprint(evaluateMatches))
+	query.Set("includeCrossWeekShifts", fmt.Sprint(includeCrossWeekShifts))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *WeekShiftTradeListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitWorkplan: Get a work plan
+func GetWorkforcemanagementManagementunitWorkplan(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanId string,
+	includeOnly []string,
+) (*WorkPlan, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanId"+"}", url.PathEscape(fmt.Sprint(workPlanId)))
+
+	query := url.Values{}
+	query.Set("includeOnly", fmt.Sprint(includeOnly))
+	var out *WorkPlan
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitWorkplanrotation: Get a work plan rotation
+func GetWorkforcemanagementManagementunitWorkplanrotation(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanRotationId string,
+) (*WorkPlanRotationResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanRotationId"+"}", url.PathEscape(fmt.Sprint(workPlanRotationId)))
+
+	query := url.Values{}
+	var out *WorkPlanRotationResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitWorkplanrotations: Get work plan rotations
+func GetWorkforcemanagementManagementunitWorkplanrotations(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	expand []string,
+) (*WorkPlanRotationListResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *WorkPlanRotationListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitWorkplans: Get work plans
+func GetWorkforcemanagementManagementunitWorkplans(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	expand []string,
+	exclude []string,
+	forceDownloadService bool,
+) (*WorkPlanListResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	query.Set("exclude", fmt.Sprint(exclude))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *WorkPlanListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunits: Get management units
+func GetWorkforcemanagementManagementunits(
+	ctx context.Context,
+	c *client.Client,
+	pageSize int,
+	pageNumber int,
+	expand string,
+	feature string,
+	divisionId string,
+) (*ManagementUnitListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits"
+
+	query := url.Values{}
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	query.Set("expand", fmt.Sprint(expand))
+	query.Set("feature", fmt.Sprint(feature))
+	query.Set("divisionId", fmt.Sprint(divisionId))
+	var out *ManagementUnitListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementManagementunitsDivisionviews: Get management units across divisions
+func GetWorkforcemanagementManagementunitsDivisionviews(
+	ctx context.Context,
+	c *client.Client,
+	divisionId []string,
+) (*ManagementUnitListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/divisionviews"
+
+	query := url.Values{}
+	query.Set("divisionId", fmt.Sprint(divisionId))
+	var out *ManagementUnitListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementNotifications: Get a list of notifications for the current user
+func GetWorkforcemanagementNotifications(
+	ctx context.Context,
+	c *client.Client,
+) (*NotificationsResponse, error) {
+	path := "/api/v2/workforcemanagement/notifications"
+
+	query := url.Values{}
+	var out *NotificationsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSchedulebidPreference: Gets an agent's schedule bidding preference
+func GetWorkforcemanagementSchedulebidPreference(
+	ctx context.Context,
+	c *client.Client,
+	bidId string,
+) (*AgentScheduleBiddingPreferenceResponse, error) {
+	path := "/api/v2/workforcemanagement/schedulebids/{bidId}/preference"
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *AgentScheduleBiddingPreferenceResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSchedulebidSchedulesets: Gets an agent's schedule sets for a bid
+func GetWorkforcemanagementSchedulebidSchedulesets(
+	ctx context.Context,
+	c *client.Client,
+	bidId string,
+) (*AgentScheduleBidScheduleSetResponse, error) {
+	path := "/api/v2/workforcemanagement/schedulebids/{bidId}/schedulesets"
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *AgentScheduleBidScheduleSetResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSchedulebids: Gets the list of schedule bids that belong to an agent. It will fetch an open bid or upcoming bid or a bid that is closed recently
+func GetWorkforcemanagementSchedulebids(
+	ctx context.Context,
+	c *client.Client,
+) (*AgentScheduleBids, error) {
+	path := "/api/v2/workforcemanagement/schedulebids"
+
+	query := url.Values{}
+	var out *AgentScheduleBids
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSchedulingjob: Get status of the scheduling job
+func GetWorkforcemanagementSchedulingjob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*SchedulingStatusResponse, error) {
+	path := "/api/v2/workforcemanagement/schedulingjobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *SchedulingStatusResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSelfscheduleActivitymove: Lookup a single agent activity move based on its identifier
+func GetWorkforcemanagementSelfscheduleActivitymove(
+	ctx context.Context,
+	c *client.Client,
+	activityMoveId string,
+) (*SelfScheduleActivityMoveListItem, error) {
+	path := "/api/v2/workforcemanagement/selfschedule/activitymoves/{activityMoveId}"
+	path = strings.ReplaceAll(path, "{"+"activityMoveId"+"}", url.PathEscape(fmt.Sprint(activityMoveId)))
+
+	query := url.Values{}
+	var out *SelfScheduleActivityMoveListItem
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSelfscheduleJob: View result of create self-schedule activity move operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementSelfscheduleJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*SelfScheduleJob, error) {
+	path := "/api/v2/workforcemanagement/selfschedule/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *SelfScheduleJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSelfscheduleOffersJob: View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementSelfscheduleOffersJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*SelfScheduleOffersJob, error) {
+	path := "/api/v2/workforcemanagement/selfschedule/offers/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *SelfScheduleOffersJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSelfscheduleQuery: Query self-schedule activity moves for agent
+func GetWorkforcemanagementSelfscheduleQuery(
+	ctx context.Context,
+	c *client.Client,
+) (*SelfScheduleQuery, error) {
+	path := "/api/v2/workforcemanagement/selfschedule/query"
+
+	query := url.Values{}
+	var out *SelfScheduleQuery
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementSelfscheduleSettings: Agent gets the self-schedule management unit settings.
+func GetWorkforcemanagementSelfscheduleSettings(
+	ctx context.Context,
+	c *client.Client,
+) (*SelfScheduleAgentManagementUnitSettings, error) {
+	path := "/api/v2/workforcemanagement/selfschedule/settings"
+
+	query := url.Values{}
+	var out *SelfScheduleAgentManagementUnitSettings
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementShifttrades: Gets all of my shift trades
+func GetWorkforcemanagementShifttrades(
+	ctx context.Context,
+	c *client.Client,
+) (*ShiftTradeListResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrades"
+
+	query := url.Values{}
+	var out *ShiftTradeListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementShifttradingTradeJob: View result of update trade operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementShifttradingTradeJob(
+	ctx context.Context,
+	c *client.Client,
+	tradeId string,
+	jobId string,
+) (*ShiftTradeUpdateTradeJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/{tradeId}/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeUpdateTradeJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementShifttradingTradeMatchJob: View result of match shift trade operation. Only the receiving user who started the operation can query the status.
+func GetWorkforcemanagementShifttradingTradeMatchJob(
+	ctx context.Context,
+	c *client.Client,
+	tradeId string,
+	jobId string,
+) (*ShiftTradeMatchTradeJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/{tradeId}/match/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeMatchTradeJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementShifttradingTradeStateJob: View result of update trade state operation. Only the user who started the operation can query the status.
+func GetWorkforcemanagementShifttradingTradeStateJob(
+	ctx context.Context,
+	c *client.Client,
+	tradeId string,
+	jobId string,
+) (*ShiftTradeUpdateTradeStateJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/{tradeId}/state/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeUpdateTradeStateJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementShifttradingTradesJob: View result of create trade operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementShifttradingTradesJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*ShiftTradeAddTradeJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeAddTradeJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementShifttradingTradesMineQueryJob: View results of retrieve all my shift trade operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementShifttradingTradesMineQueryJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*ShiftTradeQueryAgentTradesJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/mine/query/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ShiftTradeQueryAgentTradesJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementShrinkageJob: Request to fetch the status of the historical shrinkage query
+func GetWorkforcemanagementShrinkageJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*WfmHistoricalShrinkageResponse, error) {
+	path := "/api/v2/workforcemanagement/shrinkage/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *WfmHistoricalShrinkageResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementTeamAdherence: Get a list of user schedule adherence records for the requested team
+func GetWorkforcemanagementTeamAdherence(
+	ctx context.Context,
+	c *client.Client,
+	teamId string,
+) (*UserScheduleAdherenceListing, error) {
+	path := "/api/v2/workforcemanagement/teams/{teamId}/adherence"
+	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
+
+	query := url.Values{}
+	var out *UserScheduleAdherenceListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementTimeoffbalanceJob: Query the results of time off types job
+func GetWorkforcemanagementTimeoffbalanceJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*TimeOffBalanceJobResponse, error) {
+	path := "/api/v2/workforcemanagement/timeoffbalance/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *TimeOffBalanceJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementTimeoffrequest: Get a time off request for the current user
+func GetWorkforcemanagementTimeoffrequest(
+	ctx context.Context,
+	c *client.Client,
+	timeOffRequestId string,
+) (*TimeOffRequestResponse, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId}"
+	path = strings.ReplaceAll(path, "{"+"timeOffRequestId"+"}", url.PathEscape(fmt.Sprint(timeOffRequestId)))
+
+	query := url.Values{}
+	var out *TimeOffRequestResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementTimeoffrequestWaitlistpositions: Get the daily waitlist positions of a time off request for the current user
+func GetWorkforcemanagementTimeoffrequestWaitlistpositions(
+	ctx context.Context,
+	c *client.Client,
+	timeOffRequestId string,
+) (*WaitlistPositionListing, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId}/waitlistpositions"
+	path = strings.ReplaceAll(path, "{"+"timeOffRequestId"+"}", url.PathEscape(fmt.Sprint(timeOffRequestId)))
+
+	query := url.Values{}
+	var out *WaitlistPositionListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementTimeoffrequests: Get a list of time off requests for the current user
+func GetWorkforcemanagementTimeoffrequests(
+	ctx context.Context,
+	c *client.Client,
+) (*TimeOffRequestList, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests"
+
+	query := url.Values{}
+	var out *TimeOffRequestList
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementTimeoffrequestsEvaluateJob: Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+func GetWorkforcemanagementTimeoffrequestsEvaluateJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*EvaluateTimeOffResponse, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *EvaluateTimeOffResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementUnavailabletimesSettings: Get availability management unit's settings for agent
+func GetWorkforcemanagementUnavailabletimesSettings(
+	ctx context.Context,
+	c *client.Client,
+) (*ManagementUnitAvailabilitySettingsResponse, error) {
+	path := "/api/v2/workforcemanagement/unavailabletimes/settings"
+
+	query := url.Values{}
+	var out *ManagementUnitAvailabilitySettingsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementUnavailabletimesValidationJob: Query agent unavailable times validation job
+func GetWorkforcemanagementUnavailabletimesValidationJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*QueryAgentUnavailableTimesValidationJobResponse, error) {
+	path := "/api/v2/workforcemanagement/unavailabletimes/validation/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *QueryAgentUnavailableTimesValidationJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementUserWorkplanbidranks: Get work plan bid ranks for a user
+func GetWorkforcemanagementUserWorkplanbidranks(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+) (*WorkPlanBidRanks, error) {
+	path := "/api/v2/workforcemanagement/users/{userId}/workplanbidranks"
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+
+	query := url.Values{}
+	var out *WorkPlanBidRanks
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementWorkplanbidPreferences: Gets an agent's work plan bidding preference
+func GetWorkforcemanagementWorkplanbidPreferences(
+	ctx context.Context,
+	c *client.Client,
+	bidId string,
+) (*AgentWorkPlanBiddingPreferenceResponse, error) {
+	path := "/api/v2/workforcemanagement/workplanbids/{bidId}/preferences"
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *AgentWorkPlanBiddingPreferenceResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementWorkplanbidWorkplans: Gets an agent's work plans for a bid
+func GetWorkforcemanagementWorkplanbidWorkplans(
+	ctx context.Context,
+	c *client.Client,
+	bidId string,
+) (*AgentWorkPlanListResponse, error) {
+	path := "/api/v2/workforcemanagement/workplanbids/{bidId}/workplans"
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *AgentWorkPlanListResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetWorkforcemanagementWorkplanbids: Gets the list of work plan bids that belong to an agent
+func GetWorkforcemanagementWorkplanbids(
+	ctx context.Context,
+	c *client.Client,
+) (*AgentWorkPlanBids, error) {
+	path := "/api/v2/workforcemanagement/workplanbids"
+
+	query := url.Values{}
+	var out *AgentWorkPlanBids
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementAdherenceAdjustment: Update an adherence adjustment for the current user
+func PatchWorkforcemanagementAdherenceAdjustment(
+	ctx context.Context,
+	c *client.Client,
+	adjustmentId string,
+	body *UpdateAdherenceAdjustmentAgentRequest,
+) (*CurrentAgentAdherenceAdjustment, error) {
+	path := "/api/v2/workforcemanagement/adherence/adjustments/{adjustmentId}"
+	path = strings.ReplaceAll(path, "{"+"adjustmentId"+"}", url.PathEscape(fmt.Sprint(adjustmentId)))
+
+	query := url.Values{}
+	var out *CurrentAgentAdherenceAdjustment
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementAgentAdherenceAdjustment: Update an adherence adjustment for the requested agent
+func PatchWorkforcemanagementAgentAdherenceAdjustment(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	adjustmentId string,
+	body *UpdateAdherenceAdjustmentAdminRequest,
+) (*AdherenceAdjustment, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+	path = strings.ReplaceAll(path, "{"+"adjustmentId"+"}", url.PathEscape(fmt.Sprint(adjustmentId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustment
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementAgentAdherenceExplanation: Update an adherence explanation
+func PatchWorkforcemanagementAgentAdherenceExplanation(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	explanationId string,
+	body *UpdateAdherenceExplanationStatusRequest,
+) (*AdherenceExplanationAsyncResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId}"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+	path = strings.ReplaceAll(path, "{"+"explanationId"+"}", url.PathEscape(fmt.Sprint(explanationId)))
+
+	query := url.Values{}
+	var out *AdherenceExplanationAsyncResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementAgentUnavailabletimes: Update unavailable times for the requested agent
+func PatchWorkforcemanagementAgentUnavailabletimes(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	body *UpdateUnavailableTimesRequest,
+) (*BulkUpdateAgentUnavailableTimesResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/unavailabletimes"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	var out *BulkUpdateAgentUnavailableTimesResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementAlternativeshiftsTrade: Update my alternative shifts trade by trade ID
+func PatchWorkforcemanagementAlternativeshiftsTrade(
+	ctx context.Context,
+	c *client.Client,
+	tradeId string,
+	body *AgentUpdateAlternativeShiftTradeRequest,
+) (*AlternativeShiftTradeResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/trades/{tradeId}"
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftTradeResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementAlternativeshiftsTradesStateJobs: Bulk update alternative shift trade states
+func PatchWorkforcemanagementAlternativeshiftsTradesStateJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *AdminBulkUpdateAlternativeShiftTradeStateRequest,
+) (*AlternativeShiftAsyncResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/trades/state/jobs"
+
+	query := url.Values{}
+	var out *AlternativeShiftAsyncResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunit: Update business unit
+func PatchWorkforcemanagementBusinessunit(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	includeSchedulingDefaultMessageSeverities bool,
+	body *UpdateBusinessUnitRequest,
+) (*BusinessUnitResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("includeSchedulingDefaultMessageSeverities", fmt.Sprint(includeSchedulingDefaultMessageSeverities))
+	var out *BusinessUnitResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitActivitycode: Update an activity code
+func PatchWorkforcemanagementBusinessunitActivitycode(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityCodeId string,
+	body *UpdateActivityCodeRequest,
+) (*BusinessUnitActivityCode, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityCodeId"+"}", url.PathEscape(fmt.Sprint(activityCodeId)))
+
+	query := url.Values{}
+	var out *BusinessUnitActivityCode
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitActivitycodesBulk: Update multiple activity codes
+func PatchWorkforcemanagementBusinessunitActivitycodesBulk(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BulkUpdateActivityCodeRequest,
+) (*BulkUpdateActivityCodeResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/bulk"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BulkUpdateActivityCodeResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitActivityplan: Update an activity plan
+func PatchWorkforcemanagementBusinessunitActivityplan(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	body *UpdateActivityPlanRequest,
+) (*ActivityPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+
+	query := url.Values{}
+	var out *ActivityPlanResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: Update adherence adjustments in bulk for a business unit
+func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *UpdateAdherenceAdjustmentsBulkRequest,
+) (*AdherenceAdjustmentsListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustmentsListing
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: Update an adherence adjustment reason code for a business unit
+func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	reasonCodeId string,
+	body *UpdateAdherenceAdjustmentsReasonCodeRequest,
+) (*AdherenceAdjustmentsReasonCode, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"reasonCodeId"+"}", url.PathEscape(fmt.Sprint(reasonCodeId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustmentsReasonCode
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: Update adherence adjustment reason codes in bulk for a business unit
+func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *UpdateAdherenceAdjustmentsReasonCodesBulkRequest,
+) (*AdherenceAdjustmentsReasonCodesListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustmentsReasonCodesListing
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings: Update adherence adjustments settings for a business unit
+func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *UpdateBuAdherenceAdjustmentsSettingsRequest,
+) (*BuAdherenceAdjustmentsSettings, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/settings"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuAdherenceAdjustmentsSettings
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings: Update alternative shifts settings for a business unit
+func PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *UpdateAlternativeShiftBuSettingsRequest,
+) (*AlternativeShiftBuSettingsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/settings"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AlternativeShiftBuSettingsResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitCapacityplan: Update a capacity plan configuration
+func PatchWorkforcemanagementBusinessunitCapacityplan(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+	body *UpdateCapacityPlanRequest,
+) (*CapacityPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	var out *CapacityPlanResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitMinimumstaffingSettings: Update minimum staffing settings for a business unit
+func PatchWorkforcemanagementBusinessunitMinimumstaffingSettings(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *MinimumStaffingRequest,
+) (*MinimumStaffingResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/minimumstaffing/settings"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *MinimumStaffingResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitOpportunity: Update the opportunity
+func PatchWorkforcemanagementBusinessunitOpportunity(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	opportunityId string,
+	body *PatchOpportunityRequest,
+) (*OpportunityResult, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/{opportunityId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"opportunityId"+"}", url.PathEscape(fmt.Sprint(opportunityId)))
+
+	query := url.Values{}
+	var out *OpportunityResult
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitPlanninggroup: Updates the planning group
+func PatchWorkforcemanagementBusinessunitPlanninggroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	planningGroupId string,
+	body *UpdatePlanningGroupRequest,
+) (*PlanningGroup, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups/{planningGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"planningGroupId"+"}", url.PathEscape(fmt.Sprint(planningGroupId)))
+
+	query := url.Values{}
+	var out *PlanningGroup
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitSchedulebid: Update a schedule bid
+func PatchWorkforcemanagementBusinessunitSchedulebid(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	body *UpdateScheduleBid,
+) (*ScheduleBid, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *ScheduleBid
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitSchedulebidGroup: Update a schedule bid group by bid group Id
+func PatchWorkforcemanagementBusinessunitSchedulebidGroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+	body *ScheduleBidGroupUpdate,
+) (*ScheduleBidGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	var out *ScheduleBidGroupResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitSchedulebidGroupPreferences: Overrides the assigned schedule bid for the specified agents
+func PatchWorkforcemanagementBusinessunitSchedulebidGroupPreferences(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+	body *AgentsBidAssignedScheduleSetOverrideRequest,
+) (*AdminAgentScheduleBidPreferenceResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	var out *AdminAgentScheduleBidPreferenceResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitSchedulerSettings: Update scheduler settings for a business unit
+func PatchWorkforcemanagementBusinessunitSchedulerSettings(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BuSchedulerSettingsRequest,
+) (*BuSchedulerSettingsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduler/settings"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuSchedulerSettingsResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitSchedulingRun: Mark a schedule run as applied
+func PatchWorkforcemanagementBusinessunitSchedulingRun(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	runId string,
+	body *PatchBuScheduleRunRequest,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"runId"+"}", url.PathEscape(fmt.Sprint(runId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+}
+
+// PatchWorkforcemanagementBusinessunitServicegoaltemplate: Updates a service goal template
+func PatchWorkforcemanagementBusinessunitServicegoaltemplate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	serviceGoalTemplateId string,
+	body *UpdateServiceGoalTemplate,
+) (*ServiceGoalTemplate, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates/{serviceGoalTemplateId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"serviceGoalTemplateId"+"}", url.PathEscape(fmt.Sprint(serviceGoalTemplateId)))
+
+	query := url.Values{}
+	var out *ServiceGoalTemplate
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitStaffinggroup: Updates a staffing group
+func PatchWorkforcemanagementBusinessunitStaffinggroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	staffingGroupId string,
+	body *UpdateStaffingGroupRequest,
+) (*StaffingGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"staffingGroupId"+"}", url.PathEscape(fmt.Sprint(staffingGroupId)))
+
+	query := url.Values{}
+	var out *StaffingGroupResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitTimeoffplan: Updates a time-off plan
+func PatchWorkforcemanagementBusinessunitTimeoffplan(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffPlanId string,
+	body *BuUpdateTimeOffPlanRequest,
+) (*BuTimeOffPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffPlanId"+"}", url.PathEscape(fmt.Sprint(timeOffPlanId)))
+
+	query := url.Values{}
+	var out *BuTimeOffPlanResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitWorkplanbid: Update work plan bid
+func PatchWorkforcemanagementBusinessunitWorkplanbid(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	body *UpdateWorkPlanBid,
+) (*WorkPlanBid, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *WorkPlanBid
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitWorkplanbidGroup: Update a bid group by bid group Id
+func PatchWorkforcemanagementBusinessunitWorkplanbidGroup(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+	body *WorkPlanBidGroupUpdate,
+) (*WorkPlanBidGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId}"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	var out *WorkPlanBidGroupResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementBusinessunitWorkplanbidGroupPreferences: Overrides the assigned work plan for the specified agents
+func PatchWorkforcemanagementBusinessunitWorkplanbidGroupPreferences(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	bidGroupId string,
+	body *AgentsBidAssignedWorkPlanOverrideRequest,
+) (*AdminAgentWorkPlanPreferenceResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId}/preferences"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+	path = strings.ReplaceAll(path, "{"+"bidGroupId"+"}", url.PathEscape(fmt.Sprint(bidGroupId)))
+
+	query := url.Values{}
+	var out *AdminAgentWorkPlanPreferenceResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunit: Update the requested management unit
+func PatchWorkforcemanagementManagementunit(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *UpdateManagementUnitRequest,
+) (*ManagementUnit, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *ManagementUnit
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitAgents: Update agent configurations
+func PatchWorkforcemanagementManagementunitAgents(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *UpdateMuAgentsRequest,
+) error {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/agents"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+}
+
+// PatchWorkforcemanagementManagementunitAgentsWorkplansBulk: Updates agent work plan configuration
+func PatchWorkforcemanagementManagementunitAgentsWorkplansBulk(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *UpdateMuAgentWorkPlansBatchRequest,
+) (*UpdateMuAgentWorkPlansBatchResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/workplans/bulk"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *UpdateMuAgentWorkPlansBatchResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitSelfscheduleSettings: Update admin self-scheduling settings for a management unit
+func PatchWorkforcemanagementManagementunitSelfscheduleSettings(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *SelfScheduleManagementUnitSettingsRequest,
+) (*SelfScheduleManagementUnitSettings, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/selfschedule/settings"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *SelfScheduleManagementUnitSettings
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitTimeofflimit: Updates a time off limit object.
+func PatchWorkforcemanagementManagementunitTimeofflimit(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	timeOffLimitId string,
+	body *UpdateTimeOffLimitRequest,
+) (*TimeOffLimit, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *TimeOffLimit
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitTimeoffplan: Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+func PatchWorkforcemanagementManagementunitTimeoffplan(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	timeOffPlanId string,
+	body *UpdateTimeOffPlanRequest,
+) (*TimeOffPlan, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffPlanId"+"}", url.PathEscape(fmt.Sprint(timeOffPlanId)))
+
+	query := url.Values{}
+	var out *TimeOffPlan
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitTimeoffrequestUserIntegrationstatus: Set integration status for a time off request.
+func PatchWorkforcemanagementManagementunitTimeoffrequestUserIntegrationstatus(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	timeOffRequestId string,
+	userId string,
+	body *SetTimeOffIntegrationStatusRequest,
+) (*UserTimeOffIntegrationStatusResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/{timeOffRequestId}/users/{userId}/integrationstatus"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffRequestId"+"}", url.PathEscape(fmt.Sprint(timeOffRequestId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+
+	query := url.Values{}
+	var out *UserTimeOffIntegrationStatusResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitUnavailabletimesSettings: Update management unit availability settings
+func PatchWorkforcemanagementManagementunitUnavailabletimesSettings(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *UpdateManagementUnitsSettingsRequest,
+) (*ManagementUnitAvailabilitySettingsResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/unavailabletimes/settings"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *ManagementUnitAvailabilitySettingsResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitUserTimeoffrequest: Update a time off request
+func PatchWorkforcemanagementManagementunitUserTimeoffrequest(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	userId string,
+	timeOffRequestId string,
+	body *AdminTimeOffRequestPatch,
+) (*TimeOffRequestResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffRequestId"+"}", url.PathEscape(fmt.Sprint(timeOffRequestId)))
+
+	query := url.Values{}
+	var out *TimeOffRequestResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitWeekShifttrade: Updates a shift trade. This route can only be called by the initiating agent
+func PatchWorkforcemanagementManagementunitWeekShifttrade(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	weekDateId string,
+	tradeId string,
+	body *PatchShiftTradeRequest,
+) (*ShiftTradeResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/{tradeId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+
+	query := url.Values{}
+	var out *ShiftTradeResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitWorkplan: Update a work plan
+func PatchWorkforcemanagementManagementunitWorkplan(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanId string,
+	validationMode string,
+	body *WorkPlan,
+) (*WorkPlan, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanId"+"}", url.PathEscape(fmt.Sprint(workPlanId)))
+
+	query := url.Values{}
+	query.Set("validationMode", fmt.Sprint(validationMode))
+	var out *WorkPlan
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementManagementunitWorkplanrotation: Update a work plan rotation
+func PatchWorkforcemanagementManagementunitWorkplanrotation(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanRotationId string,
+	body *UpdateWorkPlanRotationRequest,
+) (*WorkPlanRotationResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId}"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanRotationId"+"}", url.PathEscape(fmt.Sprint(workPlanRotationId)))
+
+	query := url.Values{}
+	var out *WorkPlanRotationResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementTimeoffrequest: Update a time off request for the current user
+func PatchWorkforcemanagementTimeoffrequest(
+	ctx context.Context,
+	c *client.Client,
+	timeOffRequestId string,
+	body *AgentTimeOffRequestPatch,
+) (*TimeOffRequestResponse, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId}"
+	path = strings.ReplaceAll(path, "{"+"timeOffRequestId"+"}", url.PathEscape(fmt.Sprint(timeOffRequestId)))
+
+	query := url.Values{}
+	var out *TimeOffRequestResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: Update status of time-off request evaluation job operation
+func PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+	body *UpdateEvaluateTimeOffJobStatus,
+) (*EvaluateTimeOffJobResponse, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *EvaluateTimeOffJobResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementUnavailabletimes: Update agent unavailable times
+func PatchWorkforcemanagementUnavailabletimes(
+	ctx context.Context,
+	c *client.Client,
+	body *UpdateUnavailableTimesRequest,
+) (*UnavailableTimeListing, error) {
+	path := "/api/v2/workforcemanagement/unavailabletimes"
+
+	query := url.Values{}
+	var out *UnavailableTimeListing
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementUserWorkplanbidranks: Update work plan bid ranks for a user
+func PatchWorkforcemanagementUserWorkplanbidranks(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	body *WorkPlanBidRanks,
+) (*WorkPlanBidRanks, error) {
+	path := "/api/v2/workforcemanagement/users/{userId}/workplanbidranks"
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+
+	query := url.Values{}
+	var out *WorkPlanBidRanks
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementUsersWorkplanbidranksBulk: Update bulk work plan bid ranks on users. Max 50 users can be updated at a time.
+func PatchWorkforcemanagementUsersWorkplanbidranksBulk(
+	ctx context.Context,
+	c *client.Client,
+	body []*WorkPlanBidRanks,
+) (*EntityListing, error) {
+	path := "/api/v2/workforcemanagement/users/workplanbidranks/bulk"
+
+	query := url.Values{}
+	var out *EntityListing
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWorkforcemanagementWorkplanbidPreferences: Update an agent's work plan bidding preference
+func PatchWorkforcemanagementWorkplanbidPreferences(
+	ctx context.Context,
+	c *client.Client,
+	bidId string,
+	body *UpdateAgentWorkPlanBiddingPreference,
+) (*AgentWorkPlanBiddingPreferenceResponse, error) {
+	path := "/api/v2/workforcemanagement/workplanbids/{bidId}/preferences"
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *AgentWorkPlanBiddingPreferenceResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAdherenceAdjustments: Submit an adherence adjustment for the current user
+func PostWorkforcemanagementAdherenceAdjustments(
+	ctx context.Context,
+	c *client.Client,
+	body *AddAdherenceAdjustmentAgentRequest,
+) (*CurrentAgentAdherenceAdjustment, error) {
+	path := "/api/v2/workforcemanagement/adherence/adjustments"
+
+	query := url.Values{}
+	var out *CurrentAgentAdherenceAdjustment
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAdherenceAdjustmentsQuery: Query adherence adjustments for the current user
+func PostWorkforcemanagementAdherenceAdjustmentsQuery(
+	ctx context.Context,
+	c *client.Client,
+	before string,
+	after string,
+	pageSize string,
+	body *AgentQueryAdherenceAdjustmentsRequest,
+) (*CurrentAgentCursorAdherenceAdjustmentsListing, error) {
+	path := "/api/v2/workforcemanagement/adherence/adjustments/query"
+
+	query := url.Values{}
+	query.Set("before", fmt.Sprint(before))
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *CurrentAgentCursorAdherenceAdjustmentsListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAdherenceExplanations: Submit an adherence explanation for the current user
+func PostWorkforcemanagementAdherenceExplanations(
+	ctx context.Context,
+	c *client.Client,
+	body *AddAdherenceExplanationAgentRequest,
+) error {
+	path := "/api/v2/workforcemanagement/adherence/explanations"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementAdherenceExplanationsQuery: Query adherence explanations for the current user
+func PostWorkforcemanagementAdherenceExplanationsQuery(
+	ctx context.Context,
+	c *client.Client,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *AgentQueryAdherenceExplanationsRequest,
+) error {
+	path := "/api/v2/workforcemanagement/adherence/explanations/query"
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementAdherenceHistoricalBulk: Request a historical adherence report in bulk
+func PostWorkforcemanagementAdherenceHistoricalBulk(
+	ctx context.Context,
+	c *client.Client,
+	body *WfmHistoricalAdherenceBulkQuery,
+) error {
+	path := "/api/v2/workforcemanagement/adherence/historical/bulk"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementAgentAdherenceAdjustmentsQuery: Query adherence adjustments for the requested agent
+func PostWorkforcemanagementAgentAdherenceAdjustmentsQuery(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	before string,
+	after string,
+	pageSize string,
+	body *AgentQueryAdherenceAdjustmentsRequest,
+) (*CursorAdherenceAdjustmentsListing, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/query"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	query.Set("before", fmt.Sprint(before))
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *CursorAdherenceAdjustmentsListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentAdherenceExplanations: Add an adherence explanation for the requested user
+func PostWorkforcemanagementAgentAdherenceExplanations(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	body *AddAdherenceExplanationAdminRequest,
+) error {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementAgentAdherenceExplanationsQuery: Query adherence explanations for the given agent across a specified range
+func PostWorkforcemanagementAgentAdherenceExplanationsQuery(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *AgentQueryAdherenceExplanationsRequest,
+) (*AgentQueryAdherenceExplanationsResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/query"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *AgentQueryAdherenceExplanationsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentUnavailabletimesQuery: Get agent unavailable times
+func PostWorkforcemanagementAgentUnavailabletimesQuery(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	body *QueryAgentUnavailableTimesRequest,
+) (*UnavailableTimeListing, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/unavailabletimes/query"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	var out *UnavailableTimeListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgents: Move agents in and out of management unit
+func PostWorkforcemanagementAgents(
+	ctx context.Context,
+	c *client.Client,
+	body *MoveAgentsRequest,
+) error {
+	path := "/api/v2/workforcemanagement/agents"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementAgentsIntegrationsHrisQuery: Query integrations for agents
+func PostWorkforcemanagementAgentsIntegrationsHrisQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *QueryAgentsIntegrationsRequest,
+) (*AgentsIntegrationsListing, error) {
+	path := "/api/v2/workforcemanagement/agents/integrations/hris/query"
+
+	query := url.Values{}
+	var out *AgentsIntegrationsListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs: Request an agent historical adherence report
+func PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs(
+	ctx context.Context,
+	c *client.Client,
+	expand []string,
+	body *WfmHistoricalAdherenceQueryForAgent,
+) error {
+	path := "/api/v2/workforcemanagement/agents/me/adherence/historical/jobs"
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementAgentsMePossibleworkshifts: Get agent possible work shifts for requested time frame
+func PostWorkforcemanagementAgentsMePossibleworkshifts(
+	ctx context.Context,
+	c *client.Client,
+	body *AgentPossibleWorkShiftsRequest,
+) (*AgentPossibleWorkShiftsResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/me/possibleworkshifts"
+
+	query := url.Values{}
+	var out *AgentPossibleWorkShiftsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd: Bulk add enrollments to opportunities for the authenticated agent
+func PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd(
+	ctx context.Context,
+	c *client.Client,
+	body *AgentBulkAddOpportunityEnrollmentsRequest,
+) (*AgentBulkAddOpportunityEnrollmentsResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/add"
+
+	query := url.Values{}
+	var out *AgentBulkAddOpportunityEnrollmentsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkStatusesUpdate: Bulk update enrollment status for the authenticated agent
+func PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkStatusesUpdate(
+	ctx context.Context,
+	c *client.Client,
+	body *AgentBulkStatusUpdateOpportunityEnrollmentsRequest,
+) (*AgentBulkStatusUpdateOpportunityEnrollmentsResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/statuses/update"
+
+	query := url.Values{}
+	var out *AgentBulkStatusUpdateOpportunityEnrollmentsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentsOpportunitiesQuery: Query opportunities for the authenticated agent
+func PostWorkforcemanagementAgentsOpportunitiesQuery(
+	ctx context.Context,
+	c *client.Client,
+	expand string,
+	forceDownloadService bool,
+	body *QueryOpportunitiesRequest,
+) (*AgentQueryOpportunitiesResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/opportunities/query"
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *AgentQueryOpportunitiesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentschedulesManagementunitsMine: Fetch agent schedules for the logged in user's management unit
+func PostWorkforcemanagementAgentschedulesManagementunitsMine(
+	ctx context.Context,
+	c *client.Client,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *AgentMuScheduleQuery,
+) (*AgentMuQueryResponse, error) {
+	path := "/api/v2/workforcemanagement/agentschedules/managementunits/mine"
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *AgentMuQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentschedulesMine: Get published schedule for the current user
+func PostWorkforcemanagementAgentschedulesMine(
+	ctx context.Context,
+	c *client.Client,
+	expand []string,
+	body *BuGetCurrentAgentScheduleRequest,
+) (*BuCurrentAgentScheduleSearchResponse, error) {
+	path := "/api/v2/workforcemanagement/agentschedules/mine"
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *BuCurrentAgentScheduleSearchResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAlternativeshiftsOffersJobs: Request a list of alternative shift offers for a given schedule
+func PostWorkforcemanagementAlternativeshiftsOffersJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *AlternativeShiftOffersRequest,
+) (*AlternativeShiftAsyncResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/offers/jobs"
+
+	query := url.Values{}
+	var out *AlternativeShiftAsyncResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAlternativeshiftsOffersSearchJobs: Request a search of alternative shift offers for a given shift
+func PostWorkforcemanagementAlternativeshiftsOffersSearchJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *AlternativeShiftSearchOffersRequest,
+) (*AlternativeShiftAsyncResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/offers/search/jobs"
+
+	query := url.Values{}
+	var out *AlternativeShiftAsyncResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAlternativeshiftsTrades: Create my alternative shift trade using an existing offer's jobId
+func PostWorkforcemanagementAlternativeshiftsTrades(
+	ctx context.Context,
+	c *client.Client,
+	body *CreateAlternativeShiftTradeRequest,
+) (*AlternativeShiftTradeResponse, error) {
+	path := "/api/v2/workforcemanagement/alternativeshifts/trades"
+
+	query := url.Values{}
+	var out *AlternativeShiftTradeResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitActivitycodes: Create a new activity code
+func PostWorkforcemanagementBusinessunitActivitycodes(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreateActivityCodeRequest,
+) (*BusinessUnitActivityCode, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BusinessUnitActivityCode
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs: Delete an activity plan
+func PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/deletions/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: Delete an occurrence for the activity plan
+func PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	occurrenceId string,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"occurrenceId"+"}", url.PathEscape(fmt.Sprint(occurrenceId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs: Triggers a job to delete users from a session in the activity plan occurrence
+func PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	occurrenceId string,
+	sessionId string,
+	body *ActivityPlanDeletionSessionUserIds,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/{sessionId}/users/deletions/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"occurrenceId"+"}", url.PathEscape(fmt.Sprint(occurrenceId)))
+	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs: Triggers a job to delete sessions for the activity plan occurrence
+func PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	occurrenceId string,
+	body *ActivityPlanDeletionSessionIds,
+) (*ActivityPlanJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+	path = strings.ReplaceAll(path, "{"+"occurrenceId"+"}", url.PathEscape(fmt.Sprint(occurrenceId)))
+
+	query := url.Values{}
+	var out *ActivityPlanJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs: Delete occurrences for the activity plan
+func PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+	body *ActivityPlanDeletionOccurrenceIds,
+) (*ActivityPlanOccurrencesDeletionJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/deletions/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+
+	query := url.Values{}
+	var out *ActivityPlanOccurrencesDeletionJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitActivityplanRunsJobs: Run an activity plan manually
+func PostWorkforcemanagementBusinessunitActivityplanRunsJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	activityPlanId string,
+) (*ActivityPlanRunJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/runs/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"activityPlanId"+"}", url.PathEscape(fmt.Sprint(activityPlanId)))
+
+	query := url.Values{}
+	var out *ActivityPlanRunJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitActivityplans: Create an activity plan
+func PostWorkforcemanagementBusinessunitActivityplans(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreateActivityPlanRequest,
+) (*ActivityPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *ActivityPlanResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery: Query adherence adjustments for a business unit. Results will be returned using cursor pagination
+func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	before string,
+	after string,
+	pageSize string,
+	body *BuQueryAdherenceAdjustmentsRequest,
+) (*CursorAdherenceAdjustmentsListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("before", fmt.Sprint(before))
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *CursorAdherenceAdjustmentsListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs: Creates an async query job for adherence adjustments in a business unit.
+func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BuQueryAdherenceAdjustmentsRequest,
+) (*BuAdherenceAdjustmentsQueryJob, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuAdherenceAdjustmentsQueryJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes: Create an adherence adjustment reason code for a business unit
+func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreateAdherenceAdjustmentsReasonCodeRequest,
+) (*AdherenceAdjustmentsReasonCode, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustmentsReasonCode
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: Create adherence adjustment reason codes in bulk for a business unit
+func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreateAdherenceAdjustmentsReasonCodesBulkRequest,
+) (*AdherenceAdjustmentsReasonCodesListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustmentsReasonCodesListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitAdherenceExplanationsQuery: Query adherence explanations across an entire business unit for the requested period
+func PostWorkforcemanagementBusinessunitAdherenceExplanationsQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *BuQueryAdherenceExplanationsRequest,
+) (*BuQueryAdherenceExplanationsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/explanations/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *BuQueryAdherenceExplanationsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitAgentschedulesSearch: Search published schedules
+func PostWorkforcemanagementBusinessunitAgentschedulesSearch(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *BuSearchAgentSchedulesRequest,
+) (*BuAsyncAgentSchedulesSearchResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/agentschedules/search"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *BuAsyncAgentSchedulesSearchResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearch: List alternative shifts trades for a given management unit or agent
+func PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearch(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	body *SearchAlternativeShiftTradesRequest,
+) (*BuListAlternativeShiftTradesResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *BuListAlternativeShiftTradesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitCapacityplanCopy: Copy a capacity plan
+func PostWorkforcemanagementBusinessunitCapacityplanCopy(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+	body *CopyCapacityPlanRequest,
+) (*CapacityPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/copy"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	var out *CapacityPlanResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitCapacityplanRequirementGenerate: Regenerate requirements for capacity plan
+func PostWorkforcemanagementBusinessunitCapacityplanRequirementGenerate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+) (*CapacityPlanStaffingRequirementResult, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/requirement/generate"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	var out *CapacityPlanStaffingRequirementResult
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations: Create staffing group allocations for a capacity plan
+func PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+	body *CreateCapacityPlanStaffingGroupMetricChangeRequest,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocations"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistoryQuery: Query staffing groups allocations history for a capacity plan
+func PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistoryQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	capacityPlanId string,
+	body *QueryCapacityPlanStaffingGroupMetricChangeHistory,
+) (*CapacityPlanStaffingGroupMetricChangeHistoryListResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocationshistory/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
+
+	query := url.Values{}
+	var out *CapacityPlanStaffingGroupMetricChangeHistoryListResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecastForceregenerate: Force regenerate the latest long term staffing requirements for a business unit
+func PostWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecastForceregenerate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+) (*LongTermRequirementsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplanning/longtermrequirements/automaticbestmethod/weeks/{weekDateId}/forecasts/{forecastId}/forceregenerate"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	var out *LongTermRequirementsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitCapacityplans: Create a new capacity plan
+func PostWorkforcemanagementBusinessunitCapacityplans(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CapacityPlanRequest,
+) (*CapacityPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *CapacityPlanResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitCapacityplansBulkRemove: Delete capacity plans in a business unit
+func PostWorkforcemanagementBusinessunitCapacityplansBulkRemove(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CapacityPlanDeleteRequest,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/bulk/remove"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan
+func PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CapacityPlanForecastImportUploadRequest,
+) (*CapacityPlanForecastImportUploadResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/forecast/uploadurls"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *CapacityPlanForecastImportUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitDecisionmetricsUpdate: Initiates the decision metrics update process
+func PostWorkforcemanagementBusinessunitDecisionmetricsUpdate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *DecisionMetricsUpdateJobRequest,
+) (*DecisionMetricsUpdateJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/update"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *DecisionMetricsUpdateJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl: Creates a signed upload URL for updating decision metrics
+func PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *UploadUrlRequestBody,
+) (*DecisionMetricsUploadResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/update/uploadurl"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *DecisionMetricsUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitIntraday: Get intraday data for the given date for the requested planningGroupIds
+func PostWorkforcemanagementBusinessunitIntraday(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	body *IntradayPlanningGroupRequest,
+) (*AsyncIntradayResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/intraday"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *AsyncIntradayResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs: Create a session export job
+func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *AggregatedExportJobRequest,
+) (*AggregatedSessionExportJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/forecast/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AggregatedSessionExportJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs: Create a historical export job
+func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *AggregatedExportJobRequest,
+) (*AggregatedHistoricalExportJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/historical/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AggregatedHistoricalExportJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs: Create a snapshot export job
+func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *AggregatedExportSnapshotJobRequest,
+) (*AggregatedSnapshotExportJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/snapshot/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AggregatedSnapshotExportJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd: Bulk add opportunities
+func PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BulkAddOpportunitiesRequest,
+) (*BulkAddOpportunitiesResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/add"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BulkAddOpportunitiesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish: Bulk publish opportunities
+func PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BulkOpportunitiesRequest,
+) (*BulkPublishOpportunitiesResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/publish"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BulkPublishOpportunitiesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove: Bulk remove opportunities
+func PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BulkOpportunitiesRequest,
+) (*BulkRemoveOpportunitiesResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/remove"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BulkRemoveOpportunitiesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate: Bulk update opportunities status
+func PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BulkOpportunitiesStatusUpdateRequest,
+) (*BulkOpportunitiesStatusUpdateResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/statuses/update"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BulkOpportunitiesStatusUpdateResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsBulkStatusesUpdate: Bulk update enrollment status
+func PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsBulkStatusesUpdate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BulkOpportunityEnrollmentsStatusUpdateRequest,
+) (*BulkUpdateOpportunityEnrollmentsStatusResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/enrollments/bulk/statuses/update"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BulkUpdateOpportunityEnrollmentsStatusResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery: Query enrollments
+func PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	expand string,
+	forceDownloadService bool,
+	body *QueryOpportunityEnrollmentsRequest,
+) (*QueryOpportunityEnrollmentsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/enrollments/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *QueryOpportunityEnrollmentsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitOpportunitiesExternalactivitiesQuery: Query opportunities by external activity IDs
+func PostWorkforcemanagementBusinessunitOpportunitiesExternalactivitiesQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BulkOpportunitiesExternalActivitiesRequest,
+) (*QueryExternalActivityOpportunitiesResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/externalactivities/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *QueryExternalActivityOpportunitiesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitOpportunitiesQuery: Query opportunities within the specified date range
+func PostWorkforcemanagementBusinessunitOpportunitiesQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceDownloadService bool,
+	body *QueryOpportunitiesRequest,
+) (*QueryOpportunitiesResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *QueryOpportunitiesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitPlanninggroups: Adds a new planning group
+func PostWorkforcemanagementBusinessunitPlanninggroups(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreatePlanningGroupRequest,
+) (*PlanningGroup, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *PlanningGroup
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitSchedulebidCopy: Copy a schedule bid
+func PostWorkforcemanagementBusinessunitSchedulebidCopy(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	body *CopyScheduleBid,
+) (*ScheduleBid, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/copy"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *ScheduleBid
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitSchedulebidGroups: Add a bid group in a given schedule bid
+func PostWorkforcemanagementBusinessunitSchedulebidGroups(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	body *ScheduleBidGroupCreate,
+) (*ScheduleBidGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *ScheduleBidGroupResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitSchedulebids: Create a new schedule bid
+func PostWorkforcemanagementBusinessunitSchedulebids(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreateScheduleBid,
+) (*ScheduleBid, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *ScheduleBid
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitSchedulebidsEffectiveschedulesets: Fetch all the agents with effective schedule set for the given BU
+func PostWorkforcemanagementBusinessunitSchedulebidsEffectiveschedulesets(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *QueryEffectiveScheduleSetsRequest,
+) (*AgentsEffectiveScheduleSetResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/effectiveschedulesets"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *AgentsEffectiveScheduleSetResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitServicegoaltemplates: Adds a new service goal template
+func PostWorkforcemanagementBusinessunitServicegoaltemplates(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreateServiceGoalTemplate,
+) (*ServiceGoalTemplate, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *ServiceGoalTemplate
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitShifttradingTradesEvaluateJobs: Queries and evaluates against shift trade configuration shift trades in a management unit per week
+func PostWorkforcemanagementBusinessunitShifttradingTradesEvaluateJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *EvaluateShiftTradeListJobRequest,
+) (*ShiftTradeEvaluateTradesBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/evaluate/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *ShiftTradeEvaluateTradesBuJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitShifttradingTradesQueryJobs: Queries shift trades in a management unit per user
+func PostWorkforcemanagementBusinessunitShifttradingTradesQueryJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *QueryShiftTradeListJobRequest,
+) (*ShiftTradeQueryTradesBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/query/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *ShiftTradeQueryTradesBuJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitShifttradingTradesStateBulkJobs: Bulk update multiple trade states. Permits a supervisor to approve or deny multiple trades.
+func PostWorkforcemanagementBusinessunitShifttradingTradesStateBulkJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *BulkUpdateShiftTradeListJobRequest,
+) (*ShiftTradeBulkUpdateTradeStateBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/state/bulk/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *ShiftTradeBulkUpdateTradeStateBuJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJobs: Start an async job to find potential shift trade matches for the current receiving user
+func PostWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *SearchUnmatchedShiftTradeListJobRequest,
+) (*ShiftTradeSearchUnmatchedTradesBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/unmatched/search/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *ShiftTradeSearchUnmatchedTradesBuJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitShifttradingWeeksSummaryJobs: Retrieves the summary of shift trades in a matched state per week
+func PostWorkforcemanagementBusinessunitShifttradingWeeksSummaryJobs(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceAsync bool,
+	body *QueryWeekSummaryListJobRequest,
+) (*ShiftTradeQueryWeekSummariesBuJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/weeks/summary/jobs"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *ShiftTradeQueryWeekSummariesBuJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitStaffinggroups: Creates a new staffing group
+func PostWorkforcemanagementBusinessunitStaffinggroups(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreateStaffingGroupRequest,
+) (*StaffingGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *StaffingGroupResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitStaffinggroupsPlanninggroupsQuery: Gets a list of planning group to staffing groups list association
+func PostWorkforcemanagementBusinessunitStaffinggroupsPlanninggroupsQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *QueryPlanningGroupToStaffingGroupsRequest,
+) (*PlanningGroupToStaffingGroupsListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/planninggroups/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *PlanningGroupToStaffingGroupsListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitStaffinggroupsQuery: Gets staffing group associations for a list of user IDs
+func PostWorkforcemanagementBusinessunitStaffinggroupsQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	forceDownloadService bool,
+	body *QueryUserStaffingGroupListRequest,
+) (*UserStaffingGroupListing, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *UserStaffingGroupListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion: Converts existing time-off limit to another granularity.
+func PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+	body *BuConvertTimeOffLimitGranularityJobRequest,
+) (*BuConvertTimeOffLimitGranularityJobResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *BuConvertTimeOffLimitGranularityJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitTimeofflimitValuesImport: Starts importing the uploaded time-off limit values
+func PostWorkforcemanagementBusinessunitTimeofflimitValuesImport(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+	body *BuImportTimeOffLimitValuesRequest,
+) (*BuTimeOffLimitResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/import"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *BuTimeOffLimitResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl: Creates a signed upload URL for importing values into time-off limit
+func PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+	body *BuTimeOffLimitValuesImportUploadUrlRequest,
+) (*BuImportTimeOffLimitValuesUploadResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/import/uploadurl"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *BuImportTimeOffLimitValuesUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery: Retrieves time-off limit related values based on a given set of filters.
+func PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+	body *QueryTimeOffLimitValuesForGranularityRequest,
+) (*BuTimeOffLimitValuesForGranularityResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *BuTimeOffLimitValuesForGranularityResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitTimeofflimits: Creates a new time-off limit object
+func PostWorkforcemanagementBusinessunitTimeofflimits(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BuCreateTimeOffLimitRequest,
+) (*BuTimeOffLimitResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuTimeOffLimitResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery: Retrieves time-off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
+func PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *QueryTimeOffLimitValuesRequest,
+) (*BuTimeOffLimitValuesResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/values/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuTimeOffLimitValuesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitTimeoffplans: Creates a new time-off plan
+func PostWorkforcemanagementBusinessunitTimeoffplans(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *BuCreateTimeOffPlanRequest,
+) (*BuTimeOffPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *BuTimeOffPlanResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitUnavailabletimesSchedulesQuery: Get agent schedule generation unavailable times
+func PostWorkforcemanagementBusinessunitUnavailabletimesSchedulesQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *QueryAgentScheduleUnavailableTimesRequest,
+) (*QueryAgentScheduleUnavailableTimesResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/schedules/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *QueryAgentScheduleUnavailableTimesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitUnavailabletimesSettingsQuery: Query availability management units settings
+func PostWorkforcemanagementBusinessunitUnavailabletimesSettingsQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *QueryAvailabilityManagementUnitsSettingsRequest,
+) (*QueryAvailabilityManagementUnitsSettingsResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/settings/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *QueryAvailabilityManagementUnitsSettingsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekScheduleAgentschedulesQuery: Loads agent schedule data from the schedule. Used in combination with the metadata route
+func PostWorkforcemanagementBusinessunitWeekScheduleAgentschedulesQuery(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *BuQueryAgentSchedulesRequest,
+) (*BuAsyncAgentSchedulesQueryResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/agentschedules/query"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *BuAsyncAgentSchedulesQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekScheduleCopy: Copy a schedule
+func PostWorkforcemanagementBusinessunitWeekScheduleCopy(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	body *BuCopyScheduleRequest,
+) (*BuAsyncScheduleResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/copy"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *BuAsyncScheduleResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculations: Request a daily recalculation of the performance prediction for the associated schedule
+func PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculations(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	body *WfmProcessUploadRequest,
+) (*PerformancePredictionRecalculationResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/performancepredictions/recalculations"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *PerformancePredictionRecalculationResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculationsUploadurl: Upload daily activity changes to be able to request a performance prediction recalculation
+func PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculationsUploadurl(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	body *UploadUrlRequestBody,
+) (*PerformancePredictionRecalculationUploadResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/performancepredictions/recalculations/uploadurl"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *PerformancePredictionRecalculationUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekScheduleReschedule: Start a rescheduling run
+func PostWorkforcemanagementBusinessunitWeekScheduleReschedule(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	body *BuRescheduleRequest,
+) (*BuAsyncScheduleRunResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/reschedule"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *BuAsyncScheduleRunResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekScheduleUpdate: Starts processing a schedule update
+func PostWorkforcemanagementBusinessunitWeekScheduleUpdate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	body *ProcessScheduleUpdateUploadRequest,
+) (*BuAsyncScheduleResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/update"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *BuAsyncScheduleResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekScheduleUpdateUploadurl: Creates a signed upload URL for updating a schedule
+func PostWorkforcemanagementBusinessunitWeekScheduleUpdateUploadurl(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	scheduleId string,
+	body *UploadUrlRequestBody,
+) (*UpdateScheduleUploadResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/update/uploadurl"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
+
+	query := url.Values{}
+	var out *UpdateScheduleUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekSchedules: Create a blank schedule
+func PostWorkforcemanagementBusinessunitWeekSchedules(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	body *BuCreateBlankScheduleRequest,
+) (*BuScheduleMetadata, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+
+	query := url.Values{}
+	var out *BuScheduleMetadata
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekSchedulesGenerate: Generate a schedule
+func PostWorkforcemanagementBusinessunitWeekSchedulesGenerate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	body *BuGenerateScheduleRequest,
+) (*BuAsyncScheduleRunResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/generate"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+
+	query := url.Values{}
+	var out *BuAsyncScheduleRunResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekSchedulesImport: Starts processing a schedule import
+func PostWorkforcemanagementBusinessunitWeekSchedulesImport(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	body *WfmProcessUploadRequest,
+) (*ScheduleUploadProcessingResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/import"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+
+	query := url.Values{}
+	var out *ScheduleUploadProcessingResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekSchedulesImportUploadurl: Creates a signed upload URL for importing a schedule
+func PostWorkforcemanagementBusinessunitWeekSchedulesImportUploadurl(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekId string,
+	body *UploadUrlRequestBody,
+) (*ImportScheduleUploadResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/import/uploadurl"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
+
+	query := url.Values{}
+	var out *ImportScheduleUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekShorttermforecastCopy: Copy a short term forecast
+func PostWorkforcemanagementBusinessunitWeekShorttermforecastCopy(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forecastId string,
+	forceAsync bool,
+	body *CopyBuForecastRequest,
+) (*AsyncForecastOperationResult, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/copy"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *AsyncForecastOperationResult
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekShorttermforecastsGenerate: Generate a short term forecast
+func PostWorkforcemanagementBusinessunitWeekShorttermforecastsGenerate(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	forceAsync bool,
+	body *GenerateBuForecastRequest,
+) (*AsyncForecastOperationResult, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/generate"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *AsyncForecastOperationResult
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport: Starts importing the uploaded short term forecast
+func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	body *WfmProcessUploadRequest,
+) (*ImportForecastResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/import"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+
+	query := url.Values{}
+	var out *ImportForecastResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWeekShorttermforecastsImportUploadurl: Creates a signed upload URL for importing a short term forecast
+func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImportUploadurl(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	weekDateId string,
+	body *UploadUrlRequestBody,
+) (*ImportForecastUploadResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/import/uploadurl"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+
+	query := url.Values{}
+	var out *ImportForecastUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWorkplanbidCopy: Copy a work plan bid
+func PostWorkforcemanagementBusinessunitWorkplanbidCopy(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	body *CopyWorkPlanBid,
+) (*WorkPlanBid, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/copy"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *WorkPlanBid
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWorkplanbidGroups: Add a bid group in a given work plan bid
+func PostWorkforcemanagementBusinessunitWorkplanbidGroups(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	bidId string,
+	body *WorkPlanBidGroupCreate,
+) (*WorkPlanBidGroupResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *WorkPlanBidGroupResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunitWorkplanbids: Create a new work plan bid
+func PostWorkforcemanagementBusinessunitWorkplanbids(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	body *CreateWorkPlanBid,
+) (*WorkPlanBid, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	var out *WorkPlanBid
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementBusinessunits: Add a new business unit
+func PostWorkforcemanagementBusinessunits(
+	ctx context.Context,
+	c *client.Client,
+	includeSchedulingDefaultMessageSeverities bool,
+	body *CreateBusinessUnitRequest,
+) (*BusinessUnitResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits"
+
+	query := url.Values{}
+	query.Set("includeSchedulingDefaultMessageSeverities", fmt.Sprint(includeSchedulingDefaultMessageSeverities))
+	var out *BusinessUnitResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementCalendarUrlIcs: Create a newly generated calendar link for the current user; if the current user has previously generated one, the generated link will be returned
+func PostWorkforcemanagementCalendarUrlIcs(
+	ctx context.Context,
+	c *client.Client,
+	language string,
+) (*CalendarUrlResponse, error) {
+	path := "/api/v2/workforcemanagement/calendar/url/ics"
+
+	query := url.Values{}
+	query.Set("language", fmt.Sprint(language))
+	var out *CalendarUrlResponse
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementHistoricaldataBulkRemoveJobs: Delete the list of the historical data import entries
+func PostWorkforcemanagementHistoricaldataBulkRemoveJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *HistoricalImportDeleteFilesJobRequest,
+) error {
+	path := "/api/v2/workforcemanagement/historicaldata/bulk/remove/jobs"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementHistoricaldataValidate: Trigger validation process for historical import
+func PostWorkforcemanagementHistoricaldataValidate(
+	ctx context.Context,
+	c *client.Client,
+	body *ValidationServiceRequest,
+) error {
+	path := "/api/v2/workforcemanagement/historicaldata/validate"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementIntegrationsHriTimeofftypesJobs: Get list of time off types configured in integration
+func PostWorkforcemanagementIntegrationsHriTimeofftypesJobs(
+	ctx context.Context,
+	c *client.Client,
+	hrisIntegrationId string,
+) (*HrisTimeOffTypesResponse, error) {
+	path := "/api/v2/workforcemanagement/integrations/hris/{hrisIntegrationId}/timeofftypes/jobs"
+	path = strings.ReplaceAll(path, "{"+"hrisIntegrationId"+"}", url.PathEscape(fmt.Sprint(hrisIntegrationId)))
+
+	query := url.Values{}
+	var out *HrisTimeOffTypesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitAgentsWorkplansQuery: Get agents work plans configuration
+func PostWorkforcemanagementManagementunitAgentsWorkplansQuery(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	forceDownloadService bool,
+	body *GetAgentsWorkPlansRequest,
+) (*AgentsWorkPlansResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/workplans/query"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *AgentsWorkPlansResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitAgentschedulesSearch: Query published schedules for given given time range for set of users
+func PostWorkforcemanagementManagementunitAgentschedulesSearch(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *BuSearchAgentSchedulesRequest,
+) (*BuAsyncAgentSchedulesSearchResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/agentschedules/search"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *BuAsyncAgentSchedulesSearchResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitHistoricaladherencequery: Request a historical adherence report
+func PostWorkforcemanagementManagementunitHistoricaladherencequery(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *WfmHistoricalAdherenceQuery,
+) error {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/historicaladherencequery"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementManagementunitMove: Move the requested management unit to a new business unit
+func PostWorkforcemanagementManagementunitMove(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *MoveManagementUnitRequest,
+) (*MoveManagementUnitResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/move"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *MoveManagementUnitResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitSchedulesSearch: Query published schedules for given given time range for set of users
+func PostWorkforcemanagementManagementunitSchedulesSearch(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *UserListScheduleRequestBody,
+) (*UserScheduleContainer, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/schedules/search"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *UserScheduleContainer
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitShrinkageJobs: Request a historical shrinkage report
+func PostWorkforcemanagementManagementunitShrinkageJobs(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *WfmHistoricalShrinkageRequest,
+) error {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/shrinkage/jobs"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementManagementunitTimeofflimits: Creates a new time off limit object under management unit.
+func PostWorkforcemanagementManagementunitTimeofflimits(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *CreateTimeOffLimitRequest,
+) (*TimeOffLimit, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *TimeOffLimit
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery: Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
+func PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *QueryTimeOffLimitValuesRequest,
+) (*QueryTimeOffLimitValuesResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/values/query"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *QueryTimeOffLimitValuesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitTimeoffplans: Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
+func PostWorkforcemanagementManagementunitTimeoffplans(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *CreateTimeOffPlanRequest,
+) (*TimeOffPlan, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *TimeOffPlan
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitTimeoffrequests: Create a new time off request
+func PostWorkforcemanagementManagementunitTimeoffrequests(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *CreateAdminTimeOffRequest,
+) (*TimeOffRequestList, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *TimeOffRequestList
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: Evaluate a list of time-off requests for auto-approval
+func PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *EvaluateTimeOffRequest,
+) (*EvaluateTimeOffJobResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/evaluate/jobs"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *EvaluateTimeOffJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery: Retrieves integration statuses for a list of time off requests
+func PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *QueryTimeOffIntegrationStatusRequest,
+) (*UserTimeOffIntegrationStatusResponseListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/integrationstatus/query"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *UserTimeOffIntegrationStatusResponseListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitTimeoffrequestsQuery: Fetches time off requests matching the conditions specified in the request body
+func PostWorkforcemanagementManagementunitTimeoffrequestsQuery(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	forceDownloadService bool,
+	body *TimeOffRequestQueryBody,
+) (*TimeOffRequestListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/query"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *TimeOffRequestListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitTimeoffrequestsWaitlistpositionsQuery: Retrieves daily waitlist position for a list of time off requests
+func PostWorkforcemanagementManagementunitTimeoffrequestsWaitlistpositionsQuery(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *QueryWaitlistPositionsRequest,
+) (*WaitlistPositionListing, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/waitlistpositions/query"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *WaitlistPositionListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitUserTimeoffbalanceJobs: Query time off balances for a given user for specified activity code and dates
+func PostWorkforcemanagementManagementunitUserTimeoffbalanceJobs(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	userId string,
+	body *TimeOffBalanceRequest,
+) (*TimeOffBalancesResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffbalance/jobs"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+
+	query := url.Values{}
+	var out *TimeOffBalancesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitUserTimeoffrequestTimeoffbalanceJobs: Query time off balances for dates spanned by a given time off request
+func PostWorkforcemanagementManagementunitUserTimeoffrequestTimeoffbalanceJobs(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	userId string,
+	timeOffRequestId string,
+) (*TimeOffBalancesResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}/timeoffbalance/jobs"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffRequestId"+"}", url.PathEscape(fmt.Sprint(timeOffRequestId)))
+
+	query := url.Values{}
+	var out *TimeOffBalancesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate: Estimates available time off for an agent
+func PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	userId string,
+	includeOnly string,
+	body *EstimateAvailableTimeOffRequest,
+) (*EstimateAvailableTimeOffResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/estimate"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+
+	query := url.Values{}
+	query.Set("includeOnly", fmt.Sprint(includeOnly))
+	var out *EstimateAvailableTimeOffResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWeekShifttradeMatch: Matches a shift trade. This route can only be called by the receiving agent
+func PostWorkforcemanagementManagementunitWeekShifttradeMatch(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	weekDateId string,
+	tradeId string,
+	body *MatchShiftTradeRequest,
+) (*MatchShiftTradeResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/{tradeId}/match"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+
+	query := url.Values{}
+	var out *MatchShiftTradeResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWeekShifttrades: Adds a shift trade
+func PostWorkforcemanagementManagementunitWeekShifttrades(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	weekDateId string,
+	body *AddShiftTradeRequest,
+) (*ShiftTradeResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+
+	query := url.Values{}
+	var out *ShiftTradeResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWeekShifttradesSearch: Searches for potential shift trade matches for the current agent
+func PostWorkforcemanagementManagementunitWeekShifttradesSearch(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	weekDateId string,
+	forceDownloadService bool,
+	body *SearchShiftTradesRequest,
+) (*SearchShiftTradesResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/search"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+
+	query := url.Values{}
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *SearchShiftTradesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWeekShifttradesStateBulk: Updates the state of a batch of shift trades
+func PostWorkforcemanagementManagementunitWeekShifttradesStateBulk(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	weekDateId string,
+	forceAsync bool,
+	body *BulkShiftTradeStateUpdateRequest,
+) (*BulkUpdateShiftTradeStateResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/state/bulk"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"weekDateId"+"}", url.PathEscape(fmt.Sprint(weekDateId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *BulkUpdateShiftTradeStateResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWorkplanCopy: Create a copy of work plan
+func PostWorkforcemanagementManagementunitWorkplanCopy(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanId string,
+	body *CopyWorkPlan,
+) (*WorkPlan, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId}/copy"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanId"+"}", url.PathEscape(fmt.Sprint(workPlanId)))
+
+	query := url.Values{}
+	var out *WorkPlan
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWorkplanValidate: Validate Work Plan
+func PostWorkforcemanagementManagementunitWorkplanValidate(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanId string,
+	expand []string,
+	body *WorkPlanValidationRequest,
+) (*ValidateWorkPlanResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId}/validate"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanId"+"}", url.PathEscape(fmt.Sprint(workPlanId)))
+
+	query := url.Values{}
+	query.Set("expand", fmt.Sprint(expand))
+	var out *ValidateWorkPlanResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWorkplanrotationCopy: Create a copy of work plan rotation
+func PostWorkforcemanagementManagementunitWorkplanrotationCopy(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	workPlanRotationId string,
+	body *CopyWorkPlanRotationRequest,
+) (*WorkPlanRotationResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId}/copy"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"workPlanRotationId"+"}", url.PathEscape(fmt.Sprint(workPlanRotationId)))
+
+	query := url.Values{}
+	var out *WorkPlanRotationResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWorkplanrotations: Create a new work plan rotation
+func PostWorkforcemanagementManagementunitWorkplanrotations(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	body *AddWorkPlanRotationRequest,
+) (*WorkPlanRotationResponse, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	var out *WorkPlanRotationResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunitWorkplans: Create a new work plan
+func PostWorkforcemanagementManagementunitWorkplans(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	validationMode string,
+	body *CreateWorkPlan,
+) (*WorkPlan, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+
+	query := url.Values{}
+	query.Set("validationMode", fmt.Sprint(validationMode))
+	var out *WorkPlan
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementManagementunits: Add a management unit
+func PostWorkforcemanagementManagementunits(
+	ctx context.Context,
+	c *client.Client,
+	body *CreateManagementUnitApiRequest,
+) (*ManagementUnit, error) {
+	path := "/api/v2/workforcemanagement/managementunits"
+
+	query := url.Values{}
+	var out *ManagementUnit
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementNotificationsUpdate: Mark a list of notifications as read or unread
+func PostWorkforcemanagementNotificationsUpdate(
+	ctx context.Context,
+	c *client.Client,
+	body *UpdateNotificationsRequest,
+) (*UpdateNotificationsResponse, error) {
+	path := "/api/v2/workforcemanagement/notifications/update"
+
+	query := url.Values{}
+	var out *UpdateNotificationsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementSchedules: Get published schedule for the current user
+func PostWorkforcemanagementSchedules(
+	ctx context.Context,
+	c *client.Client,
+	body *CurrentUserScheduleRequestBody,
+) (*UserScheduleContainer, error) {
+	path := "/api/v2/workforcemanagement/schedules"
+
+	query := url.Values{}
+	var out *UserScheduleContainer
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementSelfscheduleJobs: Agent starts an async job to edit a shift request by updating the start time of one or more activities.
+func PostWorkforcemanagementSelfscheduleJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *SelfScheduleJobRequest,
+) (*SelfScheduleJob, error) {
+	path := "/api/v2/workforcemanagement/selfschedule/jobs"
+
+	query := url.Values{}
+	var out *SelfScheduleJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementSelfscheduleOffersJobs: Agent starts async job to search for best time for offers
+func PostWorkforcemanagementSelfscheduleOffersJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *SelfScheduleOffersJobRequest,
+) (*SelfScheduleOffersJob, error) {
+	path := "/api/v2/workforcemanagement/selfschedule/offers/jobs"
+
+	query := url.Values{}
+	var out *SelfScheduleOffersJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementShifttradingTradeJobs: Updates a shift trade. This route can only be called by the initiating user
+func PostWorkforcemanagementShifttradingTradeJobs(
+	ctx context.Context,
+	c *client.Client,
+	tradeId string,
+	forceAsync bool,
+	body *UpdateShiftTradeJobRequest,
+) (*ShiftTradeUpdateTradeJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/{tradeId}/jobs"
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *ShiftTradeUpdateTradeJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementShifttradingTradeMatchJobs: Matches a shift trade. This route can only be called by the receiving user
+func PostWorkforcemanagementShifttradingTradeMatchJobs(
+	ctx context.Context,
+	c *client.Client,
+	tradeId string,
+	forceAsync bool,
+	body *MatchShiftTradeJobRequest,
+) (*ShiftTradeMatchTradeJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/{tradeId}/match/jobs"
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *ShiftTradeMatchTradeJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementShifttradingTradeStateJobs: Update trade state by a user
+func PostWorkforcemanagementShifttradingTradeStateJobs(
+	ctx context.Context,
+	c *client.Client,
+	tradeId string,
+	forceAsync bool,
+	body *UpdateShiftTradeStateJobRequest,
+) (*ShiftTradeUpdateTradeStateJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/{tradeId}/state/jobs"
+	path = strings.ReplaceAll(path, "{"+"tradeId"+"}", url.PathEscape(fmt.Sprint(tradeId)))
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *ShiftTradeUpdateTradeStateJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementShifttradingTradesJobs: Add a shift trade job
+func PostWorkforcemanagementShifttradingTradesJobs(
+	ctx context.Context,
+	c *client.Client,
+	forceAsync bool,
+	body *AddShiftTradeJobRequest,
+) (*ShiftTradeAddTradeJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/jobs"
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	var out *ShiftTradeAddTradeJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementShifttradingTradesMineQueryJobs: Retrieve all my shift trades where I am either the initiating or receiving user
+func PostWorkforcemanagementShifttradingTradesMineQueryJobs(
+	ctx context.Context,
+	c *client.Client,
+	forceAsync bool,
+	forceDownloadService bool,
+	body *QueryAgentShiftTradeListJobRequest,
+) (*ShiftTradeQueryAgentTradesJobResponse, error) {
+	path := "/api/v2/workforcemanagement/shifttrading/trades/mine/query/jobs"
+
+	query := url.Values{}
+	query.Set("forceAsync", fmt.Sprint(forceAsync))
+	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
+	var out *ShiftTradeQueryAgentTradesJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementTeamAdherenceHistorical: Request a teams historical adherence report
+func PostWorkforcemanagementTeamAdherenceHistorical(
+	ctx context.Context,
+	c *client.Client,
+	teamId string,
+	body *WfmHistoricalAdherenceQueryForTeams,
+) error {
+	path := "/api/v2/workforcemanagement/teams/{teamId}/adherence/historical"
+	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementTeamShrinkageJobs: Request a historical shrinkage report
+func PostWorkforcemanagementTeamShrinkageJobs(
+	ctx context.Context,
+	c *client.Client,
+	teamId string,
+	body *WfmHistoricalShrinkageTeamsRequest,
+) error {
+	path := "/api/v2/workforcemanagement/teams/{teamId}/shrinkage/jobs"
+	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostWorkforcemanagementTimeoffbalanceJobs: Query time off balances for the current user for specified activity code and dates
+func PostWorkforcemanagementTimeoffbalanceJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *TimeOffBalanceRequest,
+) (*TimeOffBalancesResponse, error) {
+	path := "/api/v2/workforcemanagement/timeoffbalance/jobs"
+
+	query := url.Values{}
+	var out *TimeOffBalancesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementTimeofflimitsAvailableQuery: Queries available time off for the current user
+func PostWorkforcemanagementTimeofflimitsAvailableQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *AvailableTimeOffRequest,
+) (*AvailableTimeOffResponse, error) {
+	path := "/api/v2/workforcemanagement/timeofflimits/available/query"
+
+	query := url.Values{}
+	var out *AvailableTimeOffResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementTimeoffrequests: Create a time off request for the current user
+func PostWorkforcemanagementTimeoffrequests(
+	ctx context.Context,
+	c *client.Client,
+	body *CreateAgentTimeOffRequest,
+) (*TimeOffRequestResponse, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests"
+
+	query := url.Values{}
+	var out *TimeOffRequestResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementTimeoffrequestsEstimate: Estimates available time off for current user
+func PostWorkforcemanagementTimeoffrequestsEstimate(
+	ctx context.Context,
+	c *client.Client,
+	includeOnly string,
+	body *EstimateAvailableTimeOffRequest,
+) (*EstimateAvailableTimeOffResponse, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests/estimate"
+
+	query := url.Values{}
+	query.Set("includeOnly", fmt.Sprint(includeOnly))
+	var out *EstimateAvailableTimeOffResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementTimeoffrequestsIntegrationstatusQuery: Retrieves integration statuses for a list of current user time off requests
+func PostWorkforcemanagementTimeoffrequestsIntegrationstatusQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *CurrentUserTimeOffIntegrationStatusRequest,
+) (*TimeOffIntegrationStatusResponseListing, error) {
+	path := "/api/v2/workforcemanagement/timeoffrequests/integrationstatus/query"
+
+	query := url.Values{}
+	var out *TimeOffIntegrationStatusResponseListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementUnavailabletimesQuery: Get agent unavailable times
+func PostWorkforcemanagementUnavailabletimesQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *QueryAgentUnavailableTimesRequest,
+) (*UnavailableTimeListing, error) {
+	path := "/api/v2/workforcemanagement/unavailabletimes/query"
+
+	query := url.Values{}
+	var out *UnavailableTimeListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementUnavailabletimesValidationJobs: Validates proposed changes to an agent's unavailable time spans against scheduling rules and constraints for a specific week
+func PostWorkforcemanagementUnavailabletimesValidationJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *ValidateAgentUnavailableTimesRequest,
+) (*ValidateAgentUnavailableTimesResponse, error) {
+	path := "/api/v2/workforcemanagement/unavailabletimes/validation/jobs"
+
+	query := url.Values{}
+	var out *ValidateAgentUnavailableTimesResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementUsersActivity: Get a list of UserScheduleAdherence records for the requested users
+func PostWorkforcemanagementUsersActivity(
+	ctx context.Context,
+	c *client.Client,
+	body *UsersActivityRequest,
+) (*UserActivityListing, error) {
+	path := "/api/v2/workforcemanagement/users/activity"
+
+	query := url.Values{}
+	var out *UserActivityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutWorkforcemanagementAgentIntegrationsHris: Update integrations for agent
+func PutWorkforcemanagementAgentIntegrationsHris(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	body *AgentIntegrationsRequest,
+) (*AgentIntegrationsResponse, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/integrations/hris"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	var out *AgentIntegrationsResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutWorkforcemanagementBusinessunitTimeofflimitValues: Sets daily values for a date range of time-off limit object
+func PutWorkforcemanagementBusinessunitTimeofflimitValues(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	timeOffLimitId string,
+	body *BuSetTimeOffLimitValuesRequest,
+) (*BuTimeOffLimitResponse, error) {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *BuTimeOffLimitResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutWorkforcemanagementManagementunitTimeofflimitValues: Sets daily values for a date range of time off limit object
+func PutWorkforcemanagementManagementunitTimeofflimitValues(
+	ctx context.Context,
+	c *client.Client,
+	managementUnitId string,
+	timeOffLimitId string,
+	body *SetTimeOffLimitValuesRequest,
+) (*TimeOffLimit, error) {
+	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}/values"
+	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
+	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
+
+	query := url.Values{}
+	var out *TimeOffLimit
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutWorkforcemanagementSchedulebidPreference: Update an agent's schedule set preference
+func PutWorkforcemanagementSchedulebidPreference(
+	ctx context.Context,
+	c *client.Client,
+	bidId string,
+	body *UpdateAgentScheduleBiddingPreference,
+) (*AgentScheduleBiddingPreferenceResponse, error) {
+	path := "/api/v2/workforcemanagement/schedulebids/{bidId}/preference"
+	path = strings.ReplaceAll(path, "{"+"bidId"+"}", url.PathEscape(fmt.Sprint(bidId)))
+
+	query := url.Values{}
+	var out *AgentScheduleBiddingPreferenceResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}

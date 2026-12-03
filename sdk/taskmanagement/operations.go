@@ -1,0 +1,1360 @@
+package taskmanagement
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
+)
+
+// DeleteTaskmanagementWorkbin: Delete a workbin
+func DeleteTaskmanagementWorkbin(
+	ctx context.Context,
+	c *client.Client,
+	workbinId string,
+) error {
+	path := "/api/v2/taskmanagement/workbins/{workbinId}"
+	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorkitem: Delete a workitem
+func DeleteTaskmanagementWorkitem(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+) error {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorkitemsBulkAddJob: Delete a bulk add job
+func DeleteTaskmanagementWorkitemsBulkAddJob(
+	ctx context.Context,
+	c *client.Client,
+	bulkJobId string,
+) error {
+	path := "/api/v2/taskmanagement/workitems/bulk/add/jobs/{bulkJobId}"
+	path = strings.ReplaceAll(path, "{"+"bulkJobId"+"}", url.PathEscape(fmt.Sprint(bulkJobId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorkitemsBulkTerminateJob: Delete a Bulk job
+func DeleteTaskmanagementWorkitemsBulkTerminateJob(
+	ctx context.Context,
+	c *client.Client,
+	bulkJobId string,
+) error {
+	path := "/api/v2/taskmanagement/workitems/bulk/terminate/jobs/{bulkJobId}"
+	path = strings.ReplaceAll(path, "{"+"bulkJobId"+"}", url.PathEscape(fmt.Sprint(bulkJobId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorkitemsSchema: Delete a schema
+func DeleteTaskmanagementWorkitemsSchema(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+) error {
+	path := "/api/v2/taskmanagement/workitems/schemas/{schemaId}"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorktype: Delete a worktype
+func DeleteTaskmanagementWorktype(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+) error {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorktypeFlowsDatebasedRule: Delete a date based rule
+func DeleteTaskmanagementWorktypeFlowsDatebasedRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+) error {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorktypeFlowsOnattributechangeRule: Delete a rule
+func DeleteTaskmanagementWorktypeFlowsOnattributechangeRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+) error {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorktypeFlowsOncreateRule: Delete a rule
+func DeleteTaskmanagementWorktypeFlowsOncreateRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+) error {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteTaskmanagementWorktypeStatus: Delete a status
+func DeleteTaskmanagementWorktypeStatus(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	statusId string,
+) error {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/statuses/{statusId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"statusId"+"}", url.PathEscape(fmt.Sprint(statusId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// GetTaskmanagementWorkbin: Get a workbin
+func GetTaskmanagementWorkbin(
+	ctx context.Context,
+	c *client.Client,
+	workbinId string,
+) (*Workbin, error) {
+	path := "/api/v2/taskmanagement/workbins/{workbinId}"
+	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
+
+	query := url.Values{}
+	var out *Workbin
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkbinHistory: Get a listing of a workbin's attribute change history
+func GetTaskmanagementWorkbinHistory(
+	ctx context.Context,
+	c *client.Client,
+	workbinId string,
+	after string,
+	pageSize int,
+	sortOrder string,
+) (*WorkbinChangeListing, error) {
+	path := "/api/v2/taskmanagement/workbins/{workbinId}/history"
+	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	var out *WorkbinChangeListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkbinVersion: Get a version of a workbin
+func GetTaskmanagementWorkbinVersion(
+	ctx context.Context,
+	c *client.Client,
+	workbinId string,
+	entityVersion int,
+) (*WorkbinVersion, error) {
+	path := "/api/v2/taskmanagement/workbins/{workbinId}/versions/{entityVersion}"
+	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
+	path = strings.ReplaceAll(path, "{"+"entityVersion"+"}", url.PathEscape(fmt.Sprint(entityVersion)))
+
+	query := url.Values{}
+	var out *WorkbinVersion
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkbinVersions: Get all versions of a workbin
+func GetTaskmanagementWorkbinVersions(
+	ctx context.Context,
+	c *client.Client,
+	workbinId string,
+	after string,
+	pageSize int,
+	sortOrder string,
+) (*WorkbinVersionListing, error) {
+	path := "/api/v2/taskmanagement/workbins/{workbinId}/versions"
+	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	var out *WorkbinVersionListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitem: Get a workitem
+func GetTaskmanagementWorkitem(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	expands []string,
+) (*Workitem, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	query.Set("expands", fmt.Sprint(expands))
+	var out *Workitem
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemHistory: Get a listing of a workitem's attribute change history
+func GetTaskmanagementWorkitemHistory(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	after string,
+	pageSize int,
+	sortOrder string,
+) (*WorkitemChangeListing, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/history"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	var out *WorkitemChangeListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemUserWrapups: Get all wrapup codes added for the given user for a workitem.
+func GetTaskmanagementWorkitemUserWrapups(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	userId string,
+	expands string,
+	after string,
+	pageSize int,
+	sortOrder string,
+) (*WorkitemWrapupEntityListing, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/users/{userId}/wrapups"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+
+	query := url.Values{}
+	query.Set("expands", fmt.Sprint(expands))
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	var out *WorkitemWrapupEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemVersion: Get a version of a workitem
+func GetTaskmanagementWorkitemVersion(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	entityVersion int,
+) (*WorkitemVersion, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/versions/{entityVersion}"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+	path = strings.ReplaceAll(path, "{"+"entityVersion"+"}", url.PathEscape(fmt.Sprint(entityVersion)))
+
+	query := url.Values{}
+	var out *WorkitemVersion
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemVersions: Get all versions of a workitem
+func GetTaskmanagementWorkitemVersions(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	after string,
+	pageSize int,
+	sortOrder string,
+) (*WorkitemVersionListing, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/versions"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	var out *WorkitemVersionListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemWrapups: Get all wrapup codes added for all users for a workitem.
+func GetTaskmanagementWorkitemWrapups(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	expands string,
+	after string,
+	pageSize int,
+	sortOrder string,
+) (*WorkitemWrapupEntityListing, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/wrapups"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	query.Set("expands", fmt.Sprint(expands))
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	var out *WorkitemWrapupEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsBulkAddJob: Get the bulk add job associated with the job id.
+func GetTaskmanagementWorkitemsBulkAddJob(
+	ctx context.Context,
+	c *client.Client,
+	bulkJobId string,
+) (*BulkJob, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/add/jobs/{bulkJobId}"
+	path = strings.ReplaceAll(path, "{"+"bulkJobId"+"}", url.PathEscape(fmt.Sprint(bulkJobId)))
+
+	query := url.Values{}
+	var out *BulkJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsBulkAddJobResults: Get bulk add job results.
+func GetTaskmanagementWorkitemsBulkAddJobResults(
+	ctx context.Context,
+	c *client.Client,
+	bulkJobId string,
+) (*BulkJobAddResponse, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/add/jobs/{bulkJobId}/results"
+	path = strings.ReplaceAll(path, "{"+"bulkJobId"+"}", url.PathEscape(fmt.Sprint(bulkJobId)))
+
+	query := url.Values{}
+	var out *BulkJobAddResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsBulkJobsUsersMe: Get bulk jobs created by the currently logged in user.
+func GetTaskmanagementWorkitemsBulkJobsUsersMe(
+	ctx context.Context,
+	c *client.Client,
+	after string,
+	pageSize int,
+	sortOrder string,
+	action string,
+) (*BulkJobsListing, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/jobs/users/me"
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	query.Set("action", fmt.Sprint(action))
+	var out *BulkJobsListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsBulkTerminateJob: Get the bulk job associated with the job id.
+func GetTaskmanagementWorkitemsBulkTerminateJob(
+	ctx context.Context,
+	c *client.Client,
+	bulkJobId string,
+) (*BulkJob, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/terminate/jobs/{bulkJobId}"
+	path = strings.ReplaceAll(path, "{"+"bulkJobId"+"}", url.PathEscape(fmt.Sprint(bulkJobId)))
+
+	query := url.Values{}
+	var out *BulkJob
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsBulkTerminateJobResults: Get bulk terminate job results.
+func GetTaskmanagementWorkitemsBulkTerminateJobResults(
+	ctx context.Context,
+	c *client.Client,
+	bulkJobId string,
+) (*BulkJobTerminateResultsResponse, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/terminate/jobs/{bulkJobId}/results"
+	path = strings.ReplaceAll(path, "{"+"bulkJobId"+"}", url.PathEscape(fmt.Sprint(bulkJobId)))
+
+	query := url.Values{}
+	var out *BulkJobTerminateResultsResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsQueryJob: Get the workitem query job associated with the job id.
+func GetTaskmanagementWorkitemsQueryJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*WorkitemQueryJobResponse, error) {
+	path := "/api/v2/taskmanagement/workitems/query/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *WorkitemQueryJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsQueryJobResults: Get results from for workitem query job
+func GetTaskmanagementWorkitemsQueryJobResults(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*WorkitemPagedEntityListing, error) {
+	path := "/api/v2/taskmanagement/workitems/query/jobs/{jobId}/results"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *WorkitemPagedEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsSchema: Get a schema
+func GetTaskmanagementWorkitemsSchema(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+) (*DataSchema, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas/{schemaId}"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+
+	query := url.Values{}
+	var out *DataSchema
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsSchemaVersion: Get a specific version of a schema
+func GetTaskmanagementWorkitemsSchemaVersion(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+	versionId string,
+) (*DataSchema, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas/{schemaId}/versions/{versionId}"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
+
+	query := url.Values{}
+	var out *DataSchema
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsSchemaVersions: Get all versions of a schema
+func GetTaskmanagementWorkitemsSchemaVersions(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+) (*DataSchemaListing, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas/{schemaId}/versions"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+
+	query := url.Values{}
+	var out *DataSchemaListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsSchemas: Get a list of schemas.
+func GetTaskmanagementWorkitemsSchemas(
+	ctx context.Context,
+	c *client.Client,
+) (*DataSchemaListing, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas"
+
+	query := url.Values{}
+	var out *DataSchemaListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsSchemasCoretype: Get a specific named core type.
+func GetTaskmanagementWorkitemsSchemasCoretype(
+	ctx context.Context,
+	c *client.Client,
+	coreTypeName string,
+) (*Coretype, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas/coretypes/{coreTypeName}"
+	path = strings.ReplaceAll(path, "{"+"coreTypeName"+"}", url.PathEscape(fmt.Sprint(coreTypeName)))
+
+	query := url.Values{}
+	var out *Coretype
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsSchemasCoretypes: Get the core types from which all schemas are built.
+func GetTaskmanagementWorkitemsSchemasCoretypes(
+	ctx context.Context,
+	c *client.Client,
+) (*CoretypeListing, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas/coretypes"
+
+	query := url.Values{}
+	var out *CoretypeListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorkitemsSchemasLimits: Get quantitative limits on schemas
+func GetTaskmanagementWorkitemsSchemasLimits(
+	ctx context.Context,
+	c *client.Client,
+) (*SchemaQuantityLimits, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas/limits"
+
+	query := url.Values{}
+	var out *SchemaQuantityLimits
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktype: Get a worktype
+func GetTaskmanagementWorktype(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	expands []string,
+) (*Worktype, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	query.Set("expands", fmt.Sprint(expands))
+	var out *Worktype
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeFlowsDatebasedRule: Get a date based rule
+func GetTaskmanagementWorktypeFlowsDatebasedRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+) (*WorkitemDateBasedRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	var out *WorkitemDateBasedRule
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeFlowsDatebasedRules: Get all date based rules for a worktype
+func GetTaskmanagementWorktypeFlowsDatebasedRules(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	after string,
+	pageSize int,
+) (*WorkitemDateBasedRuleListing, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *WorkitemDateBasedRuleListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeFlowsOnattributechangeRule: Get an attribute change rule
+func GetTaskmanagementWorktypeFlowsOnattributechangeRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+) (*WorkitemOnAttributeChangeRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	var out *WorkitemOnAttributeChangeRule
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeFlowsOnattributechangeRules: Get all attribute-change rules for a worktype
+func GetTaskmanagementWorktypeFlowsOnattributechangeRules(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	after string,
+	pageSize int,
+) (*WorkitemOnAttributeChangeRuleListing, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *WorkitemOnAttributeChangeRuleListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeFlowsOncreateRule: Get an on-create rule
+func GetTaskmanagementWorktypeFlowsOncreateRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+) (*WorkitemOnCreateRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	var out *WorkitemOnCreateRule
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeFlowsOncreateRules: Get all on-create rules for a worktype
+func GetTaskmanagementWorktypeFlowsOncreateRules(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	after string,
+	pageSize int,
+) (*WorkitemOnCreateRuleListing, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	var out *WorkitemOnCreateRuleListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeHistory: Get a listing of a worktype's attribute change history
+func GetTaskmanagementWorktypeHistory(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	after string,
+	pageSize int,
+	sortOrder string,
+	fields []string,
+) (*WorktypeChangeListing, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/history"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	query.Set("fields", fmt.Sprint(fields))
+	var out *WorktypeChangeListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeStatus: Get a status
+func GetTaskmanagementWorktypeStatus(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	statusId string,
+) (*WorkitemStatus, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/statuses/{statusId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"statusId"+"}", url.PathEscape(fmt.Sprint(statusId)))
+
+	query := url.Values{}
+	var out *WorkitemStatus
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeStatuses: Get list of statuses for this worktype.
+func GetTaskmanagementWorktypeStatuses(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+) (*WorkitemStatusListing, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/statuses"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	var out *WorkitemStatusListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeVersion: Get a version of a worktype
+func GetTaskmanagementWorktypeVersion(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	entityVersion int,
+) (*WorktypeVersion, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/versions/{entityVersion}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"entityVersion"+"}", url.PathEscape(fmt.Sprint(entityVersion)))
+
+	query := url.Values{}
+	var out *WorktypeVersion
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTaskmanagementWorktypeVersions: Get all versions of a worktype
+func GetTaskmanagementWorktypeVersions(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	after string,
+	pageSize int,
+	sortOrder string,
+) (*WorktypeVersionListing, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/versions"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	query.Set("after", fmt.Sprint(after))
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	var out *WorktypeVersionListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorkbin: Update the attributes of a workbin
+func PatchTaskmanagementWorkbin(
+	ctx context.Context,
+	c *client.Client,
+	workbinId string,
+	body *WorkbinUpdate,
+) (*Workbin, error) {
+	path := "/api/v2/taskmanagement/workbins/{workbinId}"
+	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
+
+	query := url.Values{}
+	var out *Workbin
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorkitem: Update the attributes of a workitem
+func PatchTaskmanagementWorkitem(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	body *WorkitemUpdate,
+) (*Workitem, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	var out *Workitem
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorkitemAssignment: Attempts to manually assign a specified workitem to a specified user.  Ignores bullseye ring, PAR score, skills, and languages.
+func PatchTaskmanagementWorkitemAssignment(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	body *WorkitemManualAssign,
+) error {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/assignment"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+}
+
+// PatchTaskmanagementWorkitemUserWrapups: Add/Remove a wrapup code for a given user in a workitem.
+func PatchTaskmanagementWorkitemUserWrapups(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	userId string,
+	body *WorkitemWrapupUpdate,
+) error {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/users/{userId}/wrapups"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+}
+
+// PatchTaskmanagementWorkitemUsersMeWrapups: Add/Remove a wrapup code for the current user in a workitem.
+func PatchTaskmanagementWorkitemUsersMeWrapups(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	body *WorkitemWrapupUpdate,
+) error {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/users/me/wrapups"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+}
+
+// PatchTaskmanagementWorkitemsBulkAddJob: Update workitem bulk add job.
+func PatchTaskmanagementWorkitemsBulkAddJob(
+	ctx context.Context,
+	c *client.Client,
+	bulkJobId string,
+	body *BulkJobUpdate,
+) (*BulkJob, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/add/jobs/{bulkJobId}"
+	path = strings.ReplaceAll(path, "{"+"bulkJobId"+"}", url.PathEscape(fmt.Sprint(bulkJobId)))
+
+	query := url.Values{}
+	var out *BulkJob
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorkitemsBulkTerminateJob: Update workitem bulk terminate job.
+func PatchTaskmanagementWorkitemsBulkTerminateJob(
+	ctx context.Context,
+	c *client.Client,
+	bulkJobId string,
+	body *BulkJobUpdate,
+) (*BulkJob, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/terminate/jobs/{bulkJobId}"
+	path = strings.ReplaceAll(path, "{"+"bulkJobId"+"}", url.PathEscape(fmt.Sprint(bulkJobId)))
+
+	query := url.Values{}
+	var out *BulkJob
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorktype: Update the attributes of a worktype
+func PatchTaskmanagementWorktype(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	body *WorktypeUpdate,
+) (*Worktype, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	var out *Worktype
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorktypeFlowsDatebasedRule: Update the attributes of a date based rule
+func PatchTaskmanagementWorktypeFlowsDatebasedRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+	body *WorkitemDateBasedRuleUpdate,
+) (*WorkitemDateBasedRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	var out *WorkitemDateBasedRule
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorktypeFlowsOnattributechangeRule: Update the attributes of a rule
+func PatchTaskmanagementWorktypeFlowsOnattributechangeRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+	body *WorkitemOnAttributeChangeRuleUpdate,
+) (*WorkitemOnAttributeChangeRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	var out *WorkitemOnAttributeChangeRule
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorktypeFlowsOncreateRule: Update the attributes of a rule
+func PatchTaskmanagementWorktypeFlowsOncreateRule(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	ruleId string,
+	body *WorkitemOnCreateRuleUpdate,
+) (*WorkitemOnCreateRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules/{ruleId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
+
+	query := url.Values{}
+	var out *WorkitemOnCreateRule
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchTaskmanagementWorktypeStatus: Update the attributes of a status
+func PatchTaskmanagementWorktypeStatus(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	statusId string,
+	body *WorkitemStatusUpdate,
+) (*WorkitemStatus, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/statuses/{statusId}"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+	path = strings.ReplaceAll(path, "{"+"statusId"+"}", url.PathEscape(fmt.Sprint(statusId)))
+
+	query := url.Values{}
+	var out *WorkitemStatus
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkbins: Create a workbin
+func PostTaskmanagementWorkbins(
+	ctx context.Context,
+	c *client.Client,
+	body *WorkbinCreate,
+) error {
+	path := "/api/v2/taskmanagement/workbins"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostTaskmanagementWorkbinsQuery: Query for workbins
+func PostTaskmanagementWorkbinsQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *WorkbinQueryRequest,
+) (*WorkbinQueryEntityListing, error) {
+	path := "/api/v2/taskmanagement/workbins/query"
+
+	query := url.Values{}
+	var out *WorkbinQueryEntityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitemAcdCancel: Cancel the assignment process for a workitem that is currently queued for assignment through ACD.
+func PostTaskmanagementWorkitemAcdCancel(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+) (*Workitem, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/acd/cancel"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	var out *Workitem
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitemDisconnect: Disconnect the assignee of the workitem
+func PostTaskmanagementWorkitemDisconnect(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+) (*Workitem, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/disconnect"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	var out *Workitem
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitemTerminate: Terminate a workitem
+func PostTaskmanagementWorkitemTerminate(
+	ctx context.Context,
+	c *client.Client,
+	workitemId string,
+	body *WorkitemTerminate,
+) (*Workitem, error) {
+	path := "/api/v2/taskmanagement/workitems/{workitemId}/terminate"
+	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
+
+	query := url.Values{}
+	var out *Workitem
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitems: Create a workitem
+func PostTaskmanagementWorkitems(
+	ctx context.Context,
+	c *client.Client,
+	body *WorkitemCreate,
+) (*Workitem, error) {
+	path := "/api/v2/taskmanagement/workitems"
+
+	query := url.Values{}
+	var out *Workitem
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitemsBulkAddJobs: Create a workitem bulk add job.
+func PostTaskmanagementWorkitemsBulkAddJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *BulkJobAddRequest,
+) (*BulkJob, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/add/jobs"
+
+	query := url.Values{}
+	var out *BulkJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitemsBulkTerminateJobs: Create a workitem bulk terminate job.
+func PostTaskmanagementWorkitemsBulkTerminateJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *BulkJobTerminateRequest,
+) (*BulkJob, error) {
+	path := "/api/v2/taskmanagement/workitems/bulk/terminate/jobs"
+
+	query := url.Values{}
+	var out *BulkJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitemsQuery: Query for workitems
+func PostTaskmanagementWorkitemsQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *WorkitemQueryPostRequest,
+) (*WorkitemPostQueryEntityListing, error) {
+	path := "/api/v2/taskmanagement/workitems/query"
+
+	query := url.Values{}
+	var out *WorkitemPostQueryEntityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitemsQueryJobs: Create a workitem query job
+func PostTaskmanagementWorkitemsQueryJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *WorkitemQueryJobCreate,
+) (*WorkitemQueryJobResponse, error) {
+	path := "/api/v2/taskmanagement/workitems/query/jobs"
+
+	query := url.Values{}
+	var out *WorkitemQueryJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorkitemsSchemas: Create a schema
+func PostTaskmanagementWorkitemsSchemas(
+	ctx context.Context,
+	c *client.Client,
+	body *DataSchema,
+) (*DataSchema, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas"
+
+	query := url.Values{}
+	var out *DataSchema
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorktypeFlowsDatebasedRules: Add a date based rule to a worktype
+func PostTaskmanagementWorktypeFlowsDatebasedRules(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	body *WorkitemDateBasedRuleCreate,
+) (*WorkitemDateBasedRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	var out *WorkitemDateBasedRule
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorktypeFlowsOnattributechangeRules: Add an attribute-change rule to a worktype
+func PostTaskmanagementWorktypeFlowsOnattributechangeRules(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	body *WorkitemOnAttributeChangeRuleCreate,
+) (*WorkitemOnAttributeChangeRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	var out *WorkitemOnAttributeChangeRule
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorktypeFlowsOncreateRules: Add an on-create rule to a worktype
+func PostTaskmanagementWorktypeFlowsOncreateRules(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	body *WorkitemOnCreateRuleCreate,
+) (*WorkitemOnCreateRule, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	var out *WorkitemOnCreateRule
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorktypeStatuses: Add a status to a worktype
+func PostTaskmanagementWorktypeStatuses(
+	ctx context.Context,
+	c *client.Client,
+	worktypeId string,
+	body *WorkitemStatusCreate,
+) (*WorkitemStatus, error) {
+	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/statuses"
+	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
+
+	query := url.Values{}
+	var out *WorkitemStatus
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorktypes: Create a worktype
+func PostTaskmanagementWorktypes(
+	ctx context.Context,
+	c *client.Client,
+	body *WorktypeCreate,
+) (*Worktype, error) {
+	path := "/api/v2/taskmanagement/worktypes"
+
+	query := url.Values{}
+	var out *Worktype
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostTaskmanagementWorktypesQuery: Query for worktypes
+func PostTaskmanagementWorktypesQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *WorktypeQueryRequest,
+) (*WorktypeQueryEntityListing, error) {
+	path := "/api/v2/taskmanagement/worktypes/query"
+
+	query := url.Values{}
+	var out *WorktypeQueryEntityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutTaskmanagementWorkitemsSchema: Update a schema
+func PutTaskmanagementWorkitemsSchema(
+	ctx context.Context,
+	c *client.Client,
+	schemaId string,
+	body *DataSchema,
+) (*DataSchema, error) {
+	path := "/api/v2/taskmanagement/workitems/schemas/{schemaId}"
+	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
+
+	query := url.Values{}
+	var out *DataSchema
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}

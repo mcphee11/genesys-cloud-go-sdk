@@ -1,0 +1,76 @@
+package webmessaging
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+
+	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
+)
+
+// DeleteWebmessagingDeploymentPushdevice: Delete device information
+func DeleteWebmessagingDeploymentPushdevice(
+	ctx context.Context,
+	c *client.Client,
+	deploymentId string,
+	tokenId string,
+) error {
+	path := "/api/v2/webmessaging/deployments/{deploymentId}/pushdevices/{tokenId}"
+	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
+	path = strings.ReplaceAll(path, "{"+"tokenId"+"}", url.PathEscape(fmt.Sprint(tokenId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// GetWebmessagingMessages: Get the messages for a web messaging session.
+func GetWebmessagingMessages(
+	ctx context.Context,
+	c *client.Client,
+	pageSize int,
+	pageNumber int,
+) (*WebMessagingMessageEntityList, error) {
+	path := "/api/v2/webmessaging/messages"
+
+	query := url.Values{}
+	query.Set("pageSize", fmt.Sprint(pageSize))
+	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	var out *WebMessagingMessageEntityList
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PatchWebmessagingDeploymentPushdevice: Edit device information
+func PatchWebmessagingDeploymentPushdevice(
+	ctx context.Context,
+	c *client.Client,
+	deploymentId string,
+	tokenId string,
+	body *PushDeviceUpdateRequest,
+) error {
+	path := "/api/v2/webmessaging/deployments/{deploymentId}/pushdevices/{tokenId}"
+	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
+	path = strings.ReplaceAll(path, "{"+"tokenId"+"}", url.PathEscape(fmt.Sprint(tokenId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+}
+
+// PostWebmessagingDeploymentPushdevice: Add a new device information
+func PostWebmessagingDeploymentPushdevice(
+	ctx context.Context,
+	c *client.Client,
+	deploymentId string,
+	tokenId string,
+	body *PushDeviceInsertRequest,
+) error {
+	path := "/api/v2/webmessaging/deployments/{deploymentId}/pushdevices/{tokenId}"
+	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
+	path = strings.ReplaceAll(path, "{"+"tokenId"+"}", url.PathEscape(fmt.Sprint(tokenId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
