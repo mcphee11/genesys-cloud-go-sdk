@@ -11,13 +11,17 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 )
 
+const DefaultRegion = "mypurecloud.com"
+
 type Config struct {
-	BaseURL        string // e.g., "https://api.mypurecloud.com"
-	AuthURL        string // e.g., "https://login.mypurecloud.com/oauth/token"
+	Region         string // e.g., "mypurecloud.com", "mypurecloud.com.au", "usw2.pure.cloud"
+	BaseURL        string // optional override; defaults to "https://api." + region
+	AuthURL        string // optional override; defaults to "https://login." + region + "/oauth/token"
 	ClientID       string
 	ClientSecret   string
 	MaxRetries     int
@@ -43,12 +47,31 @@ func (e *APIError) Error() string {
 	return fmt.Sprintf("genesys api error: status %d: %s", e.StatusCode, e.Body)
 }
 
+func RegionURLs(region string) (baseURL, authURL string) {
+	r := strings.TrimSpace(region)
+	r = strings.TrimPrefix(r, "https://")
+	r = strings.TrimPrefix(r, "http://")
+	r = strings.TrimPrefix(r, "api.")
+	r = strings.TrimPrefix(r, "login.")
+	r = strings.TrimSuffix(r, "/")
+	if r == "" {
+		r = DefaultRegion
+	}
+	return "https://api." + r, "https://login." + r + "/oauth/token"
+}
+
 func New(cfg Config) *Client {
+	region := cfg.Region
+	if region == "" {
+		region = DefaultRegion
+	}
+	derivedBase, derivedAuth := RegionURLs(region)
+
 	if cfg.BaseURL == "" {
-		cfg.BaseURL = "https://api.mypurecloud.com"
+		cfg.BaseURL = derivedBase
 	}
 	if cfg.AuthURL == "" {
-		cfg.AuthURL = "https://login.mypurecloud.com/oauth/token"
+		cfg.AuthURL = derivedAuth
 	}
 	if cfg.MaxRetries <= 0 {
 		cfg.MaxRetries = 4
@@ -74,9 +97,9 @@ func New(cfg Config) *Client {
 	return c
 }
 
-func (c *Client) getToken(ctx context.Context) (string, error) {
+func (c *Client) getToken(ctx context.Context, forceRefresh bool, staleToken string) (string, error) {
 	c.mu.RLock()
-	if c.token != "" && time.Now().Add(30*time.Second).Before(c.expiry) {
+	if !forceRefresh && c.token != "" && time.Now().Add(30*time.Second).Before(c.expiry) {
 		tok := c.token
 		c.mu.RUnlock()
 		return tok, nil
@@ -86,7 +109,10 @@ func (c *Client) getToken(ctx context.Context) (string, error) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
-	if c.token != "" && time.Now().Add(30*time.Second).Before(c.expiry) {
+	if !forceRefresh && c.token != "" && time.Now().Add(30*time.Second).Before(c.expiry) {
+		return c.token, nil
+	}
+	if forceRefresh && staleToken != "" && c.token != "" && c.token != staleToken && time.Now().Add(30*time.Second).Before(c.expiry) {
 		return c.token, nil
 	}
 
@@ -138,13 +164,17 @@ func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error
 		return nil, req.Context().Err()
 	}
 
-	token, err := t.client.getToken(req.Context())
-	if err != nil {
-		return nil, err
-	}
-
+	forceRefresh := false
+	var lastToken string
 	var lastResp *http.Response
 	for attempt := 0; attempt <= t.client.cfg.MaxRetries; attempt++ {
+		token, err := t.client.getToken(req.Context(), forceRefresh, lastToken)
+		if err != nil {
+			return nil, err
+		}
+		lastToken = token
+		forceRefresh = false
+
 		cloned := req.Clone(req.Context())
 		cloned.Header.Set("Authorization", "Bearer "+token)
 
@@ -164,6 +194,13 @@ func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error
 			if err := sleepBackoff(req.Context(), attempt, 0); err != nil {
 				return nil, err
 			}
+			continue
+		}
+
+		if resp.StatusCode == http.StatusUnauthorized && attempt < t.client.cfg.MaxRetries {
+			_ = resp.Body.Close()
+			lastResp = resp
+			forceRefresh = true
 			continue
 		}
 

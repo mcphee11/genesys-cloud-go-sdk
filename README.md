@@ -4,9 +4,17 @@ GO native Genesys Cloud SDK build NO DEPENDENCIES.
 
 This is NOT an official Genesys Cloud SDK, but a SDK built by myself to allow for a GO standard lib only version of the Genesys Cloud SDK. This also is broken up into multiple packages to allow for a more modular approach to using the SDK allowing for a smaller footprint in your code base.
 
-This SDK supports all the endpoints of the Genesys Cloud API that are in the swagger file. Rate limits are not handled by this SDK, so you will need to handle that yourself.
+This SDK supports all the endpoints of the Genesys Cloud API that are in the swagger file. 
 
 Geneys Cloud Swagger file can be found: [swagger](https://api.mypurecloud.com/api/v2/docs/swagger)
+
+## SDK Features:
+
+The below features are baked into the SDK and you don't need to worry about implementing your own versions of these features.
+
+- Rate Limit handling (429 retry after x)
+- Automatic token refresh
+
 
 ## Installing:
 
@@ -15,6 +23,8 @@ To use and install this SDK you can run:
 ```
 go get github.com/mcphee11/genesys-cloud-go-sdk@latest
 ```
+
+To get a specific version rather then having `latest` at the end you can specify the version eg: `v0.0.2`
 
 ## Usage:
 
@@ -34,8 +44,7 @@ import (
 
 func main() {
 	c := client.New(client.Config{
-		BaseURL:      os.Getenv("GENESYS_BASE_URL"),
-		AuthURL:      os.Getenv("GENESYS_AUTH_URL"),
+        Region:       os.Getenv("GENESYS_REGION"), // eg: mypurecloud.com.au
 		ClientID:     os.Getenv("GENESYS_CLIENT_ID"),
 		ClientSecret: os.Getenv("GENESYS_CLIENT_SECRET"),
 	})
@@ -74,7 +83,7 @@ go run ./cmd/gen -spec swagger-v2.json
 To test this SDK you can run (change the details to your own Genesys Cloud account):
 
 ```
-GENESYS_CLIENT_ID="YOUR_ID" GENESYS_CLIENT_SECRET="YOUR_ID" GENESYS_BASE_URL="https://api.mypurecloud.com.au" GENESYS_AUTH_URL="https://login.mypurecloud.com.au/oauth/token" go test -v -tags=integration ./...
+GENESYS_CLIENT_ID="YOUR_ID" GENESYS_CLIENT_SECRET="YOUR_ID" GENESYS_REGION="mypurecloud.com.au" go test -v -tags=integration ./...
 ```
 
 ## NOTE:

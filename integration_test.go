@@ -11,18 +11,16 @@ import (
 )
 
 func TestLiveGenesysClientInit(t *testing.T) {
-	baseURL := os.Getenv("GENESYS_BASE_URL")
-	authURL := os.Getenv("GENESYS_AUTH_URL")
+	region := os.Getenv("GENESYS_REGION")
 	clientID := os.Getenv("GENESYS_CLIENT_ID")
 	clientSecret := os.Getenv("GENESYS_CLIENT_SECRET")
 
-	if baseURL == "" || authURL == "" || clientID == "" || clientSecret == "" {
-		t.Skip("set GENESYS_BASE_URL, GENESYS_AUTH_URL, GENESYS_CLIENT_ID, and GENESYS_CLIENT_SECRET to run")
+	if region == "" || clientID == "" || clientSecret == "" {
+		t.Skip("set GENESYS_REGION, GENESYS_CLIENT_ID, and GENESYS_CLIENT_SECRET to run")
 	}
 
 	c := client.New(client.Config{
-		BaseURL:      baseURL,
-		AuthURL:      authURL,
+		Region:       region,
 		ClientID:     clientID,
 		ClientSecret: clientSecret,
 	})
