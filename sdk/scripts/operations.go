@@ -39,7 +39,9 @@ func GetScriptPage(
 	path = strings.ReplaceAll(path, "{"+"pageId"+"}", url.PathEscape(fmt.Sprint(pageId)))
 
 	query := url.Values{}
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
 	var out *Page
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -58,7 +60,9 @@ func GetScriptPages(
 	path = strings.ReplaceAll(path, "{"+"scriptId"+"}", url.PathEscape(fmt.Sprint(scriptId)))
 
 	query := url.Values{}
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
 	var out []*Page
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -86,14 +90,30 @@ func GetScripts(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("feature", fmt.Sprint(feature))
-	query.Set("flowId", fmt.Sprint(flowId))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
-	query.Set("divisionIds", fmt.Sprint(divisionIds))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if feature != "" {
+		query.Set("feature", feature)
+	}
+	if flowId != "" {
+		query.Set("flowId", flowId)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
+	if divisionIds != "" {
+		query.Set("divisionIds", divisionIds)
+	}
 	var out *ScriptEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -121,14 +141,30 @@ func GetScriptsDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("feature", fmt.Sprint(feature))
-	query.Set("flowId", fmt.Sprint(flowId))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
-	query.Set("divisionIds", fmt.Sprint(divisionIds))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if feature != "" {
+		query.Set("feature", feature)
+	}
+	if flowId != "" {
+		query.Set("flowId", flowId)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
+	if divisionIds != "" {
+		query.Set("divisionIds", divisionIds)
+	}
 	var out *ScriptEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -154,12 +190,24 @@ func GetScriptsPublished(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("feature", fmt.Sprint(feature))
-	query.Set("flowId", fmt.Sprint(flowId))
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
-	query.Set("divisionIds", fmt.Sprint(divisionIds))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if feature != "" {
+		query.Set("feature", feature)
+	}
+	if flowId != "" {
+		query.Set("flowId", flowId)
+	}
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
+	if divisionIds != "" {
+		query.Set("divisionIds", divisionIds)
+	}
 	var out *ScriptEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -181,10 +229,18 @@ func GetScriptsPublishedDivisionviewVariables(
 	path = strings.ReplaceAll(path, "{"+"scriptId"+"}", url.PathEscape(fmt.Sprint(scriptId)))
 
 	query := url.Values{}
-	query.Set("input", fmt.Sprint(input))
-	query.Set("output", fmt.Sprint(output))
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
+	if input != "" {
+		query.Set("input", input)
+	}
+	if output != "" {
+		query.Set("output", output)
+	}
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -210,12 +266,24 @@ func GetScriptsPublishedDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("feature", fmt.Sprint(feature))
-	query.Set("flowId", fmt.Sprint(flowId))
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
-	query.Set("divisionIds", fmt.Sprint(divisionIds))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if feature != "" {
+		query.Set("feature", feature)
+	}
+	if flowId != "" {
+		query.Set("flowId", flowId)
+	}
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
+	if divisionIds != "" {
+		query.Set("divisionIds", divisionIds)
+	}
 	var out *ScriptEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -234,7 +302,9 @@ func GetScriptsPublishedScriptId(
 	path = strings.ReplaceAll(path, "{"+"scriptId"+"}", url.PathEscape(fmt.Sprint(scriptId)))
 
 	query := url.Values{}
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
 	var out *Script
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -255,7 +325,9 @@ func GetScriptsPublishedScriptIdPage(
 	path = strings.ReplaceAll(path, "{"+"pageId"+"}", url.PathEscape(fmt.Sprint(pageId)))
 
 	query := url.Values{}
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
 	var out *Page
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -274,7 +346,9 @@ func GetScriptsPublishedScriptIdPages(
 	path = strings.ReplaceAll(path, "{"+"scriptId"+"}", url.PathEscape(fmt.Sprint(scriptId)))
 
 	query := url.Values{}
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
 	var out []*Page
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -296,10 +370,18 @@ func GetScriptsPublishedScriptIdVariables(
 	path = strings.ReplaceAll(path, "{"+"scriptId"+"}", url.PathEscape(fmt.Sprint(scriptId)))
 
 	query := url.Values{}
-	query.Set("input", fmt.Sprint(input))
-	query.Set("output", fmt.Sprint(output))
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
+	if input != "" {
+		query.Set("input", input)
+	}
+	if output != "" {
+		query.Set("output", output)
+	}
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -354,7 +436,9 @@ func PostScriptsPublished(
 	path := "/api/v2/scripts/published"
 
 	query := url.Values{}
-	query.Set("scriptDataVersion", fmt.Sprint(scriptDataVersion))
+	if scriptDataVersion != "" {
+		query.Set("scriptDataVersion", scriptDataVersion)
+	}
 	var out *Script
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

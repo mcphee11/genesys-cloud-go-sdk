@@ -33,7 +33,11 @@ func GetUserrecording(
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *UserRecording
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -52,7 +56,9 @@ func GetUserrecordingTranscoding(
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	query.Set("formatId", fmt.Sprint(formatId))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
 	var out *DownloadResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -73,7 +79,11 @@ func GetUserrecordings(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *UserRecordingEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -108,7 +118,11 @@ func PutUserrecording(
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *UserRecording
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err

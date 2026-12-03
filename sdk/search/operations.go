@@ -17,7 +17,9 @@ func GetDocumentationGknSearch(
 	path := "/api/v2/documentation/gkn/search"
 
 	query := url.Values{}
-	query.Set("q64", fmt.Sprint(q64))
+	if q64 != "" {
+		query.Set("q64", q64)
+	}
 	var out *GKNDocumentationSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -34,7 +36,9 @@ func GetDocumentationSearch(
 	path := "/api/v2/documentation/search"
 
 	query := url.Values{}
-	query.Set("q64", fmt.Sprint(q64))
+	if q64 != "" {
+		query.Set("q64", q64)
+	}
 	var out *DocumentationSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -53,8 +57,14 @@ func GetSearch(
 	path := "/api/v2/search"
 
 	query := url.Values{}
-	query.Set("q64", fmt.Sprint(q64))
-	query.Set("expand", fmt.Sprint(expand))
+	if q64 != "" {
+		query.Set("q64", q64)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("profile", fmt.Sprint(profile))
 	var out *JsonNodeSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -74,8 +84,14 @@ func GetSearchSuggest(
 	path := "/api/v2/search/suggest"
 
 	query := url.Values{}
-	query.Set("q64", fmt.Sprint(q64))
-	query.Set("expand", fmt.Sprint(expand))
+	if q64 != "" {
+		query.Set("q64", q64)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("profile", fmt.Sprint(profile))
 	var out *JsonNodeSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

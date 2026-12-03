@@ -101,7 +101,9 @@ func GetOauthClientUsageSummary(
 	path = strings.ReplaceAll(path, "{"+"clientId"+"}", url.PathEscape(fmt.Sprint(clientId)))
 
 	query := url.Values{}
-	query.Set("days", fmt.Sprint(days))
+	if days != "" {
+		query.Set("days", days)
+	}
 	var out *UsageExecutionResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

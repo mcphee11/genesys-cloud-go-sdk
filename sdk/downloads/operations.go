@@ -22,7 +22,9 @@ func GetDownload(
 	path = strings.ReplaceAll(path, "{"+"downloadId"+"}", url.PathEscape(fmt.Sprint(downloadId)))
 
 	query := url.Values{}
-	query.Set("contentDisposition", fmt.Sprint(contentDisposition))
+	if contentDisposition != "" {
+		query.Set("contentDisposition", contentDisposition)
+	}
 	query.Set("issueRedirect", fmt.Sprint(issueRedirect))
 	query.Set("redirectToAuth", fmt.Sprint(redirectToAuth))
 	var out *UrlResponse

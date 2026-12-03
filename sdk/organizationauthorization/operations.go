@@ -608,8 +608,12 @@ func PostOrgauthorizationTrusteesAudits(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *AuditQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -674,8 +678,12 @@ func PostOrgauthorizationTrustorAudits(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *AuditQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

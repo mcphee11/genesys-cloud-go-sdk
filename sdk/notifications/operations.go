@@ -32,7 +32,11 @@ func GetNotificationsAvailabletopics(
 	path := "/api/v2/notifications/availabletopics"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("includePreview", fmt.Sprint(includePreview))
 	var out *AvailableTopicEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -67,7 +71,9 @@ func GetNotificationsChannels(
 	path := "/api/v2/notifications/channels"
 
 	query := url.Values{}
-	query.Set("includechannels", fmt.Sprint(includechannels))
+	if includechannels != "" {
+		query.Set("includechannels", includechannels)
+	}
 	var out *ChannelEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

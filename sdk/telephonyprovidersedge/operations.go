@@ -191,7 +191,11 @@ func GetTelephonyProvidersEdge(
 	path = strings.ReplaceAll(path, "{"+"edgeId"+"}", url.PathEscape(fmt.Sprint(edgeId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *Edge
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -280,7 +284,11 @@ func GetTelephonyProvidersEdgeLogicalinterface(
 	path = strings.ReplaceAll(path, "{"+"interfaceId"+"}", url.PathEscape(fmt.Sprint(interfaceId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *DomainLogicalInterface
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -299,7 +307,11 @@ func GetTelephonyProvidersEdgeLogicalinterfaces(
 	path = strings.ReplaceAll(path, "{"+"edgeId"+"}", url.PathEscape(fmt.Sprint(edgeId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LogicalInterfaceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -448,10 +460,18 @@ func GetTelephonyProvidersEdgeTrunks(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("trunkBase.id", fmt.Sprint(trunkBaseId))
-	query.Set("trunkType", fmt.Sprint(trunkType))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if trunkBaseId != "" {
+		query.Set("trunkBase.id", trunkBaseId)
+	}
+	if trunkType != "" {
+		query.Set("trunkType", trunkType)
+	}
 	var out *TrunkEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -477,10 +497,18 @@ func GetTelephonyProvidersEdges(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("site.id", fmt.Sprint(siteId))
-	query.Set("edgeGroup.id", fmt.Sprint(edgeGroupId))
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if siteId != "" {
+		query.Set("site.id", siteId)
+	}
+	if edgeGroupId != "" {
+		query.Set("edgeGroup.id", edgeGroupId)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	query.Set("managed", fmt.Sprint(managed))
 	query.Set("showCloudMedia", fmt.Sprint(showCloudMedia))
 	var out *EdgeEntityListing
@@ -499,7 +527,9 @@ func GetTelephonyProvidersEdgesAlertablepresences(
 	path := "/api/v2/telephony/providers/edges/alertablepresences"
 
 	query := url.Values{}
-	query.Set("type", fmt.Sprint(pType))
+	if pType != "" {
+		query.Set("type", pType)
+	}
 	var out *AlertablePresences
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -587,8 +617,14 @@ func GetTelephonyProvidersEdgesDidpools(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("id", fmt.Sprint(id))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *DIDPoolEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -610,12 +646,22 @@ func GetTelephonyProvidersEdgesDidpoolsDids(
 	path := "/api/v2/telephony/providers/edges/didpools/dids"
 
 	query := url.Values{}
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("numberMatch", fmt.Sprint(numberMatch))
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if numberMatch != "" {
+		query.Set("numberMatch", numberMatch)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *DIDNumberEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -641,12 +687,26 @@ func GetTelephonyProvidersEdgesDids(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("phoneNumber", fmt.Sprint(phoneNumber))
-	query.Set("owner.id", fmt.Sprint(ownerId))
-	query.Set("didPool.id", fmt.Sprint(didPoolId))
-	query.Set("id", fmt.Sprint(id))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if phoneNumber != "" {
+		query.Set("phoneNumber", phoneNumber)
+	}
+	if ownerId != "" {
+		query.Set("owner.id", ownerId)
+	}
+	if didPoolId != "" {
+		query.Set("didPool.id", didPoolId)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *DIDEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -665,7 +725,11 @@ func GetTelephonyProvidersEdgesEdgegroup(
 	path = strings.ReplaceAll(path, "{"+"edgeGroupId"+"}", url.PathEscape(fmt.Sprint(edgeGroupId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *EdgeGroup
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -707,8 +771,12 @@ func GetTelephonyProvidersEdgesEdgegroups(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	query.Set("managed", fmt.Sprint(managed))
 	var out *EdgeGroupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -796,9 +864,17 @@ func GetTelephonyProvidersEdgesExtensionpools(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("number", fmt.Sprint(number))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if number != "" {
+		query.Set("number", number)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *ExtensionPoolEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -823,11 +899,25 @@ func GetTelephonyProvidersEdgesExtensionpoolsDivisionviews(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *ExtensionPoolDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -850,9 +940,15 @@ func GetTelephonyProvidersEdgesExtensions(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("number", fmt.Sprint(number))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if number != "" {
+		query.Set("number", number)
+	}
 	var out *ExtensionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -909,9 +1005,17 @@ func GetTelephonyProvidersEdgesLinebasesettings(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("expand", fmt.Sprint(expand))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LineBaseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -934,9 +1038,17 @@ func GetTelephonyProvidersEdgesLines(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LineEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -953,7 +1065,9 @@ func GetTelephonyProvidersEdgesLinesTemplate(
 	path := "/api/v2/telephony/providers/edges/lines/template"
 
 	query := url.Values{}
-	query.Set("lineBaseSettingsId", fmt.Sprint(lineBaseSettingsId))
+	if lineBaseSettingsId != "" {
+		query.Set("lineBaseSettingsId", lineBaseSettingsId)
+	}
 	var out *Line
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -971,8 +1085,14 @@ func GetTelephonyProvidersEdgesLogicalinterfaces(
 	path := "/api/v2/telephony/providers/edges/logicalinterfaces"
 
 	query := url.Values{}
-	query.Set("edgeIds", fmt.Sprint(edgeIds))
-	query.Set("expand", fmt.Sprint(expand))
+	if edgeIds != "" {
+		query.Set("edgeIds", edgeIds)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LogicalInterfaceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -989,7 +1109,9 @@ func GetTelephonyProvidersEdgesMetrics(
 	path := "/api/v2/telephony/providers/edges/metrics"
 
 	query := url.Values{}
-	query.Set("edgeIds", fmt.Sprint(edgeIds))
+	if edgeIds != "" {
+		query.Set("edgeIds", edgeIds)
+	}
 	var out []*EdgeMetrics
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1013,10 +1135,18 @@ func GetTelephonyProvidersEdgesOutboundroutes(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("site.id", fmt.Sprint(siteId))
-	query.Set("externalTrunkBases.ids", fmt.Sprint(externalTrunkBasesIds))
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if siteId != "" {
+		query.Set("site.id", siteId)
+	}
+	if externalTrunkBasesIds != "" {
+		query.Set("externalTrunkBases.ids", externalTrunkBasesIds)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	var out *OutboundRouteEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1074,10 +1204,20 @@ func GetTelephonyProvidersEdgesPhonebasesettings(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *PhoneBaseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1113,7 +1253,9 @@ func GetTelephonyProvidersEdgesPhonebasesettingsTemplate(
 	path := "/api/v2/telephony/providers/edges/phonebasesettings/template"
 
 	query := url.Values{}
-	query.Set("phoneMetabaseId", fmt.Sprint(phoneMetabaseId))
+	if phoneMetabaseId != "" {
+		query.Set("phoneMetabaseId", phoneMetabaseId)
+	}
 	var out *PhoneBase
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1148,21 +1290,55 @@ func GetTelephonyProvidersEdgesPhones(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("site.id", fmt.Sprint(siteId))
-	query.Set("webRtcUser.id", fmt.Sprint(webRtcUserId))
-	query.Set("phoneBaseSettings.id", fmt.Sprint(phoneBaseSettingsId))
-	query.Set("lines.loggedInUser.id", fmt.Sprint(linesLoggedInUserId))
-	query.Set("lines.defaultForUser.id", fmt.Sprint(linesDefaultForUserId))
-	query.Set("phone_hardwareId", fmt.Sprint(phoneHardwareId))
-	query.Set("lines.id", fmt.Sprint(linesId))
-	query.Set("lines.name", fmt.Sprint(linesName))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("status.operationalStatus", fmt.Sprint(statusOperationalStatus))
-	query.Set("secondaryStatus.operationalStatus", fmt.Sprint(secondaryStatusOperationalStatus))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("fields", fmt.Sprint(fields))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if siteId != "" {
+		query.Set("site.id", siteId)
+	}
+	if webRtcUserId != "" {
+		query.Set("webRtcUser.id", webRtcUserId)
+	}
+	if phoneBaseSettingsId != "" {
+		query.Set("phoneBaseSettings.id", phoneBaseSettingsId)
+	}
+	if linesLoggedInUserId != "" {
+		query.Set("lines.loggedInUser.id", linesLoggedInUserId)
+	}
+	if linesDefaultForUserId != "" {
+		query.Set("lines.defaultForUser.id", linesDefaultForUserId)
+	}
+	if phoneHardwareId != "" {
+		query.Set("phone_hardwareId", phoneHardwareId)
+	}
+	if linesId != "" {
+		query.Set("lines.id", linesId)
+	}
+	if linesName != "" {
+		query.Set("lines.name", linesName)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if statusOperationalStatus != "" {
+		query.Set("status.operationalStatus", statusOperationalStatus)
+	}
+	if secondaryStatusOperationalStatus != "" {
+		query.Set("secondaryStatus.operationalStatus", secondaryStatusOperationalStatus)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	for _, v := range fields {
+		if v != "" {
+			query.Add("fields", v)
+		}
+	}
 	var out *PhoneEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1179,7 +1355,9 @@ func GetTelephonyProvidersEdgesPhonesTemplate(
 	path := "/api/v2/telephony/providers/edges/phones/template"
 
 	query := url.Values{}
-	query.Set("phoneBaseSettingsId", fmt.Sprint(phoneBaseSettingsId))
+	if phoneBaseSettingsId != "" {
+		query.Set("phoneBaseSettingsId", phoneBaseSettingsId)
+	}
 	var out *Phone
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1196,7 +1374,9 @@ func GetTelephonyProvidersEdgesPhysicalinterfaces(
 	path := "/api/v2/telephony/providers/edges/physicalinterfaces"
 
 	query := url.Values{}
-	query.Set("edgeIds", fmt.Sprint(edgeIds))
+	if edgeIds != "" {
+		query.Set("edgeIds", edgeIds)
+	}
 	var out *PhysicalInterfaceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1268,7 +1448,9 @@ func GetTelephonyProvidersEdgesSiteNumberplansClassifications(
 	path = strings.ReplaceAll(path, "{"+"siteId"+"}", url.PathEscape(fmt.Sprint(siteId)))
 
 	query := url.Values{}
-	query.Set("classification", fmt.Sprint(classification))
+	if classification != "" {
+		query.Set("classification", classification)
+	}
 	var out []string
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1312,9 +1494,15 @@ func GetTelephonyProvidersEdgesSiteOutboundroutes(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("externalTrunkBases.ids", fmt.Sprint(externalTrunkBasesIds))
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if externalTrunkBasesIds != "" {
+		query.Set("externalTrunkBases.ids", externalTrunkBasesIds)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	var out *OutboundRouteBaseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1357,12 +1545,24 @@ func GetTelephonyProvidersEdgesSites(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("location.id", fmt.Sprint(locationId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if locationId != "" {
+		query.Set("location.id", locationId)
+	}
 	query.Set("managed", fmt.Sprint(managed))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *SiteEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1380,8 +1580,14 @@ func GetTelephonyProvidersEdgesSitesSearch(
 	path := "/api/v2/telephony/providers/edges/sites/search"
 
 	query := url.Values{}
-	query.Set("q64", fmt.Sprint(q64))
-	query.Set("expand", fmt.Sprint(expand))
+	if q64 != "" {
+		query.Set("q64", q64)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *SitesSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1480,13 +1686,23 @@ func GetTelephonyProvidersEdgesTrunkbasesettings(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	query.Set("recordingEnabled", fmt.Sprint(recordingEnabled))
 	query.Set("ignoreHidden", fmt.Sprint(ignoreHidden))
 	query.Set("managed", fmt.Sprint(managed))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *TrunkBaseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1505,7 +1721,9 @@ func GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabases(
 	path := "/api/v2/telephony/providers/edges/trunkbasesettings/availablemetabases"
 
 	query := url.Values{}
-	query.Set("type", fmt.Sprint(pType))
+	if pType != "" {
+		query.Set("type", pType)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	var out *TrunkMetabaseEntityListing
@@ -1531,8 +1749,12 @@ func GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *TrunkBaseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1549,7 +1771,9 @@ func GetTelephonyProvidersEdgesTrunkbasesettingsTemplate(
 	path := "/api/v2/telephony/providers/edges/trunkbasesettings/template"
 
 	query := url.Values{}
-	query.Set("trunkMetabaseId", fmt.Sprint(trunkMetabaseId))
+	if trunkMetabaseId != "" {
+		query.Set("trunkMetabaseId", trunkMetabaseId)
+	}
 	var out *TrunkBase
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1574,11 +1798,21 @@ func GetTelephonyProvidersEdgesTrunks(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("edge.id", fmt.Sprint(edgeId))
-	query.Set("trunkBase.id", fmt.Sprint(trunkBaseId))
-	query.Set("trunkType", fmt.Sprint(trunkType))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if edgeId != "" {
+		query.Set("edge.id", edgeId)
+	}
+	if trunkBaseId != "" {
+		query.Set("trunkBase.id", trunkBaseId)
+	}
+	if trunkType != "" {
+		query.Set("trunkType", trunkType)
+	}
 	var out *TrunkEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1595,7 +1829,9 @@ func GetTelephonyProvidersEdgesTrunksMetrics(
 	path := "/api/v2/telephony/providers/edges/trunks/metrics"
 
 	query := url.Values{}
-	query.Set("trunkIds", fmt.Sprint(trunkIds))
+	if trunkIds != "" {
+		query.Set("trunkIds", trunkIds)
+	}
 	var out []*TrunkMetrics
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1612,7 +1848,9 @@ func GetTelephonyProvidersEdgesTrunkswithrecording(
 	path := "/api/v2/telephony/providers/edges/trunkswithrecording"
 
 	query := url.Values{}
-	query.Set("trunkType", fmt.Sprint(trunkType))
+	if trunkType != "" {
+		query.Set("trunkType", trunkType)
+	}
 	var out *TrunkRecordingEnabledCount
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1646,7 +1884,9 @@ func GetTelephonyTrunkbasesettingsMetrics(
 	path := "/api/v2/telephony/trunkbasesettings/metrics"
 
 	query := url.Values{}
-	query.Set("ids", fmt.Sprint(ids))
+	if ids != "" {
+		query.Set("ids", ids)
+	}
 	var out *TrunkBaseMetricsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

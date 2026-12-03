@@ -33,7 +33,11 @@ func GetLocation(
 	path = strings.ReplaceAll(path, "{"+"locationId"+"}", url.PathEscape(fmt.Sprint(locationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LocationDefinition
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -72,8 +76,14 @@ func GetLocations(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *LocationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -91,8 +101,14 @@ func GetLocationsSearch(
 	path := "/api/v2/locations/search"
 
 	query := url.Values{}
-	query.Set("q64", fmt.Sprint(q64))
-	query.Set("expand", fmt.Sprint(expand))
+	if q64 != "" {
+		query.Set("q64", q64)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LocationsSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

@@ -130,7 +130,11 @@ func DeleteOutboundContactlistContacts(
 	path = strings.ReplaceAll(path, "{"+"contactListId"+"}", url.PathEscape(fmt.Sprint(contactListId)))
 
 	query := url.Values{}
-	query.Set("contactIds", fmt.Sprint(contactIds))
+	for _, v := range contactIds {
+		if v != "" {
+			query.Add("contactIds", v)
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -156,7 +160,11 @@ func DeleteOutboundContactlists(
 	path := "/api/v2/outbound/contactlists"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -182,7 +190,11 @@ func DeleteOutboundContactlisttemplates(
 	path := "/api/v2/outbound/contactlisttemplates"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -294,7 +306,11 @@ func DeleteOutboundFilespecificationtemplatesBulk(
 	path := "/api/v2/outbound/filespecificationtemplates/bulk"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -320,7 +336,11 @@ func DeleteOutboundImporttemplates(
 	path := "/api/v2/outbound/importtemplates"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -480,10 +500,18 @@ func GetOutboundAttemptlimits(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *AttemptLimitsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -526,10 +554,18 @@ func GetOutboundCallabletimesets(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *CallableTimeSetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -572,10 +608,18 @@ func GetOutboundCallanalysisresponsesets(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *ResponseSetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -668,8 +712,12 @@ func GetOutboundCampaignLinedistribution(
 
 	query := url.Values{}
 	query.Set("includeOnlyActiveCampaigns", fmt.Sprint(includeOnlyActiveCampaigns))
-	query.Set("edgeGroupId", fmt.Sprint(edgeGroupId))
-	query.Set("siteId", fmt.Sprint(siteId))
+	if edgeGroupId != "" {
+		query.Set("edgeGroupId", edgeGroupId)
+	}
+	if siteId != "" {
+		query.Set("siteId", siteId)
+	}
 	query.Set("useWeight", fmt.Sprint(useWeight))
 	query.Set("relativeWeight", fmt.Sprint(relativeWeight))
 	query.Set("outboundLineCount", fmt.Sprint(outboundLineCount))
@@ -770,10 +818,18 @@ func GetOutboundCampaignrules(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *CampaignRuleEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -804,17 +860,43 @@ func GetOutboundCampaigns(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("contactListId", fmt.Sprint(contactListId))
-	query.Set("dncListIds", fmt.Sprint(dncListIds))
-	query.Set("distributionQueueId", fmt.Sprint(distributionQueueId))
-	query.Set("edgeGroupId", fmt.Sprint(edgeGroupId))
-	query.Set("callAnalysisResponseSetId", fmt.Sprint(callAnalysisResponseSetId))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if contactListId != "" {
+		query.Set("contactListId", contactListId)
+	}
+	if dncListIds != "" {
+		query.Set("dncListIds", dncListIds)
+	}
+	if distributionQueueId != "" {
+		query.Set("distributionQueueId", distributionQueueId)
+	}
+	if edgeGroupId != "" {
+		query.Set("edgeGroupId", edgeGroupId)
+	}
+	if callAnalysisResponseSetId != "" {
+		query.Set("callAnalysisResponseSetId", callAnalysisResponseSetId)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *CampaignEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -839,11 +921,27 @@ func GetOutboundCampaignsAll(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("mediaType", fmt.Sprint(mediaType))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	for _, v := range mediaType {
+		if v != "" {
+			query.Add("mediaType", v)
+		}
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *CommonCampaignEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -868,11 +966,27 @@ func GetOutboundCampaignsAllDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("mediaType", fmt.Sprint(mediaType))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	for _, v := range mediaType {
+		if v != "" {
+			query.Add("mediaType", v)
+		}
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *CommonCampaignDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -914,11 +1028,23 @@ func GetOutboundCampaignsDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *CampaignDivisionViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1013,7 +1139,9 @@ func GetOutboundContactlistExport(
 	path = strings.ReplaceAll(path, "{"+"contactListId"+"}", url.PathEscape(fmt.Sprint(contactListId)))
 
 	query := url.Values{}
-	query.Set("download", fmt.Sprint(download))
+	if download != "" {
+		query.Set("download", download)
+	}
 	var out *ExportUri
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1091,11 +1219,21 @@ func GetOutboundContactlistfilters(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("contactListId", fmt.Sprint(contactListId))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if contactListId != "" {
+		query.Set("contactListId", contactListId)
+	}
 	var out *ContactListFilterEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1129,14 +1267,36 @@ func GetOutboundContactlists(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("timeZone", fmt.Sprint(timeZone))
-	query.Set("dateExpiration", fmt.Sprint(dateExpiration))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
+	for _, v := range dateExpiration {
+		if v != "" {
+			query.Add("dateExpiration", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *ContactListEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1186,11 +1346,23 @@ func GetOutboundContactlistsDivisionviews(
 	query.Set("includeSize", fmt.Sprint(includeSize))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *ContactListDivisionViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1234,11 +1406,21 @@ func GetOutboundContactlisttemplates(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("timeZone", fmt.Sprint(timeZone))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *ContactListTemplateEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1258,8 +1440,12 @@ func GetOutboundDiagnosticsCampaignSummary(
 	path = strings.ReplaceAll(path, "{"+"campaignId"+"}", url.PathEscape(fmt.Sprint(campaignId)))
 
 	query := url.Values{}
-	query.Set("start", fmt.Sprint(start))
-	query.Set("end", fmt.Sprint(end))
+	if start != "" {
+		query.Set("start", start)
+	}
+	if end != "" {
+		query.Set("end", end)
+	}
 	var out *CampaignDiagnosticSummary
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1300,10 +1486,20 @@ func GetOutboundDigitalrulesets(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *DigitalRuleSetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1343,7 +1539,9 @@ func GetOutboundDnclistExport(
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	query.Set("download", fmt.Sprint(download))
+	if download != "" {
+		query.Set("download", download)
+	}
 	var out *ExportUri
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1392,12 +1590,26 @@ func GetOutboundDnclists(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("dncSourceType", fmt.Sprint(dncSourceType))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if dncSourceType != "" {
+		query.Set("dncSourceType", dncSourceType)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *DncListEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1448,12 +1660,26 @@ func GetOutboundDnclistsDivisionviews(
 	query.Set("includeSize", fmt.Sprint(includeSize))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("dncSourceType", fmt.Sprint(dncSourceType))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if dncSourceType != "" {
+		query.Set("dncSourceType", dncSourceType)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *DncListDivisionViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1495,11 +1721,21 @@ func GetOutboundEvents(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("category", fmt.Sprint(category))
-	query.Set("level", fmt.Sprint(level))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if category != "" {
+		query.Set("category", category)
+	}
+	if level != "" {
+		query.Set("level", level)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *DialerEventEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1542,10 +1778,18 @@ func GetOutboundFilespecificationtemplates(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *FileSpecificationTemplateEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1583,7 +1827,9 @@ func GetOutboundImporttemplateImportstatus(
 	path = strings.ReplaceAll(path, "{"+"importTemplateId"+"}", url.PathEscape(fmt.Sprint(importTemplateId)))
 
 	query := url.Values{}
-	query.Set("listNamePrefix", fmt.Sprint(listNamePrefix))
+	if listNamePrefix != "" {
+		query.Set("listNamePrefix", listNamePrefix)
+	}
 	var out *ImportStatus
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1612,11 +1858,21 @@ func GetOutboundImporttemplates(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("contactListTemplateId", fmt.Sprint(contactListTemplateId))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if contactListTemplateId != "" {
+		query.Set("contactListTemplateId", contactListTemplateId)
+	}
 	var out *ImportTemplateEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1698,17 +1954,45 @@ func GetOutboundMessagingcampaigns(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("contactListId", fmt.Sprint(contactListId))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("senderSmsPhoneNumber", fmt.Sprint(senderSmsPhoneNumber))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("contentTemplateId", fmt.Sprint(contentTemplateId))
-	query.Set("campaignStatus", fmt.Sprint(campaignStatus))
-	query.Set("ruleSetIds", fmt.Sprint(ruleSetIds))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if contactListId != "" {
+		query.Set("contactListId", contactListId)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	if senderSmsPhoneNumber != "" {
+		query.Set("senderSmsPhoneNumber", senderSmsPhoneNumber)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if contentTemplateId != "" {
+		query.Set("contentTemplateId", contentTemplateId)
+	}
+	if campaignStatus != "" {
+		query.Set("campaignStatus", campaignStatus)
+	}
+	for _, v := range ruleSetIds {
+		if v != "" {
+			query.Add("ruleSetIds", v)
+		}
+	}
 	var out *MessagingCampaignEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1752,13 +2036,29 @@ func GetOutboundMessagingcampaignsDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("senderSmsPhoneNumber", fmt.Sprint(senderSmsPhoneNumber))
-	query.Set("contentTemplateId", fmt.Sprint(contentTemplateId))
-	query.Set("campaignStatus", fmt.Sprint(campaignStatus))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if senderSmsPhoneNumber != "" {
+		query.Set("senderSmsPhoneNumber", senderSmsPhoneNumber)
+	}
+	if contentTemplateId != "" {
+		query.Set("contentTemplateId", contentTemplateId)
+	}
+	if campaignStatus != "" {
+		query.Set("campaignStatus", campaignStatus)
+	}
 	var out *MessagingCampaignDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1801,10 +2101,18 @@ func GetOutboundRulesets(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *RuleSetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2007,10 +2315,18 @@ func GetOutboundSequences(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *CampaignSequenceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2650,7 +2966,9 @@ func PostOutboundDnclistPhonenumbers(
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	query.Set("expirationDateTime", fmt.Sprint(expirationDateTime))
+	if expirationDateTime != "" {
+		query.Set("expirationDateTime", expirationDateTime)
+	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 

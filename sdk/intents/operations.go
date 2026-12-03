@@ -69,7 +69,9 @@ func GetIntentsCategories(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("queryValue", fmt.Sprint(queryValue))
+	if queryValue != "" {
+		query.Set("queryValue", queryValue)
+	}
 	var out *IntentsCategoryListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -130,7 +132,9 @@ func GetIntentsCustomerintentSourceintents(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("queryValue", fmt.Sprint(queryValue))
+	if queryValue != "" {
+		query.Set("queryValue", queryValue)
+	}
 	var out *CustomerSourceIntentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -152,8 +156,12 @@ func GetIntentsCustomerintents(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("queryValue", fmt.Sprint(queryValue))
-	query.Set("categoryId", fmt.Sprint(categoryId))
+	if queryValue != "" {
+		query.Set("queryValue", queryValue)
+	}
+	if categoryId != "" {
+		query.Set("categoryId", categoryId)
+	}
 	var out *CustomerIntentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -175,8 +183,12 @@ func GetIntentsSourceintents(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("sourceId", fmt.Sprint(sourceId))
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	if sourceId != "" {
+		query.Set("sourceId", sourceId)
+	}
 	var out *CustomerSourceIntentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

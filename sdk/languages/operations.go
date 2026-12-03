@@ -53,8 +53,12 @@ func GetLanguages(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *LanguageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -86,7 +90,9 @@ func GetLanguagesTranslationsBuiltin(
 	path := "/api/v2/languages/translations/builtin"
 
 	query := url.Values{}
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -103,7 +109,9 @@ func GetLanguagesTranslationsOrganization(
 	path := "/api/v2/languages/translations/organization"
 
 	query := url.Values{}
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

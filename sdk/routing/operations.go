@@ -232,7 +232,11 @@ func DeleteRoutingSkillexpressions(
 	path := "/api/v2/routing/skillexpressions"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -370,11 +374,23 @@ func GetRoutingAssessments(
 	path := "/api/v2/routing/assessments"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("limit", fmt.Sprint(limit))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("queueId", fmt.Sprint(queueId))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if limit != "" {
+		query.Set("limit", limit)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	for _, v := range queueId {
+		if v != "" {
+			query.Add("queueId", v)
+		}
+	}
 	var out *AssessmentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -408,7 +424,11 @@ func GetRoutingAssessmentsJobs(
 	path := "/api/v2/routing/assessments/jobs"
 
 	query := url.Values{}
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *AssessmentJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -457,7 +477,9 @@ func GetRoutingEmailDomain(
 	path = strings.ReplaceAll(path, "{"+"domainId"+"}", url.PathEscape(fmt.Sprint(domainId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *InboundDomain
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -512,7 +534,11 @@ func GetRoutingEmailDomainRoute(
 	path = strings.ReplaceAll(path, "{"+"routeId"+"}", url.PathEscape(fmt.Sprint(routeId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *InboundRoute
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -555,8 +581,14 @@ func GetRoutingEmailDomainRoutes(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pattern", fmt.Sprint(pattern))
-	query.Set("expand", fmt.Sprint(expand))
+	if pattern != "" {
+		query.Set("pattern", pattern)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *InboundRouteEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -597,8 +629,12 @@ func GetRoutingEmailDomains(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("excludeStatus", fmt.Sprint(excludeStatus))
-	query.Set("filter", fmt.Sprint(filter))
-	query.Set("expand", fmt.Sprint(expand))
+	if filter != "" {
+		query.Set("filter", filter)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *InboundDomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -617,7 +653,9 @@ func GetRoutingEmailOutboundDomain(
 	path = strings.ReplaceAll(path, "{"+"domainId"+"}", url.PathEscape(fmt.Sprint(domainId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *OutboundDomain
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -656,8 +694,12 @@ func GetRoutingEmailOutboundDomains(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("filter", fmt.Sprint(filter))
-	query.Set("expand", fmt.Sprint(expand))
+	if filter != "" {
+		query.Set("filter", filter)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *OutboundDomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -748,9 +790,17 @@ func GetRoutingLanguages(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *LanguageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -787,8 +837,12 @@ func GetRoutingMessageRecipients(
 	path := "/api/v2/routing/message/recipients"
 
 	query := url.Values{}
-	query.Set("messengerType", fmt.Sprint(messengerType))
-	query.Set("name", fmt.Sprint(name))
+	if messengerType != "" {
+		query.Set("messengerType", messengerType)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	var out *RecipientListing
@@ -866,13 +920,29 @@ func GetRoutingPredictors(
 	path := "/api/v2/routing/predictors"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("limit", fmt.Sprint(limit))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("queueId", fmt.Sprint(queueId))
-	query.Set("kpiId", fmt.Sprint(kpiId))
-	query.Set("state", fmt.Sprint(state))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if limit != "" {
+		query.Set("limit", limit)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	for _, v := range queueId {
+		if v != "" {
+			query.Add("queueId", v)
+		}
+	}
+	if kpiId != "" {
+		query.Set("kpiId", kpiId)
+	}
+	if state != "" {
+		query.Set("state", state)
+	}
 	var out *PredictorListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -891,7 +961,11 @@ func GetRoutingPredictorsKeyperformanceindicator(
 	path = strings.ReplaceAll(path, "{"+"kpiId"+"}", url.PathEscape(fmt.Sprint(kpiId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KeyPerformanceIndicator
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -909,8 +983,14 @@ func GetRoutingPredictorsKeyperformanceindicators(
 	path := "/api/v2/routing/predictors/keyperformanceindicators"
 
 	query := url.Values{}
-	query.Set("kpiGroup", fmt.Sprint(kpiGroup))
-	query.Set("expand", fmt.Sprint(expand))
+	if kpiGroup != "" {
+		query.Set("kpiGroup", kpiGroup)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KeyPerformanceIndicatorEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -945,7 +1025,11 @@ func GetRoutingQueue(
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("forceMemberRecount", fmt.Sprint(forceMemberRecount))
 	var out *Queue
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -967,8 +1051,14 @@ func GetRoutingQueueAssistant(
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("languageVariation", fmt.Sprint(languageVariation))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if languageVariation != "" {
+		query.Set("languageVariation", languageVariation)
+	}
 	query.Set("fallbackToPrimaryAssistant", fmt.Sprint(fallbackToPrimaryAssistant))
 	var out *AssistantQueue
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1024,7 +1114,9 @@ func GetRoutingQueueEstimatedwaittime(
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	query.Set("conversationId", fmt.Sprint(conversationId))
+	if conversationId != "" {
+		query.Set("conversationId", conversationId)
+	}
 	var out *EstimatedWaitTimePredictions
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1062,7 +1154,9 @@ func GetRoutingQueueMediatypeEstimatedwaittime(
 	path = strings.ReplaceAll(path, "{"+"mediaType"+"}", url.PathEscape(fmt.Sprint(mediaType)))
 
 	query := url.Values{}
-	query.Set("labelId", fmt.Sprint(labelId))
+	if labelId != "" {
+		query.Set("labelId", labelId)
+	}
 	var out *EstimatedWaitTimePredictions
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1094,15 +1188,45 @@ func GetRoutingQueueMembers(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("profileSkills", fmt.Sprint(profileSkills))
-	query.Set("skills", fmt.Sprint(skills))
-	query.Set("languages", fmt.Sprint(languages))
-	query.Set("routingStatus", fmt.Sprint(routingStatus))
-	query.Set("presence", fmt.Sprint(presence))
-	query.Set("memberBy", fmt.Sprint(memberBy))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range profileSkills {
+		if v != "" {
+			query.Add("profileSkills", v)
+		}
+	}
+	for _, v := range skills {
+		if v != "" {
+			query.Add("skills", v)
+		}
+	}
+	for _, v := range languages {
+		if v != "" {
+			query.Add("languages", v)
+		}
+	}
+	for _, v := range routingStatus {
+		if v != "" {
+			query.Add("routingStatus", v)
+		}
+	}
+	for _, v := range presence {
+		if v != "" {
+			query.Add("presence", v)
+		}
+	}
+	if memberBy != "" {
+		query.Set("memberBy", memberBy)
+	}
 	query.Set("joined", fmt.Sprint(joined))
 	var out *QueueMemberEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1134,15 +1258,43 @@ func GetRoutingQueueUsers(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("expand", fmt.Sprint(expand))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("joined", fmt.Sprint(joined))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("profileSkills", fmt.Sprint(profileSkills))
-	query.Set("skills", fmt.Sprint(skills))
-	query.Set("languages", fmt.Sprint(languages))
-	query.Set("routingStatus", fmt.Sprint(routingStatus))
-	query.Set("presence", fmt.Sprint(presence))
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range profileSkills {
+		if v != "" {
+			query.Add("profileSkills", v)
+		}
+	}
+	for _, v := range skills {
+		if v != "" {
+			query.Add("skills", v)
+		}
+	}
+	for _, v := range languages {
+		if v != "" {
+			query.Add("languages", v)
+		}
+	}
+	for _, v := range routingStatus {
+		if v != "" {
+			query.Add("routingStatus", v)
+		}
+	}
+	for _, v := range presence {
+		if v != "" {
+			query.Add("presence", v)
+		}
+	}
 	var out *QueueMemberEntityListingV1
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1165,7 +1317,9 @@ func GetRoutingQueueWrapupcodes(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *WrapupCodeEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1193,14 +1347,36 @@ func GetRoutingQueues(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("peerId", fmt.Sprint(peerId))
-	query.Set("cannedResponseLibraryId", fmt.Sprint(cannedResponseLibraryId))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	for _, v := range peerId {
+		if v != "" {
+			query.Add("peerId", v)
+		}
+	}
+	if cannedResponseLibraryId != "" {
+		query.Set("cannedResponseLibraryId", cannedResponseLibraryId)
+	}
 	query.Set("hasPeer", fmt.Sprint(hasPeer))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *QueueEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1225,11 +1401,25 @@ func GetRoutingQueuesDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *QueueEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1250,7 +1440,9 @@ func GetRoutingQueuesDivisionviewsAll(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *QueueEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1273,7 +1465,9 @@ func GetRoutingQueuesMe(
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("joined", fmt.Sprint(joined))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *UserQueueEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1356,7 +1550,9 @@ func GetRoutingSkillexpression(
 
 	query := url.Values{}
 	query.Set("includeArchived", fmt.Sprint(includeArchived))
-	query.Set("format", fmt.Sprint(format))
+	if format != "" {
+		query.Set("format", format)
+	}
 	var out *SkillExpression
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1375,9 +1571,15 @@ func GetRoutingSkillexpressions(
 	path := "/api/v2/routing/skillexpressions"
 
 	query := url.Values{}
-	query.Set("format", fmt.Sprint(format))
+	if format != "" {
+		query.Set("format", format)
+	}
 	query.Set("includeArchived", fmt.Sprint(includeArchived))
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *SkillExpressionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1397,7 +1599,9 @@ func GetRoutingSkillexpressionsQueueQueueId(
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	query.Set("format", fmt.Sprint(format))
+	if format != "" {
+		query.Set("format", format)
+	}
 	query.Set("includeArchived", fmt.Sprint(includeArchived))
 	var out *SkillExpressionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1438,9 +1642,15 @@ func GetRoutingSkillgroupMembers(
 
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("before", fmt.Sprint(before))
-	query.Set("expand", fmt.Sprint(expand))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if before != "" {
+		query.Set("before", before)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *SkillGroupMemberEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1459,7 +1669,9 @@ func GetRoutingSkillgroupMembersDivisions(
 	path = strings.ReplaceAll(path, "{"+"skillGroupId"+"}", url.PathEscape(fmt.Sprint(skillGroupId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *SkillGroupMemberDivisionList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1480,9 +1692,15 @@ func GetRoutingSkillgroups(
 
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("before", fmt.Sprint(before))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if before != "" {
+		query.Set("before", before)
+	}
 	var out *SkillGroupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1504,8 +1722,14 @@ func GetRoutingSkills(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *SkillEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1564,13 +1788,27 @@ func GetRoutingSmsAvailablephonenumbers(
 	path := "/api/v2/routing/sms/availablephonenumbers"
 
 	query := url.Values{}
-	query.Set("countryCode", fmt.Sprint(countryCode))
-	query.Set("region", fmt.Sprint(region))
-	query.Set("city", fmt.Sprint(city))
-	query.Set("areaCode", fmt.Sprint(areaCode))
-	query.Set("phoneNumberType", fmt.Sprint(phoneNumberType))
-	query.Set("pattern", fmt.Sprint(pattern))
-	query.Set("addressRequirement", fmt.Sprint(addressRequirement))
+	if countryCode != "" {
+		query.Set("countryCode", countryCode)
+	}
+	if region != "" {
+		query.Set("region", region)
+	}
+	if city != "" {
+		query.Set("city", city)
+	}
+	if areaCode != "" {
+		query.Set("areaCode", areaCode)
+	}
+	if phoneNumberType != "" {
+		query.Set("phoneNumberType", phoneNumberType)
+	}
+	if pattern != "" {
+		query.Set("pattern", pattern)
+	}
+	if addressRequirement != "" {
+		query.Set("addressRequirement", addressRequirement)
+	}
 	var out *SMSAvailablePhoneNumberEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1606,7 +1844,9 @@ func GetRoutingSmsPhonenumber(
 	path = strings.ReplaceAll(path, "{"+"phoneNumberId"+"}", url.PathEscape(fmt.Sprint(phoneNumberId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *SmsPhoneNumber
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1634,18 +1874,46 @@ func GetRoutingSmsPhonenumbers(
 	path := "/api/v2/routing/sms/phonenumbers"
 
 	query := url.Values{}
-	query.Set("phoneNumber", fmt.Sprint(phoneNumber))
-	query.Set("phoneNumberType", fmt.Sprint(phoneNumberType))
-	query.Set("phoneNumberStatus", fmt.Sprint(phoneNumberStatus))
-	query.Set("countryCode", fmt.Sprint(countryCode))
+	if phoneNumber != "" {
+		query.Set("phoneNumber", phoneNumber)
+	}
+	for _, v := range phoneNumberType {
+		if v != "" {
+			query.Add("phoneNumberType", v)
+		}
+	}
+	for _, v := range phoneNumberStatus {
+		if v != "" {
+			query.Add("phoneNumberStatus", v)
+		}
+	}
+	for _, v := range countryCode {
+		if v != "" {
+			query.Add("countryCode", v)
+		}
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("language", fmt.Sprint(language))
-	query.Set("integration.id", fmt.Sprint(integrationId))
-	query.Set("supportedContent.id", fmt.Sprint(supportedContentId))
-	query.Set("expand", fmt.Sprint(expand))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if language != "" {
+		query.Set("language", language)
+	}
+	if integrationId != "" {
+		query.Set("integration.id", integrationId)
+	}
+	if supportedContentId != "" {
+		query.Set("supportedContent.id", supportedContentId)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *SmsPhoneNumberEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1750,8 +2018,12 @@ func GetRoutingUtilizationLabels(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *UtilizationLabelEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1793,11 +2065,25 @@ func GetRoutingWrapupcodes(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *WrapupCodeEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1838,10 +2124,22 @@ func GetRoutingWrapupcodesDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("includeState", fmt.Sprint(includeState))
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	if includeState != "" {
+		query.Set("includeState", includeState)
+	}
 	var out *WrapupCodeEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1866,7 +2164,11 @@ func GetUserQueues(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("joined", fmt.Sprint(joined))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *UserQueueEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1888,8 +2190,12 @@ func GetUserSkillgroups(
 
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("before", fmt.Sprint(before))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if before != "" {
+		query.Set("before", before)
+	}
 	var out *UserSkillGroupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2205,7 +2511,11 @@ func PatchUserQueues(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *UserQueueEntityListing
 	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
 		return out, err

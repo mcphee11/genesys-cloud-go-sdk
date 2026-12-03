@@ -26,11 +26,21 @@ func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredby(
 	path = strings.ReplaceAll(path, "{"+"entityId"+"}", url.PathEscape(fmt.Sprint(entityId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("beforeSourceType", fmt.Sprint(beforeSourceType))
-	query.Set("beforeSourceId", fmt.Sprint(beforeSourceId))
-	query.Set("afterSourceType", fmt.Sprint(afterSourceType))
-	query.Set("afterSourceId", fmt.Sprint(afterSourceId))
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if beforeSourceType != "" {
+		query.Set("beforeSourceType", beforeSourceType)
+	}
+	if beforeSourceId != "" {
+		query.Set("beforeSourceId", beforeSourceId)
+	}
+	if afterSourceType != "" {
+		query.Set("afterSourceType", afterSourceType)
+	}
+	if afterSourceId != "" {
+		query.Set("afterSourceId", afterSourceId)
+	}
 	var out *DependencyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -74,11 +84,21 @@ func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequires(
 	path = strings.ReplaceAll(path, "{"+"entityId"+"}", url.PathEscape(fmt.Sprint(entityId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("beforeSourceType", fmt.Sprint(beforeSourceType))
-	query.Set("beforeSourceId", fmt.Sprint(beforeSourceId))
-	query.Set("afterSourceType", fmt.Sprint(afterSourceType))
-	query.Set("afterSourceId", fmt.Sprint(afterSourceId))
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if beforeSourceType != "" {
+		query.Set("beforeSourceType", beforeSourceType)
+	}
+	if beforeSourceId != "" {
+		query.Set("beforeSourceId", beforeSourceId)
+	}
+	if afterSourceType != "" {
+		query.Set("afterSourceType", afterSourceType)
+	}
+	if afterSourceId != "" {
+		query.Set("afterSourceId", afterSourceId)
+	}
 	var out *DependencyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

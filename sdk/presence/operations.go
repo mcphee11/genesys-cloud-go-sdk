@@ -59,7 +59,9 @@ func GetPresenceDefinition(
 	path = strings.ReplaceAll(path, "{"+"definitionId"+"}", url.PathEscape(fmt.Sprint(definitionId)))
 
 	query := url.Values{}
-	query.Set("localeCode", fmt.Sprint(localeCode))
+	if localeCode != "" {
+		query.Set("localeCode", localeCode)
+	}
 	var out *OrganizationPresenceDefinition
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -78,9 +80,17 @@ func GetPresenceDefinitions(
 	path := "/api/v2/presence/definitions"
 
 	query := url.Values{}
-	query.Set("deactivated", fmt.Sprint(deactivated))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("localeCode", fmt.Sprint(localeCode))
+	if deactivated != "" {
+		query.Set("deactivated", deactivated)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	if localeCode != "" {
+		query.Set("localeCode", localeCode)
+	}
 	var out *OrganizationPresenceDefinitionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -129,7 +139,9 @@ func GetPresenceSources(
 	path := "/api/v2/presence/sources"
 
 	query := url.Values{}
-	query.Set("deactivated", fmt.Sprint(deactivated))
+	if deactivated != "" {
+		query.Set("deactivated", deactivated)
+	}
 	var out *SourceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -165,7 +177,9 @@ func GetPresencedefinition(
 	path = strings.ReplaceAll(path, "{"+"presenceId"+"}", url.PathEscape(fmt.Sprint(presenceId)))
 
 	query := url.Values{}
-	query.Set("localeCode", fmt.Sprint(localeCode))
+	if localeCode != "" {
+		query.Set("localeCode", localeCode)
+	}
 	var out *OrganizationPresence
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -187,8 +201,12 @@ func GetPresencedefinitions(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("deleted", fmt.Sprint(deleted))
-	query.Set("localeCode", fmt.Sprint(localeCode))
+	if deleted != "" {
+		query.Set("deleted", deleted)
+	}
+	if localeCode != "" {
+		query.Set("localeCode", localeCode)
+	}
 	var out *OrganizationPresenceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -258,7 +276,11 @@ func GetUsersPresenceBulk(
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out []*UcUserPresence
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -275,7 +297,11 @@ func GetUsersPresencesPurecloudBulk(
 	path := "/api/v2/users/presences/purecloud/bulk"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out []*UcUserPresence
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

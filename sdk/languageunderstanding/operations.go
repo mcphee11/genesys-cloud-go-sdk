@@ -119,18 +119,34 @@ func GetLanguageunderstandingDomainFeedback(
 	path = strings.ReplaceAll(path, "{"+"domainId"+"}", url.PathEscape(fmt.Sprint(domainId)))
 
 	query := url.Values{}
-	query.Set("intentName", fmt.Sprint(intentName))
-	query.Set("assessment", fmt.Sprint(assessment))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
+	if intentName != "" {
+		query.Set("intentName", intentName)
+	}
+	if assessment != "" {
+		query.Set("assessment", assessment)
+	}
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
 	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("enableCursorPagination", fmt.Sprint(enableCursorPagination))
 	query.Set("includeTrainingUtterances", fmt.Sprint(includeTrainingUtterances))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("fields", fmt.Sprint(fields))
+	if after != "" {
+		query.Set("after", after)
+	}
+	for _, v := range fields {
+		if v != "" {
+			query.Add("fields", v)
+		}
+	}
 	var out *NluFeedbackListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -151,7 +167,11 @@ func GetLanguageunderstandingDomainFeedbackFeedbackId(
 	path = strings.ReplaceAll(path, "{"+"feedbackId"+"}", url.PathEscape(fmt.Sprint(feedbackId)))
 
 	query := url.Values{}
-	query.Set("fields", fmt.Sprint(fields))
+	for _, v := range fields {
+		if v != "" {
+			query.Add("fields", v)
+		}
+	}
 	var out *NluFeedbackResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -258,9 +278,15 @@ func GetLanguageunderstandingIgnorephrase(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("text", fmt.Sprint(text))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if text != "" {
+		query.Set("text", text)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	var out *IgnoredMinedPhraseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -285,9 +311,15 @@ func GetLanguageunderstandingIgnoretopic(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("text", fmt.Sprint(text))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if text != "" {
+		query.Set("text", text)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	var out *IgnoredMinedTopicListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -326,8 +358,12 @@ func GetLanguageunderstandingMinerDraft(
 	path = strings.ReplaceAll(path, "{"+"draftId"+"}", url.PathEscape(fmt.Sprint(draftId)))
 
 	query := url.Values{}
-	query.Set("draftIntentId", fmt.Sprint(draftIntentId))
-	query.Set("draftTopicId", fmt.Sprint(draftTopicId))
+	if draftIntentId != "" {
+		query.Set("draftIntentId", draftIntentId)
+	}
+	if draftTopicId != "" {
+		query.Set("draftTopicId", draftTopicId)
+	}
 	var out *Draft
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -365,7 +401,9 @@ func GetLanguageunderstandingMinerIntent(
 	path = strings.ReplaceAll(path, "{"+"intentId"+"}", url.PathEscape(fmt.Sprint(intentId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *MinerIntent
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -384,7 +422,9 @@ func GetLanguageunderstandingMinerIntents(
 	path = strings.ReplaceAll(path, "{"+"minerId"+"}", url.PathEscape(fmt.Sprint(minerId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *MinedIntentsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -405,7 +445,9 @@ func GetLanguageunderstandingMinerTopic(
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *MinerTopic
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -460,7 +502,9 @@ func GetLanguageunderstandingMiners(
 	path := "/api/v2/languageunderstanding/miners"
 
 	query := url.Values{}
-	query.Set("minerType", fmt.Sprint(minerType))
+	if minerType != "" {
+		query.Set("minerType", minerType)
+	}
 	var out *MinerListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

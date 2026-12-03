@@ -76,7 +76,11 @@ func DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("ids", fmt.Sprint(ids))
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -93,7 +97,9 @@ func DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshi
 	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
 
 	query := url.Values{}
-	query.Set("beforeDateId", fmt.Sprint(beforeDateId))
+	if beforeDateId != "" {
+		query.Set("beforeDateId", beforeDateId)
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -382,7 +388,11 @@ func GetWorkforcemanagementAdherence(
 	path := "/api/v2/workforcemanagement/adherence"
 
 	query := url.Values{}
-	query.Set("userId", fmt.Sprint(userId))
+	for _, v := range userId {
+		if v != "" {
+			query.Add("userId", v)
+		}
+	}
 	var out []*UserScheduleAdherence
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -691,7 +701,11 @@ func GetWorkforcemanagementBusinessunit(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("includeSchedulingDefaultMessageSeverities", fmt.Sprint(includeSchedulingDefaultMessageSeverities))
 	var out *BusinessUnitResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -961,7 +975,9 @@ func GetWorkforcemanagementBusinessunitActivityplans(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("state", fmt.Sprint(state))
+	if state != "" {
+		query.Set("state", state)
+	}
 	var out *ActivityPlanListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -997,7 +1013,11 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("adjustmentIds", fmt.Sprint(adjustmentIds))
+	for _, v := range adjustmentIds {
+		if v != "" {
+			query.Add("adjustmentIds", v)
+		}
+	}
 	var out *AdherenceAdjustmentsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1088,7 +1108,11 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("ids", fmt.Sprint(ids))
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
 	var out *AdherenceAdjustmentsReasonCodesListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1200,7 +1224,9 @@ func GetWorkforcemanagementBusinessunitCapacityplanForecast(
 	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
 
 	query := url.Values{}
-	query.Set("granularity", fmt.Sprint(granularity))
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
 	var out *CapacityPlanForecastInputsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1221,7 +1247,9 @@ func GetWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations(
 	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
 
 	query := url.Values{}
-	query.Set("granularity", fmt.Sprint(granularity))
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
 	var out *CapacityPlanStaffingGroupAllocationsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1263,7 +1291,9 @@ func GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutom
 	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
 
 	query := url.Values{}
-	query.Set("granularity", fmt.Sprint(granularity))
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
 	var out *LongTermRequirementsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1318,7 +1348,9 @@ func GetWorkforcemanagementBusinessunitIntradayPlanninggroups(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("date", fmt.Sprint(date))
+	if date != "" {
+		query.Set("date", date)
+	}
 	var out *WfmIntradayPlanningGroupListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1395,8 +1427,12 @@ func GetWorkforcemanagementBusinessunitManagementunits(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("feature", fmt.Sprint(feature))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if feature != "" {
+		query.Set("feature", feature)
+	}
+	if divisionId != "" {
+		query.Set("divisionId", divisionId)
+	}
 	var out *ManagementUnitListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1434,7 +1470,9 @@ func GetWorkforcemanagementBusinessunitOpportunity(
 	path = strings.ReplaceAll(path, "{"+"opportunityId"+"}", url.PathEscape(fmt.Sprint(opportunityId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *OpportunityResultWithAgentIds
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1535,7 +1573,11 @@ func GetWorkforcemanagementBusinessunitSchedulebidGroupPreferences(
 
 	query := url.Values{}
 	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *AdminAgentScheduleBidPreferenceResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1629,8 +1671,16 @@ func GetWorkforcemanagementBusinessunitSchedulingRunResult(
 	path = strings.ReplaceAll(path, "{"+"runId"+"}", url.PathEscape(fmt.Sprint(runId)))
 
 	query := url.Values{}
-	query.Set("managementUnitIds", fmt.Sprint(managementUnitIds))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range managementUnitIds {
+		if v != "" {
+			query.Add("managementUnitIds", v)
+		}
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *BuRescheduleResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1668,7 +1718,11 @@ func GetWorkforcemanagementBusinessunitServicegoaltemplate(
 	path = strings.ReplaceAll(path, "{"+"serviceGoalTemplateId"+"}", url.PathEscape(fmt.Sprint(serviceGoalTemplateId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ServiceGoalTemplate
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1687,7 +1741,11 @@ func GetWorkforcemanagementBusinessunitServicegoaltemplates(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ServiceGoalTemplateList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1821,7 +1879,9 @@ func GetWorkforcemanagementBusinessunitStaffinggroups(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("managementUnitId", fmt.Sprint(managementUnitId))
+	if managementUnitId != "" {
+		query.Set("managementUnitId", managementUnitId)
+	}
 	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
 	var out *StaffingGroupListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1883,7 +1943,9 @@ func GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs(
 	path = strings.ReplaceAll(path, "{"+"timeOffLimitId"+"}", url.PathEscape(fmt.Sprint(timeOffLimitId)))
 
 	query := url.Values{}
-	query.Set("statuses", fmt.Sprint(statuses))
+	if statuses != "" {
+		query.Set("statuses", statuses)
+	}
 	var out *BuConvertTimeOffGranularityLimitJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1902,7 +1964,9 @@ func GetWorkforcemanagementBusinessunitTimeofflimits(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("managementUnitId", fmt.Sprint(managementUnitId))
+	if managementUnitId != "" {
+		query.Set("managementUnitId", managementUnitId)
+	}
 	var out *BuTimeOffLimitListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1942,9 +2006,15 @@ func GetWorkforcemanagementBusinessunitTimeoffplans(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("managementUnitId", fmt.Sprint(managementUnitId))
+	if managementUnitId != "" {
+		query.Set("managementUnitId", managementUnitId)
+	}
 	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *BuTimeOffPlanListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1963,7 +2033,11 @@ func GetWorkforcemanagementBusinessunitUsers(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("managementUnitIds", fmt.Sprint(managementUnitIds))
+	for _, v := range managementUnitIds {
+		if v != "" {
+			query.Add("managementUnitIds", v)
+		}
+	}
 	var out *BuUserListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1986,7 +2060,9 @@ func GetWorkforcemanagementBusinessunitWeekSchedule(
 	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *BuScheduleMetadata
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2121,10 +2197,16 @@ func GetWorkforcemanagementBusinessunitWeekSchedules(
 	path = strings.ReplaceAll(path, "{"+"weekId"+"}", url.PathEscape(fmt.Sprint(weekId)))
 
 	query := url.Values{}
-	query.Set("earliestWeekDate", fmt.Sprint(earliestWeekDate))
-	query.Set("latestWeekDate", fmt.Sprint(latestWeekDate))
+	if earliestWeekDate != "" {
+		query.Set("earliestWeekDate", earliestWeekDate)
+	}
+	if latestWeekDate != "" {
+		query.Set("latestWeekDate", latestWeekDate)
+	}
 	query.Set("includeOnlyPublished", fmt.Sprint(includeOnlyPublished))
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *BuScheduleListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2147,7 +2229,11 @@ func GetWorkforcemanagementBusinessunitWeekShorttermforecast(
 	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *BuShortTermForecast
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2261,8 +2347,16 @@ func GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirement(
 	path = strings.ReplaceAll(path, "{"+"forecastId"+"}", url.PathEscape(fmt.Sprint(forecastId)))
 
 	query := url.Values{}
-	query.Set("weekNumbers", fmt.Sprint(weekNumbers))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range weekNumbers {
+		if v != "" {
+			query.Add("weekNumbers", v)
+		}
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *BuForecastStaffingRequirementsResultResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2396,8 +2490,12 @@ func GetWorkforcemanagementBusinessunits(
 	path := "/api/v2/workforcemanagement/businessunits"
 
 	query := url.Values{}
-	query.Set("feature", fmt.Sprint(feature))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if feature != "" {
+		query.Set("feature", feature)
+	}
+	if divisionId != "" {
+		query.Set("divisionId", divisionId)
+	}
 	var out *BusinessUnitListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2414,7 +2512,11 @@ func GetWorkforcemanagementBusinessunitsDivisionviews(
 	path := "/api/v2/workforcemanagement/businessunits/divisionviews"
 
 	query := url.Values{}
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *BusinessUnitListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2431,7 +2533,9 @@ func GetWorkforcemanagementCalendarDataIcs(
 	path := "/api/v2/workforcemanagement/calendar/data/ics"
 
 	query := url.Values{}
-	query.Set("calendarId", fmt.Sprint(calendarId))
+	if calendarId != "" {
+		query.Set("calendarId", calendarId)
+	}
 	var out string
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2561,7 +2665,11 @@ func GetWorkforcemanagementManagementunit(
 	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ManagementUnit
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2620,7 +2728,11 @@ func GetWorkforcemanagementManagementunitAgent(
 
 	query := url.Values{}
 	query.Set("excludeCapabilities", fmt.Sprint(excludeCapabilities))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WfmAgent
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2881,7 +2993,9 @@ func GetWorkforcemanagementManagementunitWeekSchedule(
 	path = strings.ReplaceAll(path, "{"+"scheduleId"+"}", url.PathEscape(fmt.Sprint(scheduleId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
 	var out *WeekScheduleResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2906,8 +3020,12 @@ func GetWorkforcemanagementManagementunitWeekSchedules(
 
 	query := url.Values{}
 	query.Set("includeOnlyPublished", fmt.Sprint(includeOnlyPublished))
-	query.Set("earliestWeekDate", fmt.Sprint(earliestWeekDate))
-	query.Set("latestWeekDate", fmt.Sprint(latestWeekDate))
+	if earliestWeekDate != "" {
+		query.Set("earliestWeekDate", earliestWeekDate)
+	}
+	if latestWeekDate != "" {
+		query.Set("latestWeekDate", latestWeekDate)
+	}
 	var out *WeekScheduleListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2953,7 +3071,11 @@ func GetWorkforcemanagementManagementunitWorkplan(
 	path = strings.ReplaceAll(path, "{"+"workPlanId"+"}", url.PathEscape(fmt.Sprint(workPlanId)))
 
 	query := url.Values{}
-	query.Set("includeOnly", fmt.Sprint(includeOnly))
+	for _, v := range includeOnly {
+		if v != "" {
+			query.Add("includeOnly", v)
+		}
+	}
 	var out *WorkPlan
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2991,7 +3113,11 @@ func GetWorkforcemanagementManagementunitWorkplanrotations(
 	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WorkPlanRotationListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -3012,8 +3138,16 @@ func GetWorkforcemanagementManagementunitWorkplans(
 	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("exclude", fmt.Sprint(exclude))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	for _, v := range exclude {
+		if v != "" {
+			query.Add("exclude", v)
+		}
+	}
 	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
 	var out *WorkPlanListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -3037,9 +3171,15 @@ func GetWorkforcemanagementManagementunits(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("feature", fmt.Sprint(feature))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if feature != "" {
+		query.Set("feature", feature)
+	}
+	if divisionId != "" {
+		query.Set("divisionId", divisionId)
+	}
 	var out *ManagementUnitListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -3056,7 +3196,11 @@ func GetWorkforcemanagementManagementunitsDivisionviews(
 	path := "/api/v2/workforcemanagement/managementunits/divisionviews"
 
 	query := url.Values{}
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *ManagementUnitListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -4333,7 +4477,9 @@ func PatchWorkforcemanagementManagementunitWorkplan(
 	path = strings.ReplaceAll(path, "{"+"workPlanId"+"}", url.PathEscape(fmt.Sprint(workPlanId)))
 
 	query := url.Values{}
-	query.Set("validationMode", fmt.Sprint(validationMode))
+	if validationMode != "" {
+		query.Set("validationMode", validationMode)
+	}
 	var out *WorkPlan
 	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
 		return out, err
@@ -4493,9 +4639,15 @@ func PostWorkforcemanagementAdherenceAdjustmentsQuery(
 	path := "/api/v2/workforcemanagement/adherence/adjustments/query"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *CurrentAgentCursorAdherenceAdjustmentsListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -4557,9 +4709,15 @@ func PostWorkforcemanagementAgentAdherenceAdjustmentsQuery(
 	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *CursorAdherenceAdjustmentsListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -4659,7 +4817,11 @@ func PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs(
 	path := "/api/v2/workforcemanagement/agents/me/adherence/historical/jobs"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
@@ -4722,7 +4884,9 @@ func PostWorkforcemanagementAgentsOpportunitiesQuery(
 	path := "/api/v2/workforcemanagement/agents/opportunities/query"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
 	var out *AgentQueryOpportunitiesResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -4761,7 +4925,11 @@ func PostWorkforcemanagementAgentschedulesMine(
 	path := "/api/v2/workforcemanagement/agentschedules/mine"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *BuCurrentAgentScheduleSearchResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -4992,9 +5160,15 @@ func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *CursorAdherenceAdjustmentsListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -5479,7 +5653,9 @@ func PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery(
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
 	var out *QueryOpportunityEnrollmentsResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -6381,7 +6557,9 @@ func PostWorkforcemanagementCalendarUrlIcs(
 	path := "/api/v2/workforcemanagement/calendar/url/ics"
 
 	query := url.Values{}
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out *CalendarUrlResponse
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -6737,7 +6915,9 @@ func PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("includeOnly", fmt.Sprint(includeOnly))
+	if includeOnly != "" {
+		query.Set("includeOnly", includeOnly)
+	}
 	var out *EstimateAvailableTimeOffResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -6865,7 +7045,11 @@ func PostWorkforcemanagementManagementunitWorkplanValidate(
 	path = strings.ReplaceAll(path, "{"+"workPlanId"+"}", url.PathEscape(fmt.Sprint(workPlanId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ValidateWorkPlanResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -6923,7 +7107,9 @@ func PostWorkforcemanagementManagementunitWorkplans(
 	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
 
 	query := url.Values{}
-	query.Set("validationMode", fmt.Sprint(validationMode))
+	if validationMode != "" {
+		query.Set("validationMode", validationMode)
+	}
 	var out *WorkPlan
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -7195,7 +7381,9 @@ func PostWorkforcemanagementTimeoffrequestsEstimate(
 	path := "/api/v2/workforcemanagement/timeoffrequests/estimate"
 
 	query := url.Values{}
-	query.Set("includeOnly", fmt.Sprint(includeOnly))
+	if includeOnly != "" {
+		query.Set("includeOnly", includeOnly)
+	}
 	var out *EstimateAvailableTimeOffResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

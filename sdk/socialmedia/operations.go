@@ -133,7 +133,9 @@ func GetSocialmediaAnalyticsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *SocialMediaAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -169,7 +171,9 @@ func GetSocialmediaAnalyticsMessagesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *SocialMediaAsyncDetailQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -188,7 +192,9 @@ func GetSocialmediaEscalationrule(
 	path = strings.ReplaceAll(path, "{"+"escalationRuleId"+"}", url.PathEscape(fmt.Sprint(escalationRuleId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *EscalationRuleResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -209,7 +215,9 @@ func GetSocialmediaEscalationrules(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if divisionId != "" {
+		query.Set("divisionId", divisionId)
+	}
 	var out *SocialEscalationResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -551,10 +559,20 @@ func GetSocialmediaTopics(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("divisionIds", fmt.Sprint(divisionIds))
+	for _, v := range divisionIds {
+		if v != "" {
+			query.Add("divisionIds", v)
+		}
+	}
 	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("ids", fmt.Sprint(ids))
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
 	var out *SocialTopicWithDataIngestionRuleMetadataResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -694,7 +712,9 @@ func PostSocialmediaEscalationsMessages(
 	path := "/api/v2/socialmedia/escalations/messages"
 
 	query := url.Values{}
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if divisionId != "" {
+		query.Set("divisionId", divisionId)
+	}
 	var out *ManualEscalationResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

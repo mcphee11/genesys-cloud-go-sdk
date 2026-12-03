@@ -111,7 +111,11 @@ func GetCasemanagementCase(
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 
 	query := url.Values{}
-	query.Set("expands", fmt.Sprint(expands))
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *Case
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -150,7 +154,9 @@ func GetCasemanagementCaseAssociations(
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *CaseAssociationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -191,9 +197,13 @@ func GetCasemanagementCaseComments(
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *CommentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -255,7 +265,9 @@ func GetCasemanagementCaseStageSteps(
 	path = strings.ReplaceAll(path, "{"+"stageId"+"}", url.PathEscape(fmt.Sprint(stageId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *StepListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -276,7 +288,9 @@ func GetCasemanagementCaseStages(
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *StageListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -393,7 +407,11 @@ func GetCasemanagementCaseplanVersionStageplan(
 	path = strings.ReplaceAll(path, "{"+"stageplanId"+"}", url.PathEscape(fmt.Sprint(stageplanId)))
 
 	query := url.Values{}
-	query.Set("expands", fmt.Sprint(expands))
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *Stageplan
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -418,7 +436,11 @@ func GetCasemanagementCaseplanVersionStageplanStepplan(
 	path = strings.ReplaceAll(path, "{"+"stepplanId"+"}", url.PathEscape(fmt.Sprint(stepplanId)))
 
 	query := url.Values{}
-	query.Set("expands", fmt.Sprint(expands))
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *Stepplan
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -443,9 +465,15 @@ func GetCasemanagementCaseplanVersionStageplanStepplans(
 	path = strings.ReplaceAll(path, "{"+"stageplanId"+"}", url.PathEscape(fmt.Sprint(stageplanId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("expands", fmt.Sprint(expands))
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *StepplanListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -468,9 +496,15 @@ func GetCasemanagementCaseplanVersionStageplans(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("expands", fmt.Sprint(expands))
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *StageplanListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -490,10 +524,16 @@ func GetCasemanagementCaseplans(
 	path := "/api/v2/casemanagement/caseplans"
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("customerIntentId", fmt.Sprint(customerIntentId))
-	query.Set("divisionIds", fmt.Sprint(divisionIds))
+	if customerIntentId != "" {
+		query.Set("customerIntentId", customerIntentId)
+	}
+	if divisionIds != "" {
+		query.Set("divisionIds", divisionIds)
+	}
 	var out *CaseplanListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -515,10 +555,18 @@ func GetCasemanagementCasesExternalcontact(
 	path = strings.ReplaceAll(path, "{"+"externalContactId"+"}", url.PathEscape(fmt.Sprint(externalContactId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("divisionIds", fmt.Sprint(divisionIds))
-	query.Set("expands", fmt.Sprint(expands))
+	if divisionIds != "" {
+		query.Set("divisionIds", divisionIds)
+	}
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *CaseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -571,7 +619,11 @@ func GetCasemanagementCasesReference(
 	path = strings.ReplaceAll(path, "{"+"referenceId"+"}", url.PathEscape(fmt.Sprint(referenceId)))
 
 	query := url.Values{}
-	query.Set("expands", fmt.Sprint(expands))
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *Case
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

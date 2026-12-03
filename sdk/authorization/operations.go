@@ -158,13 +158,29 @@ func GetAuthorizationDivisions(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
 	query.Set("objectCount", fmt.Sprint(objectCount))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *AuthzDivisionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -234,11 +250,23 @@ func GetAuthorizationDivisionsQuery(
 	path := "/api/v2/authorization/divisions/query"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *AuthzDivisionCursorListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -256,8 +284,12 @@ func GetAuthorizationDivisionspermittedMe(
 	path := "/api/v2/authorization/divisionspermitted/me"
 
 	query := url.Values{}
-	query.Set("name", fmt.Sprint(name))
-	query.Set("permission", fmt.Sprint(permission))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if permission != "" {
+		query.Set("permission", permission)
+	}
 	var out []*AuthzDivision
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -276,7 +308,9 @@ func GetAuthorizationDivisionspermittedPagedMe(
 	path := "/api/v2/authorization/divisionspermitted/paged/me"
 
 	query := url.Values{}
-	query.Set("permission", fmt.Sprint(permission))
+	if permission != "" {
+		query.Set("permission", permission)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DivsPermittedEntityListing
@@ -299,7 +333,9 @@ func GetAuthorizationDivisionspermittedPagedSubjectId(
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
 
 	query := url.Values{}
-	query.Set("permission", fmt.Sprint(permission))
+	if permission != "" {
+		query.Set("permission", permission)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DivsPermittedEntityListing
@@ -323,8 +359,12 @@ func GetAuthorizationPermissions(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("queryType", fmt.Sprint(queryType))
-	query.Set("query", fmt.Sprint(pQuery))
+	if queryType != "" {
+		query.Set("queryType", queryType)
+	}
+	if pQuery != "" {
+		query.Set("query", pQuery)
+	}
 	var out *PermissionCollectionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -342,7 +382,9 @@ func GetAuthorizationPolicies(
 	path := "/api/v2/authorization/policies"
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AuthorizationPolicyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -363,7 +405,9 @@ func GetAuthorizationPoliciesSubjectSubjectId(
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AuthorizationPolicyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -384,7 +428,9 @@ func GetAuthorizationPoliciesTarget(
 	path = strings.ReplaceAll(path, "{"+"targetName"+"}", url.PathEscape(fmt.Sprint(targetName)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AuthorizationPolicyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -489,7 +535,11 @@ func GetAuthorizationRole(
 
 	query := url.Values{}
 	query.Set("userCount", fmt.Sprint(userCount))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *DomainOrganizationRole
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -534,10 +584,20 @@ func GetAuthorizationRoleSubjectgrants(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
 	var out *SubjectDivisionGrantsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -587,15 +647,39 @@ func GetAuthorizationRoles(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("permission", fmt.Sprint(permission))
-	query.Set("defaultRoleId", fmt.Sprint(defaultRoleId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range permission {
+		if v != "" {
+			query.Add("permission", v)
+		}
+	}
+	for _, v := range defaultRoleId {
+		if v != "" {
+			query.Add("defaultRoleId", v)
+		}
+	}
 	query.Set("userCount", fmt.Sprint(userCount))
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *OrganizationRoleEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -682,7 +766,11 @@ func GetAuthorizationSubjectsRolecounts(
 	path := "/api/v2/authorization/subjects/rolecounts"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -877,7 +965,9 @@ func PostAuthorizationRole(
 	path = strings.ReplaceAll(path, "{"+"roleId"+"}", url.PathEscape(fmt.Sprint(roleId)))
 
 	query := url.Values{}
-	query.Set("subjectType", fmt.Sprint(subjectType))
+	if subjectType != "" {
+		query.Set("subjectType", subjectType)
+	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
@@ -946,7 +1036,9 @@ func PostAuthorizationSubjectBulkadd(
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
 
 	query := url.Values{}
-	query.Set("subjectType", fmt.Sprint(subjectType))
+	if subjectType != "" {
+		query.Set("subjectType", subjectType)
+	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
@@ -976,7 +1068,9 @@ func PostAuthorizationSubjectBulkreplace(
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
 
 	query := url.Values{}
-	query.Set("subjectType", fmt.Sprint(subjectType))
+	if subjectType != "" {
+		query.Set("subjectType", subjectType)
+	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
@@ -995,7 +1089,9 @@ func PostAuthorizationSubjectDivisionRole(
 	path = strings.ReplaceAll(path, "{"+"roleId"+"}", url.PathEscape(fmt.Sprint(roleId)))
 
 	query := url.Values{}
-	query.Set("subjectType", fmt.Sprint(subjectType))
+	if subjectType != "" {
+		query.Set("subjectType", subjectType)
+	}
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 

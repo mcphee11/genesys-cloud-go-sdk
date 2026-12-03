@@ -33,7 +33,9 @@ func DeleteGroupMembers(
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("ids", fmt.Sprint(ids))
+	if ids != "" {
+		query.Set("ids", ids)
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -87,8 +89,14 @@ func GetGroupMembers(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("expand", fmt.Sprint(expand))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *UserEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -107,7 +115,9 @@ func GetGroupProfile(
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("fields", fmt.Sprint(fields))
+	if fields != "" {
+		query.Set("fields", fields)
+	}
 	var out *GroupProfile
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -130,9 +140,19 @@ func GetGroups(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("jabberId", fmt.Sprint(jabberId))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	for _, v := range jabberId {
+		if v != "" {
+			query.Add("jabberId", v)
+		}
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *GroupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -150,8 +170,14 @@ func GetGroupsSearch(
 	path := "/api/v2/groups/search"
 
 	query := url.Values{}
-	query.Set("q64", fmt.Sprint(q64))
-	query.Set("expand", fmt.Sprint(expand))
+	if q64 != "" {
+		query.Set("q64", q64)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *GroupsSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -174,9 +200,19 @@ func GetProfilesGroups(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("jabberId", fmt.Sprint(jabberId))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	for _, v := range jabberId {
+		if v != "" {
+			query.Add("jabberId", v)
+		}
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *GroupProfileEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

@@ -20,7 +20,9 @@ func DeleteQualityCalibration(
 	path = strings.ReplaceAll(path, "{"+"calibrationId"+"}", url.PathEscape(fmt.Sprint(calibrationId)))
 
 	query := url.Values{}
-	query.Set("calibratorId", fmt.Sprint(calibratorId))
+	if calibratorId != "" {
+		query.Set("calibratorId", calibratorId)
+	}
 	var out *Calibration
 	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
 		return out, err
@@ -41,7 +43,9 @@ func DeleteQualityConversationEvaluation(
 	path = strings.ReplaceAll(path, "{"+"evaluationId"+"}", url.PathEscape(fmt.Sprint(evaluationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *EvaluationResponse
 	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
 		return out, err
@@ -128,19 +132,49 @@ func GetQualityAgentsActivity(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("startTime", fmt.Sprint(startTime))
-	query.Set("endTime", fmt.Sprint(endTime))
-	query.Set("agentUserId", fmt.Sprint(agentUserId))
-	query.Set("evaluatorUserId", fmt.Sprint(evaluatorUserId))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("group", fmt.Sprint(group))
-	query.Set("agentTeamId", fmt.Sprint(agentTeamId))
-	query.Set("formContextId", fmt.Sprint(formContextId))
-	query.Set("userState", fmt.Sprint(userState))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if startTime != "" {
+		query.Set("startTime", startTime)
+	}
+	if endTime != "" {
+		query.Set("endTime", endTime)
+	}
+	for _, v := range agentUserId {
+		if v != "" {
+			query.Add("agentUserId", v)
+		}
+	}
+	if evaluatorUserId != "" {
+		query.Set("evaluatorUserId", evaluatorUserId)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if group != "" {
+		query.Set("group", group)
+	}
+	if agentTeamId != "" {
+		query.Set("agentTeamId", agentTeamId)
+	}
+	if formContextId != "" {
+		query.Set("formContextId", formContextId)
+	}
+	if userState != "" {
+		query.Set("userState", userState)
+	}
 	var out *AgentActivityEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -160,8 +194,12 @@ func GetQualityCalibration(
 	path = strings.ReplaceAll(path, "{"+"calibrationId"+"}", url.PathEscape(fmt.Sprint(calibrationId)))
 
 	query := url.Values{}
-	query.Set("calibratorId", fmt.Sprint(calibratorId))
-	query.Set("conversationId", fmt.Sprint(conversationId))
+	if calibratorId != "" {
+		query.Set("calibratorId", calibratorId)
+	}
+	if conversationId != "" {
+		query.Set("conversationId", conversationId)
+	}
 	var out *Calibration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -189,14 +227,32 @@ func GetQualityCalibrations(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("conversationId", fmt.Sprint(conversationId))
-	query.Set("startTime", fmt.Sprint(startTime))
-	query.Set("endTime", fmt.Sprint(endTime))
-	query.Set("calibratorId", fmt.Sprint(calibratorId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if conversationId != "" {
+		query.Set("conversationId", conversationId)
+	}
+	if startTime != "" {
+		query.Set("startTime", startTime)
+	}
+	if endTime != "" {
+		query.Set("endTime", endTime)
+	}
+	if calibratorId != "" {
+		query.Set("calibratorId", calibratorId)
+	}
 	var out *CalibrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -217,7 +273,9 @@ func GetQualityConversationEvaluation(
 	path = strings.ReplaceAll(path, "{"+"evaluationId"+"}", url.PathEscape(fmt.Sprint(evaluationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *EvaluationResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -272,9 +330,15 @@ func GetQualityConversationsAuditsQueryTransactionIdResults(
 	path = strings.ReplaceAll(path, "{"+"transactionId"+"}", url.PathEscape(fmt.Sprint(transactionId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *QualityAuditQueryExecutionResultsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -312,23 +376,53 @@ func GetQualityEvaluationsQuery(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("conversationId", fmt.Sprint(conversationId))
-	query.Set("agentUserId", fmt.Sprint(agentUserId))
-	query.Set("agentTeamId", fmt.Sprint(agentTeamId))
-	query.Set("evaluatorUserId", fmt.Sprint(evaluatorUserId))
-	query.Set("assigneeUserId", fmt.Sprint(assigneeUserId))
-	query.Set("queueId", fmt.Sprint(queueId))
-	query.Set("startTime", fmt.Sprint(startTime))
-	query.Set("endTime", fmt.Sprint(endTime))
-	query.Set("formContextId", fmt.Sprint(formContextId))
-	query.Set("evaluationState", fmt.Sprint(evaluationState))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if conversationId != "" {
+		query.Set("conversationId", conversationId)
+	}
+	if agentUserId != "" {
+		query.Set("agentUserId", agentUserId)
+	}
+	if agentTeamId != "" {
+		query.Set("agentTeamId", agentTeamId)
+	}
+	if evaluatorUserId != "" {
+		query.Set("evaluatorUserId", evaluatorUserId)
+	}
+	if assigneeUserId != "" {
+		query.Set("assigneeUserId", assigneeUserId)
+	}
+	if queueId != "" {
+		query.Set("queueId", queueId)
+	}
+	if startTime != "" {
+		query.Set("startTime", startTime)
+	}
+	if endTime != "" {
+		query.Set("endTime", endTime)
+	}
+	if formContextId != "" {
+		query.Set("formContextId", formContextId)
+	}
+	for _, v := range evaluationState {
+		if v != "" {
+			query.Add("evaluationState", v)
+		}
+	}
 	query.Set("isReleased", fmt.Sprint(isReleased))
 	query.Set("agentHasRead", fmt.Sprint(agentHasRead))
 	query.Set("expandAnswerTotalScores", fmt.Sprint(expandAnswerTotalScores))
 	query.Set("maximum", fmt.Sprint(maximum))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	query.Set("includeDeletedUsers", fmt.Sprint(includeDeletedUsers))
 	var out *EvaluationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -359,16 +453,40 @@ func GetQualityEvaluatorsActivity(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("startTime", fmt.Sprint(startTime))
-	query.Set("endTime", fmt.Sprint(endTime))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("permission", fmt.Sprint(permission))
-	query.Set("group", fmt.Sprint(group))
-	query.Set("agentTeamId", fmt.Sprint(agentTeamId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if startTime != "" {
+		query.Set("startTime", startTime)
+	}
+	if endTime != "" {
+		query.Set("endTime", endTime)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range permission {
+		if v != "" {
+			query.Add("permission", v)
+		}
+	}
+	if group != "" {
+		query.Set("group", group)
+	}
+	if agentTeamId != "" {
+		query.Set("agentTeamId", agentTeamId)
+	}
 	var out *EvaluatorActivityEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -408,7 +526,9 @@ func GetQualityFormVersions(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -434,12 +554,24 @@ func GetQualityForms(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -479,7 +611,9 @@ func GetQualityFormsEvaluationVersions(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -505,12 +639,24 @@ func GetQualityFormsEvaluations(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -528,7 +674,11 @@ func GetQualityFormsEvaluationsBulk(
 	path := "/api/v2/quality/forms/evaluations/bulk"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	query.Set("includeLatestVersionFormName", fmt.Sprint(includeLatestVersionFormName))
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -546,7 +696,11 @@ func GetQualityFormsEvaluationsBulkContexts(
 	path := "/api/v2/quality/forms/evaluations/bulk/contexts"
 
 	query := url.Values{}
-	query.Set("contextId", fmt.Sprint(contextId))
+	for _, v := range contextId {
+		if v != "" {
+			query.Add("contextId", v)
+		}
+	}
 	var out []*EvaluationFormResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -610,12 +764,24 @@ func GetQualityFormsSurveys(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *SurveyFormEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -632,7 +798,11 @@ func GetQualityFormsSurveysBulk(
 	path := "/api/v2/quality/forms/surveys/bulk"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *SurveyFormEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -650,7 +820,11 @@ func GetQualityFormsSurveysBulkContexts(
 	path := "/api/v2/quality/forms/surveys/bulk/contexts"
 
 	query := url.Values{}
-	query.Set("contextId", fmt.Sprint(contextId))
+	for _, v := range contextId {
+		if v != "" {
+			query.Add("contextId", v)
+		}
+	}
 	query.Set("published", fmt.Sprint(published))
 	var out []*SurveyForm
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -726,7 +900,9 @@ func GetQualityPublishedforms(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	query.Set("onlyLatestPerContext", fmt.Sprint(onlyLatestPerContext))
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -766,7 +942,9 @@ func GetQualityPublishedformsEvaluations(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	query.Set("onlyLatestPerContext", fmt.Sprint(onlyLatestPerContext))
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -807,9 +985,17 @@ func GetQualityPublishedformsEvaluationsDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("id", fmt.Sprint(id))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if divisionId != "" {
+		query.Set("divisionId", divisionId)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *EvaluationFormDivisionViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -848,7 +1034,9 @@ func GetQualityPublishedformsSurveys(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	query.Set("onlyLatestEnabledPerContext", fmt.Sprint(onlyLatestEnabledPerContext))
 	var out *SurveyFormEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -889,9 +1077,17 @@ func GetQualityPublishedformsSurveysDivisionviews(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("id", fmt.Sprint(id))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if divisionId != "" {
+		query.Set("divisionId", divisionId)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *SurveyFormDivisionViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -925,7 +1121,9 @@ func GetQualitySurveysScorable(
 	path := "/api/v2/quality/surveys/scorable"
 
 	query := url.Values{}
-	query.Set("customerSurveyUrl", fmt.Sprint(customerSurveyUrl))
+	if customerSurveyUrl != "" {
+		query.Set("customerSurveyUrl", customerSurveyUrl)
+	}
 	var out *ScorableSurvey
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -961,7 +1159,9 @@ func PostQualityCalibrations(
 	path := "/api/v2/quality/calibrations"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *Calibration
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -981,7 +1181,9 @@ func PostQualityConversationEvaluations(
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *Evaluation
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -1231,7 +1433,9 @@ func PutQualityConversationEvaluation(
 	path = strings.ReplaceAll(path, "{"+"evaluationId"+"}", url.PathEscape(fmt.Sprint(evaluationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *EvaluationResponse
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err
@@ -1341,7 +1545,9 @@ func PutQualitySurveysScorable(
 	path := "/api/v2/quality/surveys/scorable"
 
 	query := url.Values{}
-	query.Set("customerSurveyUrl", fmt.Sprint(customerSurveyUrl))
+	if customerSurveyUrl != "" {
+		query.Set("customerSurveyUrl", customerSurveyUrl)
+	}
 	var out *ScorableSurvey
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err

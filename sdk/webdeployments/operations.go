@@ -97,9 +97,15 @@ func GetWebdeploymentsConfigurationVersions(
 	path = strings.ReplaceAll(path, "{"+"configurationId"+"}", url.PathEscape(fmt.Sprint(configurationId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
 	var out *WebDeploymentConfigurationVersionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -136,9 +142,15 @@ func GetWebdeploymentsConfigurations(
 	path := "/api/v2/webdeployments/configurations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("showOnlyPublished", fmt.Sprint(showOnlyPublished))
 	var out *WebDeploymentConfigurationVersionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -158,7 +170,11 @@ func GetWebdeploymentsDeployment(
 	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WebDeployment
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -197,8 +213,14 @@ func GetWebdeploymentsDeploymentConfigurations(
 	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
 
 	query := url.Values{}
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("expand", fmt.Sprint(expand))
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WebDeploymentActiveConfigurationOnDeployment
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -235,10 +257,20 @@ func GetWebdeploymentsDeployments(
 	path := "/api/v2/webdeployments/deployments"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("expand", fmt.Sprint(expand))
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ExpandableWebDeploymentEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

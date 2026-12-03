@@ -52,7 +52,9 @@ func DeleteRecordingCrossplatformMediaretentionpolicies(
 	path := "/api/v2/recording/crossplatform/mediaretentionpolicies"
 
 	query := url.Values{}
-	query.Set("ids", fmt.Sprint(ids))
+	if ids != "" {
+		query.Set("ids", ids)
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -91,7 +93,9 @@ func DeleteRecordingMediaretentionpolicies(
 	path := "/api/v2/recording/mediaretentionpolicies"
 
 	query := url.Values{}
-	query.Set("ids", fmt.Sprint(ids))
+	if ids != "" {
+		query.Set("ids", ids)
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -128,14 +132,30 @@ func GetConversationRecording(
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	query.Set("formatId", fmt.Sprint(formatId))
-	query.Set("emailFormatId", fmt.Sprint(emailFormatId))
-	query.Set("chatFormatId", fmt.Sprint(chatFormatId))
-	query.Set("messageFormatId", fmt.Sprint(messageFormatId))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
+	if emailFormatId != "" {
+		query.Set("emailFormatId", emailFormatId)
+	}
+	if chatFormatId != "" {
+		query.Set("chatFormatId", chatFormatId)
+	}
+	if messageFormatId != "" {
+		query.Set("messageFormatId", messageFormatId)
+	}
 	query.Set("download", fmt.Sprint(download))
-	query.Set("fileName", fmt.Sprint(fileName))
-	query.Set("locale", fmt.Sprint(locale))
-	query.Set("mediaFormats", fmt.Sprint(mediaFormats))
+	if fileName != "" {
+		query.Set("fileName", fileName)
+	}
+	if locale != "" {
+		query.Set("locale", locale)
+	}
+	for _, v := range mediaFormats {
+		if v != "" {
+			query.Add("mediaFormats", v)
+		}
+	}
 	var out *Recording
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -235,9 +255,17 @@ func GetConversationRecordings(
 
 	query := url.Values{}
 	query.Set("maxWaitMs", fmt.Sprint(maxWaitMs))
-	query.Set("formatId", fmt.Sprint(formatId))
-	query.Set("mediaFormats", fmt.Sprint(mediaFormats))
-	query.Set("locale", fmt.Sprint(locale))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
+	for _, v := range mediaFormats {
+		if v != "" {
+			query.Add("mediaFormats", v)
+		}
+	}
+	if locale != "" {
+		query.Set("locale", locale)
+	}
 	query.Set("includePauseAnnotationsForScreenRecordings", fmt.Sprint(includePauseAnnotationsForScreenRecordings))
 	var out []*Recording
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -281,14 +309,30 @@ func GetOrphanrecordingMedia(
 	path = strings.ReplaceAll(path, "{"+"orphanId"+"}", url.PathEscape(fmt.Sprint(orphanId)))
 
 	query := url.Values{}
-	query.Set("formatId", fmt.Sprint(formatId))
-	query.Set("emailFormatId", fmt.Sprint(emailFormatId))
-	query.Set("chatFormatId", fmt.Sprint(chatFormatId))
-	query.Set("messageFormatId", fmt.Sprint(messageFormatId))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
+	if emailFormatId != "" {
+		query.Set("emailFormatId", emailFormatId)
+	}
+	if chatFormatId != "" {
+		query.Set("chatFormatId", chatFormatId)
+	}
+	if messageFormatId != "" {
+		query.Set("messageFormatId", messageFormatId)
+	}
 	query.Set("download", fmt.Sprint(download))
-	query.Set("fileName", fmt.Sprint(fileName))
-	query.Set("locale", fmt.Sprint(locale))
-	query.Set("mediaFormats", fmt.Sprint(mediaFormats))
+	if fileName != "" {
+		query.Set("fileName", fileName)
+	}
+	if locale != "" {
+		query.Set("locale", locale)
+	}
+	for _, v := range mediaFormats {
+		if v != "" {
+			query.Add("mediaFormats", v)
+		}
+	}
 	var out *Recording
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -314,12 +358,24 @@ func GetOrphanrecordings(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
 	query.Set("hasConversation", fmt.Sprint(hasConversation))
-	query.Set("media", fmt.Sprint(media))
+	if media != "" {
+		query.Set("media", media)
+	}
 	var out *OrphanRecordingListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -365,11 +421,23 @@ func GetRecordingCrossplatformMediaretentionpolicies(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("name", fmt.Sprint(name))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	query.Set("enabled", fmt.Sprint(enabled))
 	query.Set("summary", fmt.Sprint(summary))
 	query.Set("hasErrors", fmt.Sprint(hasErrors))
@@ -432,7 +500,9 @@ func GetRecordingJobFailedrecordings(
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("includeTotal", fmt.Sprint(includeTotal))
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *FailedRecordingEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -458,12 +528,20 @@ func GetRecordingJobs(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("state", fmt.Sprint(state))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if state != "" {
+		query.Set("state", state)
+	}
 	query.Set("showOnlyMyJobs", fmt.Sprint(showOnlyMyJobs))
-	query.Set("jobType", fmt.Sprint(jobType))
+	if jobType != "" {
+		query.Set("jobType", jobType)
+	}
 	query.Set("includeTotal", fmt.Sprint(includeTotal))
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *RecordingJobEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -524,11 +602,23 @@ func GetRecordingMediaretentionpolicies(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("name", fmt.Sprint(name))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	query.Set("enabled", fmt.Sprint(enabled))
 	query.Set("summary", fmt.Sprint(summary))
 	query.Set("hasErrors", fmt.Sprint(hasErrors))
@@ -652,7 +742,9 @@ func GetRecordingsRetentionQuery(
 
 	query := url.Values{}
 	query.Set("retentionThresholdDays", fmt.Sprint(retentionThresholdDays))
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *RecordingRetentionCursorEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

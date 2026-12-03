@@ -23,10 +23,22 @@ func GetSignalsAnomalydetectionQueueAnalysis(
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	query.Set("metrics", fmt.Sprint(metrics))
-	query.Set("mediaTypes", fmt.Sprint(mediaTypes))
-	query.Set("startTime", fmt.Sprint(startTime))
-	query.Set("endTime", fmt.Sprint(endTime))
+	for _, v := range metrics {
+		if v != "" {
+			query.Add("metrics", v)
+		}
+	}
+	for _, v := range mediaTypes {
+		if v != "" {
+			query.Add("mediaTypes", v)
+		}
+	}
+	if startTime != "" {
+		query.Set("startTime", startTime)
+	}
+	if endTime != "" {
+		query.Set("endTime", endTime)
+	}
 	var out *AnomalyDetectionQueueAnalysisResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

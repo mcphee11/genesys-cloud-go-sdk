@@ -64,9 +64,15 @@ func GetProcessautomationScheduledtriggers(
 	path := "/api/v2/processautomation/scheduledtriggers"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	query.Set("enabled", fmt.Sprint(enabled))
 	var out *ScheduledTriggerEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -106,10 +112,18 @@ func GetProcessautomationTriggers(
 	path := "/api/v2/processautomation/triggers"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("topicName", fmt.Sprint(topicName))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if topicName != "" {
+		query.Set("topicName", topicName)
+	}
 	query.Set("enabled", fmt.Sprint(enabled))
 	query.Set("hasDelayBy", fmt.Sprint(hasDelayBy))
 	var out *TriggerEntityListing
@@ -130,9 +144,15 @@ func GetProcessautomationTriggersTopics(
 	path := "/api/v2/processautomation/triggers/topics"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *TopicCursorEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

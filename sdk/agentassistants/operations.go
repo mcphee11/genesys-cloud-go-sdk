@@ -48,7 +48,9 @@ func DeleteAssistantQueues(
 	path = strings.ReplaceAll(path, "{"+"assistantId"+"}", url.PathEscape(fmt.Sprint(assistantId)))
 
 	query := url.Values{}
-	query.Set("queueIds", fmt.Sprint(queueIds))
+	if queueIds != "" {
+		query.Set("queueIds", queueIds)
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -78,8 +80,12 @@ func GetAssistant(
 	path = strings.ReplaceAll(path, "{"+"assistantId"+"}", url.PathEscape(fmt.Sprint(assistantId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("languageVariation", fmt.Sprint(languageVariation))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if languageVariation != "" {
+		query.Set("languageVariation", languageVariation)
+	}
 	query.Set("fallbackToPrimaryAssistant", fmt.Sprint(fallbackToPrimaryAssistant))
 	var out *Assistant
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -101,7 +107,9 @@ func GetAssistantQueue(
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *AssistantQueue
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -144,10 +152,18 @@ func GetAssistantQueues(
 	path = strings.ReplaceAll(path, "{"+"assistantId"+"}", url.PathEscape(fmt.Sprint(assistantId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("expand", fmt.Sprint(expand))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *AssistantQueueListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -169,12 +185,24 @@ func GetAssistants(
 	path := "/api/v2/assistants"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("limit", fmt.Sprint(limit))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("expand", fmt.Sprint(expand))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if limit != "" {
+		query.Set("limit", limit)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *AssistantListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -215,14 +243,32 @@ func GetAssistantsAgentchecklists(
 	path := "/api/v2/assistants/agentchecklists"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("namePrefix", fmt.Sprint(namePrefix))
-	query.Set("language", fmt.Sprint(language))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("agentChecklistIds", fmt.Sprint(agentChecklistIds))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if namePrefix != "" {
+		query.Set("namePrefix", namePrefix)
+	}
+	if language != "" {
+		query.Set("language", language)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range agentChecklistIds {
+		if v != "" {
+			query.Add("agentChecklistIds", v)
+		}
+	}
 	var out *AgentChecklistListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -258,11 +304,21 @@ func GetAssistantsQueues(
 	path := "/api/v2/assistants/queues"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("queueIds", fmt.Sprint(queueIds))
-	query.Set("expand", fmt.Sprint(expand))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if queueIds != "" {
+		query.Set("queueIds", queueIds)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *AssistantQueueListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -380,7 +436,11 @@ func PostAssistantQueueUsersQuery(
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *AssistantQueueUsersQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

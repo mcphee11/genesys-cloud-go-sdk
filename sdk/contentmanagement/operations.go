@@ -61,7 +61,9 @@ func DeleteContentmanagementWorkspace(
 	path = strings.ReplaceAll(path, "{"+"workspaceId"+"}", url.PathEscape(fmt.Sprint(workspaceId)))
 
 	query := url.Values{}
-	query.Set("moveChildrenToWorkspaceId", fmt.Sprint(moveChildrenToWorkspaceId))
+	if moveChildrenToWorkspaceId != "" {
+		query.Set("moveChildrenToWorkspaceId", moveChildrenToWorkspaceId)
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -106,7 +108,11 @@ func GetContentmanagementDocument(
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *Document
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -126,8 +132,12 @@ func GetContentmanagementDocumentContent(
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	query.Set("disposition", fmt.Sprint(disposition))
-	query.Set("contentType", fmt.Sprint(contentType))
+	if disposition != "" {
+		query.Set("disposition", disposition)
+	}
+	if contentType != "" {
+		query.Set("contentType", contentType)
+	}
 	var out *DownloadResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -150,13 +160,25 @@ func GetContentmanagementDocuments(
 	path := "/api/v2/contentmanagement/documents"
 
 	query := url.Values{}
-	query.Set("workspaceId", fmt.Sprint(workspaceId))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("expand", fmt.Sprint(expand))
+	if workspaceId != "" {
+		query.Set("workspaceId", workspaceId)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *DocumentEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -180,10 +202,20 @@ func GetContentmanagementQuery(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("queryPhrase", fmt.Sprint(queryPhrase))
-	query.Set("expand", fmt.Sprint(expand))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if queryPhrase != "" {
+		query.Set("queryPhrase", queryPhrase)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *QueryResults
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -234,7 +266,11 @@ func GetContentmanagementShare(
 	path = strings.ReplaceAll(path, "{"+"shareId"+"}", url.PathEscape(fmt.Sprint(shareId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *Share
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -255,9 +291,15 @@ func GetContentmanagementSharedSharedId(
 	path = strings.ReplaceAll(path, "{"+"sharedId"+"}", url.PathEscape(fmt.Sprint(sharedId)))
 
 	query := url.Values{}
-	query.Set("disposition", fmt.Sprint(disposition))
-	query.Set("contentType", fmt.Sprint(contentType))
-	query.Set("expand", fmt.Sprint(expand))
+	if disposition != "" {
+		query.Set("disposition", disposition)
+	}
+	if contentType != "" {
+		query.Set("contentType", contentType)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *SharedResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -277,8 +319,14 @@ func GetContentmanagementShares(
 	path := "/api/v2/contentmanagement/shares"
 
 	query := url.Values{}
-	query.Set("entityId", fmt.Sprint(entityId))
-	query.Set("expand", fmt.Sprint(expand))
+	if entityId != "" {
+		query.Set("entityId", entityId)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	var out *ShareEntityListing
@@ -350,7 +398,11 @@ func GetContentmanagementWorkspace(
 	path = strings.ReplaceAll(path, "{"+"workspaceId"+"}", url.PathEscape(fmt.Sprint(workspaceId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *Workspace
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -373,11 +425,19 @@ func GetContentmanagementWorkspaceDocuments(
 	path = strings.ReplaceAll(path, "{"+"workspaceId"+"}", url.PathEscape(fmt.Sprint(workspaceId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *DocumentEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -398,7 +458,11 @@ func GetContentmanagementWorkspaceMember(
 	path = strings.ReplaceAll(path, "{"+"memberId"+"}", url.PathEscape(fmt.Sprint(memberId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WorkspaceMember
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -421,7 +485,11 @@ func GetContentmanagementWorkspaceMembers(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WorkspaceMemberEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -442,7 +510,11 @@ func GetContentmanagementWorkspaceTagvalue(
 	path = strings.ReplaceAll(path, "{"+"tagId"+"}", url.PathEscape(fmt.Sprint(tagId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *TagValue
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -464,10 +536,16 @@ func GetContentmanagementWorkspaceTagvalues(
 	path = strings.ReplaceAll(path, "{"+"workspaceId"+"}", url.PathEscape(fmt.Sprint(workspaceId)))
 
 	query := url.Values{}
-	query.Set("value", fmt.Sprint(value))
+	if value != "" {
+		query.Set("value", value)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *TagValueEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -489,8 +567,16 @@ func GetContentmanagementWorkspaces(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("access", fmt.Sprint(access))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range access {
+		if v != "" {
+			query.Add("access", v)
+		}
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WorkspaceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -511,7 +597,9 @@ func PostContentmanagementDocument(
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("override", fmt.Sprint(override))
 	var out *Document
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -548,8 +636,12 @@ func PostContentmanagementDocuments(
 	path := "/api/v2/contentmanagement/documents"
 
 	query := url.Values{}
-	query.Set("copySource", fmt.Sprint(copySource))
-	query.Set("moveSource", fmt.Sprint(moveSource))
+	if copySource != "" {
+		query.Set("copySource", copySource)
+	}
+	if moveSource != "" {
+		query.Set("moveSource", moveSource)
+	}
 	query.Set("override", fmt.Sprint(override))
 	var out *Document
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -568,7 +660,9 @@ func PostContentmanagementQuery(
 	path := "/api/v2/contentmanagement/query"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *QueryResults
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -622,7 +716,11 @@ func PostContentmanagementWorkspaceTagvaluesQuery(
 	path = strings.ReplaceAll(path, "{"+"workspaceId"+"}", url.PathEscape(fmt.Sprint(workspaceId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *TagValueEntityListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

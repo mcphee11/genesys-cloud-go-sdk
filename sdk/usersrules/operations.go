@@ -75,7 +75,9 @@ func GetUsersRuleDependents(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *UsersRulesDependentList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -100,11 +102,23 @@ func GetUsersRules(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("types", fmt.Sprint(types))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range types {
+		if v != "" {
+			query.Add("types", v)
+		}
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("enabled", fmt.Sprint(enabled))
-	query.Set("searchTerm", fmt.Sprint(searchTerm))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if searchTerm != "" {
+		query.Set("searchTerm", searchTerm)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *UsersRulesRuleList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

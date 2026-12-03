@@ -2,7 +2,6 @@ package carrierservices
 
 import (
 	"context"
-	"fmt"
 	"net/url"
 
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
@@ -17,7 +16,9 @@ func GetCarrierservicesIntegrationsEmergencylocationsMe(
 	path := "/api/v2/carrierservices/integrations/emergencylocations/me"
 
 	query := url.Values{}
-	query.Set("phoneNumber", fmt.Sprint(phoneNumber))
+	if phoneNumber != "" {
+		query.Set("phoneNumber", phoneNumber)
+	}
 	var out *EmergencyLocation
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

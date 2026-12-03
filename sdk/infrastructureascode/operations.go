@@ -20,7 +20,9 @@ func GetInfrastructureascodeAccelerator(
 	path = strings.ReplaceAll(path, "{"+"acceleratorId"+"}", url.PathEscape(fmt.Sprint(acceleratorId)))
 
 	query := url.Values{}
-	query.Set("preferredLanguage", fmt.Sprint(preferredLanguage))
+	if preferredLanguage != "" {
+		query.Set("preferredLanguage", preferredLanguage)
+	}
 	var out *AcceleratorSpecification
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -48,14 +50,30 @@ func GetInfrastructureascodeAccelerators(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("description", fmt.Sprint(description))
-	query.Set("origin", fmt.Sprint(origin))
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("classification", fmt.Sprint(classification))
-	query.Set("tags", fmt.Sprint(tags))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if description != "" {
+		query.Set("description", description)
+	}
+	if origin != "" {
+		query.Set("origin", origin)
+	}
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	if classification != "" {
+		query.Set("classification", classification)
+	}
+	if tags != "" {
+		query.Set("tags", tags)
+	}
 	var out *AcceleratorList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -99,11 +117,21 @@ func GetInfrastructureascodeJobs(
 	query := url.Values{}
 	query.Set("maxResults", fmt.Sprint(maxResults))
 	query.Set("includeErrors", fmt.Sprint(includeErrors))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("acceleratorId", fmt.Sprint(acceleratorId))
-	query.Set("submittedBy", fmt.Sprint(submittedBy))
-	query.Set("status", fmt.Sprint(status))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if acceleratorId != "" {
+		query.Set("acceleratorId", acceleratorId)
+	}
+	if submittedBy != "" {
+		query.Set("submittedBy", submittedBy)
+	}
+	if status != "" {
+		query.Set("status", status)
+	}
 	var out *InfrastructureascodeJob
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

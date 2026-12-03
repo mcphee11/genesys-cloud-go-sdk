@@ -57,12 +57,24 @@ func GetStations(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("userSelectable", fmt.Sprint(userSelectable))
-	query.Set("webRtcUserId", fmt.Sprint(webRtcUserId))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("lineAppearanceId", fmt.Sprint(lineAppearanceId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if userSelectable != "" {
+		query.Set("userSelectable", userSelectable)
+	}
+	if webRtcUserId != "" {
+		query.Set("webRtcUserId", webRtcUserId)
+	}
+	if id != "" {
+		query.Set("id", id)
+	}
+	if lineAppearanceId != "" {
+		query.Set("lineAppearanceId", lineAppearanceId)
+	}
 	var out *StationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

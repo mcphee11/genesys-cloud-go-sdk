@@ -46,7 +46,11 @@ func GetLearningAssignment(
 	path = strings.ReplaceAll(path, "{"+"assignmentId"+"}", url.PathEscape(fmt.Sprint(assignmentId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LearningAssignment
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -69,9 +73,17 @@ func GetLearningAssignmentStep(
 	path = strings.ReplaceAll(path, "{"+"stepId"+"}", url.PathEscape(fmt.Sprint(stepId)))
 
 	query := url.Values{}
-	query.Set("shareableContentObjectId", fmt.Sprint(shareableContentObjectId))
-	query.Set("defaultShareableContentObject", fmt.Sprint(defaultShareableContentObject))
-	query.Set("expand", fmt.Sprint(expand))
+	if shareableContentObjectId != "" {
+		query.Set("shareableContentObjectId", shareableContentObjectId)
+	}
+	if defaultShareableContentObject != "" {
+		query.Set("defaultShareableContentObject", defaultShareableContentObject)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LearningAssignmentStep
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -102,21 +114,51 @@ func GetLearningAssignments(
 	path := "/api/v2/learning/assignments"
 
 	query := url.Values{}
-	query.Set("moduleId", fmt.Sprint(moduleId))
-	query.Set("interval", fmt.Sprint(interval))
-	query.Set("completionInterval", fmt.Sprint(completionInterval))
-	query.Set("overdue", fmt.Sprint(overdue))
+	if moduleId != "" {
+		query.Set("moduleId", moduleId)
+	}
+	if interval != "" {
+		query.Set("interval", interval)
+	}
+	if completionInterval != "" {
+		query.Set("completionInterval", completionInterval)
+	}
+	if overdue != "" {
+		query.Set("overdue", overdue)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pass", fmt.Sprint(pass))
+	if pass != "" {
+		query.Set("pass", pass)
+	}
 	query.Set("minPercentageScore", fmt.Sprint(minPercentageScore))
 	query.Set("maxPercentageScore", fmt.Sprint(maxPercentageScore))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("userId", fmt.Sprint(userId))
-	query.Set("types", fmt.Sprint(types))
-	query.Set("states", fmt.Sprint(states))
-	query.Set("expand", fmt.Sprint(expand))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range userId {
+		if v != "" {
+			query.Add("userId", v)
+		}
+	}
+	for _, v := range types {
+		if v != "" {
+			query.Add("types", v)
+		}
+	}
+	for _, v := range states {
+		if v != "" {
+			query.Add("states", v)
+		}
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LearningAssignmentsDomainEntity
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -146,20 +188,46 @@ func GetLearningAssignmentsMe(
 	path := "/api/v2/learning/assignments/me"
 
 	query := url.Values{}
-	query.Set("moduleId", fmt.Sprint(moduleId))
-	query.Set("interval", fmt.Sprint(interval))
-	query.Set("completionInterval", fmt.Sprint(completionInterval))
-	query.Set("overdue", fmt.Sprint(overdue))
+	if moduleId != "" {
+		query.Set("moduleId", moduleId)
+	}
+	if interval != "" {
+		query.Set("interval", interval)
+	}
+	if completionInterval != "" {
+		query.Set("completionInterval", completionInterval)
+	}
+	if overdue != "" {
+		query.Set("overdue", overdue)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pass", fmt.Sprint(pass))
+	if pass != "" {
+		query.Set("pass", pass)
+	}
 	query.Set("minPercentageScore", fmt.Sprint(minPercentageScore))
 	query.Set("maxPercentageScore", fmt.Sprint(maxPercentageScore))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("types", fmt.Sprint(types))
-	query.Set("states", fmt.Sprint(states))
-	query.Set("expand", fmt.Sprint(expand))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range types {
+		if v != "" {
+			query.Add("types", v)
+		}
+	}
+	for _, v := range states {
+		if v != "" {
+			query.Add("states", v)
+		}
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LearningAssignmentsDomainEntity
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -178,7 +246,11 @@ func GetLearningModule(
 	path = strings.ReplaceAll(path, "{"+"moduleId"+"}", url.PathEscape(fmt.Sprint(moduleId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LearningModule
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -252,7 +324,11 @@ func GetLearningModuleVersion(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LearningModule
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -277,15 +353,37 @@ func GetLearningModules(
 	path := "/api/v2/learning/modules"
 
 	query := url.Values{}
-	query.Set("types", fmt.Sprint(types))
+	for _, v := range types {
+		if v != "" {
+			query.Add("types", v)
+		}
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("searchTerm", fmt.Sprint(searchTerm))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("statuses", fmt.Sprint(statuses))
-	query.Set("externalIds", fmt.Sprint(externalIds))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if searchTerm != "" {
+		query.Set("searchTerm", searchTerm)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	for _, v := range statuses {
+		if v != "" {
+			query.Add("statuses", v)
+		}
+	}
+	for _, v := range externalIds {
+		if v != "" {
+			query.Add("externalIds", v)
+		}
+	}
 	var out *LearningModuleList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -308,13 +406,29 @@ func GetLearningModulesAssignments(
 	path := "/api/v2/learning/modules/assignments"
 
 	query := url.Values{}
-	query.Set("userIds", fmt.Sprint(userIds))
+	for _, v := range userIds {
+		if v != "" {
+			query.Add("userIds", v)
+		}
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("searchTerm", fmt.Sprint(searchTerm))
-	query.Set("overdue", fmt.Sprint(overdue))
-	query.Set("assignmentStates", fmt.Sprint(assignmentStates))
-	query.Set("expand", fmt.Sprint(expand))
+	if searchTerm != "" {
+		query.Set("searchTerm", searchTerm)
+	}
+	if overdue != "" {
+		query.Set("overdue", overdue)
+	}
+	for _, v := range assignmentStates {
+		if v != "" {
+			query.Add("assignmentStates", v)
+		}
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *AssignedLearningModuleDomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

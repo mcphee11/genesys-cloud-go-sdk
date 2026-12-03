@@ -55,8 +55,12 @@ func GetGdprSubjects(
 	path := "/api/v2/gdpr/subjects"
 
 	query := url.Values{}
-	query.Set("searchType", fmt.Sprint(searchType))
-	query.Set("searchValue", fmt.Sprint(searchValue))
+	if searchType != "" {
+		query.Set("searchType", searchType)
+	}
+	if searchValue != "" {
+		query.Set("searchValue", searchValue)
+	}
 	var out *GDPRSubjectEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

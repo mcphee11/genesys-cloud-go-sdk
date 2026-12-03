@@ -55,8 +55,16 @@ func GetScimGroup(
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
 	var out *ScimV2Group
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -79,9 +87,19 @@ func GetScimGroups(
 	query := url.Values{}
 	query.Set("startIndex", fmt.Sprint(startIndex))
 	query.Set("count", fmt.Sprint(count))
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
-	query.Set("filter", fmt.Sprint(filter))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
+	if filter != "" {
+		query.Set("filter", filter)
+	}
 	var out *ScimGroupListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -147,7 +165,9 @@ func GetScimSchemas(
 	path := "/api/v2/scim/schemas"
 
 	query := url.Values{}
-	query.Set("filter", fmt.Sprint(filter))
+	if filter != "" {
+		query.Set("filter", filter)
+	}
 	var out *ScimV2SchemaListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -182,8 +202,16 @@ func GetScimUser(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
 	var out *ScimV2User
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -206,9 +234,19 @@ func GetScimUsers(
 	query := url.Values{}
 	query.Set("startIndex", fmt.Sprint(startIndex))
 	query.Set("count", fmt.Sprint(count))
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
-	query.Set("filter", fmt.Sprint(filter))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
+	if filter != "" {
+		query.Set("filter", filter)
+	}
 	var out *ScimUserListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -228,8 +266,16 @@ func GetScimV2Group(
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
 	var out *ScimV2Group
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -252,9 +298,19 @@ func GetScimV2Groups(
 	query := url.Values{}
 	query.Set("startIndex", fmt.Sprint(startIndex))
 	query.Set("count", fmt.Sprint(count))
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
-	query.Set("filter", fmt.Sprint(filter))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
+	if filter != "" {
+		query.Set("filter", filter)
+	}
 	var out *ScimGroupListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -320,7 +376,9 @@ func GetScimV2Schemas(
 	path := "/api/v2/scim/v2/schemas"
 
 	query := url.Values{}
-	query.Set("filter", fmt.Sprint(filter))
+	if filter != "" {
+		query.Set("filter", filter)
+	}
 	var out *ScimV2SchemaListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -355,8 +413,16 @@ func GetScimV2User(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
 	var out *ScimV2User
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -379,9 +445,19 @@ func GetScimV2Users(
 	query := url.Values{}
 	query.Set("startIndex", fmt.Sprint(startIndex))
 	query.Set("count", fmt.Sprint(count))
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
-	query.Set("filter", fmt.Sprint(filter))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
+	if filter != "" {
+		query.Set("filter", filter)
+	}
 	var out *ScimUserListResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -402,8 +478,16 @@ func PatchScimGroup(
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
 	var out *ScimV2Group
 	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
 		return out, err
@@ -442,8 +526,16 @@ func PatchScimV2Group(
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("attributes", fmt.Sprint(attributes))
-	query.Set("excludedAttributes", fmt.Sprint(excludedAttributes))
+	for _, v := range attributes {
+		if v != "" {
+			query.Add("attributes", v)
+		}
+	}
+	for _, v := range excludedAttributes {
+		if v != "" {
+			query.Add("excludedAttributes", v)
+		}
+	}
 	var out *ScimV2Group
 	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
 		return out, err

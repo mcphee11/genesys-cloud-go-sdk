@@ -259,7 +259,11 @@ func GetKnowledgeConnection(
 	path = strings.ReplaceAll(path, "{"+"connectionId"+"}", url.PathEscape(fmt.Sprint(connectionId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ConnectionResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -280,9 +284,15 @@ func GetKnowledgeConnectionOptions(
 	path = strings.ReplaceAll(path, "{"+"connectionId"+"}", url.PathEscape(fmt.Sprint(connectionId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("parentId", fmt.Sprint(parentId))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if parentId != "" {
+		query.Set("parentId", parentId)
+	}
 	var out *ConnectionOptionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -324,14 +334,28 @@ func GetKnowledgeGuestSessionCategories(
 	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("parentId", fmt.Sprint(parentId))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if parentId != "" {
+		query.Set("parentId", parentId)
+	}
 	query.Set("isRoot", fmt.Sprint(isRoot))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("includeDocumentCount", fmt.Sprint(includeDocumentCount))
 	var out *GuestCategoryResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -371,7 +395,11 @@ func GetKnowledgeGuestSessionDocuments(
 	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
 
 	query := url.Values{}
-	query.Set("categoryId", fmt.Sprint(categoryId))
+	for _, v := range categoryId {
+		if v != "" {
+			query.Add("categoryId", v)
+		}
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *KnowledgeGuestDocumentResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -391,7 +419,11 @@ func GetKnowledgeIntegrationOptions(
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("knowledgeBaseIds", fmt.Sprint(knowledgeBaseIds))
+	for _, v := range knowledgeBaseIds {
+		if v != "" {
+			query.Add("knowledgeBaseIds", v)
+		}
+	}
 	var out *KnowledgeIntegrationOptionsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -435,14 +467,28 @@ func GetKnowledgeKnowledgebaseCategories(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("parentId", fmt.Sprint(parentId))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if parentId != "" {
+		query.Set("parentId", parentId)
+	}
 	query.Set("isRoot", fmt.Sprint(isRoot))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("includeDocumentCount", fmt.Sprint(includeDocumentCount))
 	var out *CategoryResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -484,8 +530,14 @@ func GetKnowledgeKnowledgebaseDocument(
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("state", fmt.Sprint(state))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if state != "" {
+		query.Set("state", state)
+	}
 	var out *KnowledgeDocumentResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -516,17 +568,37 @@ func GetKnowledgeKnowledgebaseDocumentFeedback(
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	query.Set("onlyCommented", fmt.Sprint(onlyCommented))
-	query.Set("documentVersionId", fmt.Sprint(documentVersionId))
-	query.Set("documentVariationId", fmt.Sprint(documentVariationId))
-	query.Set("appType", fmt.Sprint(appType))
-	query.Set("queryType", fmt.Sprint(queryType))
-	query.Set("userId", fmt.Sprint(userId))
-	query.Set("queueId", fmt.Sprint(queueId))
-	query.Set("state", fmt.Sprint(state))
+	if documentVersionId != "" {
+		query.Set("documentVersionId", documentVersionId)
+	}
+	if documentVariationId != "" {
+		query.Set("documentVariationId", documentVariationId)
+	}
+	if appType != "" {
+		query.Set("appType", appType)
+	}
+	if queryType != "" {
+		query.Set("queryType", queryType)
+	}
+	if userId != "" {
+		query.Set("userId", userId)
+	}
+	if queueId != "" {
+		query.Set("queueId", queueId)
+	}
+	if state != "" {
+		query.Set("state", state)
+	}
 	var out *KnowledgeDocumentFeedbackResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -571,8 +643,14 @@ func GetKnowledgeKnowledgebaseDocumentVariation(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("documentState", fmt.Sprint(documentState))
-	query.Set("expand", fmt.Sprint(expand))
+	if documentState != "" {
+		query.Set("documentState", documentState)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *DocumentVariationResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -597,11 +675,23 @@ func GetKnowledgeKnowledgebaseDocumentVariations(
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("documentState", fmt.Sprint(documentState))
-	query.Set("expand", fmt.Sprint(expand))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if documentState != "" {
+		query.Set("documentState", documentState)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *DocumentVariationResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -624,7 +714,11 @@ func GetKnowledgeKnowledgebaseDocumentVersion(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KnowledgeDocumentVersion
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -672,9 +766,15 @@ func GetKnowledgeKnowledgebaseDocumentVersionVariations(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *KnowledgeDocumentVersionVariationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -698,10 +798,20 @@ func GetKnowledgeKnowledgebaseDocumentVersions(
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("expand", fmt.Sprint(expand))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KnowledgeDocumentVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -730,17 +840,45 @@ func GetKnowledgeKnowledgebaseDocuments(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("interval", fmt.Sprint(interval))
-	query.Set("documentId", fmt.Sprint(documentId))
-	query.Set("categoryId", fmt.Sprint(categoryId))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if interval != "" {
+		query.Set("interval", interval)
+	}
+	for _, v := range documentId {
+		if v != "" {
+			query.Add("documentId", v)
+		}
+	}
+	for _, v := range categoryId {
+		if v != "" {
+			query.Add("categoryId", v)
+		}
+	}
 	query.Set("includeSubcategories", fmt.Sprint(includeSubcategories))
 	query.Set("includeDrafts", fmt.Sprint(includeDrafts))
-	query.Set("labelIds", fmt.Sprint(labelIds))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("externalIds", fmt.Sprint(externalIds))
+	for _, v := range labelIds {
+		if v != "" {
+			query.Add("labelIds", v)
+		}
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	for _, v := range externalIds {
+		if v != "" {
+			query.Add("externalIds", v)
+		}
+	}
 	var out *KnowledgeDocumentResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -769,17 +907,37 @@ func GetKnowledgeKnowledgebaseDocumentsFeedback(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	query.Set("onlyCommented", fmt.Sprint(onlyCommented))
-	query.Set("documentVersionId", fmt.Sprint(documentVersionId))
-	query.Set("documentVariationId", fmt.Sprint(documentVariationId))
-	query.Set("appType", fmt.Sprint(appType))
-	query.Set("queryType", fmt.Sprint(queryType))
-	query.Set("userId", fmt.Sprint(userId))
-	query.Set("queueId", fmt.Sprint(queueId))
-	query.Set("state", fmt.Sprint(state))
+	if documentVersionId != "" {
+		query.Set("documentVersionId", documentVersionId)
+	}
+	if documentVariationId != "" {
+		query.Set("documentVariationId", documentVariationId)
+	}
+	if appType != "" {
+		query.Set("appType", appType)
+	}
+	if queryType != "" {
+		query.Set("queryType", queryType)
+	}
+	if userId != "" {
+		query.Set("userId", userId)
+	}
+	if queueId != "" {
+		query.Set("queueId", queueId)
+	}
+	if state != "" {
+		query.Set("state", state)
+	}
 	var out *KnowledgeDocumentFeedbackResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -819,7 +977,11 @@ func GetKnowledgeKnowledgebaseImportJob(
 	path = strings.ReplaceAll(path, "{"+"importJobId"+"}", url.PathEscape(fmt.Sprint(importJobId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KnowledgeImportJobResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -861,10 +1023,18 @@ func GetKnowledgeKnowledgebaseLabels(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	query.Set("includeDocumentCount", fmt.Sprint(includeDocumentCount))
 	var out *LabelListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -891,14 +1061,38 @@ func GetKnowledgeKnowledgebaseOperations(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("userId", fmt.Sprint(userId))
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("status", fmt.Sprint(status))
-	query.Set("interval", fmt.Sprint(interval))
-	query.Set("sourceId", fmt.Sprint(sourceId))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	for _, v := range userId {
+		if v != "" {
+			query.Add("userId", v)
+		}
+	}
+	for _, v := range pType {
+		if v != "" {
+			query.Add("type", v)
+		}
+	}
+	for _, v := range status {
+		if v != "" {
+			query.Add("status", v)
+		}
+	}
+	if interval != "" {
+		query.Set("interval", interval)
+	}
+	for _, v := range sourceId {
+		if v != "" {
+			query.Add("sourceId", v)
+		}
+	}
 	var out *OperationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -936,7 +1130,11 @@ func GetKnowledgeKnowledgebaseParseJob(
 	path = strings.ReplaceAll(path, "{"+"parseJobId"+"}", url.PathEscape(fmt.Sprint(parseJobId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KnowledgeParseJobResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -957,9 +1155,19 @@ func GetKnowledgeKnowledgebaseSources(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("ids", fmt.Sprint(ids))
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
 	var out []*SourceBaseResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -980,7 +1188,11 @@ func GetKnowledgeKnowledgebaseSourcesSalesforceSourceId(
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *SalesforceSourceResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1001,7 +1213,11 @@ func GetKnowledgeKnowledgebaseSourcesServicenowSourceId(
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ServiceNowSourceResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1043,9 +1259,15 @@ func GetKnowledgeKnowledgebaseUnansweredGroup(
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("app", fmt.Sprint(app))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
+	if app != "" {
+		query.Set("app", app)
+	}
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
 	var out *UnansweredGroup
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1070,9 +1292,15 @@ func GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroup(
 	path = strings.ReplaceAll(path, "{"+"phraseGroupId"+"}", url.PathEscape(fmt.Sprint(phraseGroupId)))
 
 	query := url.Values{}
-	query.Set("app", fmt.Sprint(app))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
+	if app != "" {
+		query.Set("app", app)
+	}
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
 	var out *UnansweredPhraseGroup
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1093,9 +1321,15 @@ func GetKnowledgeKnowledgebaseUnansweredGroups(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("app", fmt.Sprint(app))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
+	if app != "" {
+		query.Set("app", app)
+	}
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
 	var out *UnansweredGroups
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1139,15 +1373,31 @@ func GetKnowledgeKnowledgebases(
 	path := "/api/v2/knowledge/knowledgebases"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("limit", fmt.Sprint(limit))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("coreLanguage", fmt.Sprint(coreLanguage))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if limit != "" {
+		query.Set("limit", limit)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if coreLanguage != "" {
+		query.Set("coreLanguage", coreLanguage)
+	}
 	query.Set("published", fmt.Sprint(published))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *KnowledgeBaseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1187,13 +1437,27 @@ func GetKnowledgeSettings(
 	path := "/api/v2/knowledge/settings"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sourceId", fmt.Sprint(sourceId))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sourceId != "" {
+		query.Set("sourceId", sourceId)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *KnowledgeSettingListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1212,7 +1476,11 @@ func GetKnowledgeSource(
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *V3SourceExpandableResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1275,9 +1543,15 @@ func GetKnowledgeSourceSynchronizationDeletions(
 	path = strings.ReplaceAll(path, "{"+"synchronizationId"+"}", url.PathEscape(fmt.Sprint(synchronizationId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *V3SynchronizationDeletionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1321,9 +1595,15 @@ func GetKnowledgeSourceSynchronizationUploads(
 	path = strings.ReplaceAll(path, "{"+"synchronizationId"+"}", url.PathEscape(fmt.Sprint(synchronizationId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *V3SynchronizationUploadListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1344,9 +1624,15 @@ func GetKnowledgeSourceSynchronizations(
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *V3SynchronizationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1363,7 +1649,11 @@ func GetKnowledgeSources(
 	path := "/api/v2/knowledge/sources"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *V3SourceExpandableListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1382,9 +1672,15 @@ func GetKnowledgeSourcesSynchronizations(
 	path := "/api/v2/knowledge/sources/synchronizations"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *V3SynchronizationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1406,8 +1702,12 @@ func GetKnowledgeSourcesTags(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("tagName", fmt.Sprint(tagName))
-	query.Set("sourceIds", fmt.Sprint(sourceIds))
+	if tagName != "" {
+		query.Set("tagName", tagName)
+	}
+	if sourceIds != "" {
+		query.Set("sourceIds", sourceIds)
+	}
 	var out *OrgV3SourcesTagsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1428,7 +1728,9 @@ func GetKnowledgeSourcesTagsGrouped(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("tagName", fmt.Sprint(tagName))
+	if tagName != "" {
+		query.Set("tagName", tagName)
+	}
 	var out *V3SourceTagsGroupedResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1864,7 +2166,11 @@ func PostKnowledgeGuestSessionDocumentsSearch(
 	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KnowledgeDocumentGuestSearch
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2132,7 +2438,11 @@ func PostKnowledgeKnowledgebaseDocumentsQuery(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KnowledgeDocumentQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2152,7 +2462,11 @@ func PostKnowledgeKnowledgebaseDocumentsSearch(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *KnowledgeDocumentSearch
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

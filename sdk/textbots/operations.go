@@ -22,9 +22,19 @@ func GetTextbotsBotsSearch(
 	path := "/api/v2/textbots/bots/search"
 
 	query := url.Values{}
-	query.Set("botType", fmt.Sprint(botType))
-	query.Set("botName", fmt.Sprint(botName))
-	query.Set("botId", fmt.Sprint(botId))
+	for _, v := range botType {
+		if v != "" {
+			query.Add("botType", v)
+		}
+	}
+	if botName != "" {
+		query.Set("botName", botName)
+	}
+	for _, v := range botId {
+		if v != "" {
+			query.Add("botId", v)
+		}
+	}
 	query.Set("virtualAgentEnabled", fmt.Sprint(virtualAgentEnabled))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *BotSearchResponseEntityListing

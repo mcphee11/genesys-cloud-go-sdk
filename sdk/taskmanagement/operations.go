@@ -177,9 +177,13 @@ func GetTaskmanagementWorkbinHistory(
 	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *WorkbinChangeListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -219,9 +223,13 @@ func GetTaskmanagementWorkbinVersions(
 	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *WorkbinVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -240,7 +248,11 @@ func GetTaskmanagementWorkitem(
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 
 	query := url.Values{}
-	query.Set("expands", fmt.Sprint(expands))
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *Workitem
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -261,9 +273,13 @@ func GetTaskmanagementWorkitemHistory(
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *WorkitemChangeListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -287,10 +303,16 @@ func GetTaskmanagementWorkitemUserWrapups(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("expands", fmt.Sprint(expands))
-	query.Set("after", fmt.Sprint(after))
+	if expands != "" {
+		query.Set("expands", expands)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *WorkitemWrapupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -330,9 +352,13 @@ func GetTaskmanagementWorkitemVersions(
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *WorkitemVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -354,10 +380,16 @@ func GetTaskmanagementWorkitemWrapups(
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 
 	query := url.Values{}
-	query.Set("expands", fmt.Sprint(expands))
-	query.Set("after", fmt.Sprint(after))
+	if expands != "" {
+		query.Set("expands", expands)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *WorkitemWrapupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -411,10 +443,16 @@ func GetTaskmanagementWorkitemsBulkJobsUsersMe(
 	path := "/api/v2/taskmanagement/workitems/bulk/jobs/users/me"
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("action", fmt.Sprint(action))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if action != "" {
+		query.Set("action", action)
+	}
 	var out *BulkJobsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -616,7 +654,11 @@ func GetTaskmanagementWorktype(
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	query.Set("expands", fmt.Sprint(expands))
+	for _, v := range expands {
+		if v != "" {
+			query.Add("expands", v)
+		}
+	}
 	var out *Worktype
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -655,7 +697,9 @@ func GetTaskmanagementWorktypeFlowsDatebasedRules(
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *WorkitemDateBasedRuleListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -695,7 +739,9 @@ func GetTaskmanagementWorktypeFlowsOnattributechangeRules(
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *WorkitemOnAttributeChangeRuleListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -735,7 +781,9 @@ func GetTaskmanagementWorktypeFlowsOncreateRules(
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *WorkitemOnCreateRuleListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -758,10 +806,18 @@ func GetTaskmanagementWorktypeHistory(
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("fields", fmt.Sprint(fields))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range fields {
+		if v != "" {
+			query.Add("fields", v)
+		}
+	}
 	var out *WorktypeChangeListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -837,9 +893,13 @@ func GetTaskmanagementWorktypeVersions(
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *WorktypeVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

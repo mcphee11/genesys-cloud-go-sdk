@@ -104,8 +104,12 @@ func GetGamificationContestAgentsScores(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("workday", fmt.Sprint(workday))
-	query.Set("returnsView", fmt.Sprint(returnsView))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
+	if returnsView != "" {
+		query.Set("returnsView", returnsView)
+	}
 	var out *ContestScoresAgentsPagedList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -129,8 +133,12 @@ func GetGamificationContestAgentsScoresMe(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("workday", fmt.Sprint(workday))
-	query.Set("returnsView", fmt.Sprint(returnsView))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
+	if returnsView != "" {
+		query.Set("returnsView", returnsView)
+	}
 	var out *ContestScoresAgentsPagedList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -208,11 +216,23 @@ func GetGamificationContests(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
-	query.Set("status", fmt.Sprint(status))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
+	for _, v := range status {
+		if v != "" {
+			query.Add("status", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *GetContestsEssentialsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -238,12 +258,26 @@ func GetGamificationContestsMe(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
-	query.Set("status", fmt.Sprint(status))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("view", fmt.Sprint(view))
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
+	for _, v := range status {
+		if v != "" {
+			query.Add("status", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if view != "" {
+		query.Set("view", view)
+	}
 	var out *GetContestsEssentialsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -271,18 +305,38 @@ func GetGamificationInsights(
 	path := "/api/v2/gamification/insights"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("comparativePeriodStartWorkday", fmt.Sprint(comparativePeriodStartWorkday))
-	query.Set("primaryPeriodStartWorkday", fmt.Sprint(primaryPeriodStartWorkday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if comparativePeriodStartWorkday != "" {
+		query.Set("comparativePeriodStartWorkday", comparativePeriodStartWorkday)
+	}
+	if primaryPeriodStartWorkday != "" {
+		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortKey", fmt.Sprint(sortKey))
-	query.Set("sortMetricId", fmt.Sprint(sortMetricId))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("userIds", fmt.Sprint(userIds))
-	query.Set("reportsTo", fmt.Sprint(reportsTo))
+	if sortKey != "" {
+		query.Set("sortKey", sortKey)
+	}
+	if sortMetricId != "" {
+		query.Set("sortMetricId", sortMetricId)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if userIds != "" {
+		query.Set("userIds", userIds)
+	}
+	if reportsTo != "" {
+		query.Set("reportsTo", reportsTo)
+	}
 	var out *InsightsSummary
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -303,11 +357,21 @@ func GetGamificationInsightsDetails(
 	path := "/api/v2/gamification/insights/details"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("comparativePeriodStartWorkday", fmt.Sprint(comparativePeriodStartWorkday))
-	query.Set("primaryPeriodStartWorkday", fmt.Sprint(primaryPeriodStartWorkday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if comparativePeriodStartWorkday != "" {
+		query.Set("comparativePeriodStartWorkday", comparativePeriodStartWorkday)
+	}
+	if primaryPeriodStartWorkday != "" {
+		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
+	}
 	var out *InsightsDetails
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -330,13 +394,27 @@ func GetGamificationInsightsGroupsTrends(
 	path := "/api/v2/gamification/insights/groups/trends"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("comparativePeriodStartWorkday", fmt.Sprint(comparativePeriodStartWorkday))
-	query.Set("comparativePeriodEndWorkday", fmt.Sprint(comparativePeriodEndWorkday))
-	query.Set("primaryPeriodStartWorkday", fmt.Sprint(primaryPeriodStartWorkday))
-	query.Set("primaryPeriodEndWorkday", fmt.Sprint(primaryPeriodEndWorkday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if comparativePeriodStartWorkday != "" {
+		query.Set("comparativePeriodStartWorkday", comparativePeriodStartWorkday)
+	}
+	if comparativePeriodEndWorkday != "" {
+		query.Set("comparativePeriodEndWorkday", comparativePeriodEndWorkday)
+	}
+	if primaryPeriodStartWorkday != "" {
+		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
+	}
+	if primaryPeriodEndWorkday != "" {
+		query.Set("primaryPeriodEndWorkday", primaryPeriodEndWorkday)
+	}
 	var out *InsightsTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -359,13 +437,27 @@ func GetGamificationInsightsGroupsTrendsAll(
 	path := "/api/v2/gamification/insights/groups/trends/all"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("comparativePeriodStartWorkday", fmt.Sprint(comparativePeriodStartWorkday))
-	query.Set("comparativePeriodEndWorkday", fmt.Sprint(comparativePeriodEndWorkday))
-	query.Set("primaryPeriodStartWorkday", fmt.Sprint(primaryPeriodStartWorkday))
-	query.Set("primaryPeriodEndWorkday", fmt.Sprint(primaryPeriodEndWorkday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if comparativePeriodStartWorkday != "" {
+		query.Set("comparativePeriodStartWorkday", comparativePeriodStartWorkday)
+	}
+	if comparativePeriodEndWorkday != "" {
+		query.Set("comparativePeriodEndWorkday", comparativePeriodEndWorkday)
+	}
+	if primaryPeriodStartWorkday != "" {
+		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
+	}
+	if primaryPeriodEndWorkday != "" {
+		query.Set("primaryPeriodEndWorkday", primaryPeriodEndWorkday)
+	}
 	var out *InsightsTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -387,10 +479,18 @@ func GetGamificationInsightsManagers(
 	path := "/api/v2/gamification/insights/managers"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	var out *InsightsAgents
@@ -413,11 +513,21 @@ func GetGamificationInsightsMembers(
 	path := "/api/v2/gamification/insights/members"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("reportsTo", fmt.Sprint(reportsTo))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if reportsTo != "" {
+		query.Set("reportsTo", reportsTo)
+	}
 	var out *InsightsAgents
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -443,16 +553,34 @@ func GetGamificationInsightsRankings(
 	path := "/api/v2/gamification/insights/rankings"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("comparativePeriodStartWorkday", fmt.Sprint(comparativePeriodStartWorkday))
-	query.Set("primaryPeriodStartWorkday", fmt.Sprint(primaryPeriodStartWorkday))
-	query.Set("sortKey", fmt.Sprint(sortKey))
-	query.Set("sortMetricId", fmt.Sprint(sortMetricId))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if comparativePeriodStartWorkday != "" {
+		query.Set("comparativePeriodStartWorkday", comparativePeriodStartWorkday)
+	}
+	if primaryPeriodStartWorkday != "" {
+		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
+	}
+	if sortKey != "" {
+		query.Set("sortKey", sortKey)
+	}
+	if sortMetricId != "" {
+		query.Set("sortMetricId", sortMetricId)
+	}
 	query.Set("sectionSize", fmt.Sprint(sectionSize))
-	query.Set("userIds", fmt.Sprint(userIds))
-	query.Set("reportsTo", fmt.Sprint(reportsTo))
+	if userIds != "" {
+		query.Set("userIds", userIds)
+	}
+	if reportsTo != "" {
+		query.Set("reportsTo", reportsTo)
+	}
 	var out *InsightsRankings
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -475,13 +603,27 @@ func GetGamificationInsightsTrends(
 	path := "/api/v2/gamification/insights/trends"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("comparativePeriodStartWorkday", fmt.Sprint(comparativePeriodStartWorkday))
-	query.Set("comparativePeriodEndWorkday", fmt.Sprint(comparativePeriodEndWorkday))
-	query.Set("primaryPeriodStartWorkday", fmt.Sprint(primaryPeriodStartWorkday))
-	query.Set("primaryPeriodEndWorkday", fmt.Sprint(primaryPeriodEndWorkday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if comparativePeriodStartWorkday != "" {
+		query.Set("comparativePeriodStartWorkday", comparativePeriodStartWorkday)
+	}
+	if comparativePeriodEndWorkday != "" {
+		query.Set("comparativePeriodEndWorkday", comparativePeriodEndWorkday)
+	}
+	if primaryPeriodStartWorkday != "" {
+		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
+	}
+	if primaryPeriodEndWorkday != "" {
+		query.Set("primaryPeriodEndWorkday", primaryPeriodEndWorkday)
+	}
 	var out *UserInsightsTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -504,11 +646,21 @@ func GetGamificationInsightsUserDetails(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("comparativePeriodStartWorkday", fmt.Sprint(comparativePeriodStartWorkday))
-	query.Set("primaryPeriodStartWorkday", fmt.Sprint(primaryPeriodStartWorkday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if comparativePeriodStartWorkday != "" {
+		query.Set("comparativePeriodStartWorkday", comparativePeriodStartWorkday)
+	}
+	if primaryPeriodStartWorkday != "" {
+		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
+	}
 	var out *InsightsDetails
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -533,13 +685,27 @@ func GetGamificationInsightsUserTrends(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("granularity", fmt.Sprint(granularity))
-	query.Set("comparativePeriodStartWorkday", fmt.Sprint(comparativePeriodStartWorkday))
-	query.Set("comparativePeriodEndWorkday", fmt.Sprint(comparativePeriodEndWorkday))
-	query.Set("primaryPeriodStartWorkday", fmt.Sprint(primaryPeriodStartWorkday))
-	query.Set("primaryPeriodEndWorkday", fmt.Sprint(primaryPeriodEndWorkday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if granularity != "" {
+		query.Set("granularity", granularity)
+	}
+	if comparativePeriodStartWorkday != "" {
+		query.Set("comparativePeriodStartWorkday", comparativePeriodStartWorkday)
+	}
+	if comparativePeriodEndWorkday != "" {
+		query.Set("comparativePeriodEndWorkday", comparativePeriodEndWorkday)
+	}
+	if primaryPeriodStartWorkday != "" {
+		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
+	}
+	if primaryPeriodEndWorkday != "" {
+		query.Set("primaryPeriodEndWorkday", primaryPeriodEndWorkday)
+	}
 	var out *UserInsightsTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -558,9 +724,15 @@ func GetGamificationLeaderboard(
 	path := "/api/v2/gamification/leaderboard"
 
 	query := url.Values{}
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("metricId", fmt.Sprint(metricId))
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if metricId != "" {
+		query.Set("metricId", metricId)
+	}
 	var out *Leaderboard
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -581,11 +753,21 @@ func GetGamificationLeaderboardAll(
 	path := "/api/v2/gamification/leaderboard/all"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("metricId", fmt.Sprint(metricId))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if metricId != "" {
+		query.Set("metricId", metricId)
+	}
 	var out *Leaderboard
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -603,8 +785,12 @@ func GetGamificationLeaderboardAllBestpoints(
 	path := "/api/v2/gamification/leaderboard/all/bestpoints"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
 	var out *OverallBestPoints
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -706,7 +892,9 @@ func GetGamificationProfileMetric(
 	path = strings.ReplaceAll(path, "{"+"metricId"+"}", url.PathEscape(fmt.Sprint(metricId)))
 
 	query := url.Values{}
-	query.Set("workday", fmt.Sprint(workday))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
 	var out *Metric
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -727,9 +915,17 @@ func GetGamificationProfileMetrics(
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("workday", fmt.Sprint(workday))
-	query.Set("metricIds", fmt.Sprint(metricIds))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if workday != "" {
+		query.Set("workday", workday)
+	}
+	if metricIds != "" {
+		query.Set("metricIds", metricIds)
+	}
 	var out *GetMetricResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -748,7 +944,9 @@ func GetGamificationProfileMetricsObjectivedetails(
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
 
 	query := url.Values{}
-	query.Set("workday", fmt.Sprint(workday))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
 	var out *GetMetricsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -782,7 +980,9 @@ func GetGamificationProfilesUser(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("workday", fmt.Sprint(workday))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
 	var out *PerformanceProfile
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -799,7 +999,9 @@ func GetGamificationProfilesUsersMe(
 	path := "/api/v2/gamification/profiles/users/me"
 
 	query := url.Values{}
-	query.Set("workday", fmt.Sprint(workday))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
 	var out *PerformanceProfile
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -817,8 +1019,14 @@ func GetGamificationScorecards(
 	path := "/api/v2/gamification/scorecards"
 
 	query := url.Values{}
-	query.Set("workday", fmt.Sprint(workday))
-	query.Set("expand", fmt.Sprint(expand))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WorkdayMetricListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -836,8 +1044,12 @@ func GetGamificationScorecardsAttendance(
 	path := "/api/v2/gamification/scorecards/attendance"
 
 	query := url.Values{}
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
 	var out *AttendanceStatusListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -869,7 +1081,9 @@ func GetGamificationScorecardsPointsAlltime(
 	path := "/api/v2/gamification/scorecards/points/alltime"
 
 	query := url.Values{}
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
 	var out *AllTimePoints
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -886,7 +1100,9 @@ func GetGamificationScorecardsPointsAverage(
 	path := "/api/v2/gamification/scorecards/points/average"
 
 	query := url.Values{}
-	query.Set("workday", fmt.Sprint(workday))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
 	var out *SingleWorkdayAveragePoints
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -905,9 +1121,15 @@ func GetGamificationScorecardsPointsTrends(
 	path := "/api/v2/gamification/scorecards/points/trends"
 
 	query := url.Values{}
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("dayOfWeek", fmt.Sprint(dayOfWeek))
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if dayOfWeek != "" {
+		query.Set("dayOfWeek", dayOfWeek)
+	}
 	var out *WorkdayPointsTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -933,10 +1155,18 @@ func GetGamificationScorecardsProfileMetricUserValuesTrends(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("referenceWorkday", fmt.Sprint(referenceWorkday))
-	query.Set("timeZone", fmt.Sprint(timeZone))
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if referenceWorkday != "" {
+		query.Set("referenceWorkday", referenceWorkday)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
 	var out *MetricValueTrendAverage
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -962,12 +1192,24 @@ func GetGamificationScorecardsProfileMetricUsersValuesTrends(
 	path = strings.ReplaceAll(path, "{"+"metricId"+"}", url.PathEscape(fmt.Sprint(metricId)))
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("referenceWorkday", fmt.Sprint(referenceWorkday))
-	query.Set("timeZone", fmt.Sprint(timeZone))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if referenceWorkday != "" {
+		query.Set("referenceWorkday", referenceWorkday)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
 	var out *MetricValueTrendAverage
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -992,11 +1234,21 @@ func GetGamificationScorecardsProfileMetricValuesTrends(
 	path = strings.ReplaceAll(path, "{"+"metricId"+"}", url.PathEscape(fmt.Sprint(metricId)))
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("referenceWorkday", fmt.Sprint(referenceWorkday))
-	query.Set("timeZone", fmt.Sprint(timeZone))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if referenceWorkday != "" {
+		query.Set("referenceWorkday", referenceWorkday)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
 	var out *MetricValueTrendAverage
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1016,8 +1268,14 @@ func GetGamificationScorecardsUser(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("workday", fmt.Sprint(workday))
-	query.Set("expand", fmt.Sprint(expand))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *WorkdayMetricListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1037,8 +1295,12 @@ func GetGamificationScorecardsUserAttendance(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
 	var out *AttendanceStatusListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1074,7 +1336,9 @@ func GetGamificationScorecardsUserPointsAlltime(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
 	var out *AllTimePoints
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1095,9 +1359,15 @@ func GetGamificationScorecardsUserPointsTrends(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("dayOfWeek", fmt.Sprint(dayOfWeek))
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if dayOfWeek != "" {
+		query.Set("dayOfWeek", dayOfWeek)
+	}
 	var out *WorkdayPointsTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1118,9 +1388,15 @@ func GetGamificationScorecardsUserValuesTrends(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("timeZone", fmt.Sprint(timeZone))
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
 	var out *WorkdayValuesTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1139,9 +1415,15 @@ func GetGamificationScorecardsUsersPointsAverage(
 	path := "/api/v2/gamification/scorecards/users/points/average"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("workday", fmt.Sprint(workday))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if workday != "" {
+		query.Set("workday", workday)
+	}
 	var out *SingleWorkdayAveragePoints
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1161,10 +1443,18 @@ func GetGamificationScorecardsUsersValuesAverage(
 	path := "/api/v2/gamification/scorecards/users/values/average"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("workday", fmt.Sprint(workday))
-	query.Set("timeZone", fmt.Sprint(timeZone))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if workday != "" {
+		query.Set("workday", workday)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
 	var out *SingleWorkdayAverageValues
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1185,11 +1475,21 @@ func GetGamificationScorecardsUsersValuesTrends(
 	path := "/api/v2/gamification/scorecards/users/values/trends"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("filterId", fmt.Sprint(filterId))
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("timeZone", fmt.Sprint(timeZone))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if filterId != "" {
+		query.Set("filterId", filterId)
+	}
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
 	var out *WorkdayValuesTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1207,8 +1507,12 @@ func GetGamificationScorecardsValuesAverage(
 	path := "/api/v2/gamification/scorecards/values/average"
 
 	query := url.Values{}
-	query.Set("workday", fmt.Sprint(workday))
-	query.Set("timeZone", fmt.Sprint(timeZone))
+	if workday != "" {
+		query.Set("workday", workday)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
 	var out *SingleWorkdayAverageValues
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1229,11 +1533,21 @@ func GetGamificationScorecardsValuesTrends(
 	path := "/api/v2/gamification/scorecards/values/trends"
 
 	query := url.Values{}
-	query.Set("filterType", fmt.Sprint(filterType))
-	query.Set("referenceWorkday", fmt.Sprint(referenceWorkday))
-	query.Set("startWorkday", fmt.Sprint(startWorkday))
-	query.Set("endWorkday", fmt.Sprint(endWorkday))
-	query.Set("timeZone", fmt.Sprint(timeZone))
+	if filterType != "" {
+		query.Set("filterType", filterType)
+	}
+	if referenceWorkday != "" {
+		query.Set("referenceWorkday", referenceWorkday)
+	}
+	if startWorkday != "" {
+		query.Set("startWorkday", startWorkday)
+	}
+	if endWorkday != "" {
+		query.Set("endWorkday", endWorkday)
+	}
+	if timeZone != "" {
+		query.Set("timeZone", timeZone)
+	}
 	var out *WorkdayValuesTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

@@ -63,7 +63,9 @@ func GetTelephonyCallsMetrics(
 	path := "/api/v2/telephony/calls/metrics"
 
 	query := url.Values{}
-	query.Set("metricType", fmt.Sprint(metricType))
+	if metricType != "" {
+		query.Set("metricType", metricType)
+	}
 	var out *OrganizationCallMetrics
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -101,13 +103,27 @@ func GetTelephonyNumbersRouting(
 	path := "/api/v2/telephony/numbers/routing"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("numberId", fmt.Sprint(numberId))
-	query.Set("activeRoutingOrganizationId", fmt.Sprint(activeRoutingOrganizationId))
-	query.Set("ownerOrganizationId", fmt.Sprint(ownerOrganizationId))
-	query.Set("status", fmt.Sprint(status))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if numberId != "" {
+		query.Set("numberId", numberId)
+	}
+	if activeRoutingOrganizationId != "" {
+		query.Set("activeRoutingOrganizationId", activeRoutingOrganizationId)
+	}
+	if ownerOrganizationId != "" {
+		query.Set("ownerOrganizationId", ownerOrganizationId)
+	}
+	if status != "" {
+		query.Set("status", status)
+	}
 	var out *NumberRoutingListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -158,11 +174,21 @@ func GetTelephonyPrefixes(
 	path := "/api/v2/telephony/prefixes"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("prefix", fmt.Sprint(prefix))
-	query.Set("type", fmt.Sprint(pType))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if prefix != "" {
+		query.Set("prefix", prefix)
+	}
+	if pType != "" {
+		query.Set("type", pType)
+	}
 	var out *PrefixListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -179,7 +205,9 @@ func GetTelephonyPrefixesSimulateCall(
 	path := "/api/v2/telephony/prefixes/simulate/call"
 
 	query := url.Values{}
-	query.Set("number", fmt.Sprint(number))
+	if number != "" {
+		query.Set("number", number)
+	}
 	var out *CallSimulationResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -230,7 +258,11 @@ func GetTelephonySipmessagesConversationHeaders(
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	query.Set("keys", fmt.Sprint(keys))
+	for _, v := range keys {
+		if v != "" {
+			query.Add("keys", v)
+		}
+	}
 	var out *Callheader
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -252,12 +284,24 @@ func GetTelephonySiptraces(
 	path := "/api/v2/telephony/siptraces"
 
 	query := url.Values{}
-	query.Set("callId", fmt.Sprint(callId))
-	query.Set("toUser", fmt.Sprint(toUser))
-	query.Set("fromUser", fmt.Sprint(fromUser))
-	query.Set("conversationId", fmt.Sprint(conversationId))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
+	if callId != "" {
+		query.Set("callId", callId)
+	}
+	if toUser != "" {
+		query.Set("toUser", toUser)
+	}
+	if fromUser != "" {
+		query.Set("fromUser", fromUser)
+	}
+	if conversationId != "" {
+		query.Set("conversationId", conversationId)
+	}
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
 	var out *SipSearchResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

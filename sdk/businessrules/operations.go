@@ -162,8 +162,12 @@ func GetBusinessrulesDecisiontableExports(
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *DecisionTableExportJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -202,8 +206,12 @@ func GetBusinessrulesDecisiontableImports(
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *DecisionTableImportJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -265,8 +273,12 @@ func GetBusinessrulesDecisiontableVersionRows(
 	path = strings.ReplaceAll(path, "{"+"tableVersion"+"}", url.PathEscape(fmt.Sprint(tableVersion)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if pageNumber != "" {
+		query.Set("pageNumber", pageNumber)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *DecisionTableRowListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -288,9 +300,17 @@ func GetBusinessrulesDecisiontableVersions(
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("status", fmt.Sprint(status))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	for _, v := range status {
+		if v != "" {
+			query.Add("status", v)
+		}
+	}
 	query.Set("hasSnapshot", fmt.Sprint(hasSnapshot))
 	var out *DecisionTableVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -311,10 +331,20 @@ func GetBusinessrulesDecisiontables(
 	path := "/api/v2/businessrules/decisiontables"
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("divisionIds", fmt.Sprint(divisionIds))
-	query.Set("name", fmt.Sprint(name))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	for _, v := range divisionIds {
+		if v != "" {
+			query.Add("divisionIds", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *DecisionTableListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -337,13 +367,29 @@ func GetBusinessrulesDecisiontablesSearch(
 	path := "/api/v2/businessrules/decisiontables/search"
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("schemaId", fmt.Sprint(schemaId))
-	query.Set("name", fmt.Sprint(name))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if schemaId != "" {
+		query.Set("schemaId", schemaId)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	query.Set("withPublishedVersion", fmt.Sprint(withPublishedVersion))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("ids", fmt.Sprint(ids))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
 	var out *DecisionTableListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -400,9 +446,15 @@ func GetBusinessrulesSchemaVersions(
 	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *BusinessRulesDataSchemaListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -720,8 +772,12 @@ func PostBusinessrulesDecisiontableVersionRowsSearch(
 	path = strings.ReplaceAll(path, "{"+"tableVersion"+"}", url.PathEscape(fmt.Sprint(tableVersion)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if pageNumber != "" {
+		query.Set("pageNumber", pageNumber)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *DecisionTableRowListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

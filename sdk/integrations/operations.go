@@ -83,10 +83,20 @@ func GetIntegration(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
 	var out *Integration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -131,14 +141,34 @@ func GetIntegrations(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("ids", fmt.Sprint(ids))
-	query.Set("integrationType", fmt.Sprint(integrationType))
-	query.Set("reportedState", fmt.Sprint(reportedState))
-	query.Set("credentialId", fmt.Sprint(credentialId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
+	if integrationType != "" {
+		query.Set("integrationType", integrationType)
+	}
+	if reportedState != "" {
+		query.Set("reportedState", reportedState)
+	}
+	if credentialId != "" {
+		query.Set("credentialId", credentialId)
+	}
 	var out *IntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -159,7 +189,9 @@ func GetIntegrationsAction(
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("flatten", fmt.Sprint(flatten))
 	query.Set("includeConfig", fmt.Sprint(includeConfig))
 	var out *Action
@@ -182,7 +214,9 @@ func GetIntegrationsActionDraft(
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("flatten", fmt.Sprint(flatten))
 	query.Set("includeConfig", fmt.Sprint(includeConfig))
 	var out *Action
@@ -345,15 +379,33 @@ func GetIntegrationsActions(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("category", fmt.Sprint(category))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("ids", fmt.Sprint(ids))
-	query.Set("secure", fmt.Sprint(secure))
-	query.Set("includeAuthActions", fmt.Sprint(includeAuthActions))
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if category != "" {
+		query.Set("category", category)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if ids != "" {
+		query.Set("ids", ids)
+	}
+	if secure != "" {
+		query.Set("secure", secure)
+	}
+	if includeAuthActions != "" {
+		query.Set("includeAuthActions", includeAuthActions)
+	}
 	query.Set("includeConfig", fmt.Sprint(includeConfig))
 	var out *ActionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -379,11 +431,21 @@ func GetIntegrationsActionsCategories(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("secure", fmt.Sprint(secure))
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if secure != "" {
+		query.Set("secure", secure)
+	}
 	var out *CategoryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -401,8 +463,12 @@ func GetIntegrationsActionsCertificates(
 	path := "/api/v2/integrations/actions/certificates"
 
 	query := url.Values{}
-	query.Set("status", fmt.Sprint(status))
-	query.Set("type", fmt.Sprint(pType))
+	if status != "" {
+		query.Set("status", status)
+	}
+	if pType != "" {
+		query.Set("type", pType)
+	}
 	var out *ActionCertificateListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -447,15 +513,33 @@ func GetIntegrationsActionsDrafts(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("category", fmt.Sprint(category))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("ids", fmt.Sprint(ids))
-	query.Set("secure", fmt.Sprint(secure))
-	query.Set("includeAuthActions", fmt.Sprint(includeAuthActions))
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if category != "" {
+		query.Set("category", category)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if ids != "" {
+		query.Set("ids", ids)
+	}
+	if secure != "" {
+		query.Set("secure", secure)
+	}
+	if includeAuthActions != "" {
+		query.Set("includeAuthActions", includeAuthActions)
+	}
 	query.Set("includeConfig", fmt.Sprint(includeConfig))
 	var out *ActionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -492,7 +576,9 @@ func GetIntegrationsBotconnectorIntegrationIdBot(
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	query.Set("version", fmt.Sprint(version))
+	if version != "" {
+		query.Set("version", version)
+	}
 	var out *BotConnectorBot
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -577,10 +663,20 @@ func GetIntegrationsClientapps(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
 	var out *ClientAppEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -635,9 +731,15 @@ func GetIntegrationsCredentialsListing(
 	path := "/api/v2/integrations/credentials/listing"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *CredentialInfoCursorListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -726,7 +828,9 @@ func GetIntegrationsSpeechDialogflowAgents(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *DialogflowAgentSummaryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -764,7 +868,9 @@ func GetIntegrationsSpeechDialogflowcxAgents(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *DialogflowCXAgentSummaryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -805,8 +911,12 @@ func GetIntegrationsSpeechLexBotBotIdAliases(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("status", fmt.Sprint(status))
-	query.Set("name", fmt.Sprint(name))
+	if status != "" {
+		query.Set("status", status)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *LexBotAliasEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -827,7 +937,9 @@ func GetIntegrationsSpeechLexBots(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *LexBotEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -868,8 +980,12 @@ func GetIntegrationsSpeechLexv2BotBotIdAliases(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("status", fmt.Sprint(status))
-	query.Set("name", fmt.Sprint(name))
+	if status != "" {
+		query.Set("status", status)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *LexV2BotAliasEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -890,7 +1006,9 @@ func GetIntegrationsSpeechLexv2Bots(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *LexV2BotEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -912,8 +1030,14 @@ func GetIntegrationsSpeechNuanceNuanceIntegrationIdBot(
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("targetChannel", fmt.Sprint(targetChannel))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if targetChannel != "" {
+		query.Set("targetChannel", targetChannel)
+	}
 	var out *NuanceBot
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1054,7 +1178,9 @@ func GetIntegrationsSpeechSttEngines(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *SttEngineEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1137,8 +1263,12 @@ func GetIntegrationsSpeechTtsEngines(
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("includeVoices", fmt.Sprint(includeVoices))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("language", fmt.Sprint(language))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out *TtsEngineEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1213,10 +1343,20 @@ func GetIntegrationsTypes(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
 	var out *IntegrationTypeEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1257,10 +1397,20 @@ func GetIntegrationsUnifiedcommunicationsClientapps(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
 	var out *UnifiedCommunicationsIntegrationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1285,11 +1435,23 @@ func GetIntegrationsUserapps(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
-	query.Set("appHost", fmt.Sprint(appHost))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
+	if appHost != "" {
+		query.Set("appHost", appHost)
+	}
 	var out *UserAppEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1316,10 +1478,20 @@ func PatchIntegration(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("nextPage", fmt.Sprint(nextPage))
-	query.Set("previousPage", fmt.Sprint(previousPage))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
+	if previousPage != "" {
+		query.Set("previousPage", previousPage)
+	}
 	var out *Integration
 	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
 		return out, err
@@ -1536,7 +1708,11 @@ func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobs(
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *AsyncJob
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

@@ -103,10 +103,20 @@ func GetSpeechandtextanalyticsCategories(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("ids", fmt.Sprint(ids))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
 	var out *CategoriesEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -272,9 +282,15 @@ func GetSpeechandtextanalyticsDictionaryfeedback(
 	path := "/api/v2/speechandtextanalytics/dictionaryfeedback"
 
 	query := url.Values{}
-	query.Set("dialect", fmt.Sprint(dialect))
-	query.Set("transcriptionEngine", fmt.Sprint(transcriptionEngine))
-	query.Set("nextPage", fmt.Sprint(nextPage))
+	if dialect != "" {
+		query.Set("dialect", dialect)
+	}
+	if transcriptionEngine != "" {
+		query.Set("transcriptionEngine", transcriptionEngine)
+	}
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DictionaryFeedbackEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -400,13 +416,27 @@ func GetSpeechandtextanalyticsPrograms(
 	path := "/api/v2/speechandtextanalytics/programs"
 
 	query := url.Values{}
-	query.Set("nextPage", fmt.Sprint(nextPage))
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("state", fmt.Sprint(state))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("ids", fmt.Sprint(ids))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if state != "" {
+		query.Set("state", state)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *ProgramsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -441,7 +471,9 @@ func GetSpeechandtextanalyticsProgramsMappings(
 	path := "/api/v2/speechandtextanalytics/programs/mappings"
 
 	query := url.Values{}
-	query.Set("nextPage", fmt.Sprint(nextPage))
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *TopicsDefinitionsProgramsMappingsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -480,7 +512,11 @@ func GetSpeechandtextanalyticsProgramsSettingsInsights(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("programIds", fmt.Sprint(programIds))
+	for _, v := range programIds {
+		if v != "" {
+			query.Add("programIds", v)
+		}
+	}
 	var out *ProgramInsightsSettingsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -501,7 +537,11 @@ func GetSpeechandtextanalyticsProgramsSettingsProcessing(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("programIds", fmt.Sprint(programIds))
+	for _, v := range programIds {
+		if v != "" {
+			query.Add("programIds", v)
+		}
+	}
 	var out *ProgramProcessingSettingsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -551,7 +591,9 @@ func GetSpeechandtextanalyticsProgramsUnpublished(
 	path := "/api/v2/speechandtextanalytics/programs/unpublished"
 
 	query := url.Values{}
-	query.Set("nextPage", fmt.Sprint(nextPage))
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *UnpublishedProgramsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -584,7 +626,9 @@ func GetSpeechandtextanalyticsSentimentfeedback(
 	path := "/api/v2/speechandtextanalytics/sentimentfeedback"
 
 	query := url.Values{}
-	query.Set("dialect", fmt.Sprint(dialect))
+	if dialect != "" {
+		query.Set("dialect", dialect)
+	}
 	var out *SentimentFeedbackEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -641,15 +685,33 @@ func GetSpeechandtextanalyticsTopics(
 	path := "/api/v2/speechandtextanalytics/topics"
 
 	query := url.Values{}
-	query.Set("nextPage", fmt.Sprint(nextPage))
+	if nextPage != "" {
+		query.Set("nextPage", nextPage)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("state", fmt.Sprint(state))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("ids", fmt.Sprint(ids))
-	query.Set("dialects", fmt.Sprint(dialects))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if state != "" {
+		query.Set("state", state)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range ids {
+		if v != "" {
+			query.Add("ids", v)
+		}
+	}
+	for _, v := range dialects {
+		if v != "" {
+			query.Add("dialects", v)
+		}
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *TopicsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -681,7 +743,9 @@ func GetSpeechandtextanalyticsTopicsGeneral(
 	path := "/api/v2/speechandtextanalytics/topics/general"
 
 	query := url.Values{}
-	query.Set("dialect", fmt.Sprint(dialect))
+	if dialect != "" {
+		query.Set("dialect", dialect)
+	}
 	var out *GeneralTopicsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -698,7 +762,9 @@ func GetSpeechandtextanalyticsTopicsGeneralStatus(
 	path := "/api/v2/speechandtextanalytics/topics/general/status"
 
 	query := url.Values{}
-	query.Set("dialect", fmt.Sprint(dialect))
+	if dialect != "" {
+		query.Set("dialect", dialect)
+	}
 	var out *UnifiedGeneralTopicEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -771,8 +837,12 @@ func GetSpeechandtextanalyticsTranslationsLanguageConversation(
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	query.Set("communicationId", fmt.Sprint(communicationId))
-	query.Set("recordingId", fmt.Sprint(recordingId))
+	if communicationId != "" {
+		query.Set("communicationId", communicationId)
+	}
+	if recordingId != "" {
+		query.Set("recordingId", recordingId)
+	}
 	var out *CommunicationTranslationList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

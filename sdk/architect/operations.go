@@ -151,7 +151,11 @@ func DeleteArchitectPrompts(
 	path := "/api/v2/architect/prompts"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *Operation
 	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
 		return out, err
@@ -235,7 +239,11 @@ func DeleteFlows(
 	path := "/api/v2/flows"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *Operation
 	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
 		return out, err
@@ -311,8 +319,16 @@ func GetArchitectCapabilities(
 	path := "/api/v2/architect/capabilities"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("language", fmt.Sprint(language))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	for _, v := range language {
+		if v != "" {
+			query.Add("language", v)
+		}
+	}
 	var out *Capabilities
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -338,12 +354,26 @@ func GetArchitectDependencytracking(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("objectType", fmt.Sprint(objectType))
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range objectType {
+		if v != "" {
+			query.Add("objectType", v)
+		}
+	}
 	query.Set("consumedResources", fmt.Sprint(consumedResources))
 	query.Set("consumingResources", fmt.Sprint(consumingResources))
-	query.Set("consumedResourceType", fmt.Sprint(consumedResourceType))
-	query.Set("consumingResourceType", fmt.Sprint(consumingResourceType))
+	for _, v := range consumedResourceType {
+		if v != "" {
+			query.Add("consumedResourceType", v)
+		}
+	}
+	for _, v := range consumingResourceType {
+		if v != "" {
+			query.Add("consumingResourceType", v)
+		}
+	}
 	var out *DependencyObjectEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -380,10 +410,20 @@ func GetArchitectDependencytrackingConsumedresources(
 	path := "/api/v2/architect/dependencytracking/consumedresources"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
-	query.Set("version", fmt.Sprint(version))
-	query.Set("objectType", fmt.Sprint(objectType))
-	query.Set("resourceType", fmt.Sprint(resourceType))
+	if id != "" {
+		query.Set("id", id)
+	}
+	if version != "" {
+		query.Set("version", version)
+	}
+	if objectType != "" {
+		query.Set("objectType", objectType)
+	}
+	for _, v := range resourceType {
+		if v != "" {
+			query.Add("resourceType", v)
+		}
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *ConsumedResourcesEntityListing
@@ -408,13 +448,25 @@ func GetArchitectDependencytrackingConsumingresources(
 	path := "/api/v2/architect/dependencytracking/consumingresources"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
-	query.Set("objectType", fmt.Sprint(objectType))
-	query.Set("resourceType", fmt.Sprint(resourceType))
-	query.Set("version", fmt.Sprint(version))
+	if id != "" {
+		query.Set("id", id)
+	}
+	if objectType != "" {
+		query.Set("objectType", objectType)
+	}
+	for _, v := range resourceType {
+		if v != "" {
+			query.Add("resourceType", v)
+		}
+	}
+	if version != "" {
+		query.Set("version", version)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("flowFilter", fmt.Sprint(flowFilter))
+	if flowFilter != "" {
+		query.Set("flowFilter", flowFilter)
+	}
 	var out *ConsumingResourcesEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -437,11 +489,23 @@ func GetArchitectDependencytrackingDeletedresourceconsumers(
 	path := "/api/v2/architect/dependencytracking/deletedresourceconsumers"
 
 	query := url.Values{}
-	query.Set("name", fmt.Sprint(name))
-	query.Set("objectType", fmt.Sprint(objectType))
-	query.Set("flowFilter", fmt.Sprint(flowFilter))
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range objectType {
+		if v != "" {
+			query.Add("objectType", v)
+		}
+	}
+	if flowFilter != "" {
+		query.Set("flowFilter", flowFilter)
+	}
 	query.Set("consumedResources", fmt.Sprint(consumedResources))
-	query.Set("consumedResourceType", fmt.Sprint(consumedResourceType))
+	for _, v := range consumedResourceType {
+		if v != "" {
+			query.Add("consumedResourceType", v)
+		}
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DependencyObjectEntityListing
@@ -467,13 +531,27 @@ func GetArchitectDependencytrackingObject(
 	path := "/api/v2/architect/dependencytracking/object"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
-	query.Set("version", fmt.Sprint(version))
-	query.Set("objectType", fmt.Sprint(objectType))
+	if id != "" {
+		query.Set("id", id)
+	}
+	if version != "" {
+		query.Set("version", version)
+	}
+	if objectType != "" {
+		query.Set("objectType", objectType)
+	}
 	query.Set("consumedResources", fmt.Sprint(consumedResources))
 	query.Set("consumingResources", fmt.Sprint(consumingResources))
-	query.Set("consumedResourceType", fmt.Sprint(consumedResourceType))
-	query.Set("consumingResourceType", fmt.Sprint(consumingResourceType))
+	for _, v := range consumedResourceType {
+		if v != "" {
+			query.Add("consumedResourceType", v)
+		}
+	}
+	for _, v := range consumingResourceType {
+		if v != "" {
+			query.Add("consumingResourceType", v)
+		}
+	}
 	query.Set("consumedResourceRequest", fmt.Sprint(consumedResourceRequest))
 	var out *DependencyObject
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -532,10 +610,20 @@ func GetArchitectDependencytrackingUpdatedresourceconsumers(
 	path := "/api/v2/architect/dependencytracking/updatedresourceconsumers"
 
 	query := url.Values{}
-	query.Set("name", fmt.Sprint(name))
-	query.Set("objectType", fmt.Sprint(objectType))
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range objectType {
+		if v != "" {
+			query.Add("objectType", v)
+		}
+	}
 	query.Set("consumedResources", fmt.Sprint(consumedResources))
-	query.Set("consumedResourceType", fmt.Sprint(consumedResourceType))
+	for _, v := range consumedResourceType {
+		if v != "" {
+			query.Add("consumedResourceType", v)
+		}
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DependencyObjectEntityListing
@@ -577,9 +665,15 @@ func GetArchitectEmergencygroups(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *EmergencyGroupListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -604,11 +698,25 @@ func GetArchitectEmergencygroupsDivisionviews(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *EmergencyGroupDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -673,12 +781,26 @@ func GetArchitectGrammars(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("description", fmt.Sprint(description))
-	query.Set("nameOrDescription", fmt.Sprint(nameOrDescription))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if description != "" {
+		query.Set("description", description)
+	}
+	if nameOrDescription != "" {
+		query.Set("nameOrDescription", nameOrDescription)
+	}
 	query.Set("includeFileUrls", fmt.Sprint(includeFileUrls))
 	var out *GrammarListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -739,12 +861,26 @@ func GetArchitectIvrs(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("dnis", fmt.Sprint(dnis))
-	query.Set("scheduleGroup", fmt.Sprint(scheduleGroup))
-	query.Set("expand", fmt.Sprint(expand))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if dnis != "" {
+		query.Set("dnis", dnis)
+	}
+	if scheduleGroup != "" {
+		query.Set("scheduleGroup", scheduleGroup)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *IVREntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -769,11 +905,25 @@ func GetArchitectIvrsDivisionviews(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *IVRDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -796,7 +946,11 @@ func GetArchitectPrompt(
 	query := url.Values{}
 	query.Set("includeMediaUris", fmt.Sprint(includeMediaUris))
 	query.Set("includeResources", fmt.Sprint(includeResources))
-	query.Set("language", fmt.Sprint(language))
+	for _, v := range language {
+		if v != "" {
+			query.Add("language", v)
+		}
+	}
 	var out *Prompt
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -823,9 +977,17 @@ func GetArchitectPromptHistoryHistoryId(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("action", fmt.Sprint(action))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range action {
+		if v != "" {
+			query.Add("action", v)
+		}
+	}
 	var out *HistoryListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -894,15 +1056,35 @@ func GetArchitectPrompts(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("description", fmt.Sprint(description))
-	query.Set("nameOrDescription", fmt.Sprint(nameOrDescription))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	for _, v := range name {
+		if v != "" {
+			query.Add("name", v)
+		}
+	}
+	if description != "" {
+		query.Set("description", description)
+	}
+	if nameOrDescription != "" {
+		query.Set("nameOrDescription", nameOrDescription)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	query.Set("includeMediaUris", fmt.Sprint(includeMediaUris))
 	query.Set("includeResources", fmt.Sprint(includeResources))
-	query.Set("language", fmt.Sprint(language))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	for _, v := range language {
+		if v != "" {
+			query.Add("language", v)
+		}
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *PromptEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -961,11 +1143,23 @@ func GetArchitectSchedulegroups(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("scheduleIds", fmt.Sprint(scheduleIds))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if scheduleIds != "" {
+		query.Set("scheduleIds", scheduleIds)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *ScheduleGroupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -990,11 +1184,25 @@ func GetArchitectSchedulegroupsDivisionviews(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *ScheduleGroupDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1018,10 +1226,20 @@ func GetArchitectSchedules(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *ScheduleEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1046,11 +1264,25 @@ func GetArchitectSchedulesDivisionviews(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *ScheduleDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1073,7 +1305,11 @@ func GetArchitectSystemprompt(
 	query := url.Values{}
 	query.Set("includeMediaUris", fmt.Sprint(includeMediaUris))
 	query.Set("includeResources", fmt.Sprint(includeResources))
-	query.Set("language", fmt.Sprint(language))
+	for _, v := range language {
+		if v != "" {
+			query.Add("language", v)
+		}
+	}
 	var out *SystemPrompt
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1100,9 +1336,17 @@ func GetArchitectSystempromptHistoryHistoryId(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("action", fmt.Sprint(action))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range action {
+		if v != "" {
+			query.Add("action", v)
+		}
+	}
 	var out *HistoryListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1145,8 +1389,12 @@ func GetArchitectSystempromptResources(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *SystemPromptAssetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1174,14 +1422,28 @@ func GetArchitectSystemprompts(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("description", fmt.Sprint(description))
-	query.Set("nameOrDescription", fmt.Sprint(nameOrDescription))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if description != "" {
+		query.Set("description", description)
+	}
+	if nameOrDescription != "" {
+		query.Set("nameOrDescription", nameOrDescription)
+	}
 	query.Set("includeMediaUris", fmt.Sprint(includeMediaUris))
 	query.Set("includeResources", fmt.Sprint(includeResources))
-	query.Set("language", fmt.Sprint(language))
+	for _, v := range language {
+		if v != "" {
+			query.Add("language", v)
+		}
+	}
 	var out *SystemPromptEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1227,9 +1489,17 @@ func GetFlowHistoryHistoryId(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("action", fmt.Sprint(action))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	for _, v := range action {
+		if v != "" {
+			query.Add("action", v)
+		}
+	}
 	var out *HistoryListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1248,7 +1518,11 @@ func GetFlowInstancesSettingsLoglevels(
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *FlowSettingsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1288,7 +1562,9 @@ func GetFlowVersion(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	query.Set("deleted", fmt.Sprint(deleted))
+	if deleted != "" {
+		query.Set("deleted", deleted)
+	}
 	var out *FlowVersion
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1309,7 +1585,9 @@ func GetFlowVersionConfiguration(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	query.Set("deleted", fmt.Sprint(deleted))
+	if deleted != "" {
+		query.Set("deleted", deleted)
+	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1330,7 +1608,9 @@ func GetFlowVersionHealth(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out *FlowHealth
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1353,7 +1633,9 @@ func GetFlowVersionIntentHealth(
 	path = strings.ReplaceAll(path, "{"+"intentId"+"}", url.PathEscape(fmt.Sprint(intentId)))
 
 	query := url.Values{}
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out *FlowHealthIntent
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1378,7 +1660,9 @@ func GetFlowVersionIntentUtteranceHealth(
 	path = strings.ReplaceAll(path, "{"+"utteranceId"+"}", url.PathEscape(fmt.Sprint(utteranceId)))
 
 	query := url.Values{}
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out *FlowHealthUtterance
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1437,26 +1721,62 @@ func GetFlows(
 	path := "/api/v2/flows"
 
 	query := url.Values{}
-	query.Set("type", fmt.Sprint(pType))
+	for _, v := range pType {
+		if v != "" {
+			query.Add("type", v)
+		}
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("description", fmt.Sprint(description))
-	query.Set("nameOrDescription", fmt.Sprint(nameOrDescription))
-	query.Set("publishVersionId", fmt.Sprint(publishVersionId))
-	query.Set("editableBy", fmt.Sprint(editableBy))
-	query.Set("lockedBy", fmt.Sprint(lockedBy))
-	query.Set("lockedByClientId", fmt.Sprint(lockedByClientId))
-	query.Set("secure", fmt.Sprint(secure))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if description != "" {
+		query.Set("description", description)
+	}
+	if nameOrDescription != "" {
+		query.Set("nameOrDescription", nameOrDescription)
+	}
+	if publishVersionId != "" {
+		query.Set("publishVersionId", publishVersionId)
+	}
+	if editableBy != "" {
+		query.Set("editableBy", editableBy)
+	}
+	if lockedBy != "" {
+		query.Set("lockedBy", lockedBy)
+	}
+	if lockedByClientId != "" {
+		query.Set("lockedByClientId", lockedByClientId)
+	}
+	if secure != "" {
+		query.Set("secure", secure)
+	}
 	query.Set("deleted", fmt.Sprint(deleted))
 	query.Set("includeSchemas", fmt.Sprint(includeSchemas))
 	query.Set("virtualAgentEnabled", fmt.Sprint(virtualAgentEnabled))
-	query.Set("publishedAfter", fmt.Sprint(publishedAfter))
-	query.Set("publishedBefore", fmt.Sprint(publishedBefore))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if publishedAfter != "" {
+		query.Set("publishedAfter", publishedAfter)
+	}
+	if publishedBefore != "" {
+		query.Set("publishedBefore", publishedBefore)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *FlowEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1475,7 +1795,9 @@ func GetFlowsDatatable(
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *DataTable
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1580,7 +1902,9 @@ func GetFlowsDatatableRows(
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("showbrief", fmt.Sprint(showbrief))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *DataTableRowEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1603,13 +1927,25 @@ func GetFlowsDatatables(
 	path := "/api/v2/flows/datatables"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("name", fmt.Sprint(name))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *DataTablesDomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1628,7 +1964,9 @@ func GetFlowsDatatablesDivisionview(
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *DataTable
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1651,13 +1989,25 @@ func GetFlowsDatatablesDivisionviews(
 	path := "/api/v2/flows/datatables/divisionviews"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("divisionId", fmt.Sprint(divisionId))
-	query.Set("name", fmt.Sprint(name))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *DataTablesDomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1685,17 +2035,41 @@ func GetFlowsDivisionviews(
 	path := "/api/v2/flows/divisionviews"
 
 	query := url.Values{}
-	query.Set("type", fmt.Sprint(pType))
+	for _, v := range pType {
+		if v != "" {
+			query.Add("type", v)
+		}
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("publishVersionId", fmt.Sprint(publishVersionId))
-	query.Set("publishedAfter", fmt.Sprint(publishedAfter))
-	query.Set("publishedBefore", fmt.Sprint(publishedBefore))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if publishVersionId != "" {
+		query.Set("publishVersionId", publishVersionId)
+	}
+	if publishedAfter != "" {
+		query.Set("publishedAfter", publishedAfter)
+	}
+	if publishedBefore != "" {
+		query.Set("publishedBefore", publishedBefore)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	query.Set("includeSchemas", fmt.Sprint(includeSchemas))
 	var out *FlowDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1732,7 +2106,11 @@ func GetFlowsExportJob(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ArchitectExportJobStateResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1751,7 +2129,9 @@ func GetFlowsInstance(
 	path = strings.ReplaceAll(path, "{"+"instanceId"+"}", url.PathEscape(fmt.Sprint(instanceId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *GetFlowExecutionDataJobResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1785,7 +2165,9 @@ func GetFlowsInstancesQuerycapabilities(
 	path := "/api/v2/flows/instances/querycapabilities"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *FlowsQueryCriteriaResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1819,7 +2201,11 @@ func GetFlowsInstancesSettingsLoglevels(
 	path := "/api/v2/flows/instances/settings/loglevels"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *FlowSettingsResponseEntityListing
@@ -1853,7 +2239,11 @@ func GetFlowsInstancesSettingsLoglevelsDefault(
 	path := "/api/v2/flows/instances/settings/loglevels/default"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *FlowSettingsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1872,7 +2262,11 @@ func GetFlowsJob(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ArchitectJobStateResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1893,11 +2287,19 @@ func GetFlowsLookup(
 	path := "/api/v2/flows/lookup"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	var out *FlowEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1941,13 +2343,31 @@ func GetFlowsMilestones(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("description", fmt.Sprint(description))
-	query.Set("nameOrDescription", fmt.Sprint(nameOrDescription))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if description != "" {
+		query.Set("description", description)
+	}
+	if nameOrDescription != "" {
+		query.Set("nameOrDescription", nameOrDescription)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *FlowMilestoneListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1972,11 +2392,25 @@ func GetFlowsMilestonesDivisionviews(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *FlowMilestoneDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2020,13 +2454,31 @@ func GetFlowsOutcomes(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("description", fmt.Sprint(description))
-	query.Set("nameOrDescription", fmt.Sprint(nameOrDescription))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	if description != "" {
+		query.Set("description", description)
+	}
+	if nameOrDescription != "" {
+		query.Set("nameOrDescription", nameOrDescription)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *FlowOutcomeListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2051,11 +2503,25 @@ func GetFlowsOutcomesDivisionviews(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("divisionId", fmt.Sprint(divisionId))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if name != "" {
+		query.Set("name", name)
+	}
+	for _, v := range divisionId {
+		if v != "" {
+			query.Add("divisionId", v)
+		}
+	}
 	var out *FlowOutcomeDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2074,7 +2540,11 @@ func GetFlowsValidateJob(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ArchitectValidateJobStateResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2400,7 +2870,11 @@ func PostFlowInstancesSettingsLoglevels(
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *FlowSettingsResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2436,7 +2910,9 @@ func PostFlows(
 	path := "/api/v2/flows"
 
 	query := url.Values{}
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out *Flow
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2453,7 +2929,9 @@ func PostFlowsActionsCheckin(
 	path := "/api/v2/flows/actions/checkin"
 
 	query := url.Values{}
-	query.Set("flow", fmt.Sprint(flow))
+	if flow != "" {
+		query.Set("flow", flow)
+	}
 	var out *Operation
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -2470,7 +2948,9 @@ func PostFlowsActionsCheckout(
 	path := "/api/v2/flows/actions/checkout"
 
 	query := url.Values{}
-	query.Set("flow", fmt.Sprint(flow))
+	if flow != "" {
+		query.Set("flow", flow)
+	}
 	var out *Flow
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -2487,7 +2967,9 @@ func PostFlowsActionsDeactivate(
 	path := "/api/v2/flows/actions/deactivate"
 
 	query := url.Values{}
-	query.Set("flow", fmt.Sprint(flow))
+	if flow != "" {
+		query.Set("flow", flow)
+	}
 	var out *Flow
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -2505,8 +2987,12 @@ func PostFlowsActionsPublish(
 	path := "/api/v2/flows/actions/publish"
 
 	query := url.Values{}
-	query.Set("flow", fmt.Sprint(flow))
-	query.Set("version", fmt.Sprint(version))
+	if flow != "" {
+		query.Set("flow", flow)
+	}
+	if version != "" {
+		query.Set("version", version)
+	}
 	var out *Operation
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -2523,7 +3009,9 @@ func PostFlowsActionsRevert(
 	path := "/api/v2/flows/actions/revert"
 
 	query := url.Values{}
-	query.Set("flow", fmt.Sprint(flow))
+	if flow != "" {
+		query.Set("flow", flow)
+	}
 	var out *Flow
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -2540,7 +3028,9 @@ func PostFlowsActionsUnlock(
 	path := "/api/v2/flows/actions/unlock"
 
 	query := url.Values{}
-	query.Set("flow", fmt.Sprint(flow))
+	if flow != "" {
+		query.Set("flow", flow)
+	}
 	var out *Flow
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -2677,7 +3167,9 @@ func PostFlowsInstancesJobs(
 	path := "/api/v2/flows/instances/jobs"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *GetFlowExecutionDataJobResult
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2947,7 +3439,11 @@ func PutFlowInstancesSettingsLoglevels(
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *FlowSettingsResponse
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err
@@ -2967,7 +3463,9 @@ func PutFlowsDatatable(
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *DataTable
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err
@@ -3005,7 +3503,11 @@ func PutFlowsInstancesSettingsLoglevelsDefault(
 	path := "/api/v2/flows/instances/settings/loglevels/default"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *FlowSettingsResponse
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err

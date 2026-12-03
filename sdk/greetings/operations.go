@@ -50,7 +50,9 @@ func GetGreetingDownloads(
 	path = strings.ReplaceAll(path, "{"+"greetingId"+"}", url.PathEscape(fmt.Sprint(greetingId)))
 
 	query := url.Values{}
-	query.Set("formatId", fmt.Sprint(formatId))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
 	var out *GreetingMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -69,7 +71,9 @@ func GetGreetingGroupsDownloads(
 	path = strings.ReplaceAll(path, "{"+"greetingId"+"}", url.PathEscape(fmt.Sprint(greetingId)))
 
 	query := url.Values{}
-	query.Set("formatId", fmt.Sprint(formatId))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
 	var out *GreetingMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -88,7 +92,9 @@ func GetGreetingMedia(
 	path = strings.ReplaceAll(path, "{"+"greetingId"+"}", url.PathEscape(fmt.Sprint(greetingId)))
 
 	query := url.Values{}
-	query.Set("formatId", fmt.Sprint(formatId))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
 	var out *GreetingMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -107,7 +113,9 @@ func GetGreetingUsersDownloads(
 	path = strings.ReplaceAll(path, "{"+"greetingId"+"}", url.PathEscape(fmt.Sprint(greetingId)))
 
 	query := url.Values{}
-	query.Set("formatId", fmt.Sprint(formatId))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
 	var out *GreetingMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

@@ -86,9 +86,15 @@ func GetOrganizationsLimitsChangerequests(
 	query := url.Values{}
 	query.Set("after", fmt.Sprint(after))
 	query.Set("before", fmt.Sprint(before))
-	query.Set("status", fmt.Sprint(status))
+	if status != "" {
+		query.Set("status", status)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *LimitChangeRequestsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

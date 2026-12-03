@@ -33,7 +33,9 @@ func DeleteTeamMembers(
 	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	if id != "" {
+		query.Set("id", id)
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -48,7 +50,9 @@ func GetTeam(
 	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *Team
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -71,9 +75,15 @@ func GetTeamMembers(
 
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("expand", fmt.Sprint(expand))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *TeamMemberEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -95,10 +105,18 @@ func GetTeams(
 
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("before", fmt.Sprint(before))
-	query.Set("expand", fmt.Sprint(expand))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if before != "" {
+		query.Set("before", before)
+	}
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *TeamEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

@@ -100,8 +100,12 @@ func PostDiagnosticsLogcaptureBrowserEntriesQuery(
 	path := "/api/v2/diagnostics/logcapture/browser/entries/query"
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
 	var out *LogCaptureQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

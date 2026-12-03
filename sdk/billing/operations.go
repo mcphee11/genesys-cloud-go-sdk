@@ -19,8 +19,12 @@ func GetBillingReportsBillableusage(
 	path := "/api/v2/billing/reports/billableusage"
 
 	query := url.Values{}
-	query.Set("startDate", fmt.Sprint(startDate))
-	query.Set("endDate", fmt.Sprint(endDate))
+	if startDate != "" {
+		query.Set("startDate", startDate)
+	}
+	if endDate != "" {
+		query.Set("endDate", endDate)
+	}
 	var out *BillingUsageReport
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

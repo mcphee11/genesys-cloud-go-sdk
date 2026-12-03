@@ -147,11 +147,21 @@ func GetAgenticVirtualagents(
 	path := "/api/v2/agentic/virtualagents"
 
 	query := url.Values{}
-	query.Set("name", fmt.Sprint(name))
-	query.Set("nameContains", fmt.Sprint(nameContains))
-	query.Set("status", fmt.Sprint(status))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if nameContains != "" {
+		query.Set("nameContains", nameContains)
+	}
+	if status != "" {
+		query.Set("status", status)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AgenticVirtualAgentEntityListing
@@ -194,10 +204,18 @@ func GetConversationsSummariesSettings(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("name", fmt.Sprint(name))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("language", fmt.Sprint(language))
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	if language != "" {
+		query.Set("language", language)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	var out *SummarySettingEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -296,11 +314,21 @@ func GetGuides(
 	path := "/api/v2/guides"
 
 	query := url.Values{}
-	query.Set("name", fmt.Sprint(name))
-	query.Set("nameContains", fmt.Sprint(nameContains))
-	query.Set("status", fmt.Sprint(status))
-	query.Set("sortBy", fmt.Sprint(sortBy))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if nameContains != "" {
+		query.Set("nameContains", nameContains)
+	}
+	if status != "" {
+		query.Set("status", status)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *GuideEntityListing
@@ -355,7 +383,9 @@ func GetGuidesTranscriptsSnapshotGenerate(
 	path = strings.ReplaceAll(path, "{"+"snapshotId"+"}", url.PathEscape(fmt.Sprint(snapshotId)))
 
 	query := url.Values{}
-	query.Set("rfcName", fmt.Sprint(rfcName))
+	if rfcName != "" {
+		query.Set("rfcName", rfcName)
+	}
 	var out *GetGenerationResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

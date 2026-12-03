@@ -569,11 +569,21 @@ func GetConversationSuggestions(
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("type", fmt.Sprint(pType))
-	query.Set("state", fmt.Sprint(state))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if pType != "" {
+		query.Set("type", pType)
+	}
+	if state != "" {
+		query.Set("state", state)
+	}
 	var out *SuggestionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -607,7 +617,9 @@ func GetConversations(
 	path := "/api/v2/conversations"
 
 	query := url.Values{}
-	query.Set("communicationType", fmt.Sprint(communicationType))
+	if communicationType != "" {
+		query.Set("communicationType", communicationType)
+	}
 	var out *ConversationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -819,8 +831,14 @@ func GetConversationsCallsHistory(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("interval", fmt.Sprint(interval))
-	query.Set("expand", fmt.Sprint(expand))
+	if interval != "" {
+		query.Set("interval", interval)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *CallHistoryConversationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1316,7 +1334,9 @@ func GetConversationsMessageCommunicationMessagesMedia(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("status", fmt.Sprint(status))
+	if status != "" {
+		query.Set("status", status)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *MessageMediaListing
@@ -1474,7 +1494,9 @@ func GetConversationsMessagesCachedmedia(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("url", fmt.Sprint(pUrl))
+	if pUrl != "" {
+		query.Set("url", pUrl)
+	}
 	var out *CachedMediaItemEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1663,9 +1685,17 @@ func GetConversationsMessagingIntegrations(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("supportedContent.id", fmt.Sprint(supportedContentId))
-	query.Set("messagingSetting.id", fmt.Sprint(messagingSettingId))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
+	if supportedContentId != "" {
+		query.Set("supportedContent.id", supportedContentId)
+	}
+	if messagingSettingId != "" {
+		query.Set("messagingSetting.id", messagingSettingId)
+	}
 	var out *MessagingIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1688,9 +1718,15 @@ func GetConversationsMessagingIntegrationsApple(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("supportedContent.id", fmt.Sprint(supportedContentId))
-	query.Set("messagingSetting.id", fmt.Sprint(messagingSettingId))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if supportedContentId != "" {
+		query.Set("supportedContent.id", supportedContentId)
+	}
+	if messagingSettingId != "" {
+		query.Set("messagingSetting.id", messagingSettingId)
+	}
 	var out *AppleIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1709,7 +1745,9 @@ func GetConversationsMessagingIntegrationsAppleIntegrationId(
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *AppleIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1732,9 +1770,15 @@ func GetConversationsMessagingIntegrationsFacebook(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("supportedContent.id", fmt.Sprint(supportedContentId))
-	query.Set("messagingSetting.id", fmt.Sprint(messagingSettingId))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if supportedContentId != "" {
+		query.Set("supportedContent.id", supportedContentId)
+	}
+	if messagingSettingId != "" {
+		query.Set("messagingSetting.id", messagingSettingId)
+	}
 	var out *FacebookIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1753,7 +1797,9 @@ func GetConversationsMessagingIntegrationsFacebookIntegrationId(
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *FacebookIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1776,9 +1822,15 @@ func GetConversationsMessagingIntegrationsInstagram(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("supportedContent.id", fmt.Sprint(supportedContentId))
-	query.Set("messagingSetting.id", fmt.Sprint(messagingSettingId))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if supportedContentId != "" {
+		query.Set("supportedContent.id", supportedContentId)
+	}
+	if messagingSettingId != "" {
+		query.Set("messagingSetting.id", messagingSettingId)
+	}
 	var out *InstagramIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1797,7 +1849,9 @@ func GetConversationsMessagingIntegrationsInstagramIntegrationId(
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *InstagramIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1820,9 +1874,15 @@ func GetConversationsMessagingIntegrationsOpen(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("supportedContent.id", fmt.Sprint(supportedContentId))
-	query.Set("messagingSetting.id", fmt.Sprint(messagingSettingId))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if supportedContentId != "" {
+		query.Set("supportedContent.id", supportedContentId)
+	}
+	if messagingSettingId != "" {
+		query.Set("messagingSetting.id", messagingSettingId)
+	}
 	var out *OpenIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1841,7 +1901,9 @@ func GetConversationsMessagingIntegrationsOpenIntegrationId(
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *OpenIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1864,9 +1926,15 @@ func GetConversationsMessagingIntegrationsTwitter(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("supportedContent.id", fmt.Sprint(supportedContentId))
-	query.Set("messagingSetting.id", fmt.Sprint(messagingSettingId))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if supportedContentId != "" {
+		query.Set("supportedContent.id", supportedContentId)
+	}
+	if messagingSettingId != "" {
+		query.Set("messagingSetting.id", messagingSettingId)
+	}
 	var out *TwitterIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1885,7 +1953,9 @@ func GetConversationsMessagingIntegrationsTwitterIntegrationId(
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *TwitterIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1923,9 +1993,15 @@ func GetConversationsMessagingIntegrationsWhatsapp(
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("expand", fmt.Sprint(expand))
-	query.Set("supportedContent.id", fmt.Sprint(supportedContentId))
-	query.Set("messagingSetting.id", fmt.Sprint(messagingSettingId))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
+	if supportedContentId != "" {
+		query.Set("supportedContent.id", supportedContentId)
+	}
+	if messagingSettingId != "" {
+		query.Set("messagingSetting.id", messagingSettingId)
+	}
 	var out *WhatsAppIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1944,7 +2020,9 @@ func GetConversationsMessagingIntegrationsWhatsappIntegrationId(
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *WhatsAppIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1963,9 +2041,15 @@ func GetConversationsMessagingOauthAppleCallback(
 	path := "/api/v2/conversations/messaging/oauth/apple/callback"
 
 	query := url.Values{}
-	query.Set("code", fmt.Sprint(code))
-	query.Set("state", fmt.Sprint(state))
-	query.Set("error", fmt.Sprint(error))
+	if code != "" {
+		query.Set("code", code)
+	}
+	if state != "" {
+		query.Set("state", state)
+	}
+	if error != "" {
+		query.Set("error", error)
+	}
 	var out *OAuthAppleAuthorizationResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

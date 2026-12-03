@@ -163,7 +163,11 @@ func GetVoicemailMessage(
 	path = strings.ReplaceAll(path, "{"+"messageId"+"}", url.PathEscape(fmt.Sprint(messageId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *VoicemailMessage
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -182,7 +186,9 @@ func GetVoicemailMessageMedia(
 	path = strings.ReplaceAll(path, "{"+"messageId"+"}", url.PathEscape(fmt.Sprint(messageId)))
 
 	query := url.Values{}
-	query.Set("formatId", fmt.Sprint(formatId))
+	if formatId != "" {
+		query.Set("formatId", formatId)
+	}
 	var out *VoicemailMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -200,8 +206,14 @@ func GetVoicemailMessages(
 	path := "/api/v2/voicemail/messages"
 
 	query := url.Values{}
-	query.Set("ids", fmt.Sprint(ids))
-	query.Set("expand", fmt.Sprint(expand))
+	if ids != "" {
+		query.Set("ids", ids)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *VoicemailMessageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -255,8 +267,14 @@ func GetVoicemailSearch(
 	path := "/api/v2/voicemail/search"
 
 	query := url.Values{}
-	query.Set("q64", fmt.Sprint(q64))
-	query.Set("expand", fmt.Sprint(expand))
+	if q64 != "" {
+		query.Set("q64", q64)
+	}
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *VoicemailsSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

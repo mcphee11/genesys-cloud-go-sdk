@@ -35,7 +35,9 @@ func GetAssistantsCopilotFeaturesupport(
 	path := "/api/v2/assistants/copilot/featuresupport"
 
 	query := url.Values{}
-	query.Set("language", fmt.Sprint(language))
+	if language != "" {
+		query.Set("language", language)
+	}
 	var out *LanguageSupportResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

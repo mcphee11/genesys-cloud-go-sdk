@@ -310,7 +310,9 @@ func GetAnalyticsActionsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *ActionAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -363,7 +365,9 @@ func GetAnalyticsAgentcopilotsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *AgentCopilotAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -399,7 +403,9 @@ func GetAnalyticsAgenticvirtualagentsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *AgenticVirtualAgentAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -424,13 +430,27 @@ func GetAnalyticsBotflowDivisionsReportingturns(
 	path = strings.ReplaceAll(path, "{"+"botFlowId"+"}", url.PathEscape(fmt.Sprint(botFlowId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("interval", fmt.Sprint(interval))
-	query.Set("actionId", fmt.Sprint(actionId))
-	query.Set("sessionId", fmt.Sprint(sessionId))
-	query.Set("language", fmt.Sprint(language))
-	query.Set("askActionResults", fmt.Sprint(askActionResults))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if interval != "" {
+		query.Set("interval", interval)
+	}
+	if actionId != "" {
+		query.Set("actionId", actionId)
+	}
+	if sessionId != "" {
+		query.Set("sessionId", sessionId)
+	}
+	if language != "" {
+		query.Set("language", language)
+	}
+	if askActionResults != "" {
+		query.Set("askActionResults", askActionResults)
+	}
 	var out *ReportingTurnsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -455,13 +475,27 @@ func GetAnalyticsBotflowReportingturns(
 	path = strings.ReplaceAll(path, "{"+"botFlowId"+"}", url.PathEscape(fmt.Sprint(botFlowId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("interval", fmt.Sprint(interval))
-	query.Set("actionId", fmt.Sprint(actionId))
-	query.Set("sessionId", fmt.Sprint(sessionId))
-	query.Set("language", fmt.Sprint(language))
-	query.Set("askActionResults", fmt.Sprint(askActionResults))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if interval != "" {
+		query.Set("interval", interval)
+	}
+	if actionId != "" {
+		query.Set("actionId", actionId)
+	}
+	if sessionId != "" {
+		query.Set("sessionId", sessionId)
+	}
+	if language != "" {
+		query.Set("language", language)
+	}
+	if askActionResults != "" {
+		query.Set("askActionResults", askActionResults)
+	}
 	var out *ReportingTurnsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -484,11 +518,21 @@ func GetAnalyticsBotflowSessions(
 	path = strings.ReplaceAll(path, "{"+"botFlowId"+"}", url.PathEscape(fmt.Sprint(botFlowId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("interval", fmt.Sprint(interval))
-	query.Set("botResultCategories", fmt.Sprint(botResultCategories))
-	query.Set("endLanguage", fmt.Sprint(endLanguage))
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if interval != "" {
+		query.Set("interval", interval)
+	}
+	if botResultCategories != "" {
+		query.Set("botResultCategories", botResultCategories)
+	}
+	if endLanguage != "" {
+		query.Set("endLanguage", endLanguage)
+	}
 	var out *SessionsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -524,7 +568,9 @@ func GetAnalyticsBotsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *BotAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -560,7 +606,9 @@ func GetAnalyticsCasemanagementAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *CaseManagementAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -613,7 +661,9 @@ func GetAnalyticsConversationsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *ConversationAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -630,7 +680,11 @@ func GetAnalyticsConversationsDetails(
 	path := "/api/v2/analytics/conversations/details"
 
 	query := url.Values{}
-	query.Set("id", fmt.Sprint(id))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
 	var out *AnalyticsConversationWithoutAttributesMultiGetResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -667,7 +721,9 @@ func GetAnalyticsConversationsDetailsJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AnalyticsConversationAsyncQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -719,7 +775,9 @@ func GetAnalyticsCopilotsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *CopilotAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -754,12 +812,24 @@ func GetAnalyticsDataextractionDownloadsMetadata(
 	path := "/api/v2/analytics/dataextraction/downloads/metadata"
 
 	query := url.Values{}
-	query.Set("before", fmt.Sprint(before))
-	query.Set("after", fmt.Sprint(after))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("dataSchema", fmt.Sprint(dataSchema))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
+	if before != "" {
+		query.Set("before", before)
+	}
+	if after != "" {
+		query.Set("after", after)
+	}
+	if pageSize != "" {
+		query.Set("pageSize", pageSize)
+	}
+	if dataSchema != "" {
+		query.Set("dataSchema", dataSchema)
+	}
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
 	var out *DataExtractionFileSchemaListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -810,7 +880,9 @@ func GetAnalyticsEvaluationsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *EvaluationAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -846,7 +918,9 @@ func GetAnalyticsFlowexecutionsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *FlowExecutionAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -882,7 +956,9 @@ func GetAnalyticsFlowsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *FlowAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -918,7 +994,9 @@ func GetAnalyticsJourneysAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *JourneyAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -954,7 +1032,9 @@ func GetAnalyticsKnowledgeAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *KnowledgeAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -990,7 +1070,9 @@ func GetAnalyticsKpiattributionsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *KpiAttributionAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1029,11 +1111,19 @@ func GetAnalyticsReportingDashboardsUsers(
 	path := "/api/v2/analytics/reporting/dashboards/users"
 
 	query := url.Values{}
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("id", fmt.Sprint(id))
-	query.Set("state", fmt.Sprint(state))
+	for _, v := range id {
+		if v != "" {
+			query.Add("id", v)
+		}
+	}
+	if state != "" {
+		query.Set("state", state)
+	}
 	query.Set("deletedOnly", fmt.Sprint(deletedOnly))
 	var out *DashboardUserListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1106,11 +1196,21 @@ func GetAnalyticsReportingSettingsDashboardsQuery(
 	path := "/api/v2/analytics/reporting/settings/dashboards/query"
 
 	query := url.Values{}
-	query.Set("name", fmt.Sprint(name))
-	query.Set("dashboardType", fmt.Sprint(dashboardType))
-	query.Set("dashboardState", fmt.Sprint(dashboardState))
-	query.Set("dashboardAccessFilter", fmt.Sprint(dashboardAccessFilter))
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if name != "" {
+		query.Set("name", name)
+	}
+	if dashboardType != "" {
+		query.Set("dashboardType", dashboardType)
+	}
+	if dashboardState != "" {
+		query.Set("dashboardState", dashboardState)
+	}
+	if dashboardAccessFilter != "" {
+		query.Set("dashboardAccessFilter", dashboardAccessFilter)
+	}
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DashboardConfigurationListing
@@ -1137,13 +1237,17 @@ func GetAnalyticsReportingSettingsUserDashboards(
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("sortBy", fmt.Sprint(sortBy))
+	if sortBy != "" {
+		query.Set("sortBy", sortBy)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("publicOnly", fmt.Sprint(publicOnly))
 	query.Set("favoriteOnly", fmt.Sprint(favoriteOnly))
 	query.Set("deletedOnly", fmt.Sprint(deletedOnly))
-	query.Set("name", fmt.Sprint(name))
+	if name != "" {
+		query.Set("name", name)
+	}
 	var out *DashboardConfigurationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1179,7 +1283,9 @@ func GetAnalyticsResolutionsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *ResolutionAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1215,7 +1321,9 @@ func GetAnalyticsSummariesAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *SummaryAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1251,7 +1359,9 @@ func GetAnalyticsSurveysAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *SurveyAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1287,7 +1397,9 @@ func GetAnalyticsTaskmanagementAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *TaskManagementAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1323,7 +1435,9 @@ func GetAnalyticsTranscriptsAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *TranscriptAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1359,7 +1473,9 @@ func GetAnalyticsUsersAggregatesJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	var out *UserAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1396,7 +1512,9 @@ func GetAnalyticsUsersDetailsJobResults(
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("cursor", fmt.Sprint(cursor))
+	if cursor != "" {
+		query.Set("cursor", cursor)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AnalyticsUserDetailsAsyncQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1530,7 +1648,11 @@ func PostAnalyticsAgentsStatusCounts(
 	path := "/api/v2/analytics/agents/status/counts"
 
 	query := url.Values{}
-	query.Set("groupBy", fmt.Sprint(groupBy))
+	for _, v := range groupBy {
+		if v != "" {
+			query.Add("groupBy", v)
+		}
+	}
 	var out *AnalyticsAgentStateCountsResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2179,7 +2301,9 @@ func PostAnalyticsTaskmanagementMetricsQuery(
 	path := "/api/v2/analytics/taskmanagement/metrics/query"
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *TaskManagementObservationQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {

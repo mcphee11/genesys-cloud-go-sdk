@@ -166,17 +166,26 @@ func main() {
 			structNames[st.GoName] = true
 		}
 
-		var usesFmt, usesStrings bool
+		seenFuncs := make(map[string]bool, len(endpoints))
 		for i := range endpoints {
-			if structNames[endpoints[i].FuncName] {
-				endpoints[i].FuncName = endpoints[i].FuncName + "Op"
+			name := endpoints[i].FuncName
+			for structNames[name] || seenFuncs[name] {
+				name = name + "Op"
 			}
-			if len(endpoints[i].PathParams) > 0 {
+			endpoints[i].FuncName = name
+			seenFuncs[name] = true
+		}
+
+		var usesFmt, usesStrings bool
+		for _, ep := range endpoints {
+			if len(ep.PathParams) > 0 {
 				usesFmt = true
 				usesStrings = true
 			}
-			if len(endpoints[i].QueryParams) > 0 {
-				usesFmt = true
+			for _, qp := range ep.QueryParams {
+				if qp.GoType != "[]string" && qp.GoType != "string" {
+					usesFmt = true
+				}
 			}
 		}
 
@@ -858,7 +867,19 @@ func {{ .FuncName }}(
 
 	query := url.Values{}
 {{- range .QueryParams }}
+{{- if eq .GoType "[]string" }}
+	for _, v := range {{ .GoName }} {
+		if v != "" {
+			query.Add("{{ .WireName }}", v)
+		}
+	}
+{{- else if eq .GoType "string" }}
+	if {{ .GoName }} != "" {
+		query.Set("{{ .WireName }}", {{ .GoName }})
+	}
+{{- else }}
 	query.Set("{{ .WireName }}", fmt.Sprint({{ .GoName }}))
+{{- end }}
 {{- end }}
 
 {{- if .ReturnType }}

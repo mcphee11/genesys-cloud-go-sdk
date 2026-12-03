@@ -134,17 +134,43 @@ func GetCoachingAppointments(
 	path := "/api/v2/coaching/appointments"
 
 	query := url.Values{}
-	query.Set("userIds", fmt.Sprint(userIds))
-	query.Set("interval", fmt.Sprint(interval))
+	for _, v := range userIds {
+		if v != "" {
+			query.Add("userIds", v)
+		}
+	}
+	if interval != "" {
+		query.Set("interval", interval)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("statuses", fmt.Sprint(statuses))
-	query.Set("facilitatorIds", fmt.Sprint(facilitatorIds))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("relationships", fmt.Sprint(relationships))
-	query.Set("completionInterval", fmt.Sprint(completionInterval))
-	query.Set("overdue", fmt.Sprint(overdue))
-	query.Set("intervalCondition", fmt.Sprint(intervalCondition))
+	for _, v := range statuses {
+		if v != "" {
+			query.Add("statuses", v)
+		}
+	}
+	for _, v := range facilitatorIds {
+		if v != "" {
+			query.Add("facilitatorIds", v)
+		}
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range relationships {
+		if v != "" {
+			query.Add("relationships", v)
+		}
+	}
+	if completionInterval != "" {
+		query.Set("completionInterval", completionInterval)
+	}
+	if overdue != "" {
+		query.Set("overdue", overdue)
+	}
+	if intervalCondition != "" {
+		query.Set("intervalCondition", intervalCondition)
+	}
 	var out *CoachingAppointmentResponseList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -170,16 +196,38 @@ func GetCoachingAppointmentsMe(
 	path := "/api/v2/coaching/appointments/me"
 
 	query := url.Values{}
-	query.Set("interval", fmt.Sprint(interval))
+	if interval != "" {
+		query.Set("interval", interval)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("statuses", fmt.Sprint(statuses))
-	query.Set("facilitatorIds", fmt.Sprint(facilitatorIds))
-	query.Set("sortOrder", fmt.Sprint(sortOrder))
-	query.Set("relationships", fmt.Sprint(relationships))
-	query.Set("completionInterval", fmt.Sprint(completionInterval))
-	query.Set("overdue", fmt.Sprint(overdue))
-	query.Set("intervalCondition", fmt.Sprint(intervalCondition))
+	for _, v := range statuses {
+		if v != "" {
+			query.Add("statuses", v)
+		}
+	}
+	for _, v := range facilitatorIds {
+		if v != "" {
+			query.Add("facilitatorIds", v)
+		}
+	}
+	if sortOrder != "" {
+		query.Set("sortOrder", sortOrder)
+	}
+	for _, v := range relationships {
+		if v != "" {
+			query.Add("relationships", v)
+		}
+	}
+	if completionInterval != "" {
+		query.Set("completionInterval", completionInterval)
+	}
+	if overdue != "" {
+		query.Set("overdue", overdue)
+	}
+	if intervalCondition != "" {
+		query.Set("intervalCondition", intervalCondition)
+	}
 	var out *CoachingAppointmentResponseList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -198,7 +246,11 @@ func GetCoachingNotification(
 	path = strings.ReplaceAll(path, "{"+"notificationId"+"}", url.PathEscape(fmt.Sprint(notificationId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *CoachingNotification
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -219,7 +271,11 @@ func GetCoachingNotifications(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *CoachingNotificationList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

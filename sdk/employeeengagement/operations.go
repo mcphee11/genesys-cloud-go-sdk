@@ -72,10 +72,18 @@ func GetEmployeeengagementRecognitions(
 	path := "/api/v2/employeeengagement/recognitions"
 
 	query := url.Values{}
-	query.Set("direction", fmt.Sprint(direction))
-	query.Set("recipient", fmt.Sprint(recipient))
-	query.Set("dateStart", fmt.Sprint(dateStart))
-	query.Set("dateEnd", fmt.Sprint(dateEnd))
+	if direction != "" {
+		query.Set("direction", direction)
+	}
+	if recipient != "" {
+		query.Set("recipient", recipient)
+	}
+	if dateStart != "" {
+		query.Set("dateStart", dateStart)
+	}
+	if dateEnd != "" {
+		query.Set("dateEnd", dateEnd)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	var out *Recognitions

@@ -62,8 +62,12 @@ func GetResponsemanagementLibraries(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("messagingTemplateFilter", fmt.Sprint(messagingTemplateFilter))
-	query.Set("libraryPrefix", fmt.Sprint(libraryPrefix))
+	if messagingTemplateFilter != "" {
+		query.Set("messagingTemplateFilter", messagingTemplateFilter)
+	}
+	if libraryPrefix != "" {
+		query.Set("libraryPrefix", libraryPrefix)
+	}
 	var out *LibraryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -102,8 +106,12 @@ func GetResponsemanagementLibrariesDivisionviews(
 	query := url.Values{}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("messagingTemplateFilter", fmt.Sprint(messagingTemplateFilter))
-	query.Set("libraryPrefix", fmt.Sprint(libraryPrefix))
+	if messagingTemplateFilter != "" {
+		query.Set("messagingTemplateFilter", messagingTemplateFilter)
+	}
+	if libraryPrefix != "" {
+		query.Set("libraryPrefix", libraryPrefix)
+	}
 	var out *LibraryDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -139,7 +147,9 @@ func GetResponsemanagementResponse(
 	path = strings.ReplaceAll(path, "{"+"responseId"+"}", url.PathEscape(fmt.Sprint(responseId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *Response
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -193,10 +203,14 @@ func GetResponsemanagementResponses(
 	path := "/api/v2/responsemanagement/responses"
 
 	query := url.Values{}
-	query.Set("libraryId", fmt.Sprint(libraryId))
+	if libraryId != "" {
+		query.Set("libraryId", libraryId)
+	}
 	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *ResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -299,7 +313,11 @@ func PostResponsemanagementResponseassetsSearch(
 	path := "/api/v2/responsemanagement/responseassets/search"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	for _, v := range expand {
+		if v != "" {
+			query.Add("expand", v)
+		}
+	}
 	var out *ResponseAssetSearchResults
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -333,7 +351,9 @@ func PostResponsemanagementResponses(
 	path := "/api/v2/responsemanagement/responses"
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *Response
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -403,7 +423,9 @@ func PutResponsemanagementResponse(
 	path = strings.ReplaceAll(path, "{"+"responseId"+"}", url.PathEscape(fmt.Sprint(responseId)))
 
 	query := url.Values{}
-	query.Set("expand", fmt.Sprint(expand))
+	if expand != "" {
+		query.Set("expand", expand)
+	}
 	var out *Response
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err

@@ -22,7 +22,9 @@ func GetUsageAggregatesQueryJob(
 
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	var out *OrganizationPublicApiUsageResultsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -45,7 +47,9 @@ func GetUsageClientClientIdAggregatesQueryJob(
 
 	query := url.Values{}
 	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	var out *ClientPublicApiUsageResultsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -82,7 +86,9 @@ func GetUsageSimplesearchExecutionIdResults(
 	path = strings.ReplaceAll(path, "{"+"executionId"+"}", url.PathEscape(fmt.Sprint(executionId)))
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
+	if after != "" {
+		query.Set("after", after)
+	}
 	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *ApiUsageQueryResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
