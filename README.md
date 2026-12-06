@@ -8,13 +8,17 @@ This SDK supports all the endpoints of the Genesys Cloud API that are in the swa
 
 Geneys Cloud Swagger file can be found: [swagger](https://api.mypurecloud.com/api/v2/docs/swagger)
 
+## Latest Build:
+[![Genesys Cloud Go SDK Build](https://github.com/mcphee11/genesys-cloud-go-sdk/actions/workflows/genesys-sdk.yml/badge.svg)](https://github.com/mcphee11/genesys-cloud-go-sdk/actions/workflows/genesys-sdk.yml)
+[![Latest Release](https://img.shields.io/github/v/release/mcphee11/genesys-cloud-go-sdk)](https://github.com/mcphee11/genesys-cloud-go-sdk/releases)
+
 ## SDK Features:
 
 The below features are baked into the SDK and you don't need to worry about implementing your own versions of these features.
 
 - Rate Limit handling (429 retry after x)
 - Automatic token refresh
-
+- Automatic MaxRetries (default 4)
 
 ## Installing:
 
@@ -44,7 +48,7 @@ import (
 
 func main() {
 	c := client.New(client.Config{
-        Region:       os.Getenv("GENESYS_REGION"), // eg: mypurecloud.com.au
+		Region:       os.Getenv("GENESYS_REGION"), // eg: mypurecloud.com.au
 		ClientID:     os.Getenv("GENESYS_CLIENT_ID"),
 		ClientSecret: os.Getenv("GENESYS_CLIENT_SECRET"),
 	})
@@ -74,18 +78,14 @@ func main() {
 
 ## Building it yourself locally:
 
-To build this file you can run:
+To build this file you can run (note: you will need to download the swagger file yourself and put it in the root dir with the below name):
 
 ```
-go run ./cmd/gen -spec swagger-v2.json
+go run ./cmd/gen -spec swagger.json
 ```
 
-To test this SDK you can run (change the details to your own Genesys Cloud account):
+To test this SDK I have created a `mockserver.go` test utility as well as test files for each endpoint to run all tests you can run:
 
 ```
-GENESYS_CLIENT_ID="YOUR_ID" GENESYS_CLIENT_SECRET="YOUR_ID" GENESYS_REGION="mypurecloud.com.au" go test -v -tags=integration ./...
+go test ./...
 ```
-
-## NOTE:
-
-While today this SDK test is based on an actual ORG if I get time I will add a mock server to allow for testing without needing to use an actual Genesys Cloud ORG as well as actual test files.
