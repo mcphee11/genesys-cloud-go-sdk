@@ -70,7 +70,7 @@ jobs:
           go mod tidy
           go test ./...
 
-      - name: Bump v0.x.x tag and create release
+      - name: Bump vx.x.x tag and create release
         if: steps.check_header.outputs.changed == 'true' && inputs.dry_run != true
         env:
           BUILD_VERSION: ${{ steps.check_header.outputs.build_version }}
@@ -78,14 +78,14 @@ jobs:
         run: |
           echo "$BUILD_VERSION" > .swagger-build-version
 
-          LATEST_TAG=$(git tag -l 'v0.*.*' | sort -V | tail -n1)
+          LATEST_TAG=$(git tag -l 'v*.*.*' | sort -V | tail -n1)
           if [ -z "$LATEST_TAG" ]; then
-            NEXT_TAG="v0.0.1"
+            NEXT_TAG="v0.1.0"
           else
-            PATCH="${LATEST_TAG##*.}"
-            PREFIX="${LATEST_TAG%.*}"
-            NEXT_PATCH=$((PATCH + 1))
-            NEXT_TAG="${PREFIX}.${NEXT_PATCH}"
+            CLEAN_TAG="${LATEST_TAG#v}"
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$CLEAN_TAG"
+            NEXT_MINOR=$((MINOR + 1))
+            NEXT_TAG="v${MAJOR}.${NEXT_MINOR}.0"
           fi
 
           git config user.name "github-actions[bot]"
