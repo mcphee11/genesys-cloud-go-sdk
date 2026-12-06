@@ -9,7 +9,7 @@ This SDK supports all the endpoints of the Genesys Cloud API that are in the swa
 Geneys Cloud Swagger file can be found: [swagger](https://api.mypurecloud.com/api/v2/docs/swagger)
 
 ## Latest Build:
-[![Genesys Cloud Go SDK Build](https://github.com/mcphee11/genesys-cloud-go-sdk/actions/workflows/genesys-sdk.yml/badge.svg)](https://github.com/mcphee11/genesys-cloud-go-sdk/actions/workflows/genesys-sdk.yml)
+[![Genesys Cloud Go SDK Build](https://github.com/mcphee11/genesys-cloud-go-sdk/actions/workflows/genesys-cloud-go-sdk-ci.yml/badge.svg)](https://github.com/mcphee11/genesys-cloud-go-sdk/actions/workflows/genesys-cloud-go-sdk-ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/mcphee11/genesys-cloud-go-sdk)](https://github.com/mcphee11/genesys-cloud-go-sdk/releases)
 
 ## SDK Features:
