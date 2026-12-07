@@ -333,6 +333,8 @@ type GetAuthorizationDivisionspermittedMeOptions struct {
 }
 
 // GetAuthorizationDivisionspermittedMe: Returns which divisions the current user has the given permission in.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetAuthorizationDivisionspermittedMe(
 	ctx context.Context,
 	c *client.Client,
@@ -396,6 +398,8 @@ type GetAuthorizationDivisionspermittedPagedSubjectIdOptions struct {
 }
 
 // GetAuthorizationDivisionspermittedPagedSubjectId: Returns which divisions the specified user has the given permission in.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetAuthorizationDivisionspermittedPagedSubjectId(
 	ctx context.Context,
 	c *client.Client,

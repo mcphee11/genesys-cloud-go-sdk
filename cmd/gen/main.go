@@ -24,6 +24,7 @@ type Operation struct {
 	Tags        []string            `json:"tags"`
 	OperationID string              `json:"operationId"`
 	Summary     string              `json:"summary"`
+	Deprecated  bool                `json:"deprecated"`
 	Parameters  []Parameter         `json:"parameters"`
 	Responses   map[string]Response `json:"responses"`
 }
@@ -94,6 +95,7 @@ type EndpointData struct {
 	BodyType            string // empty if no body
 	ReturnType          string // empty if 204/no content
 	Summary             string
+	Deprecated          bool
 }
 
 type ParamData struct {
@@ -307,11 +309,19 @@ func buildEndpoint(method, path string, op Operation, defs map[string]Schema) (E
 	usedParams := make(map[string]bool)
 	usedOptFields := make(map[string]bool)
 
+	summary := strings.TrimSpace(strings.ReplaceAll(op.Summary, "\n", " "))
+	for _, prefix := range []string{"Deprecated.", "Deprecated:"} {
+		if strings.HasPrefix(strings.ToLower(summary), strings.ToLower(prefix)) {
+			summary = strings.TrimSpace(summary[len(prefix):])
+		}
+	}
+
 	ep := EndpointData{
-		FuncName: sanitizeGoIdent(op.OperationID),
-		Method:   method,
-		Path:     path,
-		Summary:  strings.ReplaceAll(op.Summary, "\n", " "),
+		FuncName:   sanitizeGoIdent(op.OperationID),
+		Method:     method,
+		Path:       path,
+		Summary:    summary,
+		Deprecated: op.Deprecated,
 	}
 	if ep.FuncName == "" {
 		ep.FuncName = sanitizeGoIdent(method + "_" + path)
@@ -1153,6 +1163,10 @@ type {{ .OptionsType }} struct {
 }
 {{ end }}
 // {{ .FuncName }}: {{ .Summary }}
+{{- if .Deprecated }}
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+{{- end }}
 func {{ .FuncName }}(
 	ctx context.Context,
 	c *client.Client,

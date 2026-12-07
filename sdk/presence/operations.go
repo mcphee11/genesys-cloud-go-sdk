@@ -36,6 +36,8 @@ func DeletePresenceSource(
 }
 
 // DeletePresencedefinition: Delete a Presence Definition. Apps should migrate to use DELETE /api/v2/presence/definitions/{definitionId} instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeletePresencedefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -189,6 +191,8 @@ type GetPresencedefinitionOptions struct {
 }
 
 // GetPresencedefinition: Get a Presence Definition. Apps should migrate to use GET /api/v2/presence/definitions/{definitionId} instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetPresencedefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -219,6 +223,8 @@ type GetPresencedefinitionsOptions struct {
 }
 
 // GetPresencedefinitions: Get an Organization's list of Presence Definitions. Apps should migrate to use GET /api/v2/presence/definitions instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetPresencedefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -426,6 +432,8 @@ func PostPresenceSources(
 }
 
 // PostPresencedefinitions: Create a Presence Definition. Apps should migrate to use POST /api/v2/presence/definitions instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostPresencedefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -512,6 +520,8 @@ func PutPresenceUserPrimarysource(
 }
 
 // PutPresencedefinition: Update a Presence Definition. Apps should migrate to use PUT /api/v2/presence/definitions/{definitionId} instead)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutPresencedefinition(
 	ctx context.Context,
 	c *client.Client,

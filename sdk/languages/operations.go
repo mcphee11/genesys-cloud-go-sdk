@@ -10,6 +10,8 @@ import (
 )
 
 // DeleteLanguage: Delete Language (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteLanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -23,6 +25,8 @@ func DeleteLanguage(
 }
 
 // GetLanguage: Get Language (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetLanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -47,6 +51,8 @@ type GetLanguagesOptions struct {
 }
 
 // GetLanguages: Get the list of supported languages. (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetLanguages(
 	ctx context.Context,
 	c *client.Client,
@@ -147,6 +153,8 @@ func GetLanguagesTranslationsUser(
 }
 
 // PostLanguages: Create Language (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostLanguages(
 	ctx context.Context,
 	c *client.Client,

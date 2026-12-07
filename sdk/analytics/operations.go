@@ -493,6 +493,8 @@ type GetAnalyticsBotflowReportingturnsOptions struct {
 }
 
 // GetAnalyticsBotflowReportingturns: Get Reporting Turns.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetAnalyticsBotflowReportingturns(
 	ctx context.Context,
 	c *client.Client,

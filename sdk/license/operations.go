@@ -136,7 +136,7 @@ func PostLicenseOrganization(
 	return out, nil
 }
 
-// PostLicenseToggle: Deprecated. No alternative required - this endpoint has no effect
+// PostLicenseToggle: No alternative required - this endpoint has no effect
 func PostLicenseToggle(
 	ctx context.Context,
 	c *client.Client,

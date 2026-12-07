@@ -2586,6 +2586,8 @@ type PostExternalcontactsIdentifierlookupOptions struct {
 }
 
 // PostExternalcontactsIdentifierlookup: Fetch a contact using an identifier type and value.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostExternalcontactsIdentifierlookup(
 	ctx context.Context,
 	c *client.Client,
@@ -2746,6 +2748,8 @@ func PostExternalcontactsImportSettings(
 }
 
 // PostExternalcontactsMergeContacts: Merge two contacts into a new contact record
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostExternalcontactsMergeContacts(
 	ctx context.Context,
 	c *client.Client,

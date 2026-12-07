@@ -181,6 +181,8 @@ type GetContentmanagementDocumentsOptions struct {
 }
 
 // GetContentmanagementDocuments: Get a list of documents.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetContentmanagementDocuments(
 	ctx context.Context,
 	c *client.Client,

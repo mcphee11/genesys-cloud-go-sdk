@@ -74,6 +74,8 @@ func GetUsageClientClientIdAggregatesQueryJob(
 }
 
 // GetUsageQueryExecutionIdResults: Get the results of a usage query
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetUsageQueryExecutionIdResults(
 	ctx context.Context,
 	c *client.Client,
@@ -96,6 +98,8 @@ type GetUsageSimplesearchExecutionIdResultsOptions struct {
 }
 
 // GetUsageSimplesearchExecutionIdResults: Get the results of a usage search. Number of records to be returned is limited to 20,000 results.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetUsageSimplesearchExecutionIdResults(
 	ctx context.Context,
 	c *client.Client,
@@ -156,6 +160,8 @@ func PostUsageClientClientIdAggregatesQueryJobs(
 }
 
 // PostUsageQuery: Query organization API Usage -
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostUsageQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -172,6 +178,8 @@ func PostUsageQuery(
 }
 
 // PostUsageSimplesearch: Search organization API Usage
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostUsageSimplesearch(
 	ctx context.Context,
 	c *client.Client,

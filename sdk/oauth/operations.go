@@ -101,6 +101,8 @@ func GetOauthClient(
 }
 
 // GetOauthClientUsageQueryResult: Get the results of a usage query
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetOauthClientUsageQueryResult(
 	ctx context.Context,
 	c *client.Client,
@@ -124,6 +126,8 @@ type GetOauthClientUsageSummaryOptions struct {
 }
 
 // GetOauthClientUsageSummary: Get a summary of OAuth client API usage
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetOauthClientUsageSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -239,6 +243,8 @@ func PostOauthClientSecret(
 }
 
 // PostOauthClientUsageQuery: Query for OAuth client API usage
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostOauthClientUsageQuery(
 	ctx context.Context,
 	c *client.Client,

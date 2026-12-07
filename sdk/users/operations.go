@@ -181,6 +181,8 @@ func DeleteUsersStationsMeAssociatedstation(
 }
 
 // GetFieldconfig: Fetch field config for an entity type
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetFieldconfig(
 	ctx context.Context,
 	c *client.Client,
@@ -210,6 +212,8 @@ type GetProfilesUsersOptions struct {
 }
 
 // GetProfilesUsers: Get a user profile listing
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetProfilesUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -458,6 +462,8 @@ type GetUserFavoritesOptions struct {
 }
 
 // GetUserFavorites: Deprecated; will be revived with new contract
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetUserFavorites(
 	ctx context.Context,
 	c *client.Client,
@@ -514,6 +520,8 @@ type GetUserProfileOptions struct {
 }
 
 // GetUserProfile: Get user profile
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetUserProfile(
 	ctx context.Context,
 	c *client.Client,

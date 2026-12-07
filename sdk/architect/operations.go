@@ -3630,6 +3630,8 @@ func PostFlowsDatatableImportCsvJobs(
 }
 
 // PostFlowsDatatableImportJobs: Begin an import process for importing rows into a datatable. Apps should migrate to use POST /api/v2/flows/datatables/{datatableId}/import/csv/jobs instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostFlowsDatatableImportJobs(
 	ctx context.Context,
 	c *client.Client,

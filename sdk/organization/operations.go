@@ -25,6 +25,8 @@ func GetOrganizationsAuthenticationSettings(
 }
 
 // GetOrganizationsEmbeddedintegration: Get the list of domains that will be allowed to embed PureCloud applications
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetOrganizationsEmbeddedintegration(
 	ctx context.Context,
 	c *client.Client,
@@ -40,6 +42,8 @@ func GetOrganizationsEmbeddedintegration(
 }
 
 // GetOrganizationsIpaddressauthentication: Get organization IP address whitelist settings
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetOrganizationsIpaddressauthentication(
 	ctx context.Context,
 	c *client.Client,
@@ -223,6 +227,8 @@ func GetOrganizationsMe(
 }
 
 // GetOrganizationsWhitelist: This route is deprecated, please use /api/v2/organizations/authentication/settings instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetOrganizationsWhitelist(
 	ctx context.Context,
 	c *client.Client,
@@ -272,6 +278,8 @@ func PatchOrganizationsFeature(
 }
 
 // PutOrganizationsEmbeddedintegration: Update the list of domains that will be allowed to embed PureCloud applications
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutOrganizationsEmbeddedintegration(
 	ctx context.Context,
 	c *client.Client,
@@ -288,6 +296,8 @@ func PutOrganizationsEmbeddedintegration(
 }
 
 // PutOrganizationsIpaddressauthentication: Update organization IP address whitelist settings
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutOrganizationsIpaddressauthentication(
 	ctx context.Context,
 	c *client.Client,
@@ -320,6 +330,8 @@ func PutOrganizationsMe(
 }
 
 // PutOrganizationsWhitelist: This route is deprecated, please use /api/v2/organizations/authentication/settings instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutOrganizationsWhitelist(
 	ctx context.Context,
 	c *client.Client,

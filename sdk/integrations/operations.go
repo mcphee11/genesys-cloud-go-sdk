@@ -839,6 +839,8 @@ type GetIntegrationsCredentialsOptions struct {
 }
 
 // GetIntegrationsCredentials: List multiple sets of credentials
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetIntegrationsCredentials(
 	ctx context.Context,
 	c *client.Client,

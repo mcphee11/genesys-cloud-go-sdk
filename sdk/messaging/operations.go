@@ -10,6 +10,8 @@ import (
 )
 
 // DeleteMessagingSetting: Delete a messaging setting
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteMessagingSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -23,6 +25,8 @@ func DeleteMessagingSetting(
 }
 
 // DeleteMessagingSettingsDefault: Delete the organization's default setting, a global default will be applied to integrations without settings
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteMessagingSettingsDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -34,6 +38,8 @@ func DeleteMessagingSettingsDefault(
 }
 
 // DeleteMessagingSupportedcontentSupportedContentId: Delete a supported content profile
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteMessagingSupportedcontentSupportedContentId(
 	ctx context.Context,
 	c *client.Client,
@@ -47,6 +53,8 @@ func DeleteMessagingSupportedcontentSupportedContentId(
 }
 
 // GetMessagingSetting: Get a messaging setting
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetMessagingSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -69,6 +77,8 @@ type GetMessagingSettingsOptions struct {
 }
 
 // GetMessagingSettings: Get a list of messaging settings
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetMessagingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -93,6 +103,8 @@ func GetMessagingSettings(
 }
 
 // GetMessagingSettingsDefault: Get the organization's default settings that will be used as the default when creating an integration.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetMessagingSettingsDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -113,6 +125,8 @@ type GetMessagingSupportedcontentOptions struct {
 }
 
 // GetMessagingSupportedcontent: Get a list of Supported Content profiles
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetMessagingSupportedcontent(
 	ctx context.Context,
 	c *client.Client,
@@ -137,6 +151,8 @@ func GetMessagingSupportedcontent(
 }
 
 // GetMessagingSupportedcontentSupportedContentId: Get a supported content profile
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetMessagingSupportedcontentSupportedContentId(
 	ctx context.Context,
 	c *client.Client,
@@ -154,6 +170,8 @@ func GetMessagingSupportedcontentSupportedContentId(
 }
 
 // PatchMessagingSetting: Update a messaging setting
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchMessagingSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -172,6 +190,8 @@ func PatchMessagingSetting(
 }
 
 // PatchMessagingSupportedcontentSupportedContentId: Update a supported content profile
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchMessagingSupportedcontentSupportedContentId(
 	ctx context.Context,
 	c *client.Client,
@@ -190,6 +210,8 @@ func PatchMessagingSupportedcontentSupportedContentId(
 }
 
 // PostMessagingSettings: Create a messaging setting
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostMessagingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -206,6 +228,8 @@ func PostMessagingSettings(
 }
 
 // PostMessagingSupportedcontent: Create a Supported Content profile
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostMessagingSupportedcontent(
 	ctx context.Context,
 	c *client.Client,
@@ -222,6 +246,8 @@ func PostMessagingSupportedcontent(
 }
 
 // PutMessagingSettingsDefault: Set the organization's default settings that may be applied to an integration when it is created.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutMessagingSettingsDefault(
 	ctx context.Context,
 	c *client.Client,

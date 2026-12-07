@@ -61,6 +61,8 @@ func DeleteQualityConversationEvaluation(
 }
 
 // DeleteQualityForm: Delete an evaluation form.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteQualityForm(
 	ctx context.Context,
 	c *client.Client,
@@ -572,6 +574,8 @@ func GetQualityEvaluatorsActivity(
 }
 
 // GetQualityForm: Get an evaluation form
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityForm(
 	ctx context.Context,
 	c *client.Client,
@@ -595,6 +599,8 @@ type GetQualityFormVersionsOptions struct {
 }
 
 // GetQualityFormVersions: Gets all the revisions for a specific evaluation.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityFormVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -636,6 +642,8 @@ type GetQualityFormsOptions struct {
 }
 
 // GetQualityForms: Get the list of evaluation forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding evaluation form.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityForms(
 	ctx context.Context,
 	c *client.Client,
@@ -1031,6 +1039,8 @@ func GetQualityProgramAgentscoringrules(
 }
 
 // GetQualityPublishedform: Get the published evaluation forms.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityPublishedform(
 	ctx context.Context,
 	c *client.Client,
@@ -1056,6 +1066,8 @@ type GetQualityPublishedformsOptions struct {
 }
 
 // GetQualityPublishedforms: Get the published evaluation forms.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityPublishedforms(
 	ctx context.Context,
 	c *client.Client,
@@ -1505,6 +1517,8 @@ func PostQualityEvaluationsSearch(
 }
 
 // PostQualityForms: Create an evaluation form.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostQualityForms(
 	ctx context.Context,
 	c *client.Client,
@@ -1571,6 +1585,8 @@ func PostQualityProgramAgentscoringrules(
 }
 
 // PostQualityPublishedforms: Publish an evaluation form.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostQualityPublishedforms(
 	ctx context.Context,
 	c *client.Client,
@@ -1699,6 +1715,8 @@ func PutQualityConversationEvaluation(
 }
 
 // PutQualityForm: Update an evaluation form.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutQualityForm(
 	ctx context.Context,
 	c *client.Client,

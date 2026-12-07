@@ -71,7 +71,9 @@ func DeleteJourneyExternaleventsSchema(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneyOutcomesPredictor: Deprecated. Delete an outcome predictor.
+// DeleteJourneyOutcomesPredictor: Delete an outcome predictor.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteJourneyOutcomesPredictor(
 	ctx context.Context,
 	c *client.Client,
@@ -201,7 +203,9 @@ func GetJourneyActionmaps(
 	return out, nil
 }
 
-// GetJourneyActionmapsEstimatesJob: Deprecated. Get status of job.
+// GetJourneyActionmapsEstimatesJob: Get status of job.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyActionmapsEstimatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -218,7 +222,9 @@ func GetJourneyActionmapsEstimatesJob(
 	return out, nil
 }
 
-// GetJourneyActionmapsEstimatesJobResults: Deprecated. Get estimates from completed job.
+// GetJourneyActionmapsEstimatesJobResults: Get estimates from completed job.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyActionmapsEstimatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -235,7 +241,9 @@ func GetJourneyActionmapsEstimatesJobResults(
 	return out, nil
 }
 
-// GetJourneyActiontarget: Deprecated. Retrieve a single action target.
+// GetJourneyActiontarget: Retrieve a single action target.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyActiontarget(
 	ctx context.Context,
 	c *client.Client,
@@ -257,7 +265,9 @@ type GetJourneyActiontargetsOptions struct {
 	PageSize   *int
 }
 
-// GetJourneyActiontargets: Deprecated. Retrieve all action targets.
+// GetJourneyActiontargets: Retrieve all action targets.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyActiontargets(
 	ctx context.Context,
 	c *client.Client,
@@ -555,7 +565,9 @@ func GetJourneyExternaleventsSchemasLimits(
 	return out, nil
 }
 
-// GetJourneyOutcomesPredictor: Deprecated. Retrieve a single outcome predictor.
+// GetJourneyOutcomesPredictor: Retrieve a single outcome predictor.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyOutcomesPredictor(
 	ctx context.Context,
 	c *client.Client,
@@ -572,7 +584,9 @@ func GetJourneyOutcomesPredictor(
 	return out, nil
 }
 
-// GetJourneyOutcomesPredictors: Deprecated. Retrieve all outcome predictors.
+// GetJourneyOutcomesPredictors: Retrieve all outcome predictors.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyOutcomesPredictors(
 	ctx context.Context,
 	c *client.Client,
@@ -715,7 +729,9 @@ func GetJourneySessionEvents(
 	return out, nil
 }
 
-// GetJourneySessionOutcomescores: Deprecated. Retrieve latest outcome score associated with a session for all outcomes.
+// GetJourneySessionOutcomescores: Retrieve latest outcome score associated with a session for all outcomes.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneySessionOutcomescores(
 	ctx context.Context,
 	c *client.Client,
@@ -1273,7 +1289,9 @@ func PostJourneyActionmaps(
 	return out, nil
 }
 
-// PostJourneyActionmapsEstimatesJobs: Deprecated. Query for estimates
+// PostJourneyActionmapsEstimatesJobs: Query for estimates
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostJourneyActionmapsEstimatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1421,7 +1439,9 @@ func PostJourneyFlowsPathsQuery(
 	return out, nil
 }
 
-// PostJourneyOutcomesPredictors: Deprecated. Create an outcome predictor.
+// PostJourneyOutcomesPredictors: Create an outcome predictor.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostJourneyOutcomesPredictors(
 	ctx context.Context,
 	c *client.Client,

@@ -974,6 +974,8 @@ type GetConversationsCobrowsesessionParticipantCommunicationWrapupOptions struct
 }
 
 // GetConversationsCobrowsesessionParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetConversationsCobrowsesessionParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -1005,6 +1007,8 @@ type GetConversationsCobrowsesessionParticipantWrapupOptions struct {
 }
 
 // GetConversationsCobrowsesessionParticipantWrapup: Get the wrap-up for this conversation participant.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetConversationsCobrowsesessionParticipantWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -1030,6 +1034,8 @@ func GetConversationsCobrowsesessionParticipantWrapup(
 }
 
 // GetConversationsCobrowsesessionParticipantWrapupcodes: Get list of wrapup codes for this conversation participant
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetConversationsCobrowsesessionParticipantWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -2510,6 +2516,8 @@ type GetConversationsScreenshareParticipantCommunicationWrapupOptions struct {
 }
 
 // GetConversationsScreenshareParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetConversationsScreenshareParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -3057,6 +3065,8 @@ func PatchConversationsCallbacks(
 }
 
 // PatchConversationsCobrowsesession: Update a conversation by disconnecting all of the participants
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchConversationsCobrowsesession(
 	ctx context.Context,
 	c *client.Client,
@@ -3075,6 +3085,8 @@ func PatchConversationsCobrowsesession(
 }
 
 // PatchConversationsCobrowsesessionParticipant: Update conversation participant
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchConversationsCobrowsesessionParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -3091,6 +3103,8 @@ func PatchConversationsCobrowsesessionParticipant(
 }
 
 // PatchConversationsCobrowsesessionParticipantAttributes: Update the attributes on a conversation participant.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchConversationsCobrowsesessionParticipantAttributes(
 	ctx context.Context,
 	c *client.Client,
@@ -3111,6 +3125,8 @@ func PatchConversationsCobrowsesessionParticipantAttributes(
 }
 
 // PatchConversationsCobrowsesessionParticipantCommunication: Update conversation participant's communication by disconnecting it.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchConversationsCobrowsesessionParticipantCommunication(
 	ctx context.Context,
 	c *client.Client,
@@ -3764,6 +3780,8 @@ func PostConversationParticipantInternalmessagesUsersCommunications(
 }
 
 // PostConversationParticipantReplace: Replace this participant (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationParticipantReplace(
 	ctx context.Context,
 	c *client.Client,
@@ -3812,6 +3830,8 @@ func PostConversationParticipantReplaceContactExternal(
 }
 
 // PostConversationParticipantReplaceExternal: Replace this participant with the an external contact (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationParticipantReplaceExternal(
 	ctx context.Context,
 	c *client.Client,
@@ -3900,6 +3920,8 @@ func PostConversationSuggestionEngagement(
 }
 
 // PostConversationSuggestionsFeedback: Suggestion feedback.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationSuggestionsFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -4018,6 +4040,8 @@ func PostConversationsCallParticipantCommunicationWrapup(
 }
 
 // PostConversationsCallParticipantConsult: Initiate and update consult transfer (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsCallParticipantConsult(
 	ctx context.Context,
 	c *client.Client,
@@ -4078,6 +4102,8 @@ func PostConversationsCallParticipantConsultContactExternal(
 }
 
 // PostConversationsCallParticipantConsultExternal: Initiate a consult transfer to an external contact (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsCallParticipantConsultExternal(
 	ctx context.Context,
 	c *client.Client,
@@ -4339,6 +4365,8 @@ func PostConversationsCallsUserUserId(
 }
 
 // PostConversationsCobrowsesessionParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsCobrowsesessionParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -4357,6 +4385,8 @@ func PostConversationsCobrowsesessionParticipantCommunicationWrapup(
 }
 
 // PostConversationsCobrowsesessionParticipantReplace: Replace this participant with the specified user and/or address
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsCobrowsesessionParticipantReplace(
 	ctx context.Context,
 	c *client.Client,
@@ -4934,6 +4964,8 @@ func PostConversationsMessagesAgentless(
 }
 
 // PostConversationsMessagesInboundOpen: Send an inbound Open Message
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsMessagesInboundOpen(
 	ctx context.Context,
 	c *client.Client,
@@ -5030,6 +5062,8 @@ func PostConversationsMessagingIntegrationsTwitter(
 }
 
 // PostConversationsMessagingIntegrationsWhatsapp: [This API is deprecated. Use POST /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup instead] Create a WhatsApp Integration
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsMessagingIntegrationsWhatsapp(
 	ctx context.Context,
 	c *client.Client,
@@ -5110,6 +5144,8 @@ func PostConversationsParticipantsAttributesSearch(
 }
 
 // PostConversationsScreenshareParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsScreenshareParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -5343,6 +5379,8 @@ func PutConversationsCallbackRecordingstate(
 }
 
 // PutConversationsCobrowsesessionRecordingstate: Update a conversation by setting its recording state
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutConversationsCobrowsesessionRecordingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -5607,6 +5645,8 @@ func PutConversationsMessagingThreadingtimeline(
 }
 
 // PutConversationsScreenshareRecordingstate: Update a conversation by setting its recording state
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutConversationsScreenshareRecordingstate(
 	ctx context.Context,
 	c *client.Client,

@@ -2923,6 +2923,8 @@ func PostOutboundCampaignAgentownedmappingpreview(
 }
 
 // PostOutboundCampaignCallbackSchedule: Schedule a Callback for a Dialer Campaign (Deprecated)
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostOutboundCampaignCallbackSchedule(
 	ctx context.Context,
 	c *client.Client,

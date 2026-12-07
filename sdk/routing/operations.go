@@ -168,7 +168,9 @@ func DeleteRoutingQueueMember(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingQueueUser: DEPRECATED: use DELETE /routing/queues/{queueId}/members/{memberId}.  Delete queue member.
+// DeleteRoutingQueueUser: use DELETE /routing/queues/{queueId}/members/{memberId}.  Delete queue member.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteRoutingQueueUser(
 	ctx context.Context,
 	c *client.Client,
@@ -1425,7 +1427,9 @@ type GetRoutingQueueUsersOptions struct {
 	Presence      []string
 }
 
-// GetRoutingQueueUsers: DEPRECATED: use GET /routing/queues/{queueId}/members.  Get the members of this queue.
+// GetRoutingQueueUsers: use GET /routing/queues/{queueId}/members.  Get the members of this queue.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetRoutingQueueUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -2743,7 +2747,9 @@ func PatchRoutingQueueMembers(
 	return out, nil
 }
 
-// PatchRoutingQueueUser: DEPRECATED: use PATCH /routing/queues/{queueId}/members/{memberId}.  Update the ring number OR joined status for a User in a Queue.
+// PatchRoutingQueueUser: use PATCH /routing/queues/{queueId}/members/{memberId}.  Update the ring number OR joined status for a User in a Queue.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchRoutingQueueUser(
 	ctx context.Context,
 	c *client.Client,
@@ -2759,7 +2765,9 @@ func PatchRoutingQueueUser(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchRoutingQueueUsers: DEPRECATED: use PATCH /routing/queues/{queueId}/members.  Join or unjoin a set of users for a queue.
+// PatchRoutingQueueUsers: use PATCH /routing/queues/{queueId}/members.  Join or unjoin a set of users for a queue.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchRoutingQueueUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -3187,7 +3195,9 @@ type PostRoutingQueueUsersOptions struct {
 	Delete *bool
 }
 
-// PostRoutingQueueUsers: DEPRECATED: use POST /routing/queues/{queueId}/members.  Bulk add or delete up to 100 queue members.
+// PostRoutingQueueUsers: use POST /routing/queues/{queueId}/members.  Bulk add or delete up to 100 queue members.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostRoutingQueueUsers(
 	ctx context.Context,
 	c *client.Client,

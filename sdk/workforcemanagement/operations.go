@@ -326,6 +326,8 @@ func DeleteWorkforcemanagementManagementunit(
 }
 
 // DeleteWorkforcemanagementManagementunitTimeofflimit: Deletes a time off limit object. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteWorkforcemanagementManagementunitTimeofflimit(
 	ctx context.Context,
 	c *client.Client,
@@ -341,6 +343,8 @@ func DeleteWorkforcemanagementManagementunitTimeofflimit(
 }
 
 // DeleteWorkforcemanagementManagementunitTimeoffplan: Deletes a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteWorkforcemanagementManagementunitTimeoffplan(
 	ctx context.Context,
 	c *client.Client,
@@ -2867,7 +2871,9 @@ func GetWorkforcemanagementManagementunit(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitActivitycodes: Deprecated: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes
+// GetWorkforcemanagementManagementunitActivitycodes: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitActivitycodes(
 	ctx context.Context,
 	c *client.Client,
@@ -2947,6 +2953,8 @@ func GetWorkforcemanagementManagementunitAgent(
 }
 
 // GetWorkforcemanagementManagementunitAgentShifttrades: Gets all the shift trades for a given agent
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitAgentShifttrades(
 	ctx context.Context,
 	c *client.Client,
@@ -3000,6 +3008,8 @@ func GetWorkforcemanagementManagementunitSelfscheduleSettings(
 }
 
 // GetWorkforcemanagementManagementunitShifttradesMatched: Gets a summary of all shift trades in the matched state
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitShifttradesMatched(
 	ctx context.Context,
 	c *client.Client,
@@ -3034,6 +3044,8 @@ func GetWorkforcemanagementManagementunitShifttradesUsers(
 }
 
 // GetWorkforcemanagementManagementunitTimeofflimit: Gets a time off limit object
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitTimeofflimit(
 	ctx context.Context,
 	c *client.Client,
@@ -3053,6 +3065,8 @@ func GetWorkforcemanagementManagementunitTimeofflimit(
 }
 
 // GetWorkforcemanagementManagementunitTimeofflimits: Gets a list of time off limit objects under management unit.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitTimeofflimits(
 	ctx context.Context,
 	c *client.Client,
@@ -3070,6 +3084,8 @@ func GetWorkforcemanagementManagementunitTimeofflimits(
 }
 
 // GetWorkforcemanagementManagementunitTimeoffplan: Gets a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitTimeoffplan(
 	ctx context.Context,
 	c *client.Client,
@@ -3089,6 +3105,8 @@ func GetWorkforcemanagementManagementunitTimeoffplan(
 }
 
 // GetWorkforcemanagementManagementunitTimeoffplans: Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitTimeoffplans(
 	ctx context.Context,
 	c *client.Client,
@@ -3188,7 +3206,9 @@ type GetWorkforcemanagementManagementunitWeekScheduleOptions struct {
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementManagementunitWeekSchedule: Deprecated.  Use the equivalent business unit resource instead. Get a week schedule
+// GetWorkforcemanagementManagementunitWeekSchedule: Use the equivalent business unit resource instead. Get a week schedule
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitWeekSchedule(
 	ctx context.Context,
 	c *client.Client,
@@ -3224,7 +3244,9 @@ type GetWorkforcemanagementManagementunitWeekSchedulesOptions struct {
 	LatestWeekDate       *string
 }
 
-// GetWorkforcemanagementManagementunitWeekSchedules: Deprecated.  Use the equivalent business unit resource instead. Get the list of schedules in a week in management unit
+// GetWorkforcemanagementManagementunitWeekSchedules: Use the equivalent business unit resource instead. Get the list of schedules in a week in management unit
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitWeekSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -3262,6 +3284,8 @@ type GetWorkforcemanagementManagementunitWeekShifttradesOptions struct {
 }
 
 // GetWorkforcemanagementManagementunitWeekShifttrades: Gets all the shift trades for a given week
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitWeekShifttrades(
 	ctx context.Context,
 	c *client.Client,
@@ -3641,6 +3665,8 @@ func GetWorkforcemanagementSelfscheduleSettings(
 }
 
 // GetWorkforcemanagementShifttrades: Gets all of my shift trades
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementShifttrades(
 	ctx context.Context,
 	c *client.Client,
@@ -4618,6 +4644,8 @@ func PatchWorkforcemanagementManagementunitSelfscheduleSettings(
 }
 
 // PatchWorkforcemanagementManagementunitTimeofflimit: Updates a time off limit object.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchWorkforcemanagementManagementunitTimeofflimit(
 	ctx context.Context,
 	c *client.Client,
@@ -4638,6 +4666,8 @@ func PatchWorkforcemanagementManagementunitTimeofflimit(
 }
 
 // PatchWorkforcemanagementManagementunitTimeoffplan: Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchWorkforcemanagementManagementunitTimeoffplan(
 	ctx context.Context,
 	c *client.Client,
@@ -4720,6 +4750,8 @@ func PatchWorkforcemanagementManagementunitUserTimeoffrequest(
 }
 
 // PatchWorkforcemanagementManagementunitWeekShifttrade: Updates a shift trade. This route can only be called by the initiating agent
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchWorkforcemanagementManagementunitWeekShifttrade(
 	ctx context.Context,
 	c *client.Client,
@@ -6565,6 +6597,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimits(
 }
 
 // PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery: Retrieves time-off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -7241,6 +7275,8 @@ func PostWorkforcemanagementManagementunitMove(
 }
 
 // PostWorkforcemanagementManagementunitSchedulesSearch: Query published schedules for given given time range for set of users
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitSchedulesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -7277,6 +7313,8 @@ func PostWorkforcemanagementManagementunitShrinkageJobs(
 }
 
 // PostWorkforcemanagementManagementunitTimeofflimits: Creates a new time off limit object under management unit.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitTimeofflimits(
 	ctx context.Context,
 	c *client.Client,
@@ -7295,6 +7333,8 @@ func PostWorkforcemanagementManagementunitTimeofflimits(
 }
 
 // PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery: Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -7313,6 +7353,8 @@ func PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery(
 }
 
 // PostWorkforcemanagementManagementunitTimeoffplans: Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitTimeoffplans(
 	ctx context.Context,
 	c *client.Client,
@@ -7502,6 +7544,8 @@ func PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate(
 }
 
 // PostWorkforcemanagementManagementunitWeekShifttradeMatch: Matches a shift trade. This route can only be called by the receiving agent
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitWeekShifttradeMatch(
 	ctx context.Context,
 	c *client.Client,
@@ -7524,6 +7568,8 @@ func PostWorkforcemanagementManagementunitWeekShifttradeMatch(
 }
 
 // PostWorkforcemanagementManagementunitWeekShifttrades: Adds a shift trade
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitWeekShifttrades(
 	ctx context.Context,
 	c *client.Client,
@@ -7548,6 +7594,8 @@ type PostWorkforcemanagementManagementunitWeekShifttradesSearchOptions struct {
 }
 
 // PostWorkforcemanagementManagementunitWeekShifttradesSearch: Searches for potential shift trade matches for the current agent
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitWeekShifttradesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -7578,6 +7626,8 @@ type PostWorkforcemanagementManagementunitWeekShifttradesStateBulkOptions struct
 }
 
 // PostWorkforcemanagementManagementunitWeekShifttradesStateBulk: Updates the state of a batch of shift trades
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitWeekShifttradesStateBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -7754,6 +7804,8 @@ func PostWorkforcemanagementNotificationsUpdate(
 }
 
 // PostWorkforcemanagementSchedules: Get published schedule for the current user
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -8154,6 +8206,8 @@ func PutWorkforcemanagementBusinessunitTimeofflimitValues(
 }
 
 // PutWorkforcemanagementManagementunitTimeofflimitValues: Sets daily values for a date range of time off limit object
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutWorkforcemanagementManagementunitTimeofflimitValues(
 	ctx context.Context,
 	c *client.Client,
