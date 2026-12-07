@@ -6,7 +6,7 @@ This is NOT an official Genesys Cloud SDK, but a SDK built by myself to allow fo
 
 This SDK supports all the endpoints of the Genesys Cloud API that are in the swagger file. 
 
-Geneys Cloud Swagger file can be found: [swagger](https://api.mypurecloud.com/api/v2/docs/swagger)
+Genesys Cloud Swagger file can be found: [swagger](https://api.mypurecloud.com/api/v2/docs/swagger)
 
 ## Latest Build:
 [![Genesys Cloud Go SDK Build](https://github.com/mcphee11/genesys-cloud-go-sdk/actions/workflows/genesys-cloud-go-sdk-ci.yml/badge.svg)](https://github.com/mcphee11/genesys-cloud-go-sdk/actions/workflows/genesys-cloud-go-sdk-ci.yml)
@@ -53,7 +53,6 @@ func main() {
 		ClientSecret: os.Getenv("GENESYS_CLIENT_SECRET"),
 	})
 
-	// Replace GetUsers with the exact function name/args from sdk/users/operations.go
 	ctx := context.Background()
 	fmt.Println("SDK imported and initialized cleanly")
 	var pageSize int = 25
