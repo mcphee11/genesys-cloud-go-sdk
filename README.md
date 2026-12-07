@@ -81,7 +81,13 @@ func main() {
 To build this file you can run (note: you will need to download the swagger file yourself and put it in the root dir with the below name):
 
 ```
+set -euo pipefail
+
 go run ./cmd/gen -spec swagger.json
+gofmt -w ./sdk
+go build ./...
+go vet ./...
+go test ./...
 ```
 
 To test this SDK I have created a `mockserver.go` test utility as well as test files for each endpoint to run all tests you can run:

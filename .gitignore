@@ -35,4 +35,4 @@ go.work.sum
 
 # build and test files
 *.sh
-swagger-v2.json
+swagger.json
