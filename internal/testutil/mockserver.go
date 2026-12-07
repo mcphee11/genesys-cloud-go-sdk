@@ -3,6 +3,7 @@ package testutil
 import (
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -102,10 +103,7 @@ func (m *MockServer) handleAuth(w http.ResponseWriter, r *http.Request) {
 	}
 
 	n := m.tokenSeq.Add(1)
-	tok := "mock-token-" + string(rune('0'+n))
-	if n > 9 {
-		tok = "mock-token-many"
-	}
+	tok := fmt.Sprintf("mock-token-%d", n)
 
 	m.mu.Lock()
 	m.lastToken = tok
