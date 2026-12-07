@@ -32,7 +32,7 @@ jobs:
         env:
           SWAGGER_URL: "https://api.mypurecloud.com/api/v2/docs/swagger"
         run: |
-          HEADERS=$(curl -sIL "$SWAGGER_URL" | tr -d '\r')
+          HEADERS=$(curl -sfIL --retry 3 "$SWAGGER_URL" | tr -d '\r')
           BUILD_VERSION=$(echo "$HEADERS" | awk -F': ' 'tolower($1)=="x-amz-meta-pubapi-build-version" {print $2}' | tail -n1)
           BUILD_TIME=$(echo "$HEADERS" | awk -F': ' 'tolower($1)=="x-amz-meta-pubapi-build-time" {print $2}' | tail -n1)
           ETAG=$(echo "$HEADERS" | awk -F': ' 'tolower($1)=="etag" {print $2}' | tail -n1)
@@ -62,7 +62,7 @@ jobs:
         env:
           SWAGGER_URL: "https://api.mypurecloud.com/api/v2/docs/swagger"
         run: |
-          curl -sSL --retry 3 "$SWAGGER_URL" -o swagger.json
+          curl -sfSL --retry 3 "$SWAGGER_URL" -o swagger.json
           go run ./cmd/gen -spec swagger.json
           gofmt -w ./sdk
           go build ./...
@@ -70,7 +70,7 @@ jobs:
           go test ./...
 
       - name: Bump vx.x.x tag and create release
-        if: steps.check_header.outputs.changed == 'true' && inputs.dry_run != true
+        if: steps.check_header.outputs.changed == 'true' && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false)
         env:
           BUILD_VERSION: ${{ steps.check_header.outputs.build_version }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -89,7 +89,11 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add sdk .swagger-build-version
+          if git diff --cached --quiet; then
+            echo "No changes staged to commit"
+            exit 0
+          fi
           git commit -m "chore(sdk): regenerate for build $BUILD_VERSION ($NEXT_TAG)"
           git tag "$NEXT_TAG"
           git push origin HEAD --tags
