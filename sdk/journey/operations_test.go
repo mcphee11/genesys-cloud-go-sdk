@@ -106,19 +106,6 @@ func TestJourneyEndpoints(t *testing.T) {
 			t.Fatalf("DeleteJourneyExternaleventsSchema failed: %v", err)
 		}
 	})
-	t.Run("DeleteJourneyOutcome", func(t *testing.T) {
-		wantMethod = "DELETE"
-		wantPath = "/api/v2/journey/outcomes/test-id"
-		wantQuery = nil
-		wantHeaders = nil
-		wantBody = false
-		respStatus = http.StatusNoContent
-		respBody = nil
-		err := journey.DeleteJourneyOutcome(ctx, c, "test-id")
-		if err != nil {
-			t.Fatalf("DeleteJourneyOutcome failed: %v", err)
-		}
-	})
 	t.Run("DeleteJourneyOutcomesPredictor", func(t *testing.T) {
 		wantMethod = "DELETE"
 		wantPath = "/api/v2/journey/outcomes/predictors/test-id"
@@ -403,32 +390,6 @@ func TestJourneyEndpoints(t *testing.T) {
 		_, err := journey.GetJourneyExternaleventsSchemasLimits(ctx, c)
 		if err != nil {
 			t.Fatalf("GetJourneyExternaleventsSchemasLimits failed: %v", err)
-		}
-	})
-	t.Run("GetJourneyOutcome", func(t *testing.T) {
-		wantMethod = "GET"
-		wantPath = "/api/v2/journey/outcomes/test-id"
-		wantQuery = nil
-		wantHeaders = nil
-		wantBody = false
-		respStatus = http.StatusOK
-		respBody = map[string]any{}
-		_, err := journey.GetJourneyOutcome(ctx, c, "test-id")
-		if err != nil {
-			t.Fatalf("GetJourneyOutcome failed: %v", err)
-		}
-	})
-	t.Run("GetJourneyOutcomes", func(t *testing.T) {
-		wantMethod = "GET"
-		wantPath = "/api/v2/journey/outcomes"
-		wantQuery = map[string]string{"pageNumber": "1"}
-		wantHeaders = nil
-		wantBody = false
-		respStatus = http.StatusOK
-		respBody = map[string]any{}
-		_, err := journey.GetJourneyOutcomes(ctx, c, &journey.GetJourneyOutcomesOptions{PageNumber: client.Ptr(1)})
-		if err != nil {
-			t.Fatalf("GetJourneyOutcomes failed: %v", err)
 		}
 	})
 	t.Run("GetJourneyOutcomesPredictor", func(t *testing.T) {
@@ -795,19 +756,6 @@ func TestJourneyEndpoints(t *testing.T) {
 			t.Fatalf("PatchJourneyExternaleventsConfiguration failed: %v", err)
 		}
 	})
-	t.Run("PatchJourneyOutcome", func(t *testing.T) {
-		wantMethod = "PATCH"
-		wantPath = "/api/v2/journey/outcomes/test-id"
-		wantQuery = nil
-		wantHeaders = nil
-		wantBody = true
-		respStatus = http.StatusOK
-		respBody = map[string]any{}
-		_, err := journey.PatchJourneyOutcome(ctx, c, "test-id", &journey.PatchOutcome{})
-		if err != nil {
-			t.Fatalf("PatchJourneyOutcome failed: %v", err)
-		}
-	})
 	t.Run("PatchJourneySegment", func(t *testing.T) {
 		wantMethod = "PATCH"
 		wantPath = "/api/v2/journey/segments/test-id"
@@ -962,19 +910,6 @@ func TestJourneyEndpoints(t *testing.T) {
 		_, err := journey.PostJourneyFlowsPathsQuery(ctx, c, &journey.FlowPathsQuery{})
 		if err != nil {
 			t.Fatalf("PostJourneyFlowsPathsQuery failed: %v", err)
-		}
-	})
-	t.Run("PostJourneyOutcomes", func(t *testing.T) {
-		wantMethod = "POST"
-		wantPath = "/api/v2/journey/outcomes"
-		wantQuery = nil
-		wantHeaders = nil
-		wantBody = true
-		respStatus = http.StatusOK
-		respBody = map[string]any{}
-		_, err := journey.PostJourneyOutcomes(ctx, c, &journey.OutcomeRequest{})
-		if err != nil {
-			t.Fatalf("PostJourneyOutcomes failed: %v", err)
 		}
 	})
 	t.Run("PostJourneyOutcomesPredictors", func(t *testing.T) {
