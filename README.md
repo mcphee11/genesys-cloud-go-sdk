@@ -55,21 +55,19 @@ func main() {
 
 	ctx := context.Background()
 	fmt.Println("SDK imported and initialized cleanly")
-	var pageSize int = 25
-	var pageNumber int = 1
 
-	resp, err := users.GetUsers(ctx, c, pageSize, pageNumber, nil, nil, "", nil, "", nil, "")
+	resp, err := users.GetUsers(ctx, c, &users.GetUsersOptions{})
 	if err != nil {
 		fmt.Println("Error fetching users:", err)
 		return
 	}
 
-	fmt.Printf("Total users: %d (Page %d of %d)\n", resp.Total, resp.PageNumber, resp.PageCount)
+	fmt.Printf("Total users: %d (Page %d of %d)\n", *resp.Total, *resp.PageNumber, *resp.PageCount)
 	for _, u := range resp.Entities {
 		if u == nil {
 			continue
 		}
-		fmt.Printf("- ID: %s | Name: %s | Email: %s | State: %s\n", u.Id, u.Name, u.Email, u.State)
+		fmt.Printf("- ID: %s | Name: %s | Email: %s | State: %s\n", *u.Id, *u.Name, *u.Email, *u.State)
 	}
 }
 
