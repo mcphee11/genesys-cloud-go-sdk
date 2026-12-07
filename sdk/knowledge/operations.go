@@ -1969,13 +1969,17 @@ func PatchKnowledgeKnowledgebaseSynchronizeJob(
 	knowledgeBaseId string,
 	syncJobId string,
 	body *SyncStatusRequest,
-) error {
+) (*KnowledgeSyncJobResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/synchronize/jobs/{syncJobId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"syncJobId"+"}", url.PathEscape(fmt.Sprint(syncJobId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *KnowledgeSyncJobResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchKnowledgeKnowledgebaseUnansweredGroupPhrasegroup: Update a Knowledge base unanswered phrase group
@@ -2586,12 +2590,16 @@ func PostKnowledgeKnowledgebaseParseJobs(
 	c *client.Client,
 	knowledgeBaseId string,
 	body *KnowledgeParseJobRequest,
-) error {
+) (*KnowledgeParseJobResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/parse/jobs"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *KnowledgeParseJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostKnowledgeKnowledgebaseSourcesSalesforce: Create Salesforce Knowledge integration source
@@ -2694,12 +2702,16 @@ func PostKnowledgeKnowledgebaseUploadsUrlsJobs(
 	c *client.Client,
 	knowledgeBaseId string,
 	body *CreateUploadSourceUrlJobRequest,
-) error {
+) (*CreateUploadSourceUrlJobResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/uploads/urls/jobs"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *CreateUploadSourceUrlJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostKnowledgeKnowledgebases: Create new knowledge base
@@ -2773,13 +2785,17 @@ func PostKnowledgeSourceSynchronizationDeletions(
 	sourceId string,
 	synchronizationId string,
 	body *V3SynchronizationFileDeletionRequest,
-) error {
+) (*V3SynchronizationDeletion, error) {
 	path := "/api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/deletions"
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 	path = strings.ReplaceAll(path, "{"+"synchronizationId"+"}", url.PathEscape(fmt.Sprint(synchronizationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *V3SynchronizationDeletion
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostKnowledgeSourceSynchronizationUploads: Create presigned URL for uploading a file in the synchronization.
@@ -2789,13 +2805,17 @@ func PostKnowledgeSourceSynchronizationUploads(
 	sourceId string,
 	synchronizationId string,
 	body *V3SynchronizationUploadUrlRequest,
-) error {
+) (*V3SynchronizationUploadUrlResponse, error) {
 	path := "/api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/uploads"
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 	path = strings.ReplaceAll(path, "{"+"synchronizationId"+"}", url.PathEscape(fmt.Sprint(synchronizationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *V3SynchronizationUploadUrlResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostKnowledgeSourceSynchronizations: Start a manual synchronization from a source.

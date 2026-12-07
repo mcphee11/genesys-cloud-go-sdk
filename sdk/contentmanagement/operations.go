@@ -615,13 +615,17 @@ func PostContentmanagementDocumentContent(
 	documentId string,
 	override bool,
 	body *ReplaceRequest,
-) error {
+) (*ReplaceResponse, error) {
 	path := "/api/v2/contentmanagement/documents/{documentId}/content"
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
 	query.Set("override", fmt.Sprint(override))
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *ReplaceResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostContentmanagementDocuments: Add a document.

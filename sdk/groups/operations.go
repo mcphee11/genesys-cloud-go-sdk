@@ -28,7 +28,7 @@ func DeleteGroupMembers(
 	c *client.Client,
 	groupId string,
 	ids string,
-) error {
+) (*Empty, error) {
 	path := "/api/v2/groups/{groupId}/members"
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
@@ -36,7 +36,11 @@ func DeleteGroupMembers(
 	if ids != "" {
 		query.Set("ids", ids)
 	}
-	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+	var out *Empty
+	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // GetGroup: Get group
@@ -226,12 +230,16 @@ func PostGroupMembers(
 	c *client.Client,
 	groupId string,
 	body *GroupMembersUpdate,
-) error {
+) (*Empty, error) {
 	path := "/api/v2/groups/{groupId}/members"
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *Empty
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostGroups: Create a group

@@ -612,6 +612,10 @@ type CsvJobRequest struct {
 	UploadId   string                     `json:"uploadId,omitempty"`
 }
 
+type CsvJobResponse struct {
+	Job *AddressableEntityRef `json:"job,omitempty"`
+}
+
 type CsvMappingEntry struct {
 	SourceField string `json:"sourceField,omitempty"`
 	TargetField string `json:"targetField,omitempty"`
@@ -640,6 +644,12 @@ type CsvUploadPreviewResponse struct {
 type CsvUploadRequest struct {
 	FileName string `json:"fileName,omitempty"`
 	FileSize int64  `json:"fileSize,omitempty"`
+}
+
+type CsvUploadResponse struct {
+	UploadHeaders []*Header `json:"uploadHeaders,omitempty"`
+	UploadId      string    `json:"uploadId,omitempty"`
+	UploadUrl     string    `json:"uploadUrl,omitempty"`
 }
 
 type CursorContactListing struct {
@@ -982,6 +992,11 @@ type GroupContact struct {
 	Extension string `json:"extension,omitempty"`
 	MediaType string `json:"mediaType,omitempty"`
 	Type      string `json:"type,omitempty"`
+}
+
+type Header struct {
+	Name  string `json:"name,omitempty"`
+	Value string `json:"value,omitempty"`
 }
 
 type IdentifierClaimRequest struct {

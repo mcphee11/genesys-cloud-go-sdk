@@ -53,6 +53,9 @@ type EmployerInfo struct {
 	OfficialName string `json:"officialName,omitempty"`
 }
 
+type Empty struct {
+}
+
 type Geolocation struct {
 	City      string                `json:"city,omitempty"`
 	Country   string                `json:"country,omitempty"`

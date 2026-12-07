@@ -83,6 +83,12 @@ type ConversationMetrics struct {
 	SentimentTrendClass string                `json:"sentimentTrendClass,omitempty"`
 }
 
+type DeleteProgramResponse struct {
+	Id            string                `json:"id,omitempty"`
+	SelfUri       string                `json:"selfUri,omitempty"`
+	TopicLinksJob *AddressableEntityRef `json:"topicLinksJob,omitempty"`
+}
+
 type DictionaryFeedback struct {
 	BoostValue          float32                            `json:"boostValue,omitempty"`
 	CreatedBy           *UserReference                     `json:"createdBy,omitempty"`

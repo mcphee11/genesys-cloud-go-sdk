@@ -441,6 +441,11 @@ type EntityTypeCriteria struct {
 	Values           []string `json:"values,omitempty"`
 }
 
+type EstimateJobAsyncResponse struct {
+	Id      string `json:"id,omitempty"`
+	SelfUri string `json:"selfUri,omitempty"`
+}
+
 type Event struct {
 	AppEvent               *AppEvent               `json:"appEvent,omitempty"`
 	CorrelationId          string                  `json:"correlationId,omitempty"`

@@ -683,12 +683,16 @@ func PostLearningModuleJobs(
 	c *client.Client,
 	moduleId string,
 	body *LearningModuleJobRequest,
-) error {
+) (*LearningModuleJobResponse, error) {
 	path := "/api/v2/learning/modules/{moduleId}/jobs"
 	path = strings.ReplaceAll(path, "{"+"moduleId"+"}", url.PathEscape(fmt.Sprint(moduleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *LearningModuleJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostLearningModulePublish: Publish a Learning module
@@ -750,11 +754,15 @@ func PostLearningScheduleslotsJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *LearningScheduleSlotsJobRequest,
-) error {
+) (*LearningScheduleSlotsJobResponse, error) {
 	path := "/api/v2/learning/scheduleslots/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *LearningScheduleSlotsJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostLearningScheduleslotsQuery: Get list of possible slots where a learning activity can be scheduled.
@@ -778,11 +786,15 @@ func PostLearningScorm(
 	ctx context.Context,
 	c *client.Client,
 	body *LearningScormUploadRequest,
-) error {
+) (*LearningScormUploadResponse, error) {
 	path := "/api/v2/learning/scorm"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *LearningScormUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutLearningModule: Update a learning module

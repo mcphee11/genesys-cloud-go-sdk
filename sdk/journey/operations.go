@@ -1222,11 +1222,15 @@ func PostJourneyActionmapsEstimatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *ActionMapEstimateRequest,
-) error {
+) (*EstimateJobAsyncResponse, error) {
 	path := "/api/v2/journey/actionmaps/estimates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *EstimateJobAsyncResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostJourneyActiontemplates: Create a single action template.
@@ -1433,13 +1437,17 @@ func PostJourneyViewVersionJobs(
 	c *client.Client,
 	viewId string,
 	journeyVersionId string,
-) error {
+) (*JourneyViewJob, error) {
 	path := "/api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs"
 	path = strings.ReplaceAll(path, "{"+"viewId"+"}", url.PathEscape(fmt.Sprint(viewId)))
 	path = strings.ReplaceAll(path, "{"+"journeyVersionId"+"}", url.PathEscape(fmt.Sprint(journeyVersionId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, nil, nil)
+	var out *JourneyViewJob
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostJourneyViewVersions: Update a Journey View by ID

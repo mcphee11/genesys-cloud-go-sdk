@@ -1,5 +1,9 @@
 package socialmedia
 
+type AsyncQueryResponse struct {
+	JobId string `json:"jobId,omitempty"`
+}
+
 type AsyncQueryStatus struct {
 	CompletionDate string `json:"completionDate,omitempty"`
 	ErrorMessage   string `json:"errorMessage,omitempty"`
@@ -789,6 +793,32 @@ type OpenSocialMediaRecipient struct {
 type OpenSocialMediaRecipientAdditionalIdentifier struct {
 	Type  string `json:"type,omitempty"`
 	Value string `json:"value,omitempty"`
+}
+
+type OpenSocialNormalizedMessageEntityListing struct {
+	Entities    []*OpenSocialMediaNormalizedMessage `json:"entities,omitempty"`
+	FirstUri    string                              `json:"firstUri,omitempty"`
+	LastUri     string                              `json:"lastUri,omitempty"`
+	NextUri     string                              `json:"nextUri,omitempty"`
+	PageCount   int                                 `json:"pageCount,omitempty"`
+	PageNumber  int                                 `json:"pageNumber,omitempty"`
+	PageSize    int                                 `json:"pageSize,omitempty"`
+	PreviousUri string                              `json:"previousUri,omitempty"`
+	SelfUri     string                              `json:"selfUri,omitempty"`
+	Total       int64                               `json:"total,omitempty"`
+}
+
+type OpenSocialReactionsNormalizedEventEntityListing struct {
+	Entities    []*OpenSocialMediaReactionsNormalizedEvent `json:"entities,omitempty"`
+	FirstUri    string                                     `json:"firstUri,omitempty"`
+	LastUri     string                                     `json:"lastUri,omitempty"`
+	NextUri     string                                     `json:"nextUri,omitempty"`
+	PageCount   int                                        `json:"pageCount,omitempty"`
+	PageNumber  int                                        `json:"pageNumber,omitempty"`
+	PageSize    int                                        `json:"pageSize,omitempty"`
+	PreviousUri string                                     `json:"previousUri,omitempty"`
+	SelfUri     string                                     `json:"selfUri,omitempty"`
+	Total       int64                                      `json:"total,omitempty"`
 }
 
 type OverrideEscalationTarget struct {

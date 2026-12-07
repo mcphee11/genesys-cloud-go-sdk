@@ -490,6 +490,22 @@ type EdgeLogsJobRequest struct {
 	Recurse bool   `json:"recurse,omitempty"`
 }
 
+type EdgeLogsJobResponse struct {
+	CreatedBy     string    `json:"createdBy,omitempty"`
+	CreatedByApp  string    `json:"createdByApp,omitempty"`
+	DateCreated   string    `json:"dateCreated,omitempty"`
+	DateModified  string    `json:"dateModified,omitempty"`
+	Description   string    `json:"description,omitempty"`
+	Division      *Division `json:"division,omitempty"`
+	Id            string    `json:"id,omitempty"`
+	ModifiedBy    string    `json:"modifiedBy,omitempty"`
+	ModifiedByApp string    `json:"modifiedByApp,omitempty"`
+	Name          string    `json:"name,omitempty"`
+	SelfUri       string    `json:"selfUri,omitempty"`
+	State         string    `json:"state,omitempty"`
+	Version       int       `json:"version,omitempty"`
+}
+
 type EdgeLogsJobUploadRequest struct {
 	FileIds []string `json:"fileIds,omitempty"`
 }
@@ -537,6 +553,11 @@ type EdgeMetricsSubsystem struct {
 	DelayMs        int                   `json:"delayMs,omitempty"`
 	MediaSubsystem *EdgeMetricsSubsystem `json:"mediaSubsystem,omitempty"`
 	ProcessName    string                `json:"processName,omitempty"`
+}
+
+type EdgeNetworkDiagnostic struct {
+	Id      string `json:"id,omitempty"`
+	SelfUri string `json:"selfUri,omitempty"`
 }
 
 type EdgeNetworkDiagnosticRequest struct {

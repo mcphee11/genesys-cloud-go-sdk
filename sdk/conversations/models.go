@@ -3597,6 +3597,13 @@ type MessageTypingEventRequest struct {
 	Typing   *ConversationEventTyping `json:"typing,omitempty"`
 }
 
+type MessagingConferResponse struct {
+	CommandId           string                `json:"commandId,omitempty"`
+	CommunicationId     string                `json:"communicationId,omitempty"`
+	Conversation        *AddressableEntityRef `json:"conversation,omitempty"`
+	PeerCommunicationId string                `json:"peerCommunicationId,omitempty"`
+}
+
 type MessagingConferWithUserRequest struct {
 	TargetUserId string `json:"targetUserId,omitempty"`
 }

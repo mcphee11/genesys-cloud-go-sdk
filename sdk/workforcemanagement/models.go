@@ -370,6 +370,10 @@ type AdherenceExplanationJobReference struct {
 	Type    string `json:"type,omitempty"`
 }
 
+type AdherenceExplanationListing struct {
+	Entities []*AdherenceExplanationResponse `json:"entities,omitempty"`
+}
+
 type AdherenceExplanationListingAgentQueryResponse struct {
 	Entities []*AdherenceExplanationResponse `json:"entities,omitempty"`
 }
@@ -2337,6 +2341,19 @@ type CapacityPlanStaffingGroupMetricChangeHistoryListResponse struct {
 	Entities []*StaffingGroupMetricChangeResponse `json:"entities,omitempty"`
 }
 
+type CapacityPlanStaffingGroupMetricChangeResponse struct {
+	CreatedBy                   *UserReference               `json:"createdBy,omitempty"`
+	CreatedDate                 string                       `json:"createdDate,omitempty"`
+	Metric                      string                       `json:"metric,omitempty"`
+	Notes                       string                       `json:"notes,omitempty"`
+	NumberOfWeeks               int                          `json:"numberOfWeeks,omitempty"`
+	StaffingGroups              []*StaffingGroupReference    `json:"staffingGroups,omitempty"`
+	TransfersFullTimeEquivalent *TransfersFullTimeEquivalent `json:"transfersFullTimeEquivalent,omitempty"`
+	Value                       float64                      `json:"value,omitempty"`
+	Version                     int                          `json:"version,omitempty"`
+	WeekStartNumber             int                          `json:"weekStartNumber,omitempty"`
+}
+
 type CapacityPlanStaffingRequirementResult struct {
 	BusinessUnit              *BusinessUnitReference                     `json:"businessUnit,omitempty"`
 	CapacityPlan              *CapacityPlanReference                     `json:"capacityPlan,omitempty"`
@@ -3482,9 +3499,20 @@ type MonthlyPlanningPeriodSettings struct {
 	StartDate string `json:"startDate,omitempty"`
 }
 
+type MoveAgentResponse struct {
+	Result string         `json:"result,omitempty"`
+	User   *UserReference `json:"user,omitempty"`
+}
+
 type MoveAgentsRequest struct {
 	DestinationManagementUnitId string   `json:"destinationManagementUnitId,omitempty"`
 	UserIds                     []string `json:"userIds,omitempty"`
+}
+
+type MoveAgentsResponse struct {
+	DestinationManagementUnit *ManagementUnitReference `json:"destinationManagementUnit,omitempty"`
+	RequestingUser            *UserReference           `json:"requestingUser,omitempty"`
+	Results                   []*MoveAgentResponse     `json:"results,omitempty"`
 }
 
 type MoveManagementUnitRequest struct {
@@ -3733,6 +3761,12 @@ type ProcessScheduleUpdateUploadRequest struct {
 	ManagementUnitIdsForAddedTeamUsers []string `json:"managementUnitIdsForAddedTeamUsers,omitempty"`
 	TeamIds                            []string `json:"teamIds,omitempty"`
 	UploadKey                          string   `json:"uploadKey,omitempty"`
+}
+
+type QueryAdherenceExplanationsResponse struct {
+	DownloadUrl string                            `json:"downloadUrl,omitempty"`
+	Job         *AdherenceExplanationJobReference `json:"job,omitempty"`
+	Result      *AdherenceExplanationListing      `json:"result,omitempty"`
 }
 
 type QueryAgentScheduleUnavailableTimesRequest struct {
@@ -5554,6 +5588,11 @@ type ValidateWorkPlanResponse struct {
 	Messages *ValidateWorkPlanMessages `json:"messages,omitempty"`
 	Valid    bool                      `json:"valid,omitempty"`
 	WorkPlan *WorkPlanReference        `json:"workPlan,omitempty"`
+}
+
+type ValidationServiceAsyncResponse struct {
+	Id      string `json:"id,omitempty"`
+	SelfUri string `json:"selfUri,omitempty"`
 }
 
 type ValidationServiceRequest struct {

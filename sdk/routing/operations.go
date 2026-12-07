@@ -52,13 +52,17 @@ func DeleteRoutingEmailDomainRoute(
 	c *client.Client,
 	domainName string,
 	routeId string,
-) error {
+) (*InboundRoute, error) {
 	path := "/api/v2/routing/email/domains/{domainName}/routes/{routeId}"
 	path = strings.ReplaceAll(path, "{"+"domainName"+"}", url.PathEscape(fmt.Sprint(domainName)))
 	path = strings.ReplaceAll(path, "{"+"routeId"+"}", url.PathEscape(fmt.Sprint(routeId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+	var out *InboundRoute
+	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // DeleteRoutingEmailOutboundDomain: Delete an outbound domain
@@ -2682,11 +2686,15 @@ func PostRoutingEmailOutboundDomains(
 	ctx context.Context,
 	c *client.Client,
 	body *OutboundDomainCreateRequest,
-) error {
+) (*EmailOutboundDomainResult, error) {
 	path := "/api/v2/routing/email/outbound/domains"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *EmailOutboundDomainResult
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostRoutingEmailOutboundDomainsSimulated: Create a simulated domain
@@ -2694,11 +2702,15 @@ func PostRoutingEmailOutboundDomainsSimulated(
 	ctx context.Context,
 	c *client.Client,
 	body *OutboundDomainCreateRequest,
-) error {
+) (*EmailOutboundDomainResult, error) {
 	path := "/api/v2/routing/email/outbound/domains/simulated"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *EmailOutboundDomainResult
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostRoutingEmailSetting: Create a new email setting. Used to define various settings, that can then be associated with email domains

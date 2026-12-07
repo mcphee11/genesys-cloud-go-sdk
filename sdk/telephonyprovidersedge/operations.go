@@ -1918,12 +1918,16 @@ func PostTelephonyProvidersEdgeDiagnosticNslookup(
 	c *client.Client,
 	edgeId string,
 	body *EdgeNetworkDiagnosticRequest,
-) error {
+) (*EdgeNetworkDiagnostic, error) {
 	path := "/api/v2/telephony/providers/edges/{edgeId}/diagnostic/nslookup"
 	path = strings.ReplaceAll(path, "{"+"edgeId"+"}", url.PathEscape(fmt.Sprint(edgeId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *EdgeNetworkDiagnostic
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostTelephonyProvidersEdgeDiagnosticPing: Ping Request command to collect networking-related information from an Edge for a target IP or host.
@@ -1932,12 +1936,16 @@ func PostTelephonyProvidersEdgeDiagnosticPing(
 	c *client.Client,
 	edgeId string,
 	body *EdgeNetworkDiagnosticRequest,
-) error {
+) (*EdgeNetworkDiagnostic, error) {
 	path := "/api/v2/telephony/providers/edges/{edgeId}/diagnostic/ping"
 	path = strings.ReplaceAll(path, "{"+"edgeId"+"}", url.PathEscape(fmt.Sprint(edgeId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *EdgeNetworkDiagnostic
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostTelephonyProvidersEdgeDiagnosticRoute: Route request command to collect networking-related information from an Edge for a target IP or host.
@@ -1946,12 +1954,16 @@ func PostTelephonyProvidersEdgeDiagnosticRoute(
 	c *client.Client,
 	edgeId string,
 	body *EdgeNetworkDiagnosticRequest,
-) error {
+) (*EdgeNetworkDiagnostic, error) {
 	path := "/api/v2/telephony/providers/edges/{edgeId}/diagnostic/route"
 	path = strings.ReplaceAll(path, "{"+"edgeId"+"}", url.PathEscape(fmt.Sprint(edgeId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *EdgeNetworkDiagnostic
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostTelephonyProvidersEdgeDiagnosticTracepath: Tracepath request command to collect networking-related information from an Edge for a target IP or host.
@@ -1960,12 +1972,16 @@ func PostTelephonyProvidersEdgeDiagnosticTracepath(
 	c *client.Client,
 	edgeId string,
 	body *EdgeNetworkDiagnosticRequest,
-) error {
+) (*EdgeNetworkDiagnostic, error) {
 	path := "/api/v2/telephony/providers/edges/{edgeId}/diagnostic/tracepath"
 	path = strings.ReplaceAll(path, "{"+"edgeId"+"}", url.PathEscape(fmt.Sprint(edgeId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *EdgeNetworkDiagnostic
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostTelephonyProvidersEdgeLogicalinterfaces: Create an edge logical interface.
@@ -2008,12 +2024,16 @@ func PostTelephonyProvidersEdgeLogsJobs(
 	c *client.Client,
 	edgeId string,
 	body *EdgeLogsJobRequest,
-) error {
+) (*EdgeLogsJobResponse, error) {
 	path := "/api/v2/telephony/providers/edges/{edgeId}/logs/jobs"
 	path = strings.ReplaceAll(path, "{"+"edgeId"+"}", url.PathEscape(fmt.Sprint(edgeId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *EdgeLogsJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostTelephonyProvidersEdgeOfflineconfiguration: Create a file that can be used to configure a hardware Edge's settings.

@@ -1779,13 +1779,17 @@ func PostGamificationProfileMetricLink(
 	sourceProfileId string,
 	sourceMetricId string,
 	body *TargetPerformanceProfile,
-) error {
+) (*Metric, error) {
 	path := "/api/v2/gamification/profiles/{sourceProfileId}/metrics/{sourceMetricId}/link"
 	path = strings.ReplaceAll(path, "{"+"sourceProfileId"+"}", url.PathEscape(fmt.Sprint(sourceProfileId)))
 	path = strings.ReplaceAll(path, "{"+"sourceMetricId"+"}", url.PathEscape(fmt.Sprint(sourceMetricId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *Metric
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostGamificationProfileMetrics: Creates a gamified metric with a given metric definition and metric objective under in a performance profile
@@ -1794,12 +1798,16 @@ func PostGamificationProfileMetrics(
 	c *client.Client,
 	profileId string,
 	body *CreateMetric,
-) error {
+) (*Metric, error) {
 	path := "/api/v2/gamification/profiles/{profileId}/metrics"
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *Metric
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostGamificationProfiles: Create a new custom performance profile
@@ -1808,12 +1816,16 @@ func PostGamificationProfiles(
 	c *client.Client,
 	copyMetrics bool,
 	body *CreatePerformanceProfile,
-) error {
+) (*PerformanceProfile, error) {
 	path := "/api/v2/gamification/profiles"
 
 	query := url.Values{}
 	query.Set("copyMetrics", fmt.Sprint(copyMetrics))
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *PerformanceProfile
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostGamificationProfilesUserQuery: Query performance profiles in date range for a user

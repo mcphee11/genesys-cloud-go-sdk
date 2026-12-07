@@ -457,6 +457,15 @@ type ReplaceRequest struct {
 	Name         string `json:"name,omitempty"`
 }
 
+type ReplaceResponse struct {
+	ChangeNumber         int              `json:"changeNumber,omitempty"`
+	Id                   string           `json:"id,omitempty"`
+	Name                 string           `json:"name,omitempty"`
+	UploadDestinationUri string           `json:"uploadDestinationUri,omitempty"`
+	UploadMethod         string           `json:"uploadMethod,omitempty"`
+	UploadStatus         *DomainEntityRef `json:"uploadStatus,omitempty"`
+}
+
 type ResourceConditionNode struct {
 	Conjunction  string                    `json:"conjunction,omitempty"`
 	Operands     []*ResourceConditionValue `json:"operands,omitempty"`

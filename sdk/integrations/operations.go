@@ -1879,10 +1879,14 @@ func PutIntegrationsUnifiedcommunicationThirdpartypresences(
 	c *client.Client,
 	ucIntegrationId string,
 	body []*UCThirdPartyPresence,
-) error {
+) (string, error) {
 	path := "/api/v2/integrations/unifiedcommunications/{ucIntegrationId}/thirdpartypresences"
 	path = strings.ReplaceAll(path, "{"+"ucIntegrationId"+"}", url.PathEscape(fmt.Sprint(ucIntegrationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out string
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }

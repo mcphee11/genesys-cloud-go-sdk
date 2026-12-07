@@ -4660,11 +4660,15 @@ func PostWorkforcemanagementAdherenceExplanations(
 	ctx context.Context,
 	c *client.Client,
 	body *AddAdherenceExplanationAgentRequest,
-) error {
+) (*AdherenceExplanationAsyncResponse, error) {
 	path := "/api/v2/workforcemanagement/adherence/explanations"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AdherenceExplanationAsyncResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementAdherenceExplanationsQuery: Query adherence explanations for the current user
@@ -4674,13 +4678,17 @@ func PostWorkforcemanagementAdherenceExplanationsQuery(
 	forceAsync bool,
 	forceDownloadService bool,
 	body *AgentQueryAdherenceExplanationsRequest,
-) error {
+) (*QueryAdherenceExplanationsResponse, error) {
 	path := "/api/v2/workforcemanagement/adherence/explanations/query"
 
 	query := url.Values{}
 	query.Set("forceAsync", fmt.Sprint(forceAsync))
 	query.Set("forceDownloadService", fmt.Sprint(forceDownloadService))
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *QueryAdherenceExplanationsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementAdherenceHistoricalBulk: Request a historical adherence report in bulk
@@ -4688,11 +4696,15 @@ func PostWorkforcemanagementAdherenceHistoricalBulk(
 	ctx context.Context,
 	c *client.Client,
 	body *WfmHistoricalAdherenceBulkQuery,
-) error {
+) (*WfmHistoricalAdherenceBulkResponse, error) {
 	path := "/api/v2/workforcemanagement/adherence/historical/bulk"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *WfmHistoricalAdherenceBulkResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementAgentAdherenceAdjustmentsQuery: Query adherence adjustments for the requested agent
@@ -4731,12 +4743,16 @@ func PostWorkforcemanagementAgentAdherenceExplanations(
 	c *client.Client,
 	agentId string,
 	body *AddAdherenceExplanationAdminRequest,
-) error {
+) (*AdherenceExplanationAsyncResponse, error) {
 	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/explanations"
 	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AdherenceExplanationAsyncResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementAgentAdherenceExplanationsQuery: Query adherence explanations for the given agent across a specified range
@@ -4784,11 +4800,15 @@ func PostWorkforcemanagementAgents(
 	ctx context.Context,
 	c *client.Client,
 	body *MoveAgentsRequest,
-) error {
+) (*MoveAgentsResponse, error) {
 	path := "/api/v2/workforcemanagement/agents"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *MoveAgentsResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementAgentsIntegrationsHrisQuery: Query integrations for agents
@@ -4813,7 +4833,7 @@ func PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs(
 	c *client.Client,
 	expand []string,
 	body *WfmHistoricalAdherenceQueryForAgent,
-) error {
+) (*WfmAgentHistoricalAdherenceResponse, error) {
 	path := "/api/v2/workforcemanagement/agents/me/adherence/historical/jobs"
 
 	query := url.Values{}
@@ -4822,7 +4842,11 @@ func PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs(
 			query.Add("expand", v)
 		}
 	}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *WfmAgentHistoricalAdherenceResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementAgentsMePossibleworkshifts: Get agent possible work shifts for requested time frame
@@ -5340,13 +5364,17 @@ func PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations(
 	businessUnitId string,
 	capacityPlanId string,
 	body *CreateCapacityPlanStaffingGroupMetricChangeRequest,
-) error {
+) (*CapacityPlanStaffingGroupMetricChangeResponse, error) {
 	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocations"
 	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
 	path = strings.ReplaceAll(path, "{"+"capacityPlanId"+"}", url.PathEscape(fmt.Sprint(capacityPlanId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *CapacityPlanStaffingGroupMetricChangeResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistoryQuery: Query staffing groups allocations history for a capacity plan
@@ -6572,11 +6600,15 @@ func PostWorkforcemanagementHistoricaldataBulkRemoveJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *HistoricalImportDeleteFilesJobRequest,
-) error {
+) (*HistoricalImportDeleteFilesJobResponse, error) {
 	path := "/api/v2/workforcemanagement/historicaldata/bulk/remove/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *HistoricalImportDeleteFilesJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementHistoricaldataValidate: Trigger validation process for historical import
@@ -6584,11 +6616,15 @@ func PostWorkforcemanagementHistoricaldataValidate(
 	ctx context.Context,
 	c *client.Client,
 	body *ValidationServiceRequest,
-) error {
+) (*ValidationServiceAsyncResponse, error) {
 	path := "/api/v2/workforcemanagement/historicaldata/validate"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *ValidationServiceAsyncResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementIntegrationsHriTimeofftypesJobs: Get list of time off types configured in integration
@@ -6656,12 +6692,16 @@ func PostWorkforcemanagementManagementunitHistoricaladherencequery(
 	c *client.Client,
 	managementUnitId string,
 	body *WfmHistoricalAdherenceQuery,
-) error {
+) (*WfmHistoricalAdherenceResponse, error) {
 	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/historicaladherencequery"
 	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *WfmHistoricalAdherenceResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementManagementunitMove: Move the requested management unit to a new business unit
@@ -6706,12 +6746,16 @@ func PostWorkforcemanagementManagementunitShrinkageJobs(
 	c *client.Client,
 	managementUnitId string,
 	body *WfmHistoricalShrinkageRequest,
-) error {
+) (*WfmHistoricalShrinkageResponse, error) {
 	path := "/api/v2/workforcemanagement/managementunits/{managementUnitId}/shrinkage/jobs"
 	path = strings.ReplaceAll(path, "{"+"managementUnitId"+"}", url.PathEscape(fmt.Sprint(managementUnitId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *WfmHistoricalShrinkageResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementManagementunitTimeofflimits: Creates a new time off limit object under management unit.
@@ -7301,12 +7345,16 @@ func PostWorkforcemanagementTeamAdherenceHistorical(
 	c *client.Client,
 	teamId string,
 	body *WfmHistoricalAdherenceQueryForTeams,
-) error {
+) (*WfmHistoricalAdherenceResponse, error) {
 	path := "/api/v2/workforcemanagement/teams/{teamId}/adherence/historical"
 	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *WfmHistoricalAdherenceResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementTeamShrinkageJobs: Request a historical shrinkage report
@@ -7315,12 +7363,16 @@ func PostWorkforcemanagementTeamShrinkageJobs(
 	c *client.Client,
 	teamId string,
 	body *WfmHistoricalShrinkageTeamsRequest,
-) error {
+) (*WfmHistoricalShrinkageResponse, error) {
 	path := "/api/v2/workforcemanagement/teams/{teamId}/shrinkage/jobs"
 	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *WfmHistoricalShrinkageResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostWorkforcemanagementTimeoffbalanceJobs: Query time off balances for the current user for specified activity code and dates

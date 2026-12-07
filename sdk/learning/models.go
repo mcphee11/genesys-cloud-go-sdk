@@ -669,6 +669,14 @@ type LearningScormUploadRequest struct {
 	ContentMd5 string `json:"contentMd5,omitempty"`
 }
 
+type LearningScormUploadResponse struct {
+	Headers   map[string]any `json:"headers,omitempty"`
+	Id        string         `json:"id,omitempty"`
+	SelfUri   string         `json:"selfUri,omitempty"`
+	Status    string         `json:"status,omitempty"`
+	UploadUrl string         `json:"uploadUrl,omitempty"`
+}
+
 type LearningShareableContentObject struct {
 	Credit       string  `json:"credit,omitempty"`
 	Entry        string  `json:"entry,omitempty"`

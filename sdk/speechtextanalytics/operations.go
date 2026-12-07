@@ -41,13 +41,17 @@ func DeleteSpeechandtextanalyticsProgram(
 	c *client.Client,
 	programId string,
 	forceDelete bool,
-) error {
+) (*DeleteProgramResponse, error) {
 	path := "/api/v2/speechandtextanalytics/programs/{programId}"
 	path = strings.ReplaceAll(path, "{"+"programId"+"}", url.PathEscape(fmt.Sprint(programId)))
 
 	query := url.Values{}
 	query.Set("forceDelete", fmt.Sprint(forceDelete))
-	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+	var out *DeleteProgramResponse
+	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // DeleteSpeechandtextanalyticsSentimentfeedback: Delete All Speech & Text Analytics SentimentFeedback
@@ -920,11 +924,15 @@ func PostSpeechandtextanalyticsDictionaryfeedback(
 	ctx context.Context,
 	c *client.Client,
 	body *DictionaryFeedback,
-) error {
+) (*DictionaryFeedback, error) {
 	path := "/api/v2/speechandtextanalytics/dictionaryfeedback"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *DictionaryFeedback
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSpeechandtextanalyticsPrograms: Create new Speech & Text Analytics program
@@ -980,11 +988,15 @@ func PostSpeechandtextanalyticsSentimentfeedback(
 	ctx context.Context,
 	c *client.Client,
 	body *SentimentFeedback,
-) error {
+) (*SentimentFeedback, error) {
 	path := "/api/v2/speechandtextanalytics/sentimentfeedback"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *SentimentFeedback
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSpeechandtextanalyticsTopics: Create new Speech & Text Analytics topic

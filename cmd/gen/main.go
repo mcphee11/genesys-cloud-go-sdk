@@ -262,11 +262,33 @@ func buildEndpoint(method, path string, op Operation, defs map[string]Schema) (E
 		}
 	}
 
-	if resp, ok := op.Responses["200"]; ok && resp.Schema != nil {
-		ep.ReturnType = resolveSchemaGoType(resp.Schema, defs, usedDefs)
+	if schema := selectSuccessSchema(op.Responses); schema != nil {
+		ep.ReturnType = resolveSchemaGoType(schema, defs, usedDefs)
 	}
 
 	return ep, usedDefs
+}
+
+// selectSuccessSchema picks the primary 2xx response schema, falling back to
+// 201/202/206/207 (or any other 2xx code) when 200 is absent or has no body.
+func selectSuccessSchema(responses map[string]Response) *Schema {
+	for _, code := range []string{"200", "201", "202", "206", "207"} {
+		if resp, ok := responses[code]; ok && resp.Schema != nil {
+			return resp.Schema
+		}
+	}
+
+	var extra []string
+	for code, resp := range responses {
+		if strings.HasPrefix(code, "2") && resp.Schema != nil {
+			extra = append(extra, code)
+		}
+	}
+	sort.Strings(extra)
+	if len(extra) > 0 {
+		return responses[extra[0]].Schema
+	}
+	return nil
 }
 
 func resolveSchemaGoType(s *Schema, defs map[string]Schema, usedDefs map[string]bool) string {
@@ -561,6 +583,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"math/rand/v2"
@@ -849,7 +872,7 @@ func (c *Client) DoJSON(ctx context.Context, method, path string, query url.Valu
 	}
 
 	if out != nil && resp.StatusCode != http.StatusNoContent {
-		if err := json.NewDecoder(resp.Body).Decode(out); err != nil {
+		if err := json.NewDecoder(resp.Body).Decode(out); err != nil && !errors.Is(err, io.EOF) {
 			return err
 		}
 	}

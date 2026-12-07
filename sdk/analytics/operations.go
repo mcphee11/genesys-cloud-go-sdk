@@ -1559,11 +1559,15 @@ func PostAnalyticsActionsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *ActionAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/actions/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsActionsAggregatesQuery: Query for action aggregates
@@ -1587,11 +1591,15 @@ func PostAnalyticsAgentcopilotsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *AgentCopilotAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/agentcopilots/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsAgentcopilotsAggregatesQuery: Query for agent copilot aggregates
@@ -1615,11 +1623,15 @@ func PostAnalyticsAgenticvirtualagentsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *AgenticVirtualAgentAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/agenticvirtualagents/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsAgenticvirtualagentsAggregatesQuery: Query for agentic virtual agent aggregates
@@ -1681,11 +1693,15 @@ func PostAnalyticsBotsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *BotAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/bots/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsBotsAggregatesQuery: Query for bot aggregates
@@ -1709,11 +1725,15 @@ func PostAnalyticsCasemanagementAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *CaseManagementAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/casemanagement/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsCasemanagementAggregatesQuery: Query for case management aggregates
@@ -1738,12 +1758,16 @@ func PostAnalyticsConversationDetailsProperties(
 	c *client.Client,
 	conversationId string,
 	body *PropertyIndexRequest,
-) error {
+) (*PropertyIndexRequest, error) {
 	path := "/api/v2/analytics/conversations/{conversationId}/details/properties"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *PropertyIndexRequest
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsConversationsActivityQuery: Query for conversation activity observations
@@ -1771,11 +1795,15 @@ func PostAnalyticsConversationsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *ConversationAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/conversations/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsConversationsAggregatesQuery: Query for conversation aggregates
@@ -1799,11 +1827,15 @@ func PostAnalyticsConversationsDetailsJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *AsyncConversationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/conversations/details/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsConversationsDetailsQuery: Query for conversation details
@@ -1827,11 +1859,15 @@ func PostAnalyticsCopilotsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *CopilotAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/copilots/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsCopilotsAggregatesQuery: Query for copilot aggregates
@@ -1871,11 +1907,15 @@ func PostAnalyticsEvaluationsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *EvaluationAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/evaluations/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsEvaluationsAggregatesQuery: Query for evaluation aggregates
@@ -1899,11 +1939,15 @@ func PostAnalyticsFlowexecutionsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *FlowExecutionAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/flowexecutions/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsFlowexecutionsAggregatesQuery: Query for flow execution aggregates
@@ -1947,11 +1991,15 @@ func PostAnalyticsFlowsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *FlowAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/flows/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsFlowsAggregatesQuery: Query for flow aggregates
@@ -1991,11 +2039,15 @@ func PostAnalyticsJourneysAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *JourneyAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/journeys/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsJourneysAggregatesQuery: Query for journey aggregates
@@ -2019,11 +2071,15 @@ func PostAnalyticsKnowledgeAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *KnowledgeAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/knowledge/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsKnowledgeAggregatesQuery: Query for knowledge aggregates
@@ -2047,11 +2103,15 @@ func PostAnalyticsKpiattributionsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *KpiAttributionAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/kpiattributions/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsKpiattributionsAggregatesQuery: Query for KPI attribution aggregates
@@ -2163,11 +2223,15 @@ func PostAnalyticsResolutionsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *ResolutionAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/resolutions/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsResolutionsAggregatesQuery: Query for resolution aggregates
@@ -2211,11 +2275,15 @@ func PostAnalyticsSummariesAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *SummaryAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/summaries/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsSummariesAggregatesQuery: Query for summary aggregates
@@ -2239,11 +2307,15 @@ func PostAnalyticsSurveysAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *SurveyAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/surveys/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsSurveysAggregatesQuery: Query for survey aggregates
@@ -2267,11 +2339,15 @@ func PostAnalyticsTaskmanagementAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *TaskManagementAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/taskmanagement/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsTaskmanagementAggregatesQuery: Query for task management aggregates
@@ -2337,11 +2413,15 @@ func PostAnalyticsTranscriptsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *TranscriptAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/transcripts/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsTranscriptsAggregatesQuery: Query for transcript aggregates
@@ -2385,11 +2465,15 @@ func PostAnalyticsUsersAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *UserAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/users/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsUsersAggregatesQuery: Query for user aggregates
@@ -2413,11 +2497,15 @@ func PostAnalyticsUsersDetailsJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *AsyncUserDetailsQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/analytics/users/details/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostAnalyticsUsersDetailsQuery: Query for user details

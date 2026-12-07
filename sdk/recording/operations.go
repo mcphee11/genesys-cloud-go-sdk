@@ -861,11 +861,15 @@ func PostRecordingJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *RecordingJobsQuery,
-) error {
+) (*RecordingJob, error) {
 	path := "/api/v2/recording/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *RecordingJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostRecordingKeyconfigurations: Setup configurations for encryption key creation
@@ -952,11 +956,15 @@ func PostRecordingUploadsReports(
 	ctx context.Context,
 	c *client.Client,
 	body *RecordingUploadReportRequest,
-) error {
+) (*RecordingUploadReport, error) {
 	path := "/api/v2/recording/uploads/reports"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *RecordingUploadReport
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostRecordingsDeletionprotection: Get a list of conversations with protected recordings

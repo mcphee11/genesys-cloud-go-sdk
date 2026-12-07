@@ -1126,11 +1126,15 @@ func PostTaskmanagementWorkbins(
 	ctx context.Context,
 	c *client.Client,
 	body *WorkbinCreate,
-) error {
+) (*Workbin, error) {
 	path := "/api/v2/taskmanagement/workbins"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *Workbin
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostTaskmanagementWorkbinsQuery: Query for workbins

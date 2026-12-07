@@ -14,12 +14,16 @@ func DeleteCoachingAppointment(
 	ctx context.Context,
 	c *client.Client,
 	appointmentId string,
-) error {
+) (*CoachingAppointmentReference, error) {
 	path := "/api/v2/coaching/appointments/{appointmentId}"
 	path = strings.ReplaceAll(path, "{"+"appointmentId"+"}", url.PathEscape(fmt.Sprint(appointmentId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+	var out *CoachingAppointmentReference
+	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // DeleteCoachingAppointmentAnnotation: Delete an existing annotation
@@ -380,12 +384,16 @@ func PostCoachingAppointmentAnnotations(
 	c *client.Client,
 	appointmentId string,
 	body *CoachingAnnotationCreateRequest,
-) error {
+) (*CoachingAnnotation, error) {
 	path := "/api/v2/coaching/appointments/{appointmentId}/annotations"
 	path = strings.ReplaceAll(path, "{"+"appointmentId"+"}", url.PathEscape(fmt.Sprint(appointmentId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *CoachingAnnotation
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostCoachingAppointmentConversations: Add a conversation to an appointment
@@ -411,11 +419,15 @@ func PostCoachingAppointments(
 	ctx context.Context,
 	c *client.Client,
 	body *CreateCoachingAppointmentRequest,
-) error {
+) (*CoachingAppointmentResponse, error) {
 	path := "/api/v2/coaching/appointments"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *CoachingAppointmentResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostCoachingAppointmentsAggregatesQuery: Retrieve aggregated appointment data
@@ -439,11 +451,15 @@ func PostCoachingScheduleslotsJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *CoachingScheduleSlotsJobRequest,
-) error {
+) (*CoachingScheduleSlotsJobResponse, error) {
 	path := "/api/v2/coaching/scheduleslots/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *CoachingScheduleSlotsJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostCoachingScheduleslotsQuery: Get list of possible slots where a coaching appointment can be scheduled.

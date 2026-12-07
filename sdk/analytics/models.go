@@ -757,6 +757,10 @@ type AsyncConversationQuery struct {
 	SurveyFilters              []*SurveyDetailQueryFilter       `json:"surveyFilters,omitempty"`
 }
 
+type AsyncQueryResponse struct {
+	JobId string `json:"jobId,omitempty"`
+}
+
 type AsyncQueryStatus struct {
 	CompletionDate string `json:"completionDate,omitempty"`
 	ErrorMessage   string `json:"errorMessage,omitempty"`

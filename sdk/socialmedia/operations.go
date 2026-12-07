@@ -605,13 +605,17 @@ func PatchSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	topicId string,
 	facebookIngestionRuleId string,
 	body *DataIngestionRuleStatusPatchRequest,
-) error {
+) (*FacebookDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"facebookIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(facebookIngestionRuleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *FacebookDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId: Update the status of a Instagram data ingestion rule.
@@ -621,13 +625,17 @@ func PatchSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	topicId string,
 	instagramIngestionRuleId string,
 	body *DataIngestionRuleStatusPatchRequest,
-) error {
+) (*InstagramDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"instagramIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(instagramIngestionRuleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *InstagramDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchSocialmediaTopicDataingestionrulesOpenOpenId: Update the status of a open data ingestion rule.
@@ -637,13 +645,17 @@ func PatchSocialmediaTopicDataingestionrulesOpenOpenId(
 	topicId string,
 	openId string,
 	body *DataIngestionRuleStatusPatchRequest,
-) error {
+) (*OpenDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"openId"+"}", url.PathEscape(fmt.Sprint(openId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *OpenDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId: Update the status of a X (formally Twitter) data ingestion rule.
@@ -653,13 +665,17 @@ func PatchSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	topicId string,
 	twitterIngestionRuleId string,
 	body *DataIngestionRuleStatusPatchRequest,
-) error {
+) (*TwitterDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"twitterIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(twitterIngestionRuleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *TwitterDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaAnalyticsAggregatesJobs: Query for social media aggregates asynchronously
@@ -667,11 +683,15 @@ func PostSocialmediaAnalyticsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *SocialMediaAsyncAggregationQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/socialmedia/analytics/aggregates/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaAnalyticsMessagesJobs: Query for social media messages asynchronously
@@ -679,11 +699,15 @@ func PostSocialmediaAnalyticsMessagesJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *SocialMediaAsyncDetailQuery,
-) error {
+) (*AsyncQueryResponse, error) {
 	path := "/api/v2/socialmedia/analytics/messages/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *AsyncQueryResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaEscalationrules: Create an escalation rule.
@@ -728,12 +752,16 @@ func PostSocialmediaTopicDataingestionrulesFacebook(
 	c *client.Client,
 	topicId string,
 	body *FacebookDataIngestionRuleRequest,
-) error {
+) (*FacebookDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *FacebookDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaTopicDataingestionrulesInstagram: Create an Instagram data ingestion rule.
@@ -742,12 +770,16 @@ func PostSocialmediaTopicDataingestionrulesInstagram(
 	c *client.Client,
 	topicId string,
 	body *InstagramDataIngestionRuleRequest,
-) error {
+) (*InstagramDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *InstagramDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaTopicDataingestionrulesOpen: Create an open data ingestion rule.
@@ -756,12 +788,16 @@ func PostSocialmediaTopicDataingestionrulesOpen(
 	c *client.Client,
 	topicId string,
 	body *OpenDataIngestionRuleRequest,
-) error {
+) (*OpenDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *OpenDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk: Ingest a list of Open Social Messages
@@ -771,13 +807,17 @@ func PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk(
 	topicId string,
 	ruleId string,
 	body []*OpenSocialMediaNormalizedMessage,
-) error {
+) (*OpenSocialNormalizedMessageEntityListing, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{ruleId}/messages/bulk"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *OpenSocialNormalizedMessageEntityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaTopicDataingestionrulesOpenRuleIdReactionsBulk: Ingest a list of Open Social Reactions
@@ -787,13 +827,17 @@ func PostSocialmediaTopicDataingestionrulesOpenRuleIdReactionsBulk(
 	topicId string,
 	ruleId string,
 	body *OpenSocialMediaReactionsRequest,
-) error {
+) (*OpenSocialReactionsNormalizedEventEntityListing, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{ruleId}/reactions/bulk"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *OpenSocialReactionsNormalizedEventEntityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaTopicDataingestionrulesTwitter: Create an twitter data ingestion rule.
@@ -802,12 +846,16 @@ func PostSocialmediaTopicDataingestionrulesTwitter(
 	c *client.Client,
 	topicId string,
 	body *TwitterDataIngestionRuleRequest,
-) error {
+) (*TwitterDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *TwitterDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostSocialmediaTopics: Create a social topic.
@@ -848,12 +896,16 @@ func PutSocialmediaEscalationrule(
 	c *client.Client,
 	escalationRuleId string,
 	body *EscalationRuleRequest,
-) error {
+) (*EscalationRuleResponse, error) {
 	path := "/api/v2/socialmedia/escalationrules/{escalationRuleId}"
 	path = strings.ReplaceAll(path, "{"+"escalationRuleId"+"}", url.PathEscape(fmt.Sprint(escalationRuleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out *EscalationRuleResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId: Update the Facebook data ingestion rule.
@@ -863,13 +915,17 @@ func PutSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	topicId string,
 	facebookIngestionRuleId string,
 	body *FacebookDataIngestionRuleRequest,
-) error {
+) (*FacebookDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"facebookIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(facebookIngestionRuleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out *FacebookDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId: Update the Instagram data ingestion rule.
@@ -879,13 +935,17 @@ func PutSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	topicId string,
 	instagramIngestionRuleId string,
 	body *InstagramDataIngestionRuleRequest,
-) error {
+) (*InstagramDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"instagramIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(instagramIngestionRuleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out *InstagramDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutSocialmediaTopicDataingestionrulesOpenOpenId: Update the open data ingestion rule.
@@ -895,13 +955,17 @@ func PutSocialmediaTopicDataingestionrulesOpenOpenId(
 	topicId string,
 	openId string,
 	body *OpenDataIngestionRuleRequest,
-) error {
+) (*OpenDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"openId"+"}", url.PathEscape(fmt.Sprint(openId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out *OpenDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId: Update the X (formally Twitter) data ingestion rule.
@@ -911,11 +975,15 @@ func PutSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	topicId string,
 	twitterIngestionRuleId string,
 	body *TwitterDataIngestionRuleRequest,
-) error {
+) (*TwitterDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"twitterIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(twitterIngestionRuleId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out *TwitterDataIngestionRuleResponse
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }

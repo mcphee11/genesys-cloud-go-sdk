@@ -144,6 +144,11 @@ type CreateUploadSourceUrlJobRequest struct {
 	UploadUrl string `json:"uploadUrl,omitempty"`
 }
 
+type CreateUploadSourceUrlJobResponse struct {
+	Id      string `json:"id,omitempty"`
+	SelfUri string `json:"selfUri,omitempty"`
+}
+
 type Detail struct {
 	EntityId   string `json:"entityId,omitempty"`
 	EntityName string `json:"entityName,omitempty"`
@@ -2142,6 +2147,16 @@ type V3SynchronizationUploadUrlRequest struct {
 	ContentType   string                           `json:"contentType,omitempty"`
 	FileName      string                           `json:"fileName,omitempty"`
 	Metadata      *V3SynchronizationUploadMetadata `json:"metadata,omitempty"`
+}
+
+type V3SynchronizationUploadUrlResponse struct {
+	FileId          string                           `json:"fileId,omitempty"`
+	FileName        string                           `json:"fileName,omitempty"`
+	Headers         map[string]any                   `json:"headers,omitempty"`
+	Metadata        *V3SynchronizationUploadMetadata `json:"metadata,omitempty"`
+	SelfUri         string                           `json:"selfUri,omitempty"`
+	Synchronization *V3SynchronizationRef            `json:"synchronization,omitempty"`
+	Url             string                           `json:"url,omitempty"`
 }
 
 type WritableEntity struct {

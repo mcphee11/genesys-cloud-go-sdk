@@ -2200,11 +2200,15 @@ func PostExternalcontactsContactsExports(
 	ctx context.Context,
 	c *client.Client,
 	body *ContactsExport,
-) error {
+) (*ContactsExport, error) {
 	path := "/api/v2/externalcontacts/contacts/exports"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *ContactsExport
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostExternalcontactsContactsMerge: Merge up to 25 contacts into a new contact record
@@ -2342,11 +2346,15 @@ func PostExternalcontactsImportCsvJobs(
 	ctx context.Context,
 	c *client.Client,
 	body *CsvJobRequest,
-) error {
+) (*CsvJobResponse, error) {
 	path := "/api/v2/externalcontacts/import/csv/jobs"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *CsvJobResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostExternalcontactsImportCsvSettings: Create settings for CSV import
@@ -2354,11 +2362,15 @@ func PostExternalcontactsImportCsvSettings(
 	ctx context.Context,
 	c *client.Client,
 	body *CsvSettings,
-) error {
+) (*CsvSettings, error) {
 	path := "/api/v2/externalcontacts/import/csv/settings"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *CsvSettings
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostExternalcontactsImportCsvUploads: Get url for CSV upload
@@ -2366,11 +2378,15 @@ func PostExternalcontactsImportCsvUploads(
 	ctx context.Context,
 	c *client.Client,
 	body *CsvUploadRequest,
-) error {
+) (*CsvUploadResponse, error) {
 	path := "/api/v2/externalcontacts/import/csv/uploads"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *CsvUploadResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostExternalcontactsImportJobs: Create a new job
@@ -2426,11 +2442,15 @@ func PostExternalcontactsNotesExports(
 	ctx context.Context,
 	c *client.Client,
 	body *NotesExport,
-) error {
+) (*NotesExport, error) {
 	path := "/api/v2/externalcontacts/notes/exports"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *NotesExport
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostExternalcontactsOrganizationNotes: Create a note for an external organization
@@ -2490,11 +2510,15 @@ func PostExternalcontactsOrganizationsExports(
 	ctx context.Context,
 	c *client.Client,
 	body *OrganizationsExport,
-) error {
+) (*OrganizationsExport, error) {
 	path := "/api/v2/externalcontacts/organizations/exports"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *OrganizationsExport
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostExternalcontactsOrganizationsSchemas: Create a schema
@@ -2534,11 +2558,15 @@ func PostExternalcontactsRelationshipsExports(
 	ctx context.Context,
 	c *client.Client,
 	body *RelationshipsExport,
-) error {
+) (*RelationshipsExport, error) {
 	path := "/api/v2/externalcontacts/relationships/exports"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *RelationshipsExport
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutExternalcontactsContact: Update an external contact

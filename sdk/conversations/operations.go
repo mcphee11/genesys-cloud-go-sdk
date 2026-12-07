@@ -2391,12 +2391,16 @@ func PatchConversationSecureattributes(
 	c *client.Client,
 	conversationId string,
 	body *ConversationSecureAttributes,
-) error {
+) (string, error) {
 	path := "/api/v2/conversations/{conversationId}/secureattributes"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out string
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchConversationSuggestion: Update a suggestion.
@@ -2457,12 +2461,16 @@ func PatchConversationUtilizationlabel(
 	c *client.Client,
 	conversationId string,
 	body *ConversationUtilizationLabelUpdate,
-) error {
+) (string, error) {
 	path := "/api/v2/conversations/{conversationId}/utilizationlabel"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out string
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchConversationsAftercallworkConversationIdParticipantCommunication: Update after-call work for this conversation communication.
@@ -2542,13 +2550,17 @@ func PatchConversationsCallParticipantAttributes(
 	conversationId string,
 	participantId string,
 	body *ParticipantAttributes,
-) error {
+) (*ParticipantAttributes, error) {
 	path := "/api/v2/conversations/calls/{conversationId}/participants/{participantId}/attributes"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *ParticipantAttributes
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchConversationsCallParticipantCommunication: Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
@@ -2670,13 +2682,17 @@ func PatchConversationsCallbackParticipantAttributes(
 	conversationId string,
 	participantId string,
 	body *ParticipantAttributes,
-) error {
+) (*ParticipantAttributes, error) {
 	path := "/api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/attributes"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *ParticipantAttributes
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchConversationsCallbackParticipantCommunication: Update conversation participant's communication by disconnecting it.
@@ -2758,13 +2774,17 @@ func PatchConversationsCobrowsesessionParticipantAttributes(
 	conversationId string,
 	participantId string,
 	body *ParticipantAttributes,
-) error {
+) (*ParticipantAttributes, error) {
 	path := "/api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/attributes"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *ParticipantAttributes
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchConversationsCobrowsesessionParticipantCommunication: Update conversation participant's communication by disconnecting it.
@@ -2870,13 +2890,17 @@ func PatchConversationsEmailParticipantAttributes(
 	conversationId string,
 	participantId string,
 	body *ParticipantAttributes,
-) error {
+) (*ParticipantAttributes, error) {
 	path := "/api/v2/conversations/emails/{conversationId}/participants/{participantId}/attributes"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *ParticipantAttributes
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchConversationsEmailParticipantCommunication: Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
@@ -2958,13 +2982,17 @@ func PatchConversationsMessageParticipantAttributes(
 	conversationId string,
 	participantId string,
 	body *ParticipantAttributes,
-) error {
+) (*ParticipantAttributes, error) {
 	path := "/api/v2/conversations/messages/{conversationId}/participants/{participantId}/attributes"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
+	var out *ParticipantAttributes
+	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PatchConversationsMessageParticipantCommunication: Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
@@ -3185,12 +3213,16 @@ func PostConversationAssign(
 	c *client.Client,
 	conversationId string,
 	body *ConversationUser,
-) error {
+) (string, error) {
 	path := "/api/v2/conversations/{conversationId}/assign"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out string
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostConversationBarge: Barge a conversation creating a barged in conference of connected participants.
@@ -3316,13 +3348,17 @@ func PostConversationCommunicationInternalmessages(
 	conversationId string,
 	communicationId string,
 	body *InternalMessageRequest,
-) error {
+) (*InternalMessageData, error) {
 	path := "/api/v2/conversations/{conversationId}/communications/{communicationId}/internalmessages"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *InternalMessageData
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostConversationDisconnect: Performs a full conversation teardown. Issues disconnect requests for any connected media. Applies a system wrap-up code to any participants that are pending wrap-up. This is not intended to be the normal way of ending interactions but is available in the event of problems with the application to allow a resynchronization of state across all components. It is recommended that users submit a support case if they are relying on this endpoint systematically as there is likely something that needs investigation.
@@ -3330,12 +3366,16 @@ func PostConversationDisconnect(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
-) error {
+) (string, error) {
 	path := "/api/v2/conversations/{conversationId}/disconnect"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, nil, nil)
+	var out string
+	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostConversationParticipantCallbacks: Create a new callback for the specified participant on the conversation.
@@ -3377,13 +3417,17 @@ func PostConversationParticipantInternalmessagesUsersCommunications(
 	conversationId string,
 	participantId string,
 	body *MessagingConferWithUserRequest,
-) error {
+) (*MessagingConferResponse, error) {
 	path := "/api/v2/conversations/{conversationId}/participants/{participantId}/internalmessages/users/communications"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "POST", path, query, body, nil)
+	var out *MessagingConferResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostConversationParticipantReplace: Replace this participant (Deprecated)
@@ -4782,12 +4826,16 @@ func PutConversationAccessattributes(
 	c *client.Client,
 	conversationId string,
 	body *ConversationAccessAttributesUpdate,
-) error {
+) (string, error) {
 	path := "/api/v2/conversations/{conversationId}/accessattributes"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out string
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutConversationCustomattributes: Create or update a single custom attributes record. Updating replaces all data with the provided fields.
@@ -4847,12 +4895,16 @@ func PutConversationSecureattributes(
 	c *client.Client,
 	conversationId string,
 	body *ConversationSecureAttributes,
-) error {
+) (string, error) {
 	path := "/api/v2/conversations/{conversationId}/secureattributes"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out string
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutConversationTags: Update the tags on a conversation.
@@ -4861,12 +4913,16 @@ func PutConversationTags(
 	c *client.Client,
 	conversationId string,
 	body *ConversationTagsUpdate,
-) error {
+) (string, error) {
 	path := "/api/v2/conversations/{conversationId}/tags"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "PUT", path, query, body, nil)
+	var out string
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PutConversationsCallParticipantCommunicationUuidata: Set uuiData to be sent on future commands.
