@@ -590,6 +590,7 @@ type NluUtteranceSegment struct {
 
 type NotificationsSettings struct {
 	Enabled                 *bool   `json:"enabled,omitempty"`
+	Icon                    *Icon   `json:"icon,omitempty"`
 	NotificationContentType *string `json:"notificationContentType,omitempty"`
 }
 

@@ -58,3 +58,21 @@ func GetBillingTrusteebillingoverviewTrustorOrgId(
 	}
 	return out, nil
 }
+
+// PostBillingVendorusageOrganization: Submit metered app usage data.
+func PostBillingVendorusageOrganization(
+	ctx context.Context,
+	c *client.Client,
+	organizationId string,
+	body *MeteredAppUsageCreate,
+) (*MeteredAppUsageCreate, error) {
+	path := "/api/v2/billing/vendorusage/organizations/{organizationId}"
+	path = strings.ReplaceAll(path, "{"+"organizationId"+"}", url.PathEscape(fmt.Sprint(organizationId)))
+
+	query := url.Values{}
+	var out *MeteredAppUsageCreate
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}

@@ -167,8 +167,9 @@ type AgentStateAgentQueryPredicate struct {
 }
 
 type AgentStateCountsRequest struct {
-	SessionFilter *AgentStateSessionFilter `json:"sessionFilter,omitempty"`
-	UserFilter    *AgentStateUserFilter    `json:"userFilter,omitempty"`
+	SessionFilter  *AgentStateSessionFilter  `json:"sessionFilter,omitempty"`
+	UserFilter     *AgentStateUserFilter     `json:"userFilter,omitempty"`
+	WorkitemFilter *AgentStateWorkitemFilter `json:"workitemFilter,omitempty"`
 }
 
 type AgentStateIsOutOfOfficeCount struct {
@@ -183,12 +184,15 @@ type AgentStatePresenceCount struct {
 }
 
 type AgentStateQueryRequest struct {
-	SessionFilter  *AgentStateSessionFilter `json:"sessionFilter,omitempty"`
-	SessionOrder   *string                  `json:"sessionOrder,omitempty"`
-	SessionOrderBy *string                  `json:"sessionOrderBy,omitempty"`
-	UserFilter     *AgentStateUserFilter    `json:"userFilter,omitempty"`
-	UserOrder      *string                  `json:"userOrder,omitempty"`
-	UserOrderBy    *string                  `json:"userOrderBy,omitempty"`
+	SessionFilter   *AgentStateSessionFilter  `json:"sessionFilter,omitempty"`
+	SessionOrder    *string                   `json:"sessionOrder,omitempty"`
+	SessionOrderBy  *string                   `json:"sessionOrderBy,omitempty"`
+	UserFilter      *AgentStateUserFilter     `json:"userFilter,omitempty"`
+	UserOrder       *string                   `json:"userOrder,omitempty"`
+	UserOrderBy     *string                   `json:"userOrderBy,omitempty"`
+	WorkitemFilter  *AgentStateWorkitemFilter `json:"workitemFilter,omitempty"`
+	WorkitemOrder   *string                   `json:"workitemOrder,omitempty"`
+	WorkitemOrderBy *string                   `json:"workitemOrderBy,omitempty"`
 }
 
 type AgentStateRoutingStatusCount struct {
@@ -221,6 +225,32 @@ type AgentStateUserFilter struct {
 	Clauses    []*AgentStateAgentQueryClause    `json:"clauses,omitempty"`
 	Predicates []*AgentStateAgentQueryPredicate `json:"predicates,omitempty"`
 	Type       string                           `json:"type"`
+}
+
+type AgentStateWorkitemAssignmentStateCount struct {
+	AssignmentState *string `json:"assignmentState,omitempty"`
+	Count           *int    `json:"count,omitempty"`
+}
+
+type AgentStateWorkitemFilter struct {
+	Clauses    []*AgentStateWorkitemQueryClause    `json:"clauses,omitempty"`
+	Predicates []*AgentStateWorkitemQueryPredicate `json:"predicates,omitempty"`
+	Type       string                              `json:"type"`
+}
+
+type AgentStateWorkitemQueryClause struct {
+	Predicates []*AgentStateWorkitemQueryPredicate `json:"predicates"`
+	Type       string                              `json:"type"`
+}
+
+type AgentStateWorkitemQueryPredicate struct {
+	Dimension string `json:"dimension"`
+	Value     string `json:"value"`
+}
+
+type AgentStateWorkitemStatusCategoryCount struct {
+	Count          *int    `json:"count,omitempty"`
+	StatusCategory *string `json:"statusCategory,omitempty"`
 }
 
 type AgenticVirtualAgentAggregateDataContainer struct {
@@ -325,26 +355,28 @@ type AnalyticsAgentGroup struct {
 }
 
 type AnalyticsAgentStateAgentResponse struct {
-	ActualActivityCategory    *string                                  `json:"actualActivityCategory,omitempty"`
-	AdherenceDate             *string                                  `json:"adherenceDate,omitempty"`
-	AdherenceImpact           *string                                  `json:"adherenceImpact,omitempty"`
-	AdherenceState            *string                                  `json:"adherenceState,omitempty"`
-	BusinessUnitId            *string                                  `json:"businessUnitId,omitempty"`
-	DivisionId                *string                                  `json:"divisionId,omitempty"`
-	IsOutOfOffice             *bool                                    `json:"isOutOfOffice,omitempty"`
-	ManagementUnitId          *string                                  `json:"managementUnitId,omitempty"`
-	ManagerId                 *string                                  `json:"managerId,omitempty"`
-	OrganizationPresenceId    *string                                  `json:"organizationPresenceId,omitempty"`
-	PresenceDate              *string                                  `json:"presenceDate,omitempty"`
-	RoutingStatus             *string                                  `json:"routingStatus,omitempty"`
-	RoutingStatusDate         *string                                  `json:"routingStatusDate,omitempty"`
-	ScheduledActivityCategory *string                                  `json:"scheduledActivityCategory,omitempty"`
-	ScheduledActivityCodeId   *string                                  `json:"scheduledActivityCodeId,omitempty"`
-	SessionCount              *int                                     `json:"sessionCount,omitempty"`
-	Sessions                  []*AnalyticsAgentStateAgentSessionResult `json:"sessions,omitempty"`
-	SystemPresence            *string                                  `json:"systemPresence,omitempty"`
-	UserId                    *string                                  `json:"userId,omitempty"`
-	UserName                  *string                                  `json:"userName,omitempty"`
+	ActualActivityCategory    *string                                   `json:"actualActivityCategory,omitempty"`
+	AdherenceDate             *string                                   `json:"adherenceDate,omitempty"`
+	AdherenceImpact           *string                                   `json:"adherenceImpact,omitempty"`
+	AdherenceState            *string                                   `json:"adherenceState,omitempty"`
+	BusinessUnitId            *string                                   `json:"businessUnitId,omitempty"`
+	DivisionId                *string                                   `json:"divisionId,omitempty"`
+	IsOutOfOffice             *bool                                     `json:"isOutOfOffice,omitempty"`
+	ManagementUnitId          *string                                   `json:"managementUnitId,omitempty"`
+	ManagerId                 *string                                   `json:"managerId,omitempty"`
+	OrganizationPresenceId    *string                                   `json:"organizationPresenceId,omitempty"`
+	PresenceDate              *string                                   `json:"presenceDate,omitempty"`
+	RoutingStatus             *string                                   `json:"routingStatus,omitempty"`
+	RoutingStatusDate         *string                                   `json:"routingStatusDate,omitempty"`
+	ScheduledActivityCategory *string                                   `json:"scheduledActivityCategory,omitempty"`
+	ScheduledActivityCodeId   *string                                   `json:"scheduledActivityCodeId,omitempty"`
+	SessionCount              *int                                      `json:"sessionCount,omitempty"`
+	Sessions                  []*AnalyticsAgentStateAgentSessionResult  `json:"sessions,omitempty"`
+	SystemPresence            *string                                   `json:"systemPresence,omitempty"`
+	UserId                    *string                                   `json:"userId,omitempty"`
+	UserName                  *string                                   `json:"userName,omitempty"`
+	WorkitemCount             *int                                      `json:"workitemCount,omitempty"`
+	Workitems                 []*AnalyticsAgentStateAgentWorkitemResult `json:"workitems,omitempty"`
 }
 
 type AnalyticsAgentStateAgentSessionResult struct {
@@ -360,14 +392,33 @@ type AnalyticsAgentStateAgentSessionResult struct {
 	SessionStart             *string  `json:"sessionStart,omitempty"`
 }
 
+type AnalyticsAgentStateAgentWorkitemResult struct {
+	AssignmentState            *string `json:"assignmentState,omitempty"`
+	DateAssignmentStateChanged *string `json:"dateAssignmentStateChanged,omitempty"`
+	DateCreated                *string `json:"dateCreated,omitempty"`
+	DateDue                    *string `json:"dateDue,omitempty"`
+	DateExpires                *string `json:"dateExpires,omitempty"`
+	DateStatusChanged          *string `json:"dateStatusChanged,omitempty"`
+	DivisionId                 *string `json:"divisionId,omitempty"`
+	Id                         *string `json:"id,omitempty"`
+	Priority                   *int    `json:"priority,omitempty"`
+	QueueId                    *string `json:"queueId,omitempty"`
+	StatusCategory             *string `json:"statusCategory,omitempty"`
+	StatusId                   *string `json:"statusId,omitempty"`
+	TypeId                     *string `json:"typeId,omitempty"`
+	WorkbinId                  *string `json:"workbinId,omitempty"`
+}
+
 type AnalyticsAgentStateCountsResponse struct {
-	ActualActivityCategoryCounts    []*AgentStateActivityCategoryCount `json:"actualActivityCategoryCounts,omitempty"`
-	AdherenceStateCounts            []*AgentStateAdherenceStateCount   `json:"adherenceStateCounts,omitempty"`
-	IsOutOfOfficeCounts             []*AgentStateIsOutOfOfficeCount    `json:"isOutOfOfficeCounts,omitempty"`
-	PresenceCounts                  []*AgentStatePresenceCount         `json:"presenceCounts,omitempty"`
-	RoutingStatusCounts             []*AgentStateRoutingStatusCount    `json:"routingStatusCounts,omitempty"`
-	ScheduledActivityCategoryCounts []*AgentStateActivityCategoryCount `json:"scheduledActivityCategoryCounts,omitempty"`
-	SegmentCounts                   []*AgentStateSegmentTypeCount      `json:"segmentCounts,omitempty"`
+	ActualActivityCategoryCounts    []*AgentStateActivityCategoryCount        `json:"actualActivityCategoryCounts,omitempty"`
+	AdherenceStateCounts            []*AgentStateAdherenceStateCount          `json:"adherenceStateCounts,omitempty"`
+	IsOutOfOfficeCounts             []*AgentStateIsOutOfOfficeCount           `json:"isOutOfOfficeCounts,omitempty"`
+	PresenceCounts                  []*AgentStatePresenceCount                `json:"presenceCounts,omitempty"`
+	RoutingStatusCounts             []*AgentStateRoutingStatusCount           `json:"routingStatusCounts,omitempty"`
+	ScheduledActivityCategoryCounts []*AgentStateActivityCategoryCount        `json:"scheduledActivityCategoryCounts,omitempty"`
+	SegmentCounts                   []*AgentStateSegmentTypeCount             `json:"segmentCounts,omitempty"`
+	WorkitemAssignmentStateCounts   []*AgentStateWorkitemAssignmentStateCount `json:"workitemAssignmentStateCounts,omitempty"`
+	WorkitemStatusCategoryCounts    []*AgentStateWorkitemStatusCategoryCount  `json:"workitemStatusCategoryCounts,omitempty"`
 }
 
 type AnalyticsAgentStateQueryResponse struct {

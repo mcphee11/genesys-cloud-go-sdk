@@ -83,6 +83,16 @@ type ConversationMetrics struct {
 	SentimentTrendClass *string               `json:"sentimentTrendClass,omitempty"`
 }
 
+type CreateReprocessJobRequest struct {
+	DateEnd     string   `json:"dateEnd"`
+	DateStart   string   `json:"dateStart"`
+	Description *string  `json:"description,omitempty"`
+	Dialects    []string `json:"dialects,omitempty"`
+	MediaTypes  []string `json:"mediaTypes"`
+	Name        string   `json:"name"`
+	Programs    []string `json:"programs"`
+}
+
 type DeleteProgramResponse struct {
 	Id            *string               `json:"id,omitempty"`
 	SelfUri       *string               `json:"selfUri,omitempty"`
@@ -416,13 +426,55 @@ type ProgramsEntityListing struct {
 	Total     *int             `json:"total,omitempty"`
 }
 
+type ReprocessInteractionsByJobIdResponse struct {
+	Url *string `json:"url,omitempty"`
+}
+
+type ReprocessJobEntityListingResponse struct {
+	Entities    []*ReprocessJobResponse `json:"entities,omitempty"`
+	FirstUri    *string                 `json:"firstUri,omitempty"`
+	LastUri     *string                 `json:"lastUri,omitempty"`
+	NextUri     *string                 `json:"nextUri,omitempty"`
+	PageCount   *int                    `json:"pageCount,omitempty"`
+	PageNumber  *int                    `json:"pageNumber,omitempty"`
+	PageSize    *int                    `json:"pageSize,omitempty"`
+	PreviousUri *string                 `json:"previousUri,omitempty"`
+	QueueTotal  int                     `json:"queueTotal"`
+	SelfUri     *string                 `json:"selfUri,omitempty"`
+	Total       *int64                  `json:"total,omitempty"`
+}
+
+type ReprocessJobResponse struct {
+	CreatedBy                  *AddressableEntityRef `json:"createdBy"`
+	DateCreated                string                `json:"dateCreated"`
+	DateEnd                    string                `json:"dateEnd"`
+	DateStart                  string                `json:"dateStart"`
+	Description                *string               `json:"description,omitempty"`
+	Dialects                   []string              `json:"dialects,omitempty"`
+	FailedInteractionsCount    int                   `json:"failedInteractionsCount"`
+	Id                         *string               `json:"id,omitempty"`
+	JobStatus                  string                `json:"jobStatus"`
+	MediaTypes                 []string              `json:"mediaTypes"`
+	Name                       *string               `json:"name,omitempty"`
+	ProcessedInteractionsCount int                   `json:"processedInteractionsCount"`
+	Programs                   []string              `json:"programs"`
+	QueueOrder                 *int                  `json:"queueOrder,omitempty"`
+	SelfUri                    *string               `json:"selfUri,omitempty"`
+	TotalInteractionsCount     *int                  `json:"totalInteractionsCount,omitempty"`
+}
+
 type SegmentUrl struct {
 	Recording *AddressableEntityRef `json:"recording,omitempty"`
 	Url       *string               `json:"url,omitempty"`
 }
 
 type SentimentData struct {
-	Insights *SentimentInsights `json:"insights,omitempty"`
+	Insights   *SentimentInsights `json:"insights,omitempty"`
+	MediaType  *string            `json:"mediaType,omitempty"`
+	Score      *float64           `json:"score,omitempty"`
+	Sentiments []*SentimentItem   `json:"sentiments,omitempty"`
+	Trend      *float64           `json:"trend,omitempty"`
+	TrendClass *string            `json:"trendClass,omitempty"`
 }
 
 type SentimentFeedback struct {
@@ -446,6 +498,27 @@ type SentimentInsightEntry struct {
 type SentimentInsights struct {
 	NegativeSentimentReasons []*SentimentInsightEntry `json:"negativeSentimentReasons,omitempty"`
 	PositiveSentimentReasons []*SentimentInsightEntry `json:"positiveSentimentReasons,omitempty"`
+}
+
+type SentimentItem struct {
+	Duration     *SentimentItemDuration `json:"duration,omitempty"`
+	Offset       *SentimentItemOffset   `json:"offset,omitempty"`
+	Phrase       *string                `json:"phrase,omitempty"`
+	Score        *float64               `json:"score,omitempty"`
+	StartTimeMs  *int64                 `json:"startTimeMs,omitempty"`
+	TranscriptId *string                `json:"transcriptId,omitempty"`
+	Type         *string                `json:"type,omitempty"`
+}
+
+type SentimentItemDuration struct {
+	CharacterCount *int `json:"characterCount,omitempty"`
+	Milliseconds   *int `json:"milliseconds,omitempty"`
+	WordCount      *int `json:"wordCount,omitempty"`
+}
+
+type SentimentItemOffset struct {
+	CharacterCount *int `json:"characterCount,omitempty"`
+	WordCount      *int `json:"wordCount,omitempty"`
 }
 
 type SpeechTextAnalyticsConversationSummary struct {

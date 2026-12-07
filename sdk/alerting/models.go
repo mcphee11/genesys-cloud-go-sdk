@@ -39,6 +39,7 @@ type AlertRuleProperties struct {
 }
 
 type AlertSummary struct {
+	AnomalyEvent           *AnomalyEventSummary  `json:"anomalyEvent,omitempty"`
 	Conversation           *AddressableEntityRef `json:"conversation,omitempty"`
 	Entities               []*AlertSummaryEntity `json:"entities"`
 	EntitiesAreTeamMembers bool                  `json:"entitiesAreTeamMembers"`
@@ -56,6 +57,16 @@ type AlertSummaryEntity struct {
 
 type AlertingUnreadStatus struct {
 	Unread bool `json:"unread"`
+}
+
+type AnomalyEventSummary struct {
+	ActualValue     float64 `json:"actualValue"`
+	AnomalyScore    float64 `json:"anomalyScore"`
+	ExpectedValue   float64 `json:"expectedValue"`
+	MediaType       string  `json:"mediaType"`
+	MetricName      string  `json:"metricName"`
+	MetricValueType string  `json:"metricValueType"`
+	QueueName       string  `json:"queueName"`
 }
 
 type BulkError struct {

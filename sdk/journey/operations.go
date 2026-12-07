@@ -71,19 +71,6 @@ func DeleteJourneyExternaleventsSchema(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneyOutcome: Deprecated. Delete an outcome.
-func DeleteJourneyOutcome(
-	ctx context.Context,
-	c *client.Client,
-	outcomeId string,
-) error {
-	path := "/api/v2/journey/outcomes/{outcomeId}"
-	path = strings.ReplaceAll(path, "{"+"outcomeId"+"}", url.PathEscape(fmt.Sprint(outcomeId)))
-
-	query := url.Values{}
-	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
-}
-
 // DeleteJourneyOutcomesPredictor: Deprecated. Delete an outcome predictor.
 func DeleteJourneyOutcomesPredictor(
 	ctx context.Context,
@@ -568,72 +555,6 @@ func GetJourneyExternaleventsSchemasLimits(
 	return out, nil
 }
 
-// GetJourneyOutcome: Deprecated. Retrieve a single outcome.
-func GetJourneyOutcome(
-	ctx context.Context,
-	c *client.Client,
-	outcomeId string,
-) (*Outcome, error) {
-	path := "/api/v2/journey/outcomes/{outcomeId}"
-	path = strings.ReplaceAll(path, "{"+"outcomeId"+"}", url.PathEscape(fmt.Sprint(outcomeId)))
-
-	query := url.Values{}
-	var out *Outcome
-	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
-		return out, err
-	}
-	return out, nil
-}
-
-type GetJourneyOutcomesOptions struct {
-	PageNumber  *int
-	PageSize    *int
-	SortBy      *string
-	OutcomeIds  []string
-	QueryFields []string
-	QueryValue  *string
-}
-
-// GetJourneyOutcomes: Deprecated. Retrieve all outcomes.
-func GetJourneyOutcomes(
-	ctx context.Context,
-	c *client.Client,
-	opts *GetJourneyOutcomesOptions,
-) (*OutcomeListing, error) {
-	path := "/api/v2/journey/outcomes"
-
-	query := url.Values{}
-	if opts != nil {
-		if opts.PageNumber != nil {
-			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
-		}
-		if opts.PageSize != nil {
-			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
-		}
-		if opts.SortBy != nil {
-			query.Set("sortBy", *opts.SortBy)
-		}
-		for _, v := range opts.OutcomeIds {
-			if v != "" {
-				query.Add("outcomeIds", v)
-			}
-		}
-		for _, v := range opts.QueryFields {
-			if v != "" {
-				query.Add("queryFields", v)
-			}
-		}
-		if opts.QueryValue != nil {
-			query.Set("queryValue", *opts.QueryValue)
-		}
-	}
-	var out *OutcomeListing
-	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
-		return out, err
-	}
-	return out, nil
-}
-
 // GetJourneyOutcomesPredictor: Deprecated. Retrieve a single outcome predictor.
 func GetJourneyOutcomesPredictor(
 	ctx context.Context,
@@ -1048,6 +969,35 @@ func GetJourneyViewsDataDetails(
 	return out, nil
 }
 
+type GetJourneyViewsEffortScoresOptions struct {
+	Days *int
+	Band *string
+}
+
+// GetJourneyViewsEffortScores: Get effort score data
+func GetJourneyViewsEffortScores(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyViewsEffortScoresOptions,
+) (*EffortScoreResponse, error) {
+	path := "/api/v2/journey/views/effort/scores"
+
+	query := url.Values{}
+	if opts != nil {
+		if opts.Days != nil {
+			query.Set("days", fmt.Sprint(*opts.Days))
+		}
+		if opts.Band != nil {
+			query.Set("band", *opts.Band)
+		}
+	}
+	var out *EffortScoreResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
 // GetJourneyViewsEventdefinition: Get an Event Definition
 func GetJourneyViewsEventdefinition(
 	ctx context.Context,
@@ -1267,24 +1217,6 @@ func PatchJourneyExternaleventsConfiguration(
 	return out, nil
 }
 
-// PatchJourneyOutcome: Deprecated. Update an outcome.
-func PatchJourneyOutcome(
-	ctx context.Context,
-	c *client.Client,
-	outcomeId string,
-	body *PatchOutcome,
-) (*Outcome, error) {
-	path := "/api/v2/journey/outcomes/{outcomeId}"
-	path = strings.ReplaceAll(path, "{"+"outcomeId"+"}", url.PathEscape(fmt.Sprint(outcomeId)))
-
-	query := url.Values{}
-	var out *Outcome
-	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
-		return out, err
-	}
-	return out, nil
-}
-
 // PatchJourneySegment: Update a segment.
 func PatchJourneySegment(
 	ctx context.Context,
@@ -1483,22 +1415,6 @@ func PostJourneyFlowsPathsQuery(
 
 	query := url.Values{}
 	var out *FlowPaths
-	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
-		return out, err
-	}
-	return out, nil
-}
-
-// PostJourneyOutcomes: Deprecated. Create an outcome.
-func PostJourneyOutcomes(
-	ctx context.Context,
-	c *client.Client,
-	body *OutcomeRequest,
-) (*Outcome, error) {
-	path := "/api/v2/journey/outcomes"
-
-	query := url.Values{}
-	var out *Outcome
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
 	}

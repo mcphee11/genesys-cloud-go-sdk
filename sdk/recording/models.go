@@ -710,6 +710,7 @@ type EvaluationForm struct {
 	ContextId             *string                            `json:"contextId,omitempty"`
 	Dialect               *string                            `json:"dialect,omitempty"`
 	Division              *WritableStarrableDivision         `json:"division,omitempty"`
+	EvaluationFormType    *string                            `json:"evaluationFormType,omitempty"`
 	EvaluationSettings    *EvaluationSettings                `json:"evaluationSettings,omitempty"`
 	Id                    *string                            `json:"id,omitempty"`
 	LatestVersionFormName *string                            `json:"latestVersionFormName,omitempty"`

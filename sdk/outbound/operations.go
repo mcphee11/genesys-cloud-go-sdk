@@ -1652,6 +1652,23 @@ func GetOutboundContactlisttemplates(
 	return out, nil
 }
 
+// GetOutboundDiagnosticsCampaignCurrentstate: Get current state for a campaign
+func GetOutboundDiagnosticsCampaignCurrentstate(
+	ctx context.Context,
+	c *client.Client,
+	campaignId string,
+) (*CampaignDiagnosticCurrentState, error) {
+	path := "/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate"
+	path = strings.ReplaceAll(path, "{"+"campaignId"+"}", url.PathEscape(fmt.Sprint(campaignId)))
+
+	query := url.Values{}
+	var out *CampaignDiagnosticCurrentState
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
 // GetOutboundDiagnosticsCampaignSummary: Get diagnostic summary for a single campaign
 func GetOutboundDiagnosticsCampaignSummary(
 	ctx context.Context,
@@ -3144,6 +3161,24 @@ func PostOutboundContactlistContactsSearch(
 	return out, nil
 }
 
+// PostOutboundContactlistContactsSearchCounts: Count contacts from a contact list matching filter criteria.
+func PostOutboundContactlistContactsSearchCounts(
+	ctx context.Context,
+	c *client.Client,
+	contactListId string,
+	body *ContactSearchCountRequest,
+) (*ContactSearchCountResponse, error) {
+	path := "/api/v2/outbound/contactlists/{contactListId}/contacts/search/counts"
+	path = strings.ReplaceAll(path, "{"+"contactListId"+"}", url.PathEscape(fmt.Sprint(contactListId)))
+
+	query := url.Values{}
+	var out *ContactSearchCountResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
 // PostOutboundContactlistExport: Initiate the export of a contact list.
 func PostOutboundContactlistExport(
 	ctx context.Context,
@@ -3317,6 +3352,22 @@ func PostOutboundConversationDnc(
 
 	query := url.Values{}
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
+}
+
+// PostOutboundDiagnosticsCampaignsCurrentstateBulk: Get current state for multiple campaigns
+func PostOutboundDiagnosticsCampaignsCurrentstateBulk(
+	ctx context.Context,
+	c *client.Client,
+	body *CampaignDiagnosticCurrentStateBulkRetrieveBody,
+) (*CampaignDiagnosticCurrentStateEntityListing, error) {
+	path := "/api/v2/outbound/diagnostics/campaigns/currentstate/bulk"
+
+	query := url.Values{}
+	var out *CampaignDiagnosticCurrentStateEntityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostOutboundDigitalrulesets: Create an Outbound Digital Rule Set

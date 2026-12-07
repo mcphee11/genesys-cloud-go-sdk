@@ -632,6 +632,25 @@ func GetConversationSummaries(
 	return out, nil
 }
 
+// GetConversationSummary: Get a single conversation summary by ID.
+func GetConversationSummary(
+	ctx context.Context,
+	c *client.Client,
+	conversationId string,
+	summaryId string,
+) (*ConversationSummary, error) {
+	path := "/api/v2/conversations/{conversationId}/summaries/{summaryId}"
+	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
+	path = strings.ReplaceAll(path, "{"+"summaryId"+"}", url.PathEscape(fmt.Sprint(summaryId)))
+
+	query := url.Values{}
+	var out *ConversationSummary
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
 type GetConversationsOptions struct {
 	CommunicationType *string
 }
@@ -4520,6 +4539,24 @@ func PostConversationsEmailReconnect(
 
 	query := url.Values{}
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
+}
+
+// PostConversationsEmailSummaries: Request an on-demand summary for an email conversation.
+func PostConversationsEmailSummaries(
+	ctx context.Context,
+	c *client.Client,
+	conversationId string,
+	body *OnDemandConversationSummaryRequest,
+) (*OnDemandEmailSummaryAcceptedResponse, error) {
+	path := "/api/v2/conversations/emails/{conversationId}/summaries"
+	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
+
+	query := url.Values{}
+	var out *OnDemandEmailSummaryAcceptedResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
 }
 
 // PostConversationsEmails: Create an email conversation

@@ -229,6 +229,51 @@ type DomainEntityRef struct {
 	SelfUri *string `json:"selfUri,omitempty"`
 }
 
+type EmailSummaryCustomLabel struct {
+	Description *string `json:"description,omitempty"`
+	Label       *string `json:"label,omitempty"`
+}
+
+type EmailSummarySetting struct {
+	CustomLabels       []*EmailSummaryCustomLabel            `json:"customLabels,omitempty"`
+	DateCreated        *string                               `json:"dateCreated,omitempty"`
+	DateModified       *string                               `json:"dateModified,omitempty"`
+	Format             *string                               `json:"format,omitempty"`
+	Id                 *string                               `json:"id,omitempty"`
+	InteractionType    *string                               `json:"interactionType,omitempty"`
+	Language           string                                `json:"language"`
+	MaskPII            *SummarySettingPII                    `json:"maskPII,omitempty"`
+	Name               string                                `json:"name"`
+	ParticipantLabels  *EmailSummarySettingParticipantLabels `json:"participantLabels,omitempty"`
+	PredefinedInsights []string                              `json:"predefinedInsights,omitempty"`
+	SelfUri            *string                               `json:"selfUri,omitempty"`
+	SummaryType        *string                               `json:"summaryType,omitempty"`
+}
+
+type EmailSummarySettingEntityListing struct {
+	Entities    []*EmailSummarySetting `json:"entities,omitempty"`
+	FirstUri    *string                `json:"firstUri,omitempty"`
+	LastUri     *string                `json:"lastUri,omitempty"`
+	NextUri     *string                `json:"nextUri,omitempty"`
+	PageCount   *int                   `json:"pageCount,omitempty"`
+	PageNumber  *int                   `json:"pageNumber,omitempty"`
+	PageSize    *int                   `json:"pageSize,omitempty"`
+	PreviousUri *string                `json:"previousUri,omitempty"`
+	SelfUri     *string                `json:"selfUri,omitempty"`
+	Total       *int64                 `json:"total,omitempty"`
+}
+
+type EmailSummarySettingParticipantLabels struct {
+	External *string `json:"external,omitempty"`
+	Internal *string `json:"internal,omitempty"`
+}
+
+type EmailSummarySettingWithTranscript struct {
+	SummaryPreviewSessionId string               `json:"summaryPreviewSessionId"`
+	SummarySetting          *EmailSummarySetting `json:"summarySetting"`
+	Transcript              string               `json:"transcript"`
+}
+
 type ErrorBody struct {
 	Code              *string           `json:"code,omitempty"`
 	ContextId         *string           `json:"contextId,omitempty"`
@@ -503,6 +548,27 @@ type SummarySettingWithTranscript struct {
 	SummaryPreviewSessionId string          `json:"summaryPreviewSessionId"`
 	SummarySetting          *SummarySetting `json:"summarySetting"`
 	Transcript              string          `json:"transcript"`
+}
+
+type SummarySettingsList struct {
+	Entities    []*SummarySettingsListItem `json:"entities,omitempty"`
+	FirstUri    *string                    `json:"firstUri,omitempty"`
+	LastUri     *string                    `json:"lastUri,omitempty"`
+	NextUri     *string                    `json:"nextUri,omitempty"`
+	PageCount   *int                       `json:"pageCount,omitempty"`
+	PageNumber  *int                       `json:"pageNumber,omitempty"`
+	PageSize    *int                       `json:"pageSize,omitempty"`
+	PreviousUri *string                    `json:"previousUri,omitempty"`
+	SelfUri     *string                    `json:"selfUri,omitempty"`
+	Total       *int64                     `json:"total,omitempty"`
+}
+
+type SummarySettingsListItem struct {
+	DateModified    *string `json:"dateModified,omitempty"`
+	Id              *string `json:"id,omitempty"`
+	InteractionType *string `json:"interactionType,omitempty"`
+	Name            string  `json:"name"`
+	SelfUri         *string `json:"selfUri,omitempty"`
 }
 
 type UpdateAgenticVirtualAgent struct {

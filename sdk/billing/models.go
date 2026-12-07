@@ -21,6 +21,16 @@ type BillingUsageResource struct {
 	Name string `json:"name"`
 }
 
+type MeteredAppUsageCreate struct {
+	AppId         string  `json:"appId"`
+	Confirmation  *string `json:"confirmation,omitempty"`
+	DateOccurred  string  `json:"dateOccurred"`
+	Id            *string `json:"id,omitempty"`
+	Name          *string `json:"name,omitempty"`
+	SelfUri       *string `json:"selfUri,omitempty"`
+	UsageQuantity float64 `json:"usageQuantity"`
+}
+
 type NamedEntity struct {
 	Id   *string `json:"id,omitempty"`
 	Name *string `json:"name,omitempty"`

@@ -26,6 +26,19 @@ func DeleteAgenticVirtualagentJobs(
 	return out, nil
 }
 
+// DeleteConversationsEmailsSummariesSetting: Delete an email summary setting.
+func DeleteConversationsEmailsSummariesSetting(
+	ctx context.Context,
+	c *client.Client,
+	summarySettingId string,
+) error {
+	path := "/api/v2/conversations/emails/summaries/settings/{summarySettingId}"
+	path = strings.ReplaceAll(path, "{"+"summarySettingId"+"}", url.PathEscape(fmt.Sprint(summarySettingId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
 // DeleteConversationsSummariesSetting: Delete a summary setting.
 func DeleteConversationsSummariesSetting(
 	ctx context.Context,
@@ -175,6 +188,109 @@ func GetAgenticVirtualagents(
 		}
 	}
 	var out *AgenticVirtualAgentEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+type GetConversationsAllSummariesSettingsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Name       *string
+	SortOrder  *string
+	SortBy     *string
+}
+
+// GetConversationsAllSummariesSettings: Get all email and live summary settings.
+func GetConversationsAllSummariesSettings(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsAllSummariesSettingsOptions,
+) (*SummarySettingsList, error) {
+	path := "/api/v2/conversations/all/summaries/settings"
+
+	query := url.Values{}
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+	}
+	var out *SummarySettingsList
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetConversationsEmailsSummariesSetting: Retrieve an email summary setting.
+func GetConversationsEmailsSummariesSetting(
+	ctx context.Context,
+	c *client.Client,
+	summarySettingId string,
+) (*EmailSummarySetting, error) {
+	path := "/api/v2/conversations/emails/summaries/settings/{summarySettingId}"
+	path = strings.ReplaceAll(path, "{"+"summarySettingId"+"}", url.PathEscape(fmt.Sprint(summarySettingId)))
+
+	query := url.Values{}
+	var out *EmailSummarySetting
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+type GetConversationsEmailsSummariesSettingsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Name       *string
+	SortOrder  *string
+	Language   *string
+	SortBy     *string
+}
+
+// GetConversationsEmailsSummariesSettings: Get all email summary settings.
+func GetConversationsEmailsSummariesSettings(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsEmailsSummariesSettingsOptions,
+) (*EmailSummarySettingEntityListing, error) {
+	path := "/api/v2/conversations/emails/summaries/settings"
+
+	query := url.Values{}
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+	}
+	var out *EmailSummarySettingEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
@@ -573,6 +689,34 @@ func PostAgenticVirtualagents(
 	return out, nil
 }
 
+// PostConversationsEmailsSummariesPreview: Trigger summary preview event generation.
+func PostConversationsEmailsSummariesPreview(
+	ctx context.Context,
+	c *client.Client,
+	body *EmailSummarySettingWithTranscript,
+) error {
+	path := "/api/v2/conversations/emails/summaries/preview"
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+// PostConversationsEmailsSummariesSettings: Create an email summary setting.
+func PostConversationsEmailsSummariesSettings(
+	ctx context.Context,
+	c *client.Client,
+	body *EmailSummarySetting,
+) (*EmailSummarySetting, error) {
+	path := "/api/v2/conversations/emails/summaries/settings"
+
+	query := url.Values{}
+	var out *EmailSummarySetting
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
 // PostConversationsSummariesPreview: Trigger summary preview event generation.
 func PostConversationsSummariesPreview(
 	ctx context.Context,
@@ -736,6 +880,24 @@ func PostGuidesUploads(
 	query := url.Values{}
 	var out *UploadUrlResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutConversationsEmailsSummariesSetting: Update an email summary setting.
+func PutConversationsEmailsSummariesSetting(
+	ctx context.Context,
+	c *client.Client,
+	summarySettingId string,
+	body *EmailSummarySetting,
+) (*EmailSummarySetting, error) {
+	path := "/api/v2/conversations/emails/summaries/settings/{summarySettingId}"
+	path = strings.ReplaceAll(path, "{"+"summarySettingId"+"}", url.PathEscape(fmt.Sprint(summarySettingId)))
+
+	query := url.Values{}
+	var out *EmailSummarySetting
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err
 	}
 	return out, nil

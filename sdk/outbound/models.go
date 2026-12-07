@@ -157,6 +157,11 @@ type AtzmTimeSlotWithTimeZone struct {
 	TimeZoneId           *string `json:"timeZoneId,omitempty"`
 }
 
+type AutomatedAnswer struct {
+	AnswerId *string `json:"answerId,omitempty"`
+	Type     *string `json:"type,omitempty"`
+}
+
 type AutomaticTimeZoneMappingSettings struct {
 	CallableWindows    []*CallableWindow `json:"callableWindows,omitempty"`
 	SupportedCountries []string          `json:"supportedCountries,omitempty"`
@@ -429,6 +434,40 @@ type CampaignDiagnosticConfigChange struct {
 	Value  *string `json:"value,omitempty"`
 }
 
+type CampaignDiagnosticCurrentState struct {
+	AlwaysRunning             *bool                               `json:"alwaysRunning,omitempty"`
+	Campaign                  *AddressableEntityRef               `json:"campaign,omitempty"`
+	CampaignStatus            *string                             `json:"campaignStatus,omitempty"`
+	ConfigurationAlert        *bool                               `json:"configurationAlert,omitempty"`
+	ConfiguredAbandonRate     *float64                            `json:"configuredAbandonRate,omitempty"`
+	ConfiguredCallsPerAgent   *float64                            `json:"configuredCallsPerAgent,omitempty"`
+	Date                      *string                             `json:"date,omitempty"`
+	DialingMode               *string                             `json:"dialingMode,omitempty"`
+	Division                  *AddressableEntityRef               `json:"division,omitempty"`
+	InSchedule                *bool                               `json:"inSchedule,omitempty"`
+	InSequence                *bool                               `json:"inSequence,omitempty"`
+	OperationalAlert          *bool                               `json:"operationalAlert,omitempty"`
+	OutboundLineCount         *int                                `json:"outboundLineCount,omitempty"`
+	RelativeWeight            *int                                `json:"relativeWeight,omitempty"`
+	SharedList                *bool                               `json:"sharedList,omitempty"`
+	ValidationReport          *CampaignDiagnosticValidationReport `json:"validationReport,omitempty"`
+	WaitingForAgents          *bool                               `json:"waitingForAgents,omitempty"`
+	WaitingForContacts        *bool                               `json:"waitingForContacts,omitempty"`
+	WaitingForLines           *bool                               `json:"waitingForLines,omitempty"`
+	WarnMaxCallsPerAgentAlarm *bool                               `json:"warnMaxCallsPerAgentAlarm,omitempty"`
+	WarnThresholdCPS          *bool                               `json:"warnThresholdCPS,omitempty"`
+}
+
+type CampaignDiagnosticCurrentStateBulkRetrieveBody struct {
+	CampaignIds []string `json:"campaignIds"`
+	DivisionIds []string `json:"divisionIds,omitempty"`
+}
+
+type CampaignDiagnosticCurrentStateEntityListing struct {
+	Entities []*CampaignDiagnosticCurrentState `json:"entities,omitempty"`
+	Total    *int64                            `json:"total,omitempty"`
+}
+
 type CampaignDiagnosticSummary struct {
 	CampaignHealthStates []*CampaignDiagnosticCampaignHealthState `json:"campaignHealthStates,omitempty"`
 	CampaignId           *string                                  `json:"campaignId,omitempty"`
@@ -437,6 +476,22 @@ type CampaignDiagnosticSummary struct {
 	ConfigChanges        []*CampaignDiagnosticConfigChange        `json:"configChanges,omitempty"`
 	DateEnd              *string                                  `json:"dateEnd,omitempty"`
 	DateStart            *string                                  `json:"dateStart,omitempty"`
+}
+
+type CampaignDiagnosticUserParam struct {
+	Key   *string `json:"key,omitempty"`
+	Value *string `json:"value,omitempty"`
+}
+
+type CampaignDiagnosticValidationReport struct {
+	ConfigurationAlertItems []*CampaignDiagnosticValidationReportItem `json:"configurationAlertItems,omitempty"`
+	InfoMessageItems        []*CampaignDiagnosticValidationReportItem `json:"infoMessageItems,omitempty"`
+	OperationalAlertItems   []*CampaignDiagnosticValidationReportItem `json:"operationalAlertItems,omitempty"`
+}
+
+type CampaignDiagnosticValidationReportItem struct {
+	ErrorCode  *string                        `json:"errorCode,omitempty"`
+	UserParams []*CampaignDiagnosticUserParam `json:"userParams,omitempty"`
 }
 
 type CampaignDiagnosticWindow struct {
@@ -1289,6 +1344,15 @@ type ContactPhoneNumberColumn struct {
 	Type                   string  `json:"type"`
 }
 
+type ContactSearchCountRequest struct {
+	ContactListFilterId *string                    `json:"contactListFilterId,omitempty"`
+	Criteria            *ContactBulkSearchCriteria `json:"criteria,omitempty"`
+}
+
+type ContactSearchCountResponse struct {
+	FilteredContacts *int64 `json:"filteredContacts,omitempty"`
+}
+
 type ContactSort struct {
 	Direction *string `json:"direction,omitempty"`
 	FieldName *string `json:"fieldName,omitempty"`
@@ -1975,6 +2039,7 @@ type Evaluation struct {
 	SelfUri             *string                                       `json:"selfUri,omitempty"`
 	Status              *string                                       `json:"status,omitempty"`
 	SubmittedDate       *string                                       `json:"submittedDate,omitempty"`
+	SystemSubmitted     *bool                                         `json:"systemSubmitted,omitempty"`
 	Version             *int                                          `json:"version,omitempty"`
 	VersionHistory      *PagelessDomainEntityListingEvaluationVersion `json:"versionHistory,omitempty"`
 }
@@ -1984,6 +2049,7 @@ type EvaluationForm struct {
 	ContextId             *string                            `json:"contextId,omitempty"`
 	Dialect               *string                            `json:"dialect,omitempty"`
 	Division              *WritableStarrableDivision         `json:"division,omitempty"`
+	EvaluationFormType    *string                            `json:"evaluationFormType,omitempty"`
 	EvaluationSettings    *EvaluationSettings                `json:"evaluationSettings,omitempty"`
 	Id                    *string                            `json:"id,omitempty"`
 	LatestVersionFormName *string                            `json:"latestVersionFormName,omitempty"`
@@ -2051,6 +2117,7 @@ type EvaluationQuestionScore struct {
 	AiAnswer                           *AiAnswer                  `json:"aiAnswer,omitempty"`
 	AnswerId                           *string                    `json:"answerId,omitempty"`
 	AssistedAnswerId                   *string                    `json:"assistedAnswerId,omitempty"`
+	AutomatedAnswer                    *AutomatedAnswer           `json:"automatedAnswer,omitempty"`
 	Comments                           *string                    `json:"comments,omitempty"`
 	FailedKillQuestion                 *bool                      `json:"failedKillQuestion,omitempty"`
 	MarkedNA                           *bool                      `json:"markedNA,omitempty"`

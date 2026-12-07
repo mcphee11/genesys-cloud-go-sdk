@@ -62,6 +62,19 @@ func DeleteSpeechandtextanalyticsProgram(
 	return out, nil
 }
 
+// DeleteSpeechandtextanalyticsReprocessingJob: Delete a Speech & Text Analytics Reprocessing job by Id
+func DeleteSpeechandtextanalyticsReprocessingJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) error {
+	path := "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
 // DeleteSpeechandtextanalyticsSentimentfeedback: Delete All Speech & Text Analytics SentimentFeedback
 func DeleteSpeechandtextanalyticsSentimentfeedback(
 	ctx context.Context,
@@ -686,6 +699,77 @@ func GetSpeechandtextanalyticsProgramsUnpublished(
 	return out, nil
 }
 
+// GetSpeechandtextanalyticsReprocessingJob: Get a Speech & Text Analytics reprocess job by id
+func GetSpeechandtextanalyticsReprocessingJob(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*ReprocessJobResponse, error) {
+	path := "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ReprocessJobResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetSpeechandtextanalyticsReprocessingJobInteractions: Get a Speech & Text Analytics Reprocessing interactions statuses by job id
+func GetSpeechandtextanalyticsReprocessingJobInteractions(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+) (*ReprocessInteractionsByJobIdResponse, error) {
+	path := "/api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}/interactions"
+	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
+
+	query := url.Values{}
+	var out *ReprocessInteractionsByJobIdResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+type GetSpeechandtextanalyticsReprocessingJobsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+	Name       *string
+}
+
+// GetSpeechandtextanalyticsReprocessingJobs: Get the list of Speech & Text Analytics reprocess jobs
+func GetSpeechandtextanalyticsReprocessingJobs(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetSpeechandtextanalyticsReprocessingJobsOptions,
+) (*ReprocessJobEntityListingResponse, error) {
+	path := "/api/v2/speechandtextanalytics/reprocessing/jobs"
+
+	query := url.Values{}
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+	}
+	var out *ReprocessJobEntityListingResponse
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
 // GetSpeechandtextanalyticsSentimentDialects: Get the list of Speech & Text Analytics sentiment supported dialects
 func GetSpeechandtextanalyticsSentimentDialects(
 	ctx context.Context,
@@ -1091,6 +1175,22 @@ func PostSpeechandtextanalyticsProgramsPublishjobs(
 
 	query := url.Values{}
 	var out *ProgramJob
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostSpeechandtextanalyticsReprocessingJobs: Create a Speech & Text Analytics reprocess job.
+func PostSpeechandtextanalyticsReprocessingJobs(
+	ctx context.Context,
+	c *client.Client,
+	body *CreateReprocessJobRequest,
+) (*ReprocessJobResponse, error) {
+	path := "/api/v2/speechandtextanalytics/reprocessing/jobs"
+
+	query := url.Values{}
+	var out *ReprocessJobResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
 	}

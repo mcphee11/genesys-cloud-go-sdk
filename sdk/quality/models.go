@@ -143,6 +143,11 @@ type AuditQuerySort struct {
 	SortOrder string `json:"sortOrder"`
 }
 
+type AutomatedAnswer struct {
+	AnswerId *string `json:"answerId,omitempty"`
+	Type     *string `json:"type,omitempty"`
+}
+
 type Biography struct {
 	Biography *string      `json:"biography,omitempty"`
 	Education []*Education `json:"education,omitempty"`
@@ -458,6 +463,7 @@ type Evaluation struct {
 	SelfUri             *string                                       `json:"selfUri,omitempty"`
 	Status              *string                                       `json:"status,omitempty"`
 	SubmittedDate       *string                                       `json:"submittedDate,omitempty"`
+	SystemSubmitted     *bool                                         `json:"systemSubmitted,omitempty"`
 	Version             *int                                          `json:"version,omitempty"`
 	VersionHistory      *PagelessDomainEntityListingEvaluationVersion `json:"versionHistory,omitempty"`
 }
@@ -545,6 +551,7 @@ type EvaluationForm struct {
 	ContextId             *string                            `json:"contextId,omitempty"`
 	Dialect               *string                            `json:"dialect,omitempty"`
 	Division              *WritableStarrableDivision         `json:"division,omitempty"`
+	EvaluationFormType    *string                            `json:"evaluationFormType,omitempty"`
 	EvaluationSettings    *EvaluationSettings                `json:"evaluationSettings,omitempty"`
 	Id                    *string                            `json:"id,omitempty"`
 	LatestVersionFormName *string                            `json:"latestVersionFormName,omitempty"`
@@ -590,6 +597,7 @@ type EvaluationFormResponse struct {
 	ContextId             *string                            `json:"contextId,omitempty"`
 	Dialect               *string                            `json:"dialect,omitempty"`
 	Division              *WritableStarrableDivision         `json:"division,omitempty"`
+	EvaluationFormType    *string                            `json:"evaluationFormType,omitempty"`
 	EvaluationSettings    *EvaluationSettings                `json:"evaluationSettings,omitempty"`
 	Id                    *string                            `json:"id,omitempty"`
 	LatestVersionFormName *string                            `json:"latestVersionFormName,omitempty"`
@@ -620,6 +628,7 @@ type EvaluationFormSearchResponse struct {
 	ContextId             *string                            `json:"contextId,omitempty"`
 	Dialect               *string                            `json:"dialect,omitempty"`
 	Division              *WritableStarrableDivision         `json:"division,omitempty"`
+	EvaluationFormType    *string                            `json:"evaluationFormType,omitempty"`
 	EvaluationSettings    *EvaluationSettings                `json:"evaluationSettings,omitempty"`
 	Id                    *string                            `json:"id,omitempty"`
 	LatestVersionFormName *string                            `json:"latestVersionFormName,omitempty"`
@@ -686,6 +695,7 @@ type EvaluationQuestionScore struct {
 	AiAnswer                           *AiAnswer                  `json:"aiAnswer,omitempty"`
 	AnswerId                           *string                    `json:"answerId,omitempty"`
 	AssistedAnswerId                   *string                    `json:"assistedAnswerId,omitempty"`
+	AutomatedAnswer                    *AutomatedAnswer           `json:"automatedAnswer,omitempty"`
 	Comments                           *string                    `json:"comments,omitempty"`
 	FailedKillQuestion                 *bool                      `json:"failedKillQuestion,omitempty"`
 	MarkedNA                           *bool                      `json:"markedNA,omitempty"`
@@ -741,6 +751,7 @@ type EvaluationResponse struct {
 	SelfUri             *string                                       `json:"selfUri,omitempty"`
 	Status              *string                                       `json:"status,omitempty"`
 	SubmittedDate       *string                                       `json:"submittedDate,omitempty"`
+	SystemSubmitted     *bool                                         `json:"systemSubmitted,omitempty"`
 	Version             *int                                          `json:"version,omitempty"`
 	VersionHistory      *PagelessDomainEntityListingEvaluationVersion `json:"versionHistory,omitempty"`
 }
@@ -849,6 +860,7 @@ type EvaluationSearchItemResponse struct {
 	SelfUri             *string                                       `json:"selfUri,omitempty"`
 	Status              *string                                       `json:"status,omitempty"`
 	SubmittedDate       *string                                       `json:"submittedDate,omitempty"`
+	SystemSubmitted     *bool                                         `json:"systemSubmitted,omitempty"`
 	Version             *int                                          `json:"version,omitempty"`
 	VersionHistory      *PagelessDomainEntityListingEvaluationVersion `json:"versionHistory,omitempty"`
 }

@@ -624,14 +624,15 @@ func GetQualityFormVersions(
 }
 
 type GetQualityFormsOptions struct {
-	PageSize     *int
-	PageNumber   *int
-	SortBy       *string
-	NextPage     *string
-	PreviousPage *string
-	Expand       *string
-	Name         *string
-	SortOrder    *string
+	PageSize           *int
+	PageNumber         *int
+	SortBy             *string
+	NextPage           *string
+	PreviousPage       *string
+	Expand             *string
+	Name               *string
+	SortOrder          *string
+	EvaluationFormType *string
 }
 
 // GetQualityForms: Get the list of evaluation forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding evaluation form.
@@ -667,6 +668,9 @@ func GetQualityForms(
 		}
 		if opts.SortOrder != nil {
 			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.EvaluationFormType != nil {
+			query.Set("evaluationFormType", *opts.EvaluationFormType)
 		}
 	}
 	var out *EvaluationFormResponseEntityListing
@@ -729,14 +733,15 @@ func GetQualityFormsEvaluationVersions(
 }
 
 type GetQualityFormsEvaluationsOptions struct {
-	PageSize     *int
-	PageNumber   *int
-	SortBy       *string
-	NextPage     *string
-	PreviousPage *string
-	Expand       *string
-	Name         *string
-	SortOrder    *string
+	PageSize           *int
+	PageNumber         *int
+	SortBy             *string
+	NextPage           *string
+	PreviousPage       *string
+	Expand             *string
+	Name               *string
+	SortOrder          *string
+	EvaluationFormType *string
 }
 
 // GetQualityFormsEvaluations: Get the list of evaluation forms
@@ -772,6 +777,9 @@ func GetQualityFormsEvaluations(
 		}
 		if opts.SortOrder != nil {
 			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.EvaluationFormType != nil {
+			query.Set("evaluationFormType", *opts.EvaluationFormType)
 		}
 	}
 	var out *EvaluationFormResponseEntityListing
@@ -1044,6 +1052,7 @@ type GetQualityPublishedformsOptions struct {
 	PageNumber           *int
 	Name                 *string
 	OnlyLatestPerContext *bool
+	EvaluationFormType   *string
 }
 
 // GetQualityPublishedforms: Get the published evaluation forms.
@@ -1067,6 +1076,9 @@ func GetQualityPublishedforms(
 		}
 		if opts.OnlyLatestPerContext != nil {
 			query.Set("onlyLatestPerContext", fmt.Sprint(*opts.OnlyLatestPerContext))
+		}
+		if opts.EvaluationFormType != nil {
+			query.Set("evaluationFormType", *opts.EvaluationFormType)
 		}
 	}
 	var out *EvaluationFormResponseEntityListing
@@ -1098,6 +1110,7 @@ type GetQualityPublishedformsEvaluationsOptions struct {
 	PageNumber           *int
 	Name                 *string
 	OnlyLatestPerContext *bool
+	EvaluationFormType   *string
 }
 
 // GetQualityPublishedformsEvaluations: Get the published evaluation forms.
@@ -1121,6 +1134,9 @@ func GetQualityPublishedformsEvaluations(
 		}
 		if opts.OnlyLatestPerContext != nil {
 			query.Set("onlyLatestPerContext", fmt.Sprint(*opts.OnlyLatestPerContext))
+		}
+		if opts.EvaluationFormType != nil {
+			query.Set("evaluationFormType", *opts.EvaluationFormType)
 		}
 	}
 	var out *EvaluationFormResponseEntityListing
@@ -1148,10 +1164,11 @@ func GetQualityPublishedformsEvaluationsDivisionview(
 }
 
 type GetQualityPublishedformsEvaluationsDivisionviewsOptions struct {
-	PageSize   *int
-	PageNumber *int
-	Name       *string
-	DivisionId *string
+	PageSize           *int
+	PageNumber         *int
+	Name               *string
+	EvaluationFormType *string
+	DivisionId         *string
 }
 
 // GetQualityPublishedformsEvaluationsDivisionviews: Get the published evaluation forms across any division.
@@ -1178,6 +1195,9 @@ func GetQualityPublishedformsEvaluationsDivisionviews(
 		}
 		if opts.Name != nil {
 			query.Set("name", *opts.Name)
+		}
+		if opts.EvaluationFormType != nil {
+			query.Set("evaluationFormType", *opts.EvaluationFormType)
 		}
 		if opts.DivisionId != nil {
 			query.Set("divisionId", *opts.DivisionId)

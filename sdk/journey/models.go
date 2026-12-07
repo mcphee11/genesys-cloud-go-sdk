@@ -23,26 +23,23 @@ type ActionEventRequest struct {
 }
 
 type ActionMap struct {
-	Action                                  *ActionMapAction               `json:"action,omitempty"`
-	ActionMapScheduleGroups                 *ActionMapScheduleGroups       `json:"actionMapScheduleGroups,omitempty"`
-	Activation                              *Activation                    `json:"activation,omitempty"`
-	CreatedDate                             *string                        `json:"createdDate,omitempty"`
-	DisplayName                             string                         `json:"displayName"`
-	EndDate                                 *string                        `json:"endDate,omitempty"`
-	Id                                      *string                        `json:"id,omitempty"`
-	IgnoreFrequencyCap                      *bool                          `json:"ignoreFrequencyCap,omitempty"`
-	IsActive                                *bool                          `json:"isActive,omitempty"`
-	ModifiedDate                            *string                        `json:"modifiedDate,omitempty"`
-	PageUrlConditions                       []*UrlCondition                `json:"pageUrlConditions,omitempty"`
-	SelfUri                                 *string                        `json:"selfUri,omitempty"`
-	StartDate                               *string                        `json:"startDate,omitempty"`
-	TriggerWithEventConditions              []*EventCondition              `json:"triggerWithEventConditions,omitempty"`
-	TriggerWithOutcomePercentileConditions  []*OutcomePercentileCondition  `json:"triggerWithOutcomePercentileConditions,omitempty"`
-	TriggerWithOutcomeProbabilityConditions []*OutcomeProbabilityCondition `json:"triggerWithOutcomeProbabilityConditions,omitempty"`
-	TriggerWithOutcomeQuantileConditions    []*OutcomeQuantileCondition    `json:"triggerWithOutcomeQuantileConditions,omitempty"`
-	TriggerWithSegments                     []string                       `json:"triggerWithSegments,omitempty"`
-	Version                                 *int                           `json:"version,omitempty"`
-	Weight                                  *int                           `json:"weight,omitempty"`
+	Action                     *ActionMapAction         `json:"action,omitempty"`
+	ActionMapScheduleGroups    *ActionMapScheduleGroups `json:"actionMapScheduleGroups,omitempty"`
+	Activation                 *Activation              `json:"activation,omitempty"`
+	CreatedDate                *string                  `json:"createdDate,omitempty"`
+	DisplayName                string                   `json:"displayName"`
+	EndDate                    *string                  `json:"endDate,omitempty"`
+	Id                         *string                  `json:"id,omitempty"`
+	IgnoreFrequencyCap         *bool                    `json:"ignoreFrequencyCap,omitempty"`
+	IsActive                   *bool                    `json:"isActive,omitempty"`
+	ModifiedDate               *string                  `json:"modifiedDate,omitempty"`
+	PageUrlConditions          []*UrlCondition          `json:"pageUrlConditions,omitempty"`
+	SelfUri                    *string                  `json:"selfUri,omitempty"`
+	StartDate                  *string                  `json:"startDate,omitempty"`
+	TriggerWithEventConditions []*EventCondition        `json:"triggerWithEventConditions,omitempty"`
+	TriggerWithSegments        []string                 `json:"triggerWithSegments,omitempty"`
+	Version                    *int                     `json:"version,omitempty"`
+	Weight                     *int                     `json:"weight,omitempty"`
 }
 
 type ActionMapAction struct {
@@ -249,11 +246,6 @@ type AssignedSegment struct {
 	SelfUri *string `json:"selfUri,omitempty"`
 }
 
-type AssociatedValueField struct {
-	DataType string `json:"dataType"`
-	Name     string `json:"name"`
-}
-
 type Browser struct {
 	Family         string  `json:"family"`
 	FeaturesFlash  bool    `json:"featuresFlash"`
@@ -437,6 +429,64 @@ type DomainEntityRef struct {
 	Id      *string `json:"id,omitempty"`
 	Name    *string `json:"name,omitempty"`
 	SelfUri *string `json:"selfUri,omitempty"`
+}
+
+type EffortScoreBands struct {
+	High     *float64 `json:"high,omitempty"`
+	Low      *float64 `json:"low,omitempty"`
+	Min      *float64 `json:"min,omitempty"`
+	VeryHigh *float64 `json:"veryHigh,omitempty"`
+	VeryLow  *float64 `json:"veryLow,omitempty"`
+}
+
+type EffortScoreChange struct {
+	Direction *string `json:"direction,omitempty"`
+	Value     *int    `json:"value,omitempty"`
+}
+
+type EffortScoreContributors struct {
+	ElapsedTime     *float64 `json:"elapsedTime,omitempty"`
+	SwitchTransfers *float64 `json:"switchTransfers,omitempty"`
+	WaitTime        *float64 `json:"waitTime,omitempty"`
+	WastedEffort    *float64 `json:"wastedEffort,omitempty"`
+}
+
+type EffortScoreFlow struct {
+	Count          *int                  `json:"count,omitempty"`
+	Flow           *AddressableEntityRef `json:"flow,omitempty"`
+	SchemaFlowType *string               `json:"schemaFlowType,omitempty"`
+}
+
+type EffortScoreResponse struct {
+	Bands                  *EffortScoreBands        `json:"bands,omitempty"`
+	Change                 *EffortScoreChange       `json:"change,omitempty"`
+	Contributors           *EffortScoreContributors `json:"contributors,omitempty"`
+	ConversationCount      *int                     `json:"conversationCount,omitempty"`
+	CustomerBandRatio      *float64                 `json:"customerBandRatio,omitempty"`
+	CustomerCount          *int                     `json:"customerCount,omitempty"`
+	DateWindowEnd          *string                  `json:"dateWindowEnd,omitempty"`
+	DateWindowStart        *string                  `json:"dateWindowStart,omitempty"`
+	EffortScore            *int                     `json:"effortScore,omitempty"`
+	TopFlowsByConversation *EffortScoreTopFlows     `json:"topFlowsByConversation,omitempty"`
+	TopFlowsByCustomer     *EffortScoreTopFlows     `json:"topFlowsByCustomer,omitempty"`
+	Trends                 *EffortScoreTrends       `json:"trends,omitempty"`
+}
+
+type EffortScoreTopFlows struct {
+	Digital    []*EffortScoreFlow       `json:"digital,omitempty"`
+	DigitalBot []*EffortScoreFlow       `json:"digitalBot,omitempty"`
+	Meta       *EffortScoreTopFlowsMeta `json:"meta,omitempty"`
+	Voice      []*EffortScoreFlow       `json:"voice,omitempty"`
+}
+
+type EffortScoreTopFlowsMeta struct {
+	Limit     *int  `json:"limit,omitempty"`
+	Truncated *bool `json:"truncated,omitempty"`
+}
+
+type EffortScoreTrends struct {
+	Dates []string `json:"dates,omitempty"`
+	Score []int    `json:"score,omitempty"`
 }
 
 type EntityListing struct {
@@ -827,11 +877,12 @@ type JourneyViewChartGroupByAttribute struct {
 }
 
 type JourneyViewChartMetric struct {
-	Aggregate    *string `json:"aggregate,omitempty"`
-	Attribute    *string `json:"attribute,omitempty"`
-	DisplayLabel *string `json:"displayLabel,omitempty"`
-	ElementId    string  `json:"elementId"`
-	Id           string  `json:"id"`
+	Aggregate       *string `json:"aggregate,omitempty"`
+	Attribute       *string `json:"attribute,omitempty"`
+	DisplayLabel    *string `json:"displayLabel,omitempty"`
+	ElementId       string  `json:"elementId"`
+	Id              string  `json:"id"`
+	IsSecondaryAxis *bool   `json:"isSecondaryAxis,omitempty"`
 }
 
 type JourneyViewChartMetricResult struct {
@@ -1065,21 +1116,6 @@ type OpenActionProperties struct {
 	OpenActionName      *string                   `json:"openActionName,omitempty"`
 }
 
-type Outcome struct {
-	AssociatedValueField *AssociatedValueField `json:"associatedValueField,omitempty"`
-	Context              *Context              `json:"context"`
-	CreatedDate          string                `json:"createdDate"`
-	Description          *string               `json:"description,omitempty"`
-	DisplayName          string                `json:"displayName"`
-	Id                   string                `json:"id"`
-	IsActive             bool                  `json:"isActive"`
-	IsPositive           bool                  `json:"isPositive"`
-	Journey              *Journey              `json:"journey"`
-	ModifiedDate         string                `json:"modifiedDate"`
-	SelfUri              *string               `json:"selfUri,omitempty"`
-	Version              int                   `json:"version"`
-}
-
 type OutcomeAchievedEvent struct {
 	Browser          *Browser                     `json:"browser,omitempty"`
 	Device           *Device                      `json:"device,omitempty"`
@@ -1105,25 +1141,6 @@ type OutcomeAchievement struct {
 	Outcome      *AchievedOutcome `json:"outcome"`
 }
 
-type OutcomeListing struct {
-	Entities    []*Outcome `json:"entities,omitempty"`
-	FirstUri    *string    `json:"firstUri,omitempty"`
-	LastUri     *string    `json:"lastUri,omitempty"`
-	NextUri     *string    `json:"nextUri,omitempty"`
-	PageCount   *int       `json:"pageCount,omitempty"`
-	PageNumber  *int       `json:"pageNumber,omitempty"`
-	PageSize    *int       `json:"pageSize,omitempty"`
-	PreviousUri *string    `json:"previousUri,omitempty"`
-	SelfUri     *string    `json:"selfUri,omitempty"`
-	Total       *int64     `json:"total,omitempty"`
-}
-
-type OutcomePercentileCondition struct {
-	FallbackPercentile *float32 `json:"fallbackPercentile,omitempty"`
-	MaximumPercentile  float32  `json:"maximumPercentile"`
-	OutcomeId          string   `json:"outcomeId"`
-}
-
 type OutcomePredictor struct {
 	Id      *string     `json:"id,omitempty"`
 	Outcome *OutcomeRef `json:"outcome,omitempty"`
@@ -1138,18 +1155,6 @@ type OutcomePredictorRequest struct {
 	Outcome *OutcomeRefRequest `json:"outcome"`
 }
 
-type OutcomeProbabilityCondition struct {
-	MaximumProbability float32  `json:"maximumProbability"`
-	OutcomeId          string   `json:"outcomeId"`
-	Probability        *float32 `json:"probability,omitempty"`
-}
-
-type OutcomeQuantileCondition struct {
-	FallbackQuantileThreshold *float32 `json:"fallbackQuantileThreshold,omitempty"`
-	MaxQuantileThreshold      float32  `json:"maxQuantileThreshold"`
-	OutcomeId                 string   `json:"outcomeId"`
-}
-
 type OutcomeRef struct {
 	Id      *string `json:"id,omitempty"`
 	SelfUri *string `json:"selfUri,omitempty"`
@@ -1157,17 +1162,6 @@ type OutcomeRef struct {
 
 type OutcomeRefRequest struct {
 	Id string `json:"id"`
-}
-
-type OutcomeRequest struct {
-	AssociatedValueField *AssociatedValueField `json:"associatedValueField,omitempty"`
-	Context              *RequestContext       `json:"context,omitempty"`
-	Description          *string               `json:"description,omitempty"`
-	DisplayName          string                `json:"displayName"`
-	IsActive             *bool                 `json:"isActive,omitempty"`
-	IsPositive           *bool                 `json:"isPositive,omitempty"`
-	Journey              *RequestJourney       `json:"journey,omitempty"`
-	Version              *int                  `json:"version,omitempty"`
 }
 
 type OutcomeScore struct {
@@ -1194,26 +1188,23 @@ type PatchAction struct {
 }
 
 type PatchActionMap struct {
-	Action                                  *PatchAction                   `json:"action,omitempty"`
-	ActionMapScheduleGroups                 *PatchActionMapScheduleGroups  `json:"actionMapScheduleGroups,omitempty"`
-	Activation                              *Activation                    `json:"activation,omitempty"`
-	CreatedDate                             *string                        `json:"createdDate,omitempty"`
-	DisplayName                             string                         `json:"displayName"`
-	EndDate                                 *string                        `json:"endDate,omitempty"`
-	Id                                      *string                        `json:"id,omitempty"`
-	IgnoreFrequencyCap                      *bool                          `json:"ignoreFrequencyCap,omitempty"`
-	IsActive                                *bool                          `json:"isActive,omitempty"`
-	ModifiedDate                            *string                        `json:"modifiedDate,omitempty"`
-	PageUrlConditions                       []*UrlCondition                `json:"pageUrlConditions"`
-	SelfUri                                 *string                        `json:"selfUri,omitempty"`
-	StartDate                               *string                        `json:"startDate,omitempty"`
-	TriggerWithEventConditions              []*EventCondition              `json:"triggerWithEventConditions,omitempty"`
-	TriggerWithOutcomePercentileConditions  []*OutcomePercentileCondition  `json:"triggerWithOutcomePercentileConditions,omitempty"`
-	TriggerWithOutcomeProbabilityConditions []*OutcomeProbabilityCondition `json:"triggerWithOutcomeProbabilityConditions,omitempty"`
-	TriggerWithOutcomeQuantileConditions    []*OutcomeQuantileCondition    `json:"triggerWithOutcomeQuantileConditions,omitempty"`
-	TriggerWithSegments                     []string                       `json:"triggerWithSegments"`
-	Version                                 *int                           `json:"version,omitempty"`
-	Weight                                  *int                           `json:"weight,omitempty"`
+	Action                     *PatchAction                  `json:"action,omitempty"`
+	ActionMapScheduleGroups    *PatchActionMapScheduleGroups `json:"actionMapScheduleGroups,omitempty"`
+	Activation                 *Activation                   `json:"activation,omitempty"`
+	CreatedDate                *string                       `json:"createdDate,omitempty"`
+	DisplayName                string                        `json:"displayName"`
+	EndDate                    *string                       `json:"endDate,omitempty"`
+	Id                         *string                       `json:"id,omitempty"`
+	IgnoreFrequencyCap         *bool                         `json:"ignoreFrequencyCap,omitempty"`
+	IsActive                   *bool                         `json:"isActive,omitempty"`
+	ModifiedDate               *string                       `json:"modifiedDate,omitempty"`
+	PageUrlConditions          []*UrlCondition               `json:"pageUrlConditions"`
+	SelfUri                    *string                       `json:"selfUri,omitempty"`
+	StartDate                  *string                       `json:"startDate,omitempty"`
+	TriggerWithEventConditions []*EventCondition             `json:"triggerWithEventConditions,omitempty"`
+	TriggerWithSegments        []string                      `json:"triggerWithSegments"`
+	Version                    *int                          `json:"version,omitempty"`
+	Weight                     *int                          `json:"weight,omitempty"`
 }
 
 type PatchActionMapScheduleGroups struct {
@@ -1228,11 +1219,6 @@ type PatchActionTemplate struct {
 	Name         string             `json:"name"`
 	State        *string            `json:"state,omitempty"`
 	Version      *int               `json:"version,omitempty"`
-}
-
-type PatchAssociatedValueField struct {
-	DataType *string `json:"dataType,omitempty"`
-	Name     *string `json:"name,omitempty"`
 }
 
 type PatchCallToAction struct {
@@ -1326,17 +1312,6 @@ type PatchJourneyPattern struct {
 	EventName   *string          `json:"eventName,omitempty"`
 	SessionType *string          `json:"sessionType,omitempty"`
 	StreamType  *string          `json:"streamType,omitempty"`
-}
-
-type PatchOutcome struct {
-	AssociatedValueField *PatchAssociatedValueField `json:"associatedValueField,omitempty"`
-	Context              *PatchContext              `json:"context,omitempty"`
-	Description          *string                    `json:"description,omitempty"`
-	DisplayName          string                     `json:"displayName"`
-	IsActive             *bool                      `json:"isActive,omitempty"`
-	IsPositive           *bool                      `json:"isPositive,omitempty"`
-	Journey              *PatchJourney              `json:"journey,omitempty"`
-	Version              *int                       `json:"version,omitempty"`
 }
 
 type PatchSegment struct {
