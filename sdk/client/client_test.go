@@ -225,3 +225,63 @@ func TestClient_MaxConcurrency(t *testing.T) {
 		t.Fatalf("max in-flight requests = %d, want <= 2", maxSeen.Load())
 	}
 }
+
+func TestClient_PtrAndDeref(t *testing.T) {
+	p := client.Ptr("hello")
+	if p == nil || *p != "hello" {
+		t.Fatalf("Ptr = %v", p)
+	}
+	if got := client.Deref(p); got != "hello" {
+		t.Fatalf("Deref(non-nil) = %q, want hello", got)
+	}
+	var nilPtr *int
+	if got := client.Deref(nilPtr); got != 0 {
+		t.Fatalf("Deref(nil) = %d, want 0", got)
+	}
+}
+
+func TestClient_DoJSONWithHeadersAndBaseURLSlash(t *testing.T) {
+	var gotKey string
+	var gotPath string
+	srv := testutil.NewMockServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotKey = r.Header.Get("Idempotency-Key")
+		gotPath = r.URL.Path
+		w.WriteHeader(http.StatusAccepted) // 202 with empty body
+	}))
+
+	c := srv.NewClient(func(cfg *client.Config) {
+		cfg.BaseURL = srv.Server.URL + "/"
+	})
+
+	headers := make(http.Header)
+	headers.Set("Idempotency-Key", "req-123")
+	var out map[string]any
+	if err := c.DoJSONWithHeaders(context.Background(), http.MethodPost, "/api/v2/jobs", nil, headers, map[string]string{"a": "b"}, &out); err != nil {
+		t.Fatalf("DoJSONWithHeaders failed: %v", err)
+	}
+	if gotKey != "req-123" {
+		t.Fatalf("Idempotency-Key = %q, want req-123", gotKey)
+	}
+	if gotPath != "/api/v2/jobs" {
+		t.Fatalf("path = %q, want /api/v2/jobs", gotPath)
+	}
+}
+
+func TestClient_401RefreshCappedOncePerRequest(t *testing.T) {
+	srv := testutil.NewMockServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		testutil.WriteJSON(w, http.StatusUnauthorized, map[string]string{"message": "still unauthorized"})
+	}))
+
+	c := srv.NewClient(func(cfg *client.Config) {
+		cfg.MaxRetries = 3
+	})
+
+	err := c.DoJSON(context.Background(), http.MethodGet, "/api/v2/forbidden", nil, nil, nil)
+	var apiErr *client.APIError
+	if !errors.As(err, &apiErr) || apiErr.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("expected 401 APIError, got %v", err)
+	}
+	if got := srv.AuthCalls.Load(); got != 2 {
+		t.Fatalf("expected 2 auth calls (initial + 1 refresh cap), got %d", got)
+	}
+}
