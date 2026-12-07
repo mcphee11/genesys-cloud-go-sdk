@@ -9,18 +9,26 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
+type DeleteBusinessrulesDecisiontableOptions struct {
+	ForceDelete *bool
+}
+
 // DeleteBusinessrulesDecisiontable: Delete a decision table
 func DeleteBusinessrulesDecisiontable(
 	ctx context.Context,
 	c *client.Client,
 	tableId string,
-	forceDelete bool,
+	opts *DeleteBusinessrulesDecisiontableOptions,
 ) error {
 	path := "/api/v2/businessrules/decisiontables/{tableId}"
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 
 	query := url.Values{}
-	query.Set("forceDelete", fmt.Sprint(forceDelete))
+	if opts != nil {
+		if opts.ForceDelete != nil {
+			query.Set("forceDelete", fmt.Sprint(*opts.ForceDelete))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -150,23 +158,29 @@ func GetBusinessrulesDecisiontableExport(
 	return out, nil
 }
 
+type GetBusinessrulesDecisiontableExportsOptions struct {
+	After    *string
+	PageSize *string
+}
+
 // GetBusinessrulesDecisiontableExports: List export jobs for a decision table
 func GetBusinessrulesDecisiontableExports(
 	ctx context.Context,
 	c *client.Client,
 	tableId string,
-	after string,
-	pageSize string,
+	opts *GetBusinessrulesDecisiontableExportsOptions,
 ) (*DecisionTableExportJobListing, error) {
 	path := "/api/v2/businessrules/decisiontables/{tableId}/exports"
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *DecisionTableExportJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -194,23 +208,29 @@ func GetBusinessrulesDecisiontableImport(
 	return out, nil
 }
 
+type GetBusinessrulesDecisiontableImportsOptions struct {
+	After    *string
+	PageSize *string
+}
+
 // GetBusinessrulesDecisiontableImports: List decision table row import jobs
 func GetBusinessrulesDecisiontableImports(
 	ctx context.Context,
 	c *client.Client,
 	tableId string,
-	after string,
-	pageSize string,
+	opts *GetBusinessrulesDecisiontableImportsOptions,
 ) (*DecisionTableImportJobListing, error) {
 	path := "/api/v2/businessrules/decisiontables/{tableId}/imports"
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *DecisionTableImportJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -259,25 +279,31 @@ func GetBusinessrulesDecisiontableVersionRow(
 	return out, nil
 }
 
+type GetBusinessrulesDecisiontableVersionRowsOptions struct {
+	PageNumber *string
+	PageSize   *string
+}
+
 // GetBusinessrulesDecisiontableVersionRows: Get a list of decision table rows.
 func GetBusinessrulesDecisiontableVersionRows(
 	ctx context.Context,
 	c *client.Client,
 	tableId string,
 	tableVersion int,
-	pageNumber string,
-	pageSize string,
+	opts *GetBusinessrulesDecisiontableVersionRowsOptions,
 ) (*DecisionTableRowListing, error) {
 	path := "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows"
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 	path = strings.ReplaceAll(path, "{"+"tableVersion"+"}", url.PathEscape(fmt.Sprint(tableVersion)))
 
 	query := url.Values{}
-	if pageNumber != "" {
-		query.Set("pageNumber", pageNumber)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", *opts.PageNumber)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *DecisionTableRowListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -286,32 +312,40 @@ func GetBusinessrulesDecisiontableVersionRows(
 	return out, nil
 }
 
+type GetBusinessrulesDecisiontableVersionsOptions struct {
+	After       *string
+	PageSize    *string
+	Status      []string
+	HasSnapshot *bool
+}
+
 // GetBusinessrulesDecisiontableVersions: Get a list of decision table versions
 func GetBusinessrulesDecisiontableVersions(
 	ctx context.Context,
 	c *client.Client,
 	tableId string,
-	after string,
-	pageSize string,
-	status []string,
-	hasSnapshot bool,
+	opts *GetBusinessrulesDecisiontableVersionsOptions,
 ) (*DecisionTableVersionListing, error) {
 	path := "/api/v2/businessrules/decisiontables/{tableId}/versions"
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	for _, v := range status {
-		if v != "" {
-			query.Add("status", v)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		for _, v := range opts.Status {
+			if v != "" {
+				query.Add("status", v)
+			}
+		}
+		if opts.HasSnapshot != nil {
+			query.Set("hasSnapshot", fmt.Sprint(*opts.HasSnapshot))
 		}
 	}
-	query.Set("hasSnapshot", fmt.Sprint(hasSnapshot))
 	var out *DecisionTableVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -319,31 +353,37 @@ func GetBusinessrulesDecisiontableVersions(
 	return out, nil
 }
 
+type GetBusinessrulesDecisiontablesOptions struct {
+	After       *string
+	PageSize    *string
+	DivisionIds []string
+	Name        *string
+}
+
 // GetBusinessrulesDecisiontables: Get a list of decision tables.
 func GetBusinessrulesDecisiontables(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize string,
-	divisionIds []string,
-	name string,
+	opts *GetBusinessrulesDecisiontablesOptions,
 ) (*DecisionTableListing, error) {
 	path := "/api/v2/businessrules/decisiontables"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *DecisionTableListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -352,42 +392,50 @@ func GetBusinessrulesDecisiontables(
 	return out, nil
 }
 
+type GetBusinessrulesDecisiontablesSearchOptions struct {
+	After                *string
+	PageSize             *string
+	SchemaId             *string
+	Name                 *string
+	WithPublishedVersion *bool
+	Expand               []string
+	Ids                  []string
+}
+
 // GetBusinessrulesDecisiontablesSearch: Search for decision tables.
 func GetBusinessrulesDecisiontablesSearch(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize string,
-	schemaId string,
-	name string,
-	withPublishedVersion bool,
-	expand []string,
-	ids []string,
+	opts *GetBusinessrulesDecisiontablesSearchOptions,
 ) (*DecisionTableListing, error) {
 	path := "/api/v2/businessrules/decisiontables/search"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if schemaId != "" {
-		query.Set("schemaId", schemaId)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	query.Set("withPublishedVersion", fmt.Sprint(withPublishedVersion))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
 		}
-	}
-	for _, v := range ids {
-		if v != "" {
-			query.Add("ids", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.SchemaId != nil {
+			query.Set("schemaId", *opts.SchemaId)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.WithPublishedVersion != nil {
+			query.Set("withPublishedVersion", fmt.Sprint(*opts.WithPublishedVersion))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		for _, v := range opts.Ids {
+			if v != "" {
+				query.Add("ids", v)
+			}
 		}
 	}
 	var out *DecisionTableListing
@@ -433,27 +481,33 @@ func GetBusinessrulesSchemaVersion(
 	return out, nil
 }
 
+type GetBusinessrulesSchemaVersionsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // GetBusinessrulesSchemaVersions: List schema versions
 func GetBusinessrulesSchemaVersions(
 	ctx context.Context,
 	c *client.Client,
 	schemaId string,
-	before string,
-	after string,
-	pageSize string,
+	opts *GetBusinessrulesSchemaVersionsOptions,
 ) (*BusinessRulesDataSchemaListing, error) {
 	path := "/api/v2/businessrules/schemas/{schemaId}/versions"
 	path = strings.ReplaceAll(path, "{"+"schemaId"+"}", url.PathEscape(fmt.Sprint(schemaId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *BusinessRulesDataSchemaListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -757,26 +811,32 @@ func PostBusinessrulesDecisiontableVersionRowsBulkUpdate(
 	return out, nil
 }
 
+type PostBusinessrulesDecisiontableVersionRowsSearchOptions struct {
+	PageNumber *string
+	PageSize   *string
+}
+
 // PostBusinessrulesDecisiontableVersionRowsSearch: Search for decision table rows
 func PostBusinessrulesDecisiontableVersionRowsSearch(
 	ctx context.Context,
 	c *client.Client,
 	tableId string,
 	tableVersion int,
-	pageNumber string,
-	pageSize string,
 	body *SearchDecisionTableRowsRequest,
+	opts *PostBusinessrulesDecisiontableVersionRowsSearchOptions,
 ) (*DecisionTableRowListing, error) {
 	path := "/api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/search"
 	path = strings.ReplaceAll(path, "{"+"tableId"+"}", url.PathEscape(fmt.Sprint(tableId)))
 	path = strings.ReplaceAll(path, "{"+"tableVersion"+"}", url.PathEscape(fmt.Sprint(tableVersion)))
 
 	query := url.Values{}
-	if pageNumber != "" {
-		query.Set("pageNumber", pageNumber)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", *opts.PageNumber)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *DecisionTableRowListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {

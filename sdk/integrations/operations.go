@@ -65,37 +65,47 @@ func DeleteIntegrationsCredential(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetIntegrationOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+}
+
 // GetIntegration: Get integration.
 func GetIntegration(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
+	opts *GetIntegrationOptions,
 ) (*Integration, error) {
 	path := "/api/v2/integrations/{integrationId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
 	}
 	var out *Integration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -121,53 +131,63 @@ func GetIntegrationConfigCurrent(
 	return out, nil
 }
 
+type GetIntegrationsOptions struct {
+	PageSize        *int
+	PageNumber      *int
+	SortBy          *string
+	Expand          []string
+	NextPage        *string
+	PreviousPage    *string
+	Ids             []string
+	IntegrationType *string
+	ReportedState   *string
+	CredentialId    *string
+}
+
 // GetIntegrations: List integrations
 func GetIntegrations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	ids []string,
-	integrationType string,
-	reportedState string,
-	credentialId string,
+	opts *GetIntegrationsOptions,
 ) (*IntegrationEntityListing, error) {
 	path := "/api/v2/integrations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	for _, v := range ids {
-		if v != "" {
-			query.Add("ids", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if integrationType != "" {
-		query.Set("integrationType", integrationType)
-	}
-	if reportedState != "" {
-		query.Set("reportedState", reportedState)
-	}
-	if credentialId != "" {
-		query.Set("credentialId", credentialId)
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		for _, v := range opts.Ids {
+			if v != "" {
+				query.Add("ids", v)
+			}
+		}
+		if opts.IntegrationType != nil {
+			query.Set("integrationType", *opts.IntegrationType)
+		}
+		if opts.ReportedState != nil {
+			query.Set("reportedState", *opts.ReportedState)
+		}
+		if opts.CredentialId != nil {
+			query.Set("credentialId", *opts.CredentialId)
+		}
 	}
 	var out *IntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -176,24 +196,34 @@ func GetIntegrations(
 	return out, nil
 }
 
+type GetIntegrationsActionOptions struct {
+	Expand        *string
+	Flatten       *bool
+	IncludeConfig *bool
+}
+
 // GetIntegrationsAction: Retrieves a single Action matching id.
 func GetIntegrationsAction(
 	ctx context.Context,
 	c *client.Client,
 	actionId string,
-	expand string,
-	flatten bool,
-	includeConfig bool,
+	opts *GetIntegrationsActionOptions,
 ) (*Action, error) {
 	path := "/api/v2/integrations/actions/{actionId}"
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.Flatten != nil {
+			query.Set("flatten", fmt.Sprint(*opts.Flatten))
+		}
+		if opts.IncludeConfig != nil {
+			query.Set("includeConfig", fmt.Sprint(*opts.IncludeConfig))
+		}
 	}
-	query.Set("flatten", fmt.Sprint(flatten))
-	query.Set("includeConfig", fmt.Sprint(includeConfig))
 	var out *Action
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -201,24 +231,34 @@ func GetIntegrationsAction(
 	return out, nil
 }
 
+type GetIntegrationsActionDraftOptions struct {
+	Expand        *string
+	Flatten       *bool
+	IncludeConfig *bool
+}
+
 // GetIntegrationsActionDraft: Retrieve a Draft
 func GetIntegrationsActionDraft(
 	ctx context.Context,
 	c *client.Client,
 	actionId string,
-	expand string,
-	flatten bool,
-	includeConfig bool,
+	opts *GetIntegrationsActionDraftOptions,
 ) (*Action, error) {
 	path := "/api/v2/integrations/actions/{actionId}/draft"
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.Flatten != nil {
+			query.Set("flatten", fmt.Sprint(*opts.Flatten))
+		}
+		if opts.IncludeConfig != nil {
+			query.Set("includeConfig", fmt.Sprint(*opts.IncludeConfig))
+		}
 	}
-	query.Set("flatten", fmt.Sprint(flatten))
-	query.Set("includeConfig", fmt.Sprint(includeConfig))
 	var out *Action
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -243,20 +283,28 @@ func GetIntegrationsActionDraftFunction(
 	return out, nil
 }
 
+type GetIntegrationsActionDraftSchemaOptions struct {
+	Flatten *bool
+}
+
 // GetIntegrationsActionDraftSchema: Retrieve schema for a Draft based on filename.
 func GetIntegrationsActionDraftSchema(
 	ctx context.Context,
 	c *client.Client,
 	actionId string,
 	fileName string,
-	flatten bool,
+	opts *GetIntegrationsActionDraftSchemaOptions,
 ) (*JsonSchemaDocument, error) {
 	path := "/api/v2/integrations/actions/{actionId}/draft/schemas/{fileName}"
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 	path = strings.ReplaceAll(path, "{"+"fileName"+"}", url.PathEscape(fmt.Sprint(fileName)))
 
 	query := url.Values{}
-	query.Set("flatten", fmt.Sprint(flatten))
+	if opts != nil {
+		if opts.Flatten != nil {
+			query.Set("flatten", fmt.Sprint(*opts.Flatten))
+		}
+	}
 	var out *JsonSchemaDocument
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -317,20 +365,28 @@ func GetIntegrationsActionFunction(
 	return out, nil
 }
 
+type GetIntegrationsActionSchemaOptions struct {
+	Flatten *bool
+}
+
 // GetIntegrationsActionSchema: Retrieve schema for an action based on filename.
 func GetIntegrationsActionSchema(
 	ctx context.Context,
 	c *client.Client,
 	actionId string,
 	fileName string,
-	flatten bool,
+	opts *GetIntegrationsActionSchemaOptions,
 ) (*JsonSchemaDocument, error) {
 	path := "/api/v2/integrations/actions/{actionId}/schemas/{fileName}"
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 	path = strings.ReplaceAll(path, "{"+"fileName"+"}", url.PathEscape(fmt.Sprint(fileName)))
 
 	query := url.Values{}
-	query.Set("flatten", fmt.Sprint(flatten))
+	if opts != nil {
+		if opts.Flatten != nil {
+			query.Set("flatten", fmt.Sprint(*opts.Flatten))
+		}
+	}
 	var out *JsonSchemaDocument
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -357,56 +413,68 @@ func GetIntegrationsActionTemplate(
 	return out, nil
 }
 
+type GetIntegrationsActionsOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	NextPage           *string
+	PreviousPage       *string
+	SortBy             *string
+	SortOrder          *string
+	Category           *string
+	Name               *string
+	Ids                *string
+	Secure             *string
+	IncludeAuthActions *string
+	IncludeConfig      *bool
+}
+
 // GetIntegrationsActions: Retrieves all actions associated with filters passed in via query param.
 func GetIntegrationsActions(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	nextPage string,
-	previousPage string,
-	sortBy string,
-	sortOrder string,
-	category string,
-	name string,
-	ids string,
-	secure string,
-	includeAuthActions string,
-	includeConfig bool,
+	opts *GetIntegrationsActionsOptions,
 ) (*ActionEntityListing, error) {
 	path := "/api/v2/integrations/actions"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Category != nil {
+			query.Set("category", *opts.Category)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Ids != nil {
+			query.Set("ids", *opts.Ids)
+		}
+		if opts.Secure != nil {
+			query.Set("secure", *opts.Secure)
+		}
+		if opts.IncludeAuthActions != nil {
+			query.Set("includeAuthActions", *opts.IncludeAuthActions)
+		}
+		if opts.IncludeConfig != nil {
+			query.Set("includeConfig", fmt.Sprint(*opts.IncludeConfig))
+		}
 	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if category != "" {
-		query.Set("category", category)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if ids != "" {
-		query.Set("ids", ids)
-	}
-	if secure != "" {
-		query.Set("secure", secure)
-	}
-	if includeAuthActions != "" {
-		query.Set("includeAuthActions", includeAuthActions)
-	}
-	query.Set("includeConfig", fmt.Sprint(includeConfig))
 	var out *ActionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -414,37 +482,47 @@ func GetIntegrationsActions(
 	return out, nil
 }
 
+type GetIntegrationsActionsCategoriesOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	NextPage     *string
+	PreviousPage *string
+	SortBy       *string
+	SortOrder    *string
+	Secure       *string
+}
+
 // GetIntegrationsActionsCategories: Retrieves all categories of available Actions
 func GetIntegrationsActionsCategories(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	nextPage string,
-	previousPage string,
-	sortBy string,
-	sortOrder string,
-	secure string,
+	opts *GetIntegrationsActionsCategoriesOptions,
 ) (*CategoryEntityListing, error) {
 	path := "/api/v2/integrations/actions/categories"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if secure != "" {
-		query.Set("secure", secure)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Secure != nil {
+			query.Set("secure", *opts.Secure)
+		}
 	}
 	var out *CategoryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -453,21 +531,27 @@ func GetIntegrationsActionsCategories(
 	return out, nil
 }
 
+type GetIntegrationsActionsCertificatesOptions struct {
+	Status *string
+	Type   *string
+}
+
 // GetIntegrationsActionsCertificates: Retrieves the available mTLS client certificates in use. This endpoint will return inconsistent results while a certificate rotation is in progress.
 func GetIntegrationsActionsCertificates(
 	ctx context.Context,
 	c *client.Client,
-	status string,
-	pType string,
+	opts *GetIntegrationsActionsCertificatesOptions,
 ) (*ActionCertificateListing, error) {
 	path := "/api/v2/integrations/actions/certificates"
 
 	query := url.Values{}
-	if status != "" {
-		query.Set("status", status)
-	}
-	if pType != "" {
-		query.Set("type", pType)
+	if opts != nil {
+		if opts.Status != nil {
+			query.Set("status", *opts.Status)
+		}
+		if opts.Type != nil {
+			query.Set("type", *opts.Type)
+		}
 	}
 	var out *ActionCertificateListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -491,56 +575,68 @@ func GetIntegrationsActionsCertificatesTruststore(
 	return out, nil
 }
 
+type GetIntegrationsActionsDraftsOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	NextPage           *string
+	PreviousPage       *string
+	SortBy             *string
+	SortOrder          *string
+	Category           *string
+	Name               *string
+	Ids                *string
+	Secure             *string
+	IncludeAuthActions *string
+	IncludeConfig      *bool
+}
+
 // GetIntegrationsActionsDrafts: Retrieves all action drafts associated with the filters passed in via query param.
 func GetIntegrationsActionsDrafts(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	nextPage string,
-	previousPage string,
-	sortBy string,
-	sortOrder string,
-	category string,
-	name string,
-	ids string,
-	secure string,
-	includeAuthActions string,
-	includeConfig bool,
+	opts *GetIntegrationsActionsDraftsOptions,
 ) (*ActionEntityListing, error) {
 	path := "/api/v2/integrations/actions/drafts"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Category != nil {
+			query.Set("category", *opts.Category)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Ids != nil {
+			query.Set("ids", *opts.Ids)
+		}
+		if opts.Secure != nil {
+			query.Set("secure", *opts.Secure)
+		}
+		if opts.IncludeAuthActions != nil {
+			query.Set("includeAuthActions", *opts.IncludeAuthActions)
+		}
+		if opts.IncludeConfig != nil {
+			query.Set("includeConfig", fmt.Sprint(*opts.IncludeConfig))
+		}
 	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if category != "" {
-		query.Set("category", category)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if ids != "" {
-		query.Set("ids", ids)
-	}
-	if secure != "" {
-		query.Set("secure", secure)
-	}
-	if includeAuthActions != "" {
-		query.Set("includeAuthActions", includeAuthActions)
-	}
-	query.Set("includeConfig", fmt.Sprint(includeConfig))
 	var out *ActionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -563,21 +659,27 @@ func GetIntegrationsActionsFunctionsRuntimes(
 	return out, nil
 }
 
+type GetIntegrationsBotconnectorIntegrationIdBotOptions struct {
+	Version *string
+}
+
 // GetIntegrationsBotconnectorIntegrationIdBot: Get a specific botConnector bot, plus versions, for this integration
 func GetIntegrationsBotconnectorIntegrationIdBot(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
 	botId string,
-	version string,
+	opts *GetIntegrationsBotconnectorIntegrationIdBotOptions,
 ) (*BotConnectorBot, error) {
 	path := "/api/v2/integrations/botconnector/{integrationId}/bots/{botId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	if version != "" {
-		query.Set("version", version)
+	if opts != nil {
+		if opts.Version != nil {
+			query.Set("version", *opts.Version)
+		}
 	}
 	var out *BotConnectorBot
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -586,22 +688,32 @@ func GetIntegrationsBotconnectorIntegrationIdBot(
 	return out, nil
 }
 
+type GetIntegrationsBotconnectorIntegrationIdBotVersionsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetIntegrationsBotconnectorIntegrationIdBotVersions: Get a list of bot versions for a bot
 func GetIntegrationsBotconnectorIntegrationIdBotVersions(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
 	botId string,
-	pageNumber int,
-	pageSize int,
+	opts *GetIntegrationsBotconnectorIntegrationIdBotVersionsOptions,
 ) (*BotConnectorBotVersionSummaryEntityListing, error) {
 	path := "/api/v2/integrations/botconnector/{integrationId}/bots/{botId}/versions"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *BotConnectorBotVersionSummaryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -626,20 +738,30 @@ func GetIntegrationsBotconnectorIntegrationIdBots(
 	return out, nil
 }
 
+type GetIntegrationsBotconnectorIntegrationIdBotsSummariesOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetIntegrationsBotconnectorIntegrationIdBotsSummaries: Get a summary list of botConnector bots for this integration
 func GetIntegrationsBotconnectorIntegrationIdBotsSummaries(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	pageNumber int,
-	pageSize int,
+	opts *GetIntegrationsBotconnectorIntegrationIdBotsSummariesOptions,
 ) (*BotConnectorBotSummaryEntityListing, error) {
 	path := "/api/v2/integrations/botconnector/{integrationId}/bots/summaries"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *BotConnectorBotSummaryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -647,35 +769,45 @@ func GetIntegrationsBotconnectorIntegrationIdBotsSummaries(
 	return out, nil
 }
 
+type GetIntegrationsClientappsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+}
+
 // GetIntegrationsClientapps: List permitted client app integrations for the logged in user
 func GetIntegrationsClientapps(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
+	opts *GetIntegrationsClientappsOptions,
 ) (*ClientAppEntityListing, error) {
 	path := "/api/v2/integrations/clientapps"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
 	}
 	var out *ClientAppEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -701,18 +833,28 @@ func GetIntegrationsCredential(
 	return out, nil
 }
 
+type GetIntegrationsCredentialsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetIntegrationsCredentials: List multiple sets of credentials
 func GetIntegrationsCredentials(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetIntegrationsCredentialsOptions,
 ) (*CredentialInfoListing, error) {
 	path := "/api/v2/integrations/credentials"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *CredentialInfoListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -720,25 +862,31 @@ func GetIntegrationsCredentials(
 	return out, nil
 }
 
+type GetIntegrationsCredentialsListingOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // GetIntegrationsCredentialsListing: List multiple sets of credentials using cursor-based paging
 func GetIntegrationsCredentialsListing(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
+	opts *GetIntegrationsCredentialsListingOptions,
 ) (*CredentialInfoCursorListing, error) {
 	path := "/api/v2/integrations/credentials/listing"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *CredentialInfoCursorListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -762,18 +910,28 @@ func GetIntegrationsCredentialsTypes(
 	return out, nil
 }
 
+type GetIntegrationsSpeechAudioconnectorOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetIntegrationsSpeechAudioconnector: Get a list of Audio Connector integrations
 func GetIntegrationsSpeechAudioconnector(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetIntegrationsSpeechAudioconnectorOptions,
 ) (*AudioConnectorIntegrationEntityListing, error) {
 	path := "/api/v2/integrations/speech/audioconnector"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *AudioConnectorIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -815,21 +973,31 @@ func GetIntegrationsSpeechDialogflowAgent(
 	return out, nil
 }
 
+type GetIntegrationsSpeechDialogflowAgentsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Name       *string
+}
+
 // GetIntegrationsSpeechDialogflowAgents: Get a list of Dialogflow agents in the customers' Google accounts
 func GetIntegrationsSpeechDialogflowAgents(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	name string,
+	opts *GetIntegrationsSpeechDialogflowAgentsOptions,
 ) (*DialogflowAgentSummaryEntityListing, error) {
 	path := "/api/v2/integrations/speech/dialogflow/agents"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *DialogflowAgentSummaryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -855,21 +1023,31 @@ func GetIntegrationsSpeechDialogflowcxAgent(
 	return out, nil
 }
 
+type GetIntegrationsSpeechDialogflowcxAgentsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Name       *string
+}
+
 // GetIntegrationsSpeechDialogflowcxAgents: Get a list of Dialogflow CX agents in the customers' Google accounts
 func GetIntegrationsSpeechDialogflowcxAgents(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	name string,
+	opts *GetIntegrationsSpeechDialogflowcxAgentsOptions,
 ) (*DialogflowCXAgentSummaryEntityListing, error) {
 	path := "/api/v2/integrations/speech/dialogflowcx/agents"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *DialogflowCXAgentSummaryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -895,27 +1073,37 @@ func GetIntegrationsSpeechLexBotAlias(
 	return out, nil
 }
 
+type GetIntegrationsSpeechLexBotBotIdAliasesOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Status     *string
+	Name       *string
+}
+
 // GetIntegrationsSpeechLexBotBotIdAliases: Get a list of aliases for a bot in the customer's AWS accounts
 func GetIntegrationsSpeechLexBotBotIdAliases(
 	ctx context.Context,
 	c *client.Client,
 	botId string,
-	pageNumber int,
-	pageSize int,
-	status string,
-	name string,
+	opts *GetIntegrationsSpeechLexBotBotIdAliasesOptions,
 ) (*LexBotAliasEntityListing, error) {
 	path := "/api/v2/integrations/speech/lex/bot/{botId}/aliases"
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if status != "" {
-		query.Set("status", status)
-	}
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Status != nil {
+			query.Set("status", *opts.Status)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *LexBotAliasEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -924,21 +1112,31 @@ func GetIntegrationsSpeechLexBotBotIdAliases(
 	return out, nil
 }
 
+type GetIntegrationsSpeechLexBotsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Name       *string
+}
+
 // GetIntegrationsSpeechLexBots: Get a list of Lex bots in the customers' AWS accounts
 func GetIntegrationsSpeechLexBots(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	name string,
+	opts *GetIntegrationsSpeechLexBotsOptions,
 ) (*LexBotEntityListing, error) {
 	path := "/api/v2/integrations/speech/lex/bots"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *LexBotEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -964,27 +1162,37 @@ func GetIntegrationsSpeechLexv2BotAlias(
 	return out, nil
 }
 
+type GetIntegrationsSpeechLexv2BotBotIdAliasesOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Status     *string
+	Name       *string
+}
+
 // GetIntegrationsSpeechLexv2BotBotIdAliases: Get a list of aliases for a Lex V2 bot
 func GetIntegrationsSpeechLexv2BotBotIdAliases(
 	ctx context.Context,
 	c *client.Client,
 	botId string,
-	pageNumber int,
-	pageSize int,
-	status string,
-	name string,
+	opts *GetIntegrationsSpeechLexv2BotBotIdAliasesOptions,
 ) (*LexV2BotAliasEntityListing, error) {
 	path := "/api/v2/integrations/speech/lexv2/bot/{botId}/aliases"
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if status != "" {
-		query.Set("status", status)
-	}
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Status != nil {
+			query.Set("status", *opts.Status)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *LexV2BotAliasEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -993,21 +1201,31 @@ func GetIntegrationsSpeechLexv2BotBotIdAliases(
 	return out, nil
 }
 
+type GetIntegrationsSpeechLexv2BotsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Name       *string
+}
+
 // GetIntegrationsSpeechLexv2Bots: Get a list of Lex V2 bots
 func GetIntegrationsSpeechLexv2Bots(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	name string,
+	opts *GetIntegrationsSpeechLexv2BotsOptions,
 ) (*LexV2BotEntityListing, error) {
 	path := "/api/v2/integrations/speech/lexv2/bots"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *LexV2BotEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1016,27 +1234,33 @@ func GetIntegrationsSpeechLexv2Bots(
 	return out, nil
 }
 
+type GetIntegrationsSpeechNuanceNuanceIntegrationIdBotOptions struct {
+	Expand        []string
+	TargetChannel *string
+}
+
 // GetIntegrationsSpeechNuanceNuanceIntegrationIdBot: Get a Nuance bot in the specified Integration
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBot(
 	ctx context.Context,
 	c *client.Client,
 	nuanceIntegrationId string,
 	botId string,
-	expand []string,
-	targetChannel string,
+	opts *GetIntegrationsSpeechNuanceNuanceIntegrationIdBotOptions,
 ) (*NuanceBot, error) {
 	path := "/api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/{botId}"
 	path = strings.ReplaceAll(path, "{"+"nuanceIntegrationId"+"}", url.PathEscape(fmt.Sprint(nuanceIntegrationId)))
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if targetChannel != "" {
-		query.Set("targetChannel", targetChannel)
+		if opts.TargetChannel != nil {
+			query.Set("targetChannel", *opts.TargetChannel)
+		}
 	}
 	var out *NuanceBot
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1087,22 +1311,34 @@ func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotJobResults(
 	return out, nil
 }
 
+type GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsOptions struct {
+	PageNumber         *int
+	PageSize           *int
+	OnlyRegisteredBots *bool
+}
+
 // GetIntegrationsSpeechNuanceNuanceIntegrationIdBots: Get a list of Nuance bots available in the specified Integration
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBots(
 	ctx context.Context,
 	c *client.Client,
 	nuanceIntegrationId string,
-	pageNumber int,
-	pageSize int,
-	onlyRegisteredBots bool,
+	opts *GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsOptions,
 ) (*NuanceBotEntityListing, error) {
 	path := "/api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots"
 	path = strings.ReplaceAll(path, "{"+"nuanceIntegrationId"+"}", url.PathEscape(fmt.Sprint(nuanceIntegrationId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("onlyRegisteredBots", fmt.Sprint(onlyRegisteredBots))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.OnlyRegisteredBots != nil {
+			query.Set("onlyRegisteredBots", fmt.Sprint(*opts.OnlyRegisteredBots))
+		}
+	}
 	var out *NuanceBotEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1165,21 +1401,31 @@ func GetIntegrationsSpeechSttEngine(
 	return out, nil
 }
 
+type GetIntegrationsSpeechSttEnginesOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Name       *string
+}
+
 // GetIntegrationsSpeechSttEngines: Get a list of STT engines enabled for org
 func GetIntegrationsSpeechSttEngines(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	name string,
+	opts *GetIntegrationsSpeechSttEnginesOptions,
 ) (*SttEngineEntityListing, error) {
 	path := "/api/v2/integrations/speech/stt/engines"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *SttEngineEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1188,18 +1434,26 @@ func GetIntegrationsSpeechSttEngines(
 	return out, nil
 }
 
+type GetIntegrationsSpeechTtsEngineOptions struct {
+	IncludeVoices *bool
+}
+
 // GetIntegrationsSpeechTtsEngine: Get details about a TTS engine
 func GetIntegrationsSpeechTtsEngine(
 	ctx context.Context,
 	c *client.Client,
 	engineId string,
-	includeVoices bool,
+	opts *GetIntegrationsSpeechTtsEngineOptions,
 ) (*TtsEngineEntity, error) {
 	path := "/api/v2/integrations/speech/tts/engines/{engineId}"
 	path = strings.ReplaceAll(path, "{"+"engineId"+"}", url.PathEscape(fmt.Sprint(engineId)))
 
 	query := url.Values{}
-	query.Set("includeVoices", fmt.Sprint(includeVoices))
+	if opts != nil {
+		if opts.IncludeVoices != nil {
+			query.Set("includeVoices", fmt.Sprint(*opts.IncludeVoices))
+		}
+	}
 	var out *TtsEngineEntity
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1226,20 +1480,30 @@ func GetIntegrationsSpeechTtsEngineVoice(
 	return out, nil
 }
 
+type GetIntegrationsSpeechTtsEngineVoicesOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetIntegrationsSpeechTtsEngineVoices: Get a list of voices for a TTS engine
 func GetIntegrationsSpeechTtsEngineVoices(
 	ctx context.Context,
 	c *client.Client,
 	engineId string,
-	pageNumber int,
-	pageSize int,
+	opts *GetIntegrationsSpeechTtsEngineVoicesOptions,
 ) (*TtsVoiceEntityListing, error) {
 	path := "/api/v2/integrations/speech/tts/engines/{engineId}/voices"
 	path = strings.ReplaceAll(path, "{"+"engineId"+"}", url.PathEscape(fmt.Sprint(engineId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *TtsVoiceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1247,27 +1511,39 @@ func GetIntegrationsSpeechTtsEngineVoices(
 	return out, nil
 }
 
+type GetIntegrationsSpeechTtsEnginesOptions struct {
+	PageNumber    *int
+	PageSize      *int
+	IncludeVoices *bool
+	Name          *string
+	Language      *string
+}
+
 // GetIntegrationsSpeechTtsEngines: Get a list of TTS engines enabled for org
 func GetIntegrationsSpeechTtsEngines(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	includeVoices bool,
-	name string,
-	language string,
+	opts *GetIntegrationsSpeechTtsEnginesOptions,
 ) (*TtsEngineEntityListing, error) {
 	path := "/api/v2/integrations/speech/tts/engines"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("includeVoices", fmt.Sprint(includeVoices))
-	if name != "" {
-		query.Set("name", name)
-	}
-	if language != "" {
-		query.Set("language", language)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.IncludeVoices != nil {
+			query.Set("includeVoices", fmt.Sprint(*opts.IncludeVoices))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
 	}
 	var out *TtsEngineEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1327,35 +1603,45 @@ func GetIntegrationsTypeConfigschema(
 	return out, nil
 }
 
+type GetIntegrationsTypesOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+}
+
 // GetIntegrationsTypes: List integration types
 func GetIntegrationsTypes(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
+	opts *GetIntegrationsTypesOptions,
 ) (*IntegrationTypeEntityListing, error) {
 	path := "/api/v2/integrations/types"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
 	}
 	var out *IntegrationTypeEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1381,35 +1667,45 @@ func GetIntegrationsUnifiedcommunicationsClientapp(
 	return out, nil
 }
 
+type GetIntegrationsUnifiedcommunicationsClientappsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+}
+
 // GetIntegrationsUnifiedcommunicationsClientapps: List UC integration client application configurations.
 func GetIntegrationsUnifiedcommunicationsClientapps(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
+	opts *GetIntegrationsUnifiedcommunicationsClientappsOptions,
 ) (*UnifiedCommunicationsIntegrationListing, error) {
 	path := "/api/v2/integrations/unifiedcommunications/clientapps"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
 	}
 	var out *UnifiedCommunicationsIntegrationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1418,39 +1714,49 @@ func GetIntegrationsUnifiedcommunicationsClientapps(
 	return out, nil
 }
 
+type GetIntegrationsUserappsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+	AppHost      *string
+}
+
 // GetIntegrationsUserapps: List permitted user app integrations for the logged in user
 func GetIntegrationsUserapps(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	appHost string,
+	opts *GetIntegrationsUserappsOptions,
 ) (*UserAppEntityListing, error) {
 	path := "/api/v2/integrations/userapps"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if appHost != "" {
-		query.Set("appHost", appHost)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.AppHost != nil {
+			query.Set("appHost", *opts.AppHost)
+		}
 	}
 	var out *UserAppEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1459,38 +1765,48 @@ func GetIntegrationsUserapps(
 	return out, nil
 }
 
+type PatchIntegrationOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+}
+
 // PatchIntegration: Update an integration.
 func PatchIntegration(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
 	body *Integration,
+	opts *PatchIntegrationOptions,
 ) (*Integration, error) {
 	path := "/api/v2/integrations/{integrationId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
 	}
 	var out *Integration
 	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
@@ -1586,19 +1902,27 @@ func PostIntegrationsActionDraftPublish(
 	return out, nil
 }
 
+type PostIntegrationsActionDraftTestOptions struct {
+	Flatten *bool
+}
+
 // PostIntegrationsActionDraftTest: Test the execution of a draft. Responses will show execution steps broken out with intermediate results to help in debugging.
 func PostIntegrationsActionDraftTest(
 	ctx context.Context,
 	c *client.Client,
 	actionId string,
-	flatten bool,
-	body map[string]any,
+	body map[string]map[string]any,
+	opts *PostIntegrationsActionDraftTestOptions,
 ) (*TestExecutionResult, error) {
 	path := "/api/v2/integrations/actions/{actionId}/draft/test"
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 
 	query := url.Values{}
-	query.Set("flatten", fmt.Sprint(flatten))
+	if opts != nil {
+		if opts.Flatten != nil {
+			query.Set("flatten", fmt.Sprint(*opts.Flatten))
+		}
+	}
 	var out *TestExecutionResult
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -1606,19 +1930,27 @@ func PostIntegrationsActionDraftTest(
 	return out, nil
 }
 
+type PostIntegrationsActionExecuteOptions struct {
+	Flatten *bool
+}
+
 // PostIntegrationsActionExecute: Execute Action and return response from 3rd party.  Responses will follow the schemas defined on the Action for success and error.
 func PostIntegrationsActionExecute(
 	ctx context.Context,
 	c *client.Client,
 	actionId string,
-	flatten bool,
-	body map[string]any,
+	body map[string]map[string]any,
+	opts *PostIntegrationsActionExecuteOptions,
 ) (map[string]any, error) {
 	path := "/api/v2/integrations/actions/{actionId}/execute"
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 
 	query := url.Values{}
-	query.Set("flatten", fmt.Sprint(flatten))
+	if opts != nil {
+		if opts.Flatten != nil {
+			query.Set("flatten", fmt.Sprint(*opts.Flatten))
+		}
+	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -1626,19 +1958,27 @@ func PostIntegrationsActionExecute(
 	return out, nil
 }
 
+type PostIntegrationsActionTestOptions struct {
+	Flatten *bool
+}
+
 // PostIntegrationsActionTest: Test the execution of an action. Responses will show execution steps broken out with intermediate results to help in debugging.
 func PostIntegrationsActionTest(
 	ctx context.Context,
 	c *client.Client,
 	actionId string,
-	flatten bool,
-	body map[string]any,
+	body map[string]map[string]any,
+	opts *PostIntegrationsActionTestOptions,
 ) (*TestExecutionResult, error) {
 	path := "/api/v2/integrations/actions/{actionId}/test"
 	path = strings.ReplaceAll(path, "{"+"actionId"+"}", url.PathEscape(fmt.Sprint(actionId)))
 
 	query := url.Values{}
-	query.Set("flatten", fmt.Sprint(flatten))
+	if opts != nil {
+		if opts.Flatten != nil {
+			query.Set("flatten", fmt.Sprint(*opts.Flatten))
+		}
+	}
 	var out *TestExecutionResult
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -1694,23 +2034,29 @@ func PostIntegrationsCredentials(
 	return out, nil
 }
 
+type PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobsOptions struct {
+	Expand []string
+}
+
 // PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobs: Get a Nuance bot in the specified Integration asynchronously
 func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobs(
 	ctx context.Context,
 	c *client.Client,
 	nuanceIntegrationId string,
 	botId string,
-	expand []string,
 	body string,
+	opts *PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobsOptions,
 ) (*AsyncJob, error) {
 	path := "/api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/{botId}/jobs"
 	path = strings.ReplaceAll(path, "{"+"nuanceIntegrationId"+"}", url.PathEscape(fmt.Sprint(nuanceIntegrationId)))
 	path = strings.ReplaceAll(path, "{"+"botId"+"}", url.PathEscape(fmt.Sprint(botId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *AsyncJob
@@ -1720,22 +2066,34 @@ func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobs(
 	return out, nil
 }
 
+type PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobsOptions struct {
+	PageNumber         *int
+	PageSize           *int
+	OnlyRegisteredBots *bool
+}
+
 // PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobs: Get a list of Nuance bots in the specified Integration asynchronously
 func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobs(
 	ctx context.Context,
 	c *client.Client,
 	nuanceIntegrationId string,
-	pageNumber int,
-	pageSize int,
-	onlyRegisteredBots bool,
+	opts *PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobsOptions,
 ) (*AsyncJob, error) {
 	path := "/api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/jobs"
 	path = strings.ReplaceAll(path, "{"+"nuanceIntegrationId"+"}", url.PathEscape(fmt.Sprint(nuanceIntegrationId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("onlyRegisteredBots", fmt.Sprint(onlyRegisteredBots))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.OnlyRegisteredBots != nil {
+			query.Set("onlyRegisteredBots", fmt.Sprint(*opts.OnlyRegisteredBots))
+		}
+	}
 	var out *AsyncJob
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -1762,7 +2120,7 @@ func PostIntegrationsWebhookEvents(
 	ctx context.Context,
 	c *client.Client,
 	tokenId string,
-	body map[string]any,
+	body map[string]map[string]any,
 ) (*WebhookInvocationResponse, error) {
 	path := "/api/v2/integrations/webhooks/{tokenId}/events"
 	path = strings.ReplaceAll(path, "{"+"tokenId"+"}", url.PathEscape(fmt.Sprint(tokenId)))

@@ -32,18 +32,26 @@ func GetBillingReportsBillableusage(
 	return out, nil
 }
 
+type GetBillingTrusteebillingoverviewTrustorOrgIdOptions struct {
+	BillingPeriodIndex *int
+}
+
 // GetBillingTrusteebillingoverviewTrustorOrgId: Get the billing overview for an organization that is managed by a partner.
 func GetBillingTrusteebillingoverviewTrustorOrgId(
 	ctx context.Context,
 	c *client.Client,
 	trustorOrgId string,
-	billingPeriodIndex int,
+	opts *GetBillingTrusteebillingoverviewTrustorOrgIdOptions,
 ) (*TrusteeBillingOverview, error) {
 	path := "/api/v2/billing/trusteebillingoverview/{trustorOrgId}"
 	path = strings.ReplaceAll(path, "{"+"trustorOrgId"+"}", url.PathEscape(fmt.Sprint(trustorOrgId)))
 
 	query := url.Values{}
-	query.Set("billingPeriodIndex", fmt.Sprint(billingPeriodIndex))
+	if opts != nil {
+		if opts.BillingPeriodIndex != nil {
+			query.Set("billingPeriodIndex", fmt.Sprint(*opts.BillingPeriodIndex))
+		}
+	}
 	var out *TrusteeBillingOverview
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

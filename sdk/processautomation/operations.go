@@ -52,28 +52,36 @@ func GetProcessautomationScheduledtrigger(
 	return out, nil
 }
 
+type GetProcessautomationScheduledtriggersOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+	Enabled  *bool
+}
+
 // GetProcessautomationScheduledtriggers: Retrieves all scheduled triggers, optionally filtered by query parameters.
 func GetProcessautomationScheduledtriggers(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
-	enabled bool,
+	opts *GetProcessautomationScheduledtriggersOptions,
 ) (*ScheduledTriggerEntityListing, error) {
 	path := "/api/v2/processautomation/scheduledtriggers"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Enabled != nil {
+			query.Set("enabled", fmt.Sprint(*opts.Enabled))
+		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	query.Set("enabled", fmt.Sprint(enabled))
 	var out *ScheduledTriggerEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -98,34 +106,44 @@ func GetProcessautomationTrigger(
 	return out, nil
 }
 
+type GetProcessautomationTriggersOptions struct {
+	Before     *string
+	After      *string
+	PageSize   *string
+	TopicName  *string
+	Enabled    *bool
+	HasDelayBy *bool
+}
+
 // GetProcessautomationTriggers: Retrieves all triggers, optionally filtered by query parameters.
 func GetProcessautomationTriggers(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
-	topicName string,
-	enabled bool,
-	hasDelayBy bool,
+	opts *GetProcessautomationTriggersOptions,
 ) (*TriggerEntityListing, error) {
 	path := "/api/v2/processautomation/triggers"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.TopicName != nil {
+			query.Set("topicName", *opts.TopicName)
+		}
+		if opts.Enabled != nil {
+			query.Set("enabled", fmt.Sprint(*opts.Enabled))
+		}
+		if opts.HasDelayBy != nil {
+			query.Set("hasDelayBy", fmt.Sprint(*opts.HasDelayBy))
+		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if topicName != "" {
-		query.Set("topicName", topicName)
-	}
-	query.Set("enabled", fmt.Sprint(enabled))
-	query.Set("hasDelayBy", fmt.Sprint(hasDelayBy))
 	var out *TriggerEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -133,25 +151,31 @@ func GetProcessautomationTriggers(
 	return out, nil
 }
 
+type GetProcessautomationTriggersTopicsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // GetProcessautomationTriggersTopics: Get topics available for organization
 func GetProcessautomationTriggersTopics(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
+	opts *GetProcessautomationTriggersTopicsOptions,
 ) (*TopicCursorEntityListing, error) {
 	path := "/api/v2/processautomation/triggers/topics"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *TopicCursorEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

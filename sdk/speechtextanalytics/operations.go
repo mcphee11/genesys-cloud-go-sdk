@@ -35,18 +35,26 @@ func DeleteSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type DeleteSpeechandtextanalyticsProgramOptions struct {
+	ForceDelete *bool
+}
+
 // DeleteSpeechandtextanalyticsProgram: Delete a Speech & Text Analytics program by id
 func DeleteSpeechandtextanalyticsProgram(
 	ctx context.Context,
 	c *client.Client,
 	programId string,
-	forceDelete bool,
+	opts *DeleteSpeechandtextanalyticsProgramOptions,
 ) (*DeleteProgramResponse, error) {
 	path := "/api/v2/speechandtextanalytics/programs/{programId}"
 	path = strings.ReplaceAll(path, "{"+"programId"+"}", url.PathEscape(fmt.Sprint(programId)))
 
 	query := url.Values{}
-	query.Set("forceDelete", fmt.Sprint(forceDelete))
+	if opts != nil {
+		if opts.ForceDelete != nil {
+			query.Set("forceDelete", fmt.Sprint(*opts.ForceDelete))
+		}
+	}
 	var out *DeleteProgramResponse
 	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
 		return out, err
@@ -91,34 +99,44 @@ func DeleteSpeechandtextanalyticsTopic(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetSpeechandtextanalyticsCategoriesOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Name       *string
+	SortOrder  *string
+	SortBy     *string
+	Ids        []string
+}
+
 // GetSpeechandtextanalyticsCategories: Get the list of Speech and Text Analytics categories
 func GetSpeechandtextanalyticsCategories(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	name string,
-	sortOrder string,
-	sortBy string,
-	ids []string,
+	opts *GetSpeechandtextanalyticsCategoriesOptions,
 ) (*CategoriesEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/categories"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range ids {
-		if v != "" {
-			query.Add("ids", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Ids {
+			if v != "" {
+				query.Add("ids", v)
+			}
 		}
 	}
 	var out *CategoriesEntityListing
@@ -162,20 +180,30 @@ func GetSpeechandtextanalyticsConversation(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsConversationCategoriesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetSpeechandtextanalyticsConversationCategories: Get the list of detected Speech and Text Analytics categories of conversation
 func GetSpeechandtextanalyticsConversationCategories(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetSpeechandtextanalyticsConversationCategoriesOptions,
 ) (*ConversationCategoriesEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/conversations/{conversationId}/categories"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *ConversationCategoriesEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -274,28 +302,36 @@ func GetSpeechandtextanalyticsConversationSummaries(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsDictionaryfeedbackOptions struct {
+	Dialect             *string
+	TranscriptionEngine *string
+	NextPage            *string
+	PageSize            *int
+}
+
 // GetSpeechandtextanalyticsDictionaryfeedback: Get the list of Speech & Text Analytics dictionary feedbacks
 func GetSpeechandtextanalyticsDictionaryfeedback(
 	ctx context.Context,
 	c *client.Client,
-	dialect string,
-	transcriptionEngine string,
-	nextPage string,
-	pageSize int,
+	opts *GetSpeechandtextanalyticsDictionaryfeedbackOptions,
 ) (*DictionaryFeedbackEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/dictionaryfeedback"
 
 	query := url.Values{}
-	if dialect != "" {
-		query.Set("dialect", dialect)
+	if opts != nil {
+		if opts.Dialect != nil {
+			query.Set("dialect", *opts.Dialect)
+		}
+		if opts.TranscriptionEngine != nil {
+			query.Set("transcriptionEngine", *opts.TranscriptionEngine)
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	if transcriptionEngine != "" {
-		query.Set("transcriptionEngine", transcriptionEngine)
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DictionaryFeedbackEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -405,41 +441,49 @@ func GetSpeechandtextanalyticsProgramTranscriptionengines(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsProgramsOptions struct {
+	NextPage  *string
+	PageSize  *int
+	State     *string
+	Name      *string
+	Ids       []string
+	SortBy    *string
+	SortOrder *string
+}
+
 // GetSpeechandtextanalyticsPrograms: Get the list of Speech & Text Analytics programs
 func GetSpeechandtextanalyticsPrograms(
 	ctx context.Context,
 	c *client.Client,
-	nextPage string,
-	pageSize int,
-	state string,
-	name string,
-	ids []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetSpeechandtextanalyticsProgramsOptions,
 ) (*ProgramsEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/programs"
 
 	query := url.Values{}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if state != "" {
-		query.Set("state", state)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range ids {
-		if v != "" {
-			query.Add("ids", v)
+	if opts != nil {
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Ids {
+			if v != "" {
+				query.Add("ids", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *ProgramsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -465,20 +509,28 @@ func GetSpeechandtextanalyticsProgramsGeneralJob(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsProgramsMappingsOptions struct {
+	NextPage *string
+	PageSize *int
+}
+
 // GetSpeechandtextanalyticsProgramsMappings: Get the list of Speech & Text Analytics programs mappings to queues and flows
 func GetSpeechandtextanalyticsProgramsMappings(
 	ctx context.Context,
 	c *client.Client,
-	nextPage string,
-	pageSize int,
+	opts *GetSpeechandtextanalyticsProgramsMappingsOptions,
 ) (*TopicsDefinitionsProgramsMappingsEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/programs/mappings"
 
 	query := url.Values{}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
+	if opts != nil {
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *TopicsDefinitionsProgramsMappingsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -503,22 +555,32 @@ func GetSpeechandtextanalyticsProgramsPublishjob(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsProgramsSettingsInsightsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	ProgramIds []string
+}
+
 // GetSpeechandtextanalyticsProgramsSettingsInsights: Get the list of program AI Insights settings for the organization
 func GetSpeechandtextanalyticsProgramsSettingsInsights(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	programIds []string,
+	opts *GetSpeechandtextanalyticsProgramsSettingsInsightsOptions,
 ) (*ProgramInsightsSettingsEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/programs/settings/insights"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range programIds {
-		if v != "" {
-			query.Add("programIds", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		for _, v := range opts.ProgramIds {
+			if v != "" {
+				query.Add("programIds", v)
+			}
 		}
 	}
 	var out *ProgramInsightsSettingsEntityListing
@@ -528,22 +590,32 @@ func GetSpeechandtextanalyticsProgramsSettingsInsights(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsProgramsSettingsProcessingOptions struct {
+	PageSize   *int
+	PageNumber *int
+	ProgramIds []string
+}
+
 // GetSpeechandtextanalyticsProgramsSettingsProcessing: Get the list of program processing settings for the organization
 func GetSpeechandtextanalyticsProgramsSettingsProcessing(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	programIds []string,
+	opts *GetSpeechandtextanalyticsProgramsSettingsProcessingOptions,
 ) (*ProgramProcessingSettingsEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/programs/settings/processing"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range programIds {
-		if v != "" {
-			query.Add("programIds", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		for _, v := range opts.ProgramIds {
+			if v != "" {
+				query.Add("programIds", v)
+			}
 		}
 	}
 	var out *ProgramProcessingSettingsEntityListing
@@ -585,20 +657,28 @@ func GetSpeechandtextanalyticsProgramsTranscriptionenginesDialects(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsProgramsUnpublishedOptions struct {
+	NextPage *string
+	PageSize *int
+}
+
 // GetSpeechandtextanalyticsProgramsUnpublished: Get the list of Speech & Text Analytics unpublished programs
 func GetSpeechandtextanalyticsProgramsUnpublished(
 	ctx context.Context,
 	c *client.Client,
-	nextPage string,
-	pageSize int,
+	opts *GetSpeechandtextanalyticsProgramsUnpublishedOptions,
 ) (*UnpublishedProgramsEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/programs/unpublished"
 
 	query := url.Values{}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
+	if opts != nil {
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *UnpublishedProgramsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -621,17 +701,23 @@ func GetSpeechandtextanalyticsSentimentDialects(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsSentimentfeedbackOptions struct {
+	Dialect *string
+}
+
 // GetSpeechandtextanalyticsSentimentfeedback: Get the list of Speech & Text Analytics SentimentFeedback
 func GetSpeechandtextanalyticsSentimentfeedback(
 	ctx context.Context,
 	c *client.Client,
-	dialect string,
+	opts *GetSpeechandtextanalyticsSentimentfeedbackOptions,
 ) (*SentimentFeedbackEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/sentimentfeedback"
 
 	query := url.Values{}
-	if dialect != "" {
-		query.Set("dialect", dialect)
+	if opts != nil {
+		if opts.Dialect != nil {
+			query.Set("dialect", *opts.Dialect)
+		}
 	}
 	var out *SentimentFeedbackEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -672,49 +758,59 @@ func GetSpeechandtextanalyticsTopic(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsTopicsOptions struct {
+	NextPage   *string
+	PageSize   *int
+	PageNumber *int
+	State      *string
+	Name       *string
+	Ids        []string
+	Dialects   []string
+	SortBy     *string
+	SortOrder  *string
+}
+
 // GetSpeechandtextanalyticsTopics: Get the list of Speech & Text Analytics topics
 func GetSpeechandtextanalyticsTopics(
 	ctx context.Context,
 	c *client.Client,
-	nextPage string,
-	pageSize int,
-	pageNumber int,
-	state string,
-	name string,
-	ids []string,
-	dialects []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetSpeechandtextanalyticsTopicsOptions,
 ) (*TopicsEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/topics"
 
 	query := url.Values{}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if state != "" {
-		query.Set("state", state)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range ids {
-		if v != "" {
-			query.Add("ids", v)
+	if opts != nil {
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
 		}
-	}
-	for _, v := range dialects {
-		if v != "" {
-			query.Add("dialects", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Ids {
+			if v != "" {
+				query.Add("ids", v)
+			}
+		}
+		for _, v := range opts.Dialects {
+			if v != "" {
+				query.Add("dialects", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *TopicsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -738,17 +834,23 @@ func GetSpeechandtextanalyticsTopicsDialects(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsTopicsGeneralOptions struct {
+	Dialect *string
+}
+
 // GetSpeechandtextanalyticsTopicsGeneral: Get the Speech & Text Analytics general topics for a given dialect
 func GetSpeechandtextanalyticsTopicsGeneral(
 	ctx context.Context,
 	c *client.Client,
-	dialect string,
+	opts *GetSpeechandtextanalyticsTopicsGeneralOptions,
 ) (*GeneralTopicsEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/topics/general"
 
 	query := url.Values{}
-	if dialect != "" {
-		query.Set("dialect", dialect)
+	if opts != nil {
+		if opts.Dialect != nil {
+			query.Set("dialect", *opts.Dialect)
+		}
 	}
 	var out *GeneralTopicsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -757,17 +859,23 @@ func GetSpeechandtextanalyticsTopicsGeneral(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsTopicsGeneralStatusOptions struct {
+	Dialect *string
+}
+
 // GetSpeechandtextanalyticsTopicsGeneralStatus: Get the list of general topics from the org and the system with their current status
 func GetSpeechandtextanalyticsTopicsGeneralStatus(
 	ctx context.Context,
 	c *client.Client,
-	dialect string,
+	opts *GetSpeechandtextanalyticsTopicsGeneralStatusOptions,
 ) (*UnifiedGeneralTopicEntityListing, error) {
 	path := "/api/v2/speechandtextanalytics/topics/general/status"
 
 	query := url.Values{}
-	if dialect != "" {
-		query.Set("dialect", dialect)
+	if opts != nil {
+		if opts.Dialect != nil {
+			query.Set("dialect", *opts.Dialect)
+		}
 	}
 	var out *UnifiedGeneralTopicEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -827,25 +935,31 @@ func GetSpeechandtextanalyticsTopicsTestphraseJob(
 	return out, nil
 }
 
+type GetSpeechandtextanalyticsTranslationsLanguageConversationOptions struct {
+	CommunicationId *string
+	RecordingId     *string
+}
+
 // GetSpeechandtextanalyticsTranslationsLanguageConversation: Translate a single interaction recording (or an email conversation)
 func GetSpeechandtextanalyticsTranslationsLanguageConversation(
 	ctx context.Context,
 	c *client.Client,
 	languageId string,
 	conversationId string,
-	communicationId string,
-	recordingId string,
+	opts *GetSpeechandtextanalyticsTranslationsLanguageConversationOptions,
 ) (*CommunicationTranslationList, error) {
 	path := "/api/v2/speechandtextanalytics/translations/languages/{languageId}/conversations/{conversationId}"
 	path = strings.ReplaceAll(path, "{"+"languageId"+"}", url.PathEscape(fmt.Sprint(languageId)))
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	if communicationId != "" {
-		query.Set("communicationId", communicationId)
-	}
-	if recordingId != "" {
-		query.Set("recordingId", recordingId)
+	if opts != nil {
+		if opts.CommunicationId != nil {
+			query.Set("communicationId", *opts.CommunicationId)
+		}
+		if opts.RecordingId != nil {
+			query.Set("recordingId", *opts.RecordingId)
+		}
 	}
 	var out *CommunicationTranslationList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

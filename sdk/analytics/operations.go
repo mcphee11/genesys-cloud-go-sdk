@@ -299,19 +299,25 @@ func GetAnalyticsActionsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsActionsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsActionsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsActionsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsActionsAggregatesJobResultsOptions,
 ) (*ActionAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/actions/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *ActionAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -354,19 +360,25 @@ func GetAnalyticsAgentcopilotsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsAgentcopilotsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsAgentcopilotsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsAgentcopilotsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsAgentcopilotsAggregatesJobResultsOptions,
 ) (*AgentCopilotAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/agentcopilots/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *AgentCopilotAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -392,19 +404,25 @@ func GetAnalyticsAgenticvirtualagentsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsAgenticvirtualagentsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsAgenticvirtualagentsAggregatesJobResults: Fetch a page of results for an async agentic virtual agent aggregates query
 func GetAnalyticsAgenticvirtualagentsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsAgenticvirtualagentsAggregatesJobResultsOptions,
 ) (*AgenticVirtualAgentAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *AgenticVirtualAgentAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -413,49 +431,65 @@ func GetAnalyticsAgenticvirtualagentsAggregatesJobResults(
 	return out, nil
 }
 
+type GetAnalyticsBotflowDivisionsReportingturnsOptions struct {
+	After            *string
+	PageSize         *string
+	Interval         *string
+	ActionId         *string
+	SessionId        *string
+	Language         *string
+	AskActionResults *string
+}
+
 // GetAnalyticsBotflowDivisionsReportingturns: Get Reporting Turns (division aware).
 func GetAnalyticsBotflowDivisionsReportingturns(
 	ctx context.Context,
 	c *client.Client,
 	botFlowId string,
-	after string,
-	pageSize string,
-	interval string,
-	actionId string,
-	sessionId string,
-	language string,
-	askActionResults string,
+	opts *GetAnalyticsBotflowDivisionsReportingturnsOptions,
 ) (*ReportingTurnsResponse, error) {
 	path := "/api/v2/analytics/botflows/{botFlowId}/divisions/reportingturns"
 	path = strings.ReplaceAll(path, "{"+"botFlowId"+"}", url.PathEscape(fmt.Sprint(botFlowId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	if actionId != "" {
-		query.Set("actionId", actionId)
-	}
-	if sessionId != "" {
-		query.Set("sessionId", sessionId)
-	}
-	if language != "" {
-		query.Set("language", language)
-	}
-	if askActionResults != "" {
-		query.Set("askActionResults", askActionResults)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
+		}
+		if opts.ActionId != nil {
+			query.Set("actionId", *opts.ActionId)
+		}
+		if opts.SessionId != nil {
+			query.Set("sessionId", *opts.SessionId)
+		}
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
+		if opts.AskActionResults != nil {
+			query.Set("askActionResults", *opts.AskActionResults)
+		}
 	}
 	var out *ReportingTurnsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetAnalyticsBotflowReportingturnsOptions struct {
+	After            *string
+	PageSize         *string
+	Interval         *string
+	ActionId         *string
+	SessionId        *string
+	Language         *string
+	AskActionResults *string
 }
 
 // GetAnalyticsBotflowReportingturns: Get Reporting Turns.
@@ -463,38 +497,34 @@ func GetAnalyticsBotflowReportingturns(
 	ctx context.Context,
 	c *client.Client,
 	botFlowId string,
-	after string,
-	pageSize string,
-	interval string,
-	actionId string,
-	sessionId string,
-	language string,
-	askActionResults string,
+	opts *GetAnalyticsBotflowReportingturnsOptions,
 ) (*ReportingTurnsResponse, error) {
 	path := "/api/v2/analytics/botflows/{botFlowId}/reportingturns"
 	path = strings.ReplaceAll(path, "{"+"botFlowId"+"}", url.PathEscape(fmt.Sprint(botFlowId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	if actionId != "" {
-		query.Set("actionId", actionId)
-	}
-	if sessionId != "" {
-		query.Set("sessionId", sessionId)
-	}
-	if language != "" {
-		query.Set("language", language)
-	}
-	if askActionResults != "" {
-		query.Set("askActionResults", askActionResults)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
+		}
+		if opts.ActionId != nil {
+			query.Set("actionId", *opts.ActionId)
+		}
+		if opts.SessionId != nil {
+			query.Set("sessionId", *opts.SessionId)
+		}
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
+		if opts.AskActionResults != nil {
+			query.Set("askActionResults", *opts.AskActionResults)
+		}
 	}
 	var out *ReportingTurnsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -503,35 +533,41 @@ func GetAnalyticsBotflowReportingturns(
 	return out, nil
 }
 
+type GetAnalyticsBotflowSessionsOptions struct {
+	After               *string
+	PageSize            *string
+	Interval            *string
+	BotResultCategories *string
+	EndLanguage         *string
+}
+
 // GetAnalyticsBotflowSessions: Get Bot Flow Sessions.
 func GetAnalyticsBotflowSessions(
 	ctx context.Context,
 	c *client.Client,
 	botFlowId string,
-	after string,
-	pageSize string,
-	interval string,
-	botResultCategories string,
-	endLanguage string,
+	opts *GetAnalyticsBotflowSessionsOptions,
 ) (*SessionsResponse, error) {
 	path := "/api/v2/analytics/botflows/{botFlowId}/sessions"
 	path = strings.ReplaceAll(path, "{"+"botFlowId"+"}", url.PathEscape(fmt.Sprint(botFlowId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	if botResultCategories != "" {
-		query.Set("botResultCategories", botResultCategories)
-	}
-	if endLanguage != "" {
-		query.Set("endLanguage", endLanguage)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
+		}
+		if opts.BotResultCategories != nil {
+			query.Set("botResultCategories", *opts.BotResultCategories)
+		}
+		if opts.EndLanguage != nil {
+			query.Set("endLanguage", *opts.EndLanguage)
+		}
 	}
 	var out *SessionsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -557,19 +593,25 @@ func GetAnalyticsBotsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsBotsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsBotsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsBotsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsBotsAggregatesJobResultsOptions,
 ) (*BotAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/bots/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *BotAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -595,19 +637,25 @@ func GetAnalyticsCasemanagementAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsCasemanagementAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsCasemanagementAggregatesJobResults: Fetch a page of results for an async case management query
 func GetAnalyticsCasemanagementAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsCasemanagementAggregatesJobResultsOptions,
 ) (*CaseManagementAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/casemanagement/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *CaseManagementAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -650,19 +698,25 @@ func GetAnalyticsConversationsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsConversationsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsConversationsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsConversationsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsConversationsAggregatesJobResultsOptions,
 ) (*ConversationAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/conversations/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *ConversationAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -671,18 +725,24 @@ func GetAnalyticsConversationsAggregatesJobResults(
 	return out, nil
 }
 
+type GetAnalyticsConversationsDetailsOptions struct {
+	Id []string
+}
+
 // GetAnalyticsConversationsDetails: Gets multiple conversations by id
 func GetAnalyticsConversationsDetails(
 	ctx context.Context,
 	c *client.Client,
-	id []string,
+	opts *GetAnalyticsConversationsDetailsOptions,
 ) (*AnalyticsConversationWithoutAttributesMultiGetResponse, error) {
 	path := "/api/v2/analytics/conversations/details"
 
 	query := url.Values{}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
 	}
 	var out *AnalyticsConversationWithoutAttributesMultiGetResponse
@@ -709,22 +769,30 @@ func GetAnalyticsConversationsDetailsJob(
 	return out, nil
 }
 
+type GetAnalyticsConversationsDetailsJobResultsOptions struct {
+	Cursor   *string
+	PageSize *int
+}
+
 // GetAnalyticsConversationsDetailsJobResults: Fetch a page of results for an async details job
 func GetAnalyticsConversationsDetailsJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
-	pageSize int,
+	opts *GetAnalyticsConversationsDetailsJobResultsOptions,
 ) (*AnalyticsConversationAsyncQueryResponse, error) {
 	path := "/api/v2/analytics/conversations/details/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AnalyticsConversationAsyncQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -764,19 +832,25 @@ func GetAnalyticsCopilotsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsCopilotsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsCopilotsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsCopilotsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsCopilotsAggregatesJobResultsOptions,
 ) (*CopilotAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/copilots/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *CopilotAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -798,37 +872,43 @@ func GetAnalyticsDataextractionDownload(
 	return c.DoJSON(ctx, "GET", path, query, nil, nil)
 }
 
+type GetAnalyticsDataextractionDownloadsMetadataOptions struct {
+	Before     *string
+	After      *string
+	PageSize   *string
+	DataSchema *string
+	DateStart  *string
+	DateEnd    *string
+}
+
 // GetAnalyticsDataextractionDownloadsMetadata: Get metadata on files available for extraction
 func GetAnalyticsDataextractionDownloadsMetadata(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
-	dataSchema string,
-	dateStart string,
-	dateEnd string,
+	opts *GetAnalyticsDataextractionDownloadsMetadataOptions,
 ) (*DataExtractionFileSchemaListing, error) {
 	path := "/api/v2/analytics/dataextraction/downloads/metadata"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if dataSchema != "" {
-		query.Set("dataSchema", dataSchema)
-	}
-	if dateStart != "" {
-		query.Set("dateStart", dateStart)
-	}
-	if dateEnd != "" {
-		query.Set("dateEnd", dateEnd)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.DataSchema != nil {
+			query.Set("dataSchema", *opts.DataSchema)
+		}
+		if opts.DateStart != nil {
+			query.Set("dateStart", *opts.DateStart)
+		}
+		if opts.DateEnd != nil {
+			query.Set("dateEnd", *opts.DateEnd)
+		}
 	}
 	var out *DataExtractionFileSchemaListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -869,19 +949,25 @@ func GetAnalyticsEvaluationsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsEvaluationsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsEvaluationsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsEvaluationsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsEvaluationsAggregatesJobResultsOptions,
 ) (*EvaluationAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/evaluations/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *EvaluationAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -907,19 +993,25 @@ func GetAnalyticsFlowexecutionsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsFlowexecutionsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsFlowexecutionsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsFlowexecutionsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsFlowexecutionsAggregatesJobResultsOptions,
 ) (*FlowExecutionAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/flowexecutions/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *FlowExecutionAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -945,19 +1037,25 @@ func GetAnalyticsFlowsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsFlowsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsFlowsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsFlowsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsFlowsAggregatesJobResultsOptions,
 ) (*FlowAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/flows/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *FlowAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -983,19 +1081,25 @@ func GetAnalyticsJourneysAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsJourneysAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsJourneysAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsJourneysAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsJourneysAggregatesJobResultsOptions,
 ) (*JourneyAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/journeys/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *JourneyAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1021,19 +1125,25 @@ func GetAnalyticsKnowledgeAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsKnowledgeAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsKnowledgeAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsKnowledgeAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsKnowledgeAggregatesJobResultsOptions,
 ) (*KnowledgeAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/knowledge/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *KnowledgeAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1059,19 +1169,25 @@ func GetAnalyticsKpiattributionsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsKpiattributionsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsKpiattributionsAggregatesJobResults: Fetch a page of results for an async KPI attribution aggregates query
 func GetAnalyticsKpiattributionsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsKpiattributionsAggregatesJobResultsOptions,
 ) (*KpiAttributionAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/kpiattributions/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *KpiAttributionAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1097,34 +1213,46 @@ func GetAnalyticsReportingDashboardsUser(
 	return out, nil
 }
 
+type GetAnalyticsReportingDashboardsUsersOptions struct {
+	SortBy      *string
+	PageNumber  *int
+	PageSize    *int
+	Id          []string
+	State       *string
+	DeletedOnly *bool
+}
+
 // GetAnalyticsReportingDashboardsUsers: Get dashboards summary for users in a org
 func GetAnalyticsReportingDashboardsUsers(
 	ctx context.Context,
 	c *client.Client,
-	sortBy string,
-	pageNumber int,
-	pageSize int,
-	id []string,
-	state string,
-	deletedOnly bool,
+	opts *GetAnalyticsReportingDashboardsUsersOptions,
 ) (*DashboardUserListing, error) {
 	path := "/api/v2/analytics/reporting/dashboards/users"
 
 	query := url.Values{}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
+		if opts.DeletedOnly != nil {
+			query.Set("deletedOnly", fmt.Sprint(*opts.DeletedOnly))
 		}
 	}
-	if state != "" {
-		query.Set("state", state)
-	}
-	query.Set("deletedOnly", fmt.Sprint(deletedOnly))
 	var out *DashboardUserListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1132,18 +1260,28 @@ func GetAnalyticsReportingDashboardsUsers(
 	return out, nil
 }
 
+type GetAnalyticsReportingExportsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetAnalyticsReportingExports: Get all view export requests for a user
 func GetAnalyticsReportingExports(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetAnalyticsReportingExportsOptions,
 ) (*ReportingExportJobListing, error) {
 	path := "/api/v2/analytics/reporting/exports"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *ReportingExportJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1181,38 +1319,48 @@ func GetAnalyticsReportingSettings(
 	return out, nil
 }
 
+type GetAnalyticsReportingSettingsDashboardsQueryOptions struct {
+	Name           *string
+	DashboardState *string
+	SortBy         *string
+	PageNumber     *int
+	PageSize       *int
+}
+
 // GetAnalyticsReportingSettingsDashboardsQuery: Get list of dashboard configurations
 func GetAnalyticsReportingSettingsDashboardsQuery(
 	ctx context.Context,
 	c *client.Client,
-	name string,
 	dashboardType string,
-	dashboardState string,
 	dashboardAccessFilter string,
-	sortBy string,
-	pageNumber int,
-	pageSize int,
+	opts *GetAnalyticsReportingSettingsDashboardsQueryOptions,
 ) (*DashboardConfigurationListing, error) {
 	path := "/api/v2/analytics/reporting/settings/dashboards/query"
 
 	query := url.Values{}
-	if name != "" {
-		query.Set("name", name)
-	}
 	if dashboardType != "" {
 		query.Set("dashboardType", dashboardType)
-	}
-	if dashboardState != "" {
-		query.Set("dashboardState", dashboardState)
 	}
 	if dashboardAccessFilter != "" {
 		query.Set("dashboardAccessFilter", dashboardAccessFilter)
 	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
+	if opts != nil {
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.DashboardState != nil {
+			query.Set("dashboardState", *opts.DashboardState)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DashboardConfigurationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1220,33 +1368,49 @@ func GetAnalyticsReportingSettingsDashboardsQuery(
 	return out, nil
 }
 
+type GetAnalyticsReportingSettingsUserDashboardsOptions struct {
+	SortBy       *string
+	PageNumber   *int
+	PageSize     *int
+	PublicOnly   *bool
+	FavoriteOnly *bool
+	DeletedOnly  *bool
+	Name         *string
+}
+
 // GetAnalyticsReportingSettingsUserDashboards: Get list of dashboards for an user
 func GetAnalyticsReportingSettingsUserDashboards(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	sortBy string,
-	pageNumber int,
-	pageSize int,
-	publicOnly bool,
-	favoriteOnly bool,
-	deletedOnly bool,
-	name string,
+	opts *GetAnalyticsReportingSettingsUserDashboardsOptions,
 ) (*DashboardConfigurationListing, error) {
 	path := "/api/v2/analytics/reporting/settings/users/{userId}/dashboards"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("publicOnly", fmt.Sprint(publicOnly))
-	query.Set("favoriteOnly", fmt.Sprint(favoriteOnly))
-	query.Set("deletedOnly", fmt.Sprint(deletedOnly))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PublicOnly != nil {
+			query.Set("publicOnly", fmt.Sprint(*opts.PublicOnly))
+		}
+		if opts.FavoriteOnly != nil {
+			query.Set("favoriteOnly", fmt.Sprint(*opts.FavoriteOnly))
+		}
+		if opts.DeletedOnly != nil {
+			query.Set("deletedOnly", fmt.Sprint(*opts.DeletedOnly))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *DashboardConfigurationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1272,19 +1436,25 @@ func GetAnalyticsResolutionsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsResolutionsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsResolutionsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsResolutionsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsResolutionsAggregatesJobResultsOptions,
 ) (*ResolutionAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/resolutions/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *ResolutionAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1310,19 +1480,25 @@ func GetAnalyticsSummariesAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsSummariesAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsSummariesAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsSummariesAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsSummariesAggregatesJobResultsOptions,
 ) (*SummaryAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/summaries/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *SummaryAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1348,19 +1524,25 @@ func GetAnalyticsSurveysAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsSurveysAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsSurveysAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsSurveysAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsSurveysAggregatesJobResultsOptions,
 ) (*SurveyAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/surveys/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *SurveyAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1386,19 +1568,25 @@ func GetAnalyticsTaskmanagementAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsTaskmanagementAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsTaskmanagementAggregatesJobResults: Fetch a page of results for an async task management query
 func GetAnalyticsTaskmanagementAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsTaskmanagementAggregatesJobResultsOptions,
 ) (*TaskManagementAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/taskmanagement/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *TaskManagementAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1424,19 +1612,25 @@ func GetAnalyticsTranscriptsAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsTranscriptsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsTranscriptsAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsTranscriptsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsTranscriptsAggregatesJobResultsOptions,
 ) (*TranscriptAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/transcripts/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *TranscriptAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1462,19 +1656,25 @@ func GetAnalyticsUsersAggregatesJob(
 	return out, nil
 }
 
+type GetAnalyticsUsersAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetAnalyticsUsersAggregatesJobResults: Fetch a page of results for an async aggregates query
 func GetAnalyticsUsersAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetAnalyticsUsersAggregatesJobResultsOptions,
 ) (*UserAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/analytics/users/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *UserAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1500,22 +1700,30 @@ func GetAnalyticsUsersDetailsJob(
 	return out, nil
 }
 
+type GetAnalyticsUsersDetailsJobResultsOptions struct {
+	Cursor   *string
+	PageSize *int
+}
+
 // GetAnalyticsUsersDetailsJobResults: Fetch a page of results for an async query
 func GetAnalyticsUsersDetailsJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
-	pageSize int,
+	opts *GetAnalyticsUsersDetailsJobResultsOptions,
 ) (*AnalyticsUserDetailsAsyncQueryResponse, error) {
 	path := "/api/v2/analytics/users/details/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AnalyticsUserDetailsAsyncQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1650,19 +1858,25 @@ func PostAnalyticsAgenticvirtualagentsAggregatesQuery(
 	return out, nil
 }
 
+type PostAnalyticsAgentsStatusCountsOptions struct {
+	GroupBy []string
+}
+
 // PostAnalyticsAgentsStatusCounts: Count agents by different groupings
 func PostAnalyticsAgentsStatusCounts(
 	ctx context.Context,
 	c *client.Client,
-	groupBy []string,
 	body *AgentStateCountsRequest,
+	opts *PostAnalyticsAgentsStatusCountsOptions,
 ) (*AnalyticsAgentStateCountsResponse, error) {
 	path := "/api/v2/analytics/agents/status/counts"
 
 	query := url.Values{}
-	for _, v := range groupBy {
-		if v != "" {
-			query.Add("groupBy", v)
+	if opts != nil {
+		for _, v := range opts.GroupBy {
+			if v != "" {
+				query.Add("groupBy", v)
+			}
 		}
 	}
 	var out *AnalyticsAgentStateCountsResponse
@@ -1770,19 +1984,29 @@ func PostAnalyticsConversationDetailsProperties(
 	return out, nil
 }
 
+type PostAnalyticsConversationsActivityQueryOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // PostAnalyticsConversationsActivityQuery: Query for conversation activity observations
 func PostAnalyticsConversationsActivityQuery(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
 	body *ConversationActivityQuery,
+	opts *PostAnalyticsConversationsActivityQueryOptions,
 ) (*ConversationActivityResponse, error) {
 	path := "/api/v2/analytics/conversations/activity/query"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *ConversationActivityResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -1966,19 +2190,29 @@ func PostAnalyticsFlowexecutionsAggregatesQuery(
 	return out, nil
 }
 
+type PostAnalyticsFlowsActivityQueryOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // PostAnalyticsFlowsActivityQuery: Query for flow activity observations
 func PostAnalyticsFlowsActivityQuery(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
 	body *FlowActivityQuery,
+	opts *PostAnalyticsFlowsActivityQueryOptions,
 ) (*FlowActivityResponse, error) {
 	path := "/api/v2/analytics/flows/activity/query"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *FlowActivityResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2250,19 +2484,29 @@ func PostAnalyticsResolutionsAggregatesQuery(
 	return out, nil
 }
 
+type PostAnalyticsRoutingActivityQueryOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // PostAnalyticsRoutingActivityQuery: Query for user activity observations
 func PostAnalyticsRoutingActivityQuery(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
 	body *RoutingActivityQuery,
+	opts *PostAnalyticsRoutingActivityQueryOptions,
 ) (*RoutingActivityResponse, error) {
 	path := "/api/v2/analytics/routing/activity/query"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *RoutingActivityResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2366,21 +2610,29 @@ func PostAnalyticsTaskmanagementAggregatesQuery(
 	return out, nil
 }
 
+type PostAnalyticsTaskmanagementMetricsQueryOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // PostAnalyticsTaskmanagementMetricsQuery: Query for task management observations
 func PostAnalyticsTaskmanagementMetricsQuery(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize int,
 	body *TaskManagementObservationQuery,
+	opts *PostAnalyticsTaskmanagementMetricsQueryOptions,
 ) (*TaskManagementObservationQueryResponse, error) {
 	path := "/api/v2/analytics/taskmanagement/metrics/query"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *TaskManagementObservationQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2388,19 +2640,29 @@ func PostAnalyticsTaskmanagementMetricsQuery(
 	return out, nil
 }
 
+type PostAnalyticsTeamsActivityQueryOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // PostAnalyticsTeamsActivityQuery: Query for team activity observations
 func PostAnalyticsTeamsActivityQuery(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
 	body *TeamActivityQuery,
+	opts *PostAnalyticsTeamsActivityQueryOptions,
 ) (*TeamActivityResponse, error) {
 	path := "/api/v2/analytics/teams/activity/query"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TeamActivityResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2440,19 +2702,29 @@ func PostAnalyticsTranscriptsAggregatesQuery(
 	return out, nil
 }
 
+type PostAnalyticsUsersActivityQueryOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // PostAnalyticsUsersActivityQuery: Query for user activity observations
 func PostAnalyticsUsersActivityQuery(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
 	body *UserActivityQuery,
+	opts *PostAnalyticsUsersActivityQueryOptions,
 ) (*UserActivityResponse, error) {
 	path := "/api/v2/analytics/users/activity/query"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *UserActivityResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

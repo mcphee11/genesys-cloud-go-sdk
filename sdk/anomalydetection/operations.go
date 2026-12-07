@@ -9,35 +9,41 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
+type GetSignalsAnomalydetectionQueueAnalysisOptions struct {
+	Metrics    []string
+	MediaTypes []string
+	StartTime  *string
+	EndTime    *string
+}
+
 // GetSignalsAnomalydetectionQueueAnalysis: Get forecasted bounds and analysis for the specified queue
 func GetSignalsAnomalydetectionQueueAnalysis(
 	ctx context.Context,
 	c *client.Client,
 	queueId string,
-	metrics []string,
-	mediaTypes []string,
-	startTime string,
-	endTime string,
+	opts *GetSignalsAnomalydetectionQueueAnalysisOptions,
 ) (*AnomalyDetectionQueueAnalysisResponse, error) {
 	path := "/api/v2/signals/anomalydetection/queues/{queueId}/analysis"
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	for _, v := range metrics {
-		if v != "" {
-			query.Add("metrics", v)
+	if opts != nil {
+		for _, v := range opts.Metrics {
+			if v != "" {
+				query.Add("metrics", v)
+			}
 		}
-	}
-	for _, v := range mediaTypes {
-		if v != "" {
-			query.Add("mediaTypes", v)
+		for _, v := range opts.MediaTypes {
+			if v != "" {
+				query.Add("mediaTypes", v)
+			}
 		}
-	}
-	if startTime != "" {
-		query.Set("startTime", startTime)
-	}
-	if endTime != "" {
-		query.Set("endTime", endTime)
+		if opts.StartTime != nil {
+			query.Set("startTime", *opts.StartTime)
+		}
+		if opts.EndTime != nil {
+			query.Set("endTime", *opts.EndTime)
+		}
 	}
 	var out *AnomalyDetectionQueueAnalysisResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -80,18 +86,28 @@ func GetSignalsAnomalydetectionQueueAnomaly(
 	return out, nil
 }
 
+type GetSignalsAnomalydetectionQueuesAvailableOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetSignalsAnomalydetectionQueuesAvailable: Get queues available for anomaly detection monitoring
 func GetSignalsAnomalydetectionQueuesAvailable(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetSignalsAnomalydetectionQueuesAvailableOptions,
 ) (*AnomalyDetectionAvailableQueueListing, error) {
 	path := "/api/v2/signals/anomalydetection/queues/available"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *AnomalyDetectionAvailableQueueListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

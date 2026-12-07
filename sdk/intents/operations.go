@@ -35,20 +35,30 @@ func DeleteIntentsCustomerintent(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetIntentsAssignmentsExternalcontactOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetIntentsAssignmentsExternalcontact: Get customer intent assignments for externalContactId
 func GetIntentsAssignmentsExternalcontact(
 	ctx context.Context,
 	c *client.Client,
 	externalContactId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetIntentsAssignmentsExternalcontactOptions,
 ) (*CustomerIntentAssignmentListing, error) {
 	path := "/api/v2/intents/assignments/externalcontacts/{externalContactId}"
 	path = strings.ReplaceAll(path, "{"+"externalContactId"+"}", url.PathEscape(fmt.Sprint(externalContactId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *CustomerIntentAssignmentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -56,21 +66,31 @@ func GetIntentsAssignmentsExternalcontact(
 	return out, nil
 }
 
+type GetIntentsCategoriesOptions struct {
+	PageSize   *int
+	PageNumber *int
+	QueryValue *string
+}
+
 // GetIntentsCategories: Get categories
 func GetIntentsCategories(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	queryValue string,
+	opts *GetIntentsCategoriesOptions,
 ) (*IntentsCategoryListing, error) {
 	path := "/api/v2/intents/categories"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if queryValue != "" {
-		query.Set("queryValue", queryValue)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.QueryValue != nil {
+			query.Set("queryValue", *opts.QueryValue)
+		}
 	}
 	var out *IntentsCategoryListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -79,18 +99,26 @@ func GetIntentsCategories(
 	return out, nil
 }
 
+type GetIntentsCategoryOptions struct {
+	IncludeUsage *bool
+}
+
 // GetIntentsCategory: Get category for categoryId
 func GetIntentsCategory(
 	ctx context.Context,
 	c *client.Client,
 	categoryId string,
-	includeUsage bool,
+	opts *GetIntentsCategoryOptions,
 ) (*IntentsCategory, error) {
 	path := "/api/v2/intents/categories/{categoryId}"
 	path = strings.ReplaceAll(path, "{"+"categoryId"+"}", url.PathEscape(fmt.Sprint(categoryId)))
 
 	query := url.Values{}
-	query.Set("includeUsage", fmt.Sprint(includeUsage))
+	if opts != nil {
+		if opts.IncludeUsage != nil {
+			query.Set("includeUsage", fmt.Sprint(*opts.IncludeUsage))
+		}
+	}
 	var out *IntentsCategory
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -98,18 +126,26 @@ func GetIntentsCategory(
 	return out, nil
 }
 
+type GetIntentsCustomerintentOptions struct {
+	IncludeUsage *bool
+}
+
 // GetIntentsCustomerintent: Get customer intent for customerIntentId
 func GetIntentsCustomerintent(
 	ctx context.Context,
 	c *client.Client,
 	customerIntentId string,
-	includeUsage bool,
+	opts *GetIntentsCustomerintentOptions,
 ) (*CustomerIntentResponse, error) {
 	path := "/api/v2/intents/customerintents/{customerIntentId}"
 	path = strings.ReplaceAll(path, "{"+"customerIntentId"+"}", url.PathEscape(fmt.Sprint(customerIntentId)))
 
 	query := url.Values{}
-	query.Set("includeUsage", fmt.Sprint(includeUsage))
+	if opts != nil {
+		if opts.IncludeUsage != nil {
+			query.Set("includeUsage", fmt.Sprint(*opts.IncludeUsage))
+		}
+	}
 	var out *CustomerIntentResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -117,23 +153,33 @@ func GetIntentsCustomerintent(
 	return out, nil
 }
 
+type GetIntentsCustomerintentSourceintentsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	QueryValue *string
+}
+
 // GetIntentsCustomerintentSourceintents: Get source intents mapped to a customer intent
 func GetIntentsCustomerintentSourceintents(
 	ctx context.Context,
 	c *client.Client,
 	customerIntentId string,
-	pageSize int,
-	pageNumber int,
-	queryValue string,
+	opts *GetIntentsCustomerintentSourceintentsOptions,
 ) (*CustomerSourceIntentListing, error) {
 	path := "/api/v2/intents/customerintents/{customerIntentId}/sourceintents"
 	path = strings.ReplaceAll(path, "{"+"customerIntentId"+"}", url.PathEscape(fmt.Sprint(customerIntentId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if queryValue != "" {
-		query.Set("queryValue", queryValue)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.QueryValue != nil {
+			query.Set("queryValue", *opts.QueryValue)
+		}
 	}
 	var out *CustomerSourceIntentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -142,25 +188,35 @@ func GetIntentsCustomerintentSourceintents(
 	return out, nil
 }
 
+type GetIntentsCustomerintentsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	QueryValue *string
+	CategoryId *string
+}
+
 // GetIntentsCustomerintents: Get customer intents
 func GetIntentsCustomerintents(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	queryValue string,
-	categoryId string,
+	opts *GetIntentsCustomerintentsOptions,
 ) (*CustomerIntentListing, error) {
 	path := "/api/v2/intents/customerintents"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if queryValue != "" {
-		query.Set("queryValue", queryValue)
-	}
-	if categoryId != "" {
-		query.Set("categoryId", categoryId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.QueryValue != nil {
+			query.Set("queryValue", *opts.QueryValue)
+		}
+		if opts.CategoryId != nil {
+			query.Set("categoryId", *opts.CategoryId)
+		}
 	}
 	var out *CustomerIntentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -169,25 +225,35 @@ func GetIntentsCustomerintents(
 	return out, nil
 }
 
+type GetIntentsSourceintentsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Type       *string
+	SourceId   *string
+}
+
 // GetIntentsSourceintents: Get all mapped source intents by type. If no type selected default is type Segment
 func GetIntentsSourceintents(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	pType string,
-	sourceId string,
+	opts *GetIntentsSourceintentsOptions,
 ) (*CustomerSourceIntentListing, error) {
 	path := "/api/v2/intents/sourceintents"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if pType != "" {
-		query.Set("type", pType)
-	}
-	if sourceId != "" {
-		query.Set("sourceId", sourceId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Type != nil {
+			query.Set("type", *opts.Type)
+		}
+		if opts.SourceId != nil {
+			query.Set("sourceId", *opts.SourceId)
+		}
 	}
 	var out *CustomerSourceIntentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

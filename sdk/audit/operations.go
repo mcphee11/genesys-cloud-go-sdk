@@ -56,30 +56,40 @@ func GetAuditsQueryTransactionId(
 	return out, nil
 }
 
+type GetAuditsQueryTransactionIdResultsOptions struct {
+	Cursor        *string
+	PageSize      *int
+	Expand        []string
+	AllowRedirect *bool
+}
+
 // GetAuditsQueryTransactionIdResults: Get results of audit query
 func GetAuditsQueryTransactionIdResults(
 	ctx context.Context,
 	c *client.Client,
 	transactionId string,
-	cursor string,
-	pageSize int,
-	expand []string,
-	allowRedirect bool,
+	opts *GetAuditsQueryTransactionIdResultsOptions,
 ) (*AuditQueryExecutionResultsResponse, error) {
 	path := "/api/v2/audits/query/{transactionId}/results"
 	path = strings.ReplaceAll(path, "{"+"transactionId"+"}", url.PathEscape(fmt.Sprint(transactionId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.AllowRedirect != nil {
+			query.Set("allowRedirect", fmt.Sprint(*opts.AllowRedirect))
 		}
 	}
-	query.Set("allowRedirect", fmt.Sprint(allowRedirect))
 	var out *AuditQueryExecutionResultsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -103,19 +113,25 @@ func PostAuditsQuery(
 	return out, nil
 }
 
+type PostAuditsQueryRealtimeOptions struct {
+	Expand []string
+}
+
 // PostAuditsQueryRealtime: This endpoint will only retrieve 14 days worth of audits for certain services. Please use /query to get a full list and older audits.
 func PostAuditsQueryRealtime(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
 	body *AuditRealtimeQueryRequest,
+	opts *PostAuditsQueryRealtimeOptions,
 ) (*AuditRealtimeQueryResultsResponse, error) {
 	path := "/api/v2/audits/query/realtime"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *AuditRealtimeQueryResultsResponse
@@ -125,19 +141,25 @@ func PostAuditsQueryRealtime(
 	return out, nil
 }
 
+type PostAuditsQueryRealtimeRelatedOptions struct {
+	Expand []string
+}
+
 // PostAuditsQueryRealtimeRelated: Often a single action results in multiple audits. The endpoint retrieves all audits created by the same action as the given audit id.
 func PostAuditsQueryRealtimeRelated(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
 	body *AuditRealtimeRelatedRequest,
+	opts *PostAuditsQueryRealtimeRelatedOptions,
 ) (*AuditRealtimeRelatedResultsResponse, error) {
 	path := "/api/v2/audits/query/realtime/related"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *AuditRealtimeRelatedResultsResponse

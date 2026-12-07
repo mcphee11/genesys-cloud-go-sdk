@@ -22,18 +22,28 @@ func DeleteEmployeeengagementCelebration(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetEmployeeengagementCelebrationsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetEmployeeengagementCelebrations: Get all celebrations
 func GetEmployeeengagementCelebrations(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetEmployeeengagementCelebrationsOptions,
 ) (*GetCelebrationListing, error) {
 	path := "/api/v2/employeeengagement/celebrations"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *GetCelebrationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -58,34 +68,44 @@ func GetEmployeeengagementRecognition(
 	return out, nil
 }
 
+type GetEmployeeengagementRecognitionsOptions struct {
+	Direction  *string
+	Recipient  *string
+	DateStart  *string
+	DateEnd    *string
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetEmployeeengagementRecognitions: Gets sent recognitions
 func GetEmployeeengagementRecognitions(
 	ctx context.Context,
 	c *client.Client,
-	direction string,
-	recipient string,
-	dateStart string,
-	dateEnd string,
-	pageSize int,
-	pageNumber int,
+	opts *GetEmployeeengagementRecognitionsOptions,
 ) (*Recognitions, error) {
 	path := "/api/v2/employeeengagement/recognitions"
 
 	query := url.Values{}
-	if direction != "" {
-		query.Set("direction", direction)
+	if opts != nil {
+		if opts.Direction != nil {
+			query.Set("direction", *opts.Direction)
+		}
+		if opts.Recipient != nil {
+			query.Set("recipient", *opts.Recipient)
+		}
+		if opts.DateStart != nil {
+			query.Set("dateStart", *opts.DateStart)
+		}
+		if opts.DateEnd != nil {
+			query.Set("dateEnd", *opts.DateEnd)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
 	}
-	if recipient != "" {
-		query.Set("recipient", recipient)
-	}
-	if dateStart != "" {
-		query.Set("dateStart", dateStart)
-	}
-	if dateEnd != "" {
-		query.Set("dateEnd", dateEnd)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
 	var out *Recognitions
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

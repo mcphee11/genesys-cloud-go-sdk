@@ -22,19 +22,31 @@ func DeleteSocialmediaEscalationrule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type DeleteSocialmediaTopicOptions struct {
+	HardDelete *bool
+}
+
 // DeleteSocialmediaTopic: Delete a social topic.
 func DeleteSocialmediaTopic(
 	ctx context.Context,
 	c *client.Client,
 	topicId string,
-	hardDelete bool,
+	opts *DeleteSocialmediaTopicOptions,
 ) error {
 	path := "/api/v2/socialmedia/topics/{topicId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	query.Set("hardDelete", fmt.Sprint(hardDelete))
+	if opts != nil {
+		if opts.HardDelete != nil {
+			query.Set("hardDelete", fmt.Sprint(*opts.HardDelete))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+type DeleteSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdOptions struct {
+	HardDelete *bool
 }
 
 // DeleteSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId: Delete a Facebook data ingestion rule.
@@ -43,15 +55,23 @@ func DeleteSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	c *client.Client,
 	topicId string,
 	facebookIngestionRuleId string,
-	hardDelete bool,
+	opts *DeleteSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdOptions,
 ) error {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"facebookIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(facebookIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("hardDelete", fmt.Sprint(hardDelete))
+	if opts != nil {
+		if opts.HardDelete != nil {
+			query.Set("hardDelete", fmt.Sprint(*opts.HardDelete))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+type DeleteSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdOptions struct {
+	HardDelete *bool
 }
 
 // DeleteSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId: Delete a Instagram data ingestion rule.
@@ -60,15 +80,23 @@ func DeleteSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	c *client.Client,
 	topicId string,
 	instagramIngestionRuleId string,
-	hardDelete bool,
+	opts *DeleteSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdOptions,
 ) error {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"instagramIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(instagramIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("hardDelete", fmt.Sprint(hardDelete))
+	if opts != nil {
+		if opts.HardDelete != nil {
+			query.Set("hardDelete", fmt.Sprint(*opts.HardDelete))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+type DeleteSocialmediaTopicDataingestionrulesOpenOpenIdOptions struct {
+	HardDelete *bool
 }
 
 // DeleteSocialmediaTopicDataingestionrulesOpenOpenId: Delete a open data ingestion rule.
@@ -77,15 +105,23 @@ func DeleteSocialmediaTopicDataingestionrulesOpenOpenId(
 	c *client.Client,
 	topicId string,
 	openId string,
-	hardDelete bool,
+	opts *DeleteSocialmediaTopicDataingestionrulesOpenOpenIdOptions,
 ) error {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"openId"+"}", url.PathEscape(fmt.Sprint(openId)))
 
 	query := url.Values{}
-	query.Set("hardDelete", fmt.Sprint(hardDelete))
+	if opts != nil {
+		if opts.HardDelete != nil {
+			query.Set("hardDelete", fmt.Sprint(*opts.HardDelete))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+type DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdOptions struct {
+	HardDelete *bool
 }
 
 // DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId: Delete a X (formally Twitter) data ingestion rule.
@@ -94,14 +130,18 @@ func DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	c *client.Client,
 	topicId string,
 	twitterIngestionRuleId string,
-	hardDelete bool,
+	opts *DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdOptions,
 ) error {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"twitterIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(twitterIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("hardDelete", fmt.Sprint(hardDelete))
+	if opts != nil {
+		if opts.HardDelete != nil {
+			query.Set("hardDelete", fmt.Sprint(*opts.HardDelete))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -122,19 +162,25 @@ func GetSocialmediaAnalyticsAggregatesJob(
 	return out, nil
 }
 
+type GetSocialmediaAnalyticsAggregatesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetSocialmediaAnalyticsAggregatesJobResults: Fetch a page of results for an async social media query
 func GetSocialmediaAnalyticsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetSocialmediaAnalyticsAggregatesJobResultsOptions,
 ) (*SocialMediaAsyncAggregateQueryResponse, error) {
 	path := "/api/v2/socialmedia/analytics/aggregates/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *SocialMediaAsyncAggregateQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -160,19 +206,25 @@ func GetSocialmediaAnalyticsMessagesJob(
 	return out, nil
 }
 
+type GetSocialmediaAnalyticsMessagesJobResultsOptions struct {
+	Cursor *string
+}
+
 // GetSocialmediaAnalyticsMessagesJobResults: Fetch a page of results for an async social media messages query
 func GetSocialmediaAnalyticsMessagesJobResults(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	cursor string,
+	opts *GetSocialmediaAnalyticsMessagesJobResultsOptions,
 ) (*SocialMediaAsyncDetailQueryResponse, error) {
 	path := "/api/v2/socialmedia/analytics/messages/jobs/{jobId}/results"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *SocialMediaAsyncDetailQueryResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -181,19 +233,25 @@ func GetSocialmediaAnalyticsMessagesJobResults(
 	return out, nil
 }
 
+type GetSocialmediaEscalationruleOptions struct {
+	Expand *string
+}
+
 // GetSocialmediaEscalationrule: Get a single escalation rule.
 func GetSocialmediaEscalationrule(
 	ctx context.Context,
 	c *client.Client,
 	escalationRuleId string,
-	expand string,
+	opts *GetSocialmediaEscalationruleOptions,
 ) (*EscalationRuleResponse, error) {
 	path := "/api/v2/socialmedia/escalationrules/{escalationRuleId}"
 	path = strings.ReplaceAll(path, "{"+"escalationRuleId"+"}", url.PathEscape(fmt.Sprint(escalationRuleId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *EscalationRuleResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -202,21 +260,31 @@ func GetSocialmediaEscalationrule(
 	return out, nil
 }
 
+type GetSocialmediaEscalationrulesOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetSocialmediaEscalationrules: Retrieve all escalation rules for a division.
 func GetSocialmediaEscalationrules(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
 	divisionId string,
+	opts *GetSocialmediaEscalationrulesOptions,
 ) (*SocialEscalationResponseEntityListing, error) {
 	path := "/api/v2/socialmedia/escalationrules"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	if divisionId != "" {
 		query.Set("divisionId", divisionId)
+	}
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
 	var out *SocialEscalationResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -225,18 +293,26 @@ func GetSocialmediaEscalationrules(
 	return out, nil
 }
 
+type GetSocialmediaTopicOptions struct {
+	IncludeDeleted *bool
+}
+
 // GetSocialmediaTopic: Get a single social topic.
 func GetSocialmediaTopic(
 	ctx context.Context,
 	c *client.Client,
 	topicId string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicOptions,
 ) (*SocialTopicWithDataIngestionRuleMetadataResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *SocialTopicWithDataIngestionRuleMetadataResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -244,27 +320,43 @@ func GetSocialmediaTopic(
 	return out, nil
 }
 
+type GetSocialmediaTopicDataingestionrulesOptions struct {
+	PageNumber     *int
+	PageSize       *int
+	IncludeDeleted *bool
+}
+
 // GetSocialmediaTopicDataingestionrules: Retrieve all social topic data ingestion rules with pagination.
 func GetSocialmediaTopicDataingestionrules(
 	ctx context.Context,
 	c *client.Client,
 	topicId string,
-	pageNumber int,
-	pageSize int,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesOptions,
 ) (*GenericDataIngestionRuleResponseEntityListing, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *GenericDataIngestionRuleResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdOptions struct {
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId: Get a single Facebook data ingestion rule.
@@ -273,19 +365,27 @@ func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	c *client.Client,
 	topicId string,
 	facebookIngestionRuleId string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdOptions,
 ) (*FacebookDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"facebookIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(facebookIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *FacebookDataIngestionRuleResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersionOptions struct {
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion: Get a single Facebook data ingestion rule version.
@@ -295,7 +395,7 @@ func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion
 	topicId string,
 	facebookIngestionRuleId string,
 	dataIngestionRuleVersion string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersionOptions,
 ) (*FacebookDataIngestionRuleVersionResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId}/versions/{dataIngestionRuleVersion}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
@@ -303,12 +403,22 @@ func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion
 	path = strings.ReplaceAll(path, "{"+"dataIngestionRuleVersion"+"}", url.PathEscape(fmt.Sprint(dataIngestionRuleVersion)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *FacebookDataIngestionRuleVersionResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersionsOptions struct {
+	PageNumber     *int
+	PageSize       *int
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersions: Get the Facebook data ingestion rule versions.
@@ -317,23 +427,33 @@ func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion
 	c *client.Client,
 	topicId string,
 	facebookIngestionRuleId string,
-	pageNumber int,
-	pageSize int,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersionsOptions,
 ) (*FacebookDataIngestionRuleVersionResponseEntityListing, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId}/versions"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"facebookIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(facebookIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *FacebookDataIngestionRuleVersionResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdOptions struct {
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId: Get a single Instagram data ingestion rule.
@@ -342,19 +462,27 @@ func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	c *client.Client,
 	topicId string,
 	instagramIngestionRuleId string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdOptions,
 ) (*InstagramDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"instagramIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(instagramIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *InstagramDataIngestionRuleResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersionOptions struct {
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersion: Get a single Instagram data ingestion rule version.
@@ -364,7 +492,7 @@ func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersi
 	topicId string,
 	instagramIngestionRuleId string,
 	dataIngestionRuleVersion string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersionOptions,
 ) (*InstagramDataIngestionRuleVersionResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId}/versions/{dataIngestionRuleVersion}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
@@ -372,12 +500,22 @@ func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersi
 	path = strings.ReplaceAll(path, "{"+"dataIngestionRuleVersion"+"}", url.PathEscape(fmt.Sprint(dataIngestionRuleVersion)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *InstagramDataIngestionRuleVersionResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersionsOptions struct {
+	PageNumber     *int
+	PageSize       *int
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersions: Get the Instagram data ingestion rule versions.
@@ -386,23 +524,33 @@ func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersi
 	c *client.Client,
 	topicId string,
 	instagramIngestionRuleId string,
-	pageNumber int,
-	pageSize int,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersionsOptions,
 ) (*InstagramDataIngestionRuleVersionResponseEntityListing, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId}/versions"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"instagramIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(instagramIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *InstagramDataIngestionRuleVersionResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesOpenOpenIdOptions struct {
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesOpenOpenId: Get a single open data ingestion rule.
@@ -411,19 +559,27 @@ func GetSocialmediaTopicDataingestionrulesOpenOpenId(
 	c *client.Client,
 	topicId string,
 	openId string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesOpenOpenIdOptions,
 ) (*OpenDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"openId"+"}", url.PathEscape(fmt.Sprint(openId)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *OpenDataIngestionRuleResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionOptions struct {
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesOpenOpenIdVersion: Get a single Open data ingestion rule version.
@@ -433,7 +589,7 @@ func GetSocialmediaTopicDataingestionrulesOpenOpenIdVersion(
 	topicId string,
 	openId string,
 	dataIngestionRuleVersion string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionOptions,
 ) (*OpenDataIngestionRuleVersionResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId}/versions/{dataIngestionRuleVersion}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
@@ -441,12 +597,22 @@ func GetSocialmediaTopicDataingestionrulesOpenOpenIdVersion(
 	path = strings.ReplaceAll(path, "{"+"dataIngestionRuleVersion"+"}", url.PathEscape(fmt.Sprint(dataIngestionRuleVersion)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *OpenDataIngestionRuleVersionResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionsOptions struct {
+	PageNumber     *int
+	PageSize       *int
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions: Get the Open data ingestion rule versions.
@@ -455,23 +621,33 @@ func GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions(
 	c *client.Client,
 	topicId string,
 	openId string,
-	pageNumber int,
-	pageSize int,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionsOptions,
 ) (*OpenDataIngestionRuleVersionResponseEntityListing, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId}/versions"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"openId"+"}", url.PathEscape(fmt.Sprint(openId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *OpenDataIngestionRuleVersionResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdOptions struct {
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId: Get a single X (formally Twitter) data ingestion rule.
@@ -480,19 +656,27 @@ func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	c *client.Client,
 	topicId string,
 	twitterIngestionRuleId string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdOptions,
 ) (*TwitterDataIngestionRuleResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"twitterIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(twitterIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *TwitterDataIngestionRuleResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionOptions struct {
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersion: Get a single X (formally Twitter) data ingestion rule version.
@@ -502,7 +686,7 @@ func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersion(
 	topicId string,
 	twitterIngestionRuleId string,
 	dataIngestionRuleVersion string,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionOptions,
 ) (*TwitterDataIngestionRuleVersionResponse, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId}/versions/{dataIngestionRuleVersion}"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
@@ -510,12 +694,22 @@ func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersion(
 	path = strings.ReplaceAll(path, "{"+"dataIngestionRuleVersion"+"}", url.PathEscape(fmt.Sprint(dataIngestionRuleVersion)))
 
 	query := url.Values{}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *TwitterDataIngestionRuleVersionResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionsOptions struct {
+	PageNumber     *int
+	PageSize       *int
+	IncludeDeleted *bool
 }
 
 // GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions: Get the Open data ingestion rule versions.
@@ -524,18 +718,24 @@ func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions(
 	c *client.Client,
 	topicId string,
 	twitterIngestionRuleId string,
-	pageNumber int,
-	pageSize int,
-	includeDeleted bool,
+	opts *GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionsOptions,
 ) (*TwitterDataIngestionRuleVersionResponseEntityListing, error) {
 	path := "/api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId}/versions"
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 	path = strings.ReplaceAll(path, "{"+"twitterIngestionRuleId"+"}", url.PathEscape(fmt.Sprint(twitterIngestionRuleId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+	}
 	var out *TwitterDataIngestionRuleVersionResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -543,34 +743,46 @@ func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions(
 	return out, nil
 }
 
+type GetSocialmediaTopicsOptions struct {
+	PageNumber     *int
+	PageSize       *int
+	DivisionIds    []string
+	IncludeDeleted *bool
+	Name           *string
+	Ids            []string
+}
+
 // GetSocialmediaTopics: Retrieve all social topics.
 func GetSocialmediaTopics(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	divisionIds []string,
-	includeDeleted bool,
-	name string,
-	ids []string,
+	opts *GetSocialmediaTopicsOptions,
 ) (*SocialTopicWithDataIngestionRuleMetadataResponseEntityListing, error) {
 	path := "/api/v2/socialmedia/topics"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range ids {
-		if v != "" {
-			query.Add("ids", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
+		}
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Ids {
+			if v != "" {
+				query.Add("ids", v)
+			}
 		}
 	}
 	var out *SocialTopicWithDataIngestionRuleMetadataResponseEntityListing

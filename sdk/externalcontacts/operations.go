@@ -167,20 +167,26 @@ func DeleteExternalcontactsRelationship(
 	return out, nil
 }
 
+type GetExternalcontactsContactOptions struct {
+	Expand []string
+}
+
 // GetExternalcontactsContact: Fetch an external contact
 func GetExternalcontactsContact(
 	ctx context.Context,
 	c *client.Client,
 	contactId string,
-	expand []string,
+	opts *GetExternalcontactsContactOptions,
 ) (*ExternalContact, error) {
 	path := "/api/v2/externalcontacts/contacts/{contactId}"
 	path = strings.ReplaceAll(path, "{"+"contactId"+"}", url.PathEscape(fmt.Sprint(contactId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ExternalContact
@@ -207,30 +213,40 @@ func GetExternalcontactsContactIdentifiers(
 	return out, nil
 }
 
+type GetExternalcontactsContactJourneySegmentsOptions struct {
+	IncludeMerged *bool
+	Limit         *int
+	Expand        []string
+	SegmentIds    []string
+}
+
 // GetExternalcontactsContactJourneySegments: Retrieve segment assignments by external contact ID.
 func GetExternalcontactsContactJourneySegments(
 	ctx context.Context,
 	c *client.Client,
 	contactId string,
-	includeMerged bool,
-	limit int,
-	expand []string,
-	segmentIds []string,
+	opts *GetExternalcontactsContactJourneySegmentsOptions,
 ) (*SegmentAssignmentListing, error) {
 	path := "/api/v2/externalcontacts/contacts/{contactId}/journey/segments"
 	path = strings.ReplaceAll(path, "{"+"contactId"+"}", url.PathEscape(fmt.Sprint(contactId)))
 
 	query := url.Values{}
-	query.Set("includeMerged", fmt.Sprint(includeMerged))
-	query.Set("limit", fmt.Sprint(limit))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.IncludeMerged != nil {
+			query.Set("includeMerged", fmt.Sprint(*opts.IncludeMerged))
 		}
-	}
-	for _, v := range segmentIds {
-		if v != "" {
-			query.Add("segmentIds", v)
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		for _, v := range opts.SegmentIds {
+			if v != "" {
+				query.Add("segmentIds", v)
+			}
 		}
 	}
 	var out *SegmentAssignmentListing
@@ -240,31 +256,43 @@ func GetExternalcontactsContactJourneySegments(
 	return out, nil
 }
 
+type GetExternalcontactsContactJourneySessionsOptions struct {
+	PageSize      *string
+	After         *string
+	IncludeMerged *bool
+}
+
 // GetExternalcontactsContactJourneySessions: Retrieve all sessions for a given external contact.
 func GetExternalcontactsContactJourneySessions(
 	ctx context.Context,
 	c *client.Client,
 	contactId string,
-	pageSize string,
-	after string,
-	includeMerged bool,
+	opts *GetExternalcontactsContactJourneySessionsOptions,
 ) (*SessionListing, error) {
 	path := "/api/v2/externalcontacts/contacts/{contactId}/journey/sessions"
 	path = strings.ReplaceAll(path, "{"+"contactId"+"}", url.PathEscape(fmt.Sprint(contactId)))
 
 	query := url.Values{}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.IncludeMerged != nil {
+			query.Set("includeMerged", fmt.Sprint(*opts.IncludeMerged))
+		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("includeMerged", fmt.Sprint(includeMerged))
 	var out *SessionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetExternalcontactsContactNoteOptions struct {
+	Expand []string
 }
 
 // GetExternalcontactsContactNote: Fetch a note for an external contact
@@ -273,16 +301,18 @@ func GetExternalcontactsContactNote(
 	c *client.Client,
 	contactId string,
 	noteId string,
-	expand []string,
+	opts *GetExternalcontactsContactNoteOptions,
 ) (*Note, error) {
 	path := "/api/v2/externalcontacts/contacts/{contactId}/notes/{noteId}"
 	path = strings.ReplaceAll(path, "{"+"contactId"+"}", url.PathEscape(fmt.Sprint(contactId)))
 	path = strings.ReplaceAll(path, "{"+"noteId"+"}", url.PathEscape(fmt.Sprint(noteId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *Note
@@ -292,28 +322,38 @@ func GetExternalcontactsContactNote(
 	return out, nil
 }
 
+type GetExternalcontactsContactNotesOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+	Expand     []string
+}
+
 // GetExternalcontactsContactNotes: List notes for an external contact
 func GetExternalcontactsContactNotes(
 	ctx context.Context,
 	c *client.Client,
 	contactId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
-	expand []string,
+	opts *GetExternalcontactsContactNotesOptions,
 ) (*NoteListing, error) {
 	path := "/api/v2/externalcontacts/contacts/{contactId}/notes"
 	path = strings.ReplaceAll(path, "{"+"contactId"+"}", url.PathEscape(fmt.Sprint(contactId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *NoteListing
@@ -323,20 +363,26 @@ func GetExternalcontactsContactNotes(
 	return out, nil
 }
 
+type GetExternalcontactsContactUnresolvedOptions struct {
+	Expand []string
+}
+
 // GetExternalcontactsContactUnresolved: Fetch an unresolved external contact
 func GetExternalcontactsContactUnresolved(
 	ctx context.Context,
 	c *client.Client,
 	contactId string,
-	expand []string,
+	opts *GetExternalcontactsContactUnresolvedOptions,
 ) (*ExternalContact, error) {
 	path := "/api/v2/externalcontacts/contacts/{contactId}/unresolved"
 	path = strings.ReplaceAll(path, "{"+"contactId"+"}", url.PathEscape(fmt.Sprint(contactId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ExternalContact
@@ -346,36 +392,46 @@ func GetExternalcontactsContactUnresolved(
 	return out, nil
 }
 
+type GetExternalcontactsContactsOptions struct {
+	PageSize    *int
+	PageNumber  *int
+	Q           *string
+	SortOrder   *string
+	Expand      []string
+	DivisionIds []string
+}
+
 // GetExternalcontactsContacts: Search for external contacts
 func GetExternalcontactsContacts(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	q string,
-	sortOrder string,
-	expand []string,
-	divisionIds []string,
+	opts *GetExternalcontactsContactsOptions,
 ) (*ContactListing, error) {
 	path := "/api/v2/externalcontacts/contacts"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if q != "" {
-		query.Set("q", q)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Q != nil {
+			query.Set("q", *opts.Q)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
 		}
 	}
 	var out *ContactListing
@@ -402,26 +458,34 @@ func GetExternalcontactsContactsExport(
 	return out, nil
 }
 
+type GetExternalcontactsContactsExportsOptions struct {
+	DivisionIds []string
+	After       *string
+	PageSize    *int
+}
+
 // GetExternalcontactsContactsExports: List contact exports for organization
 func GetExternalcontactsContactsExports(
 	ctx context.Context,
 	c *client.Client,
-	divisionIds []string,
-	after string,
-	pageSize int,
+	opts *GetExternalcontactsContactsExportsOptions,
 ) (*ContactsExportListing, error) {
 	path := "/api/v2/externalcontacts/contacts/exports"
 
 	query := url.Values{}
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+	if opts != nil {
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *ContactsExportListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -561,26 +625,36 @@ func GetExternalcontactsExternalsource(
 	return out, nil
 }
 
+type GetExternalcontactsExternalsourcesOptions struct {
+	Cursor *string
+	Limit  *int
+	Name   *string
+	Active *bool
+}
+
 // GetExternalcontactsExternalsources: Fetch a list of External Sources
 func GetExternalcontactsExternalsources(
 	ctx context.Context,
 	c *client.Client,
-	cursor string,
-	limit int,
-	name string,
-	active bool,
+	opts *GetExternalcontactsExternalsourcesOptions,
 ) (*CursorExternalSourceListing, error) {
 	path := "/api/v2/externalcontacts/externalsources"
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Active != nil {
+			query.Set("active", fmt.Sprint(*opts.Active))
+		}
 	}
-	query.Set("limit", fmt.Sprint(limit))
-	if name != "" {
-		query.Set("name", name)
-	}
-	query.Set("active", fmt.Sprint(active))
 	var out *CursorExternalSourceListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -588,20 +662,26 @@ func GetExternalcontactsExternalsources(
 	return out, nil
 }
 
+type GetExternalcontactsGraphsClusterscanOptions struct {
+	Expand []string
+}
+
 // GetExternalcontactsGraphsClusterscan: Returns a single cluster scan
 func GetExternalcontactsGraphsClusterscan(
 	ctx context.Context,
 	c *client.Client,
 	scanId string,
-	expand []string,
+	opts *GetExternalcontactsGraphsClusterscanOptions,
 ) (*ClusterScan, error) {
 	path := "/api/v2/externalcontacts/graphs/clusterscans/{scanId}"
 	path = strings.ReplaceAll(path, "{"+"scanId"+"}", url.PathEscape(fmt.Sprint(scanId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ClusterScan
@@ -630,31 +710,39 @@ func GetExternalcontactsGraphsClusterscanCluster(
 	return out, nil
 }
 
+type GetExternalcontactsGraphsClusterscanClustersOptions struct {
+	Limit           *int
+	Cursor          *string
+	DivisionIds     []string
+	MergeInfoStatus *string
+}
+
 // GetExternalcontactsGraphsClusterscanClusters: Returns a list of clusters found by a scan
 func GetExternalcontactsGraphsClusterscanClusters(
 	ctx context.Context,
 	c *client.Client,
 	scanId string,
-	limit int,
-	cursor string,
-	divisionIds []string,
-	mergeInfoStatus string,
+	opts *GetExternalcontactsGraphsClusterscanClustersOptions,
 ) (*ClusterList, error) {
 	path := "/api/v2/externalcontacts/graphs/clusterscans/{scanId}/clusters"
 	path = strings.ReplaceAll(path, "{"+"scanId"+"}", url.PathEscape(fmt.Sprint(scanId)))
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
 		}
-	}
-	if mergeInfoStatus != "" {
-		query.Set("mergeInfo.status", mergeInfoStatus)
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
+		}
+		if opts.MergeInfoStatus != nil {
+			query.Set("mergeInfo.status", *opts.MergeInfoStatus)
+		}
 	}
 	var out *ClusterList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -680,24 +768,32 @@ func GetExternalcontactsGraphsClusterscanStatistics(
 	return out, nil
 }
 
+type GetExternalcontactsGraphsClusterscansOptions struct {
+	Limit  *int
+	Cursor *string
+	Expand []string
+}
+
 // GetExternalcontactsGraphsClusterscans: Returns a list of cluster scans
 func GetExternalcontactsGraphsClusterscans(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
-	expand []string,
+	opts *GetExternalcontactsGraphsClusterscansOptions,
 ) (*ClusterScanList, error) {
 	path := "/api/v2/externalcontacts/graphs/clusterscans"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ClusterScanList
@@ -707,18 +803,24 @@ func GetExternalcontactsGraphsClusterscans(
 	return out, nil
 }
 
+type GetExternalcontactsGraphsClusterscansLatestOptions struct {
+	Expand []string
+}
+
 // GetExternalcontactsGraphsClusterscansLatest: Returns the latest cluster scan
 func GetExternalcontactsGraphsClusterscansLatest(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
+	opts *GetExternalcontactsGraphsClusterscansLatestOptions,
 ) (*LatestClusterScan, error) {
 	path := "/api/v2/externalcontacts/graphs/clusterscans/latest"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *LatestClusterScan
@@ -775,25 +877,31 @@ func GetExternalcontactsImportCsvSetting(
 	return out, nil
 }
 
+type GetExternalcontactsImportCsvSettingsOptions struct {
+	After              *string
+	PageSize           *string
+	ExternalSettingsId *string
+}
+
 // GetExternalcontactsImportCsvSettings: Retrieve all settings for organization filtered by externalSettingsId if provided
 func GetExternalcontactsImportCsvSettings(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize string,
-	externalSettingsId string,
+	opts *GetExternalcontactsImportCsvSettingsOptions,
 ) (*Listing, error) {
 	path := "/api/v2/externalcontacts/import/csv/settings"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if externalSettingsId != "" {
-		query.Set("externalSettingsId", externalSettingsId)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.ExternalSettingsId != nil {
+			query.Set("externalSettingsId", *opts.ExternalSettingsId)
+		}
 	}
 	var out *Listing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -836,20 +944,26 @@ func GetExternalcontactsImportCsvUploadPreview(
 	return out, nil
 }
 
+type GetExternalcontactsImportJobOptions struct {
+	Expand []string
+}
+
 // GetExternalcontactsImportJob: Get job based on id
 func GetExternalcontactsImportJob(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	expand []string,
+	opts *GetExternalcontactsImportJobOptions,
 ) (*ContactImportJobResponse, error) {
 	path := "/api/v2/externalcontacts/import/jobs/{jobId}"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ContactImportJobResponse
@@ -859,35 +973,41 @@ func GetExternalcontactsImportJob(
 	return out, nil
 }
 
+type GetExternalcontactsImportJobsOptions struct {
+	Expand    []string
+	After     *string
+	PageSize  *string
+	SortOrder *string
+	JobStatus *string
+}
+
 // GetExternalcontactsImportJobs: List jobs for organization
 func GetExternalcontactsImportJobs(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
-	after string,
-	pageSize string,
-	sortOrder string,
-	jobStatus string,
+	opts *GetExternalcontactsImportJobsOptions,
 ) (*ContactImportJobEntityListing, error) {
 	path := "/api/v2/externalcontacts/import/jobs"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if jobStatus != "" {
-		query.Set("jobStatus", jobStatus)
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.JobStatus != nil {
+			query.Set("jobStatus", *opts.JobStatus)
+		}
 	}
 	var out *ContactImportJobEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -913,29 +1033,35 @@ func GetExternalcontactsImportSetting(
 	return out, nil
 }
 
+type GetExternalcontactsImportSettingsOptions struct {
+	After     *string
+	PageSize  *string
+	SortOrder *string
+	Name      *string
+}
+
 // GetExternalcontactsImportSettings: List settings for organization
 func GetExternalcontactsImportSettings(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize string,
-	sortOrder string,
-	name string,
+	opts *GetExternalcontactsImportSettingsOptions,
 ) (*ContactImportSettingsEntityListing, error) {
 	path := "/api/v2/externalcontacts/import/settings"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *ContactImportSettingsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -961,26 +1087,34 @@ func GetExternalcontactsNotesExport(
 	return out, nil
 }
 
+type GetExternalcontactsNotesExportsOptions struct {
+	DivisionIds []string
+	After       *string
+	PageSize    *int
+}
+
 // GetExternalcontactsNotesExports: List note exports for organization
 func GetExternalcontactsNotesExports(
 	ctx context.Context,
 	c *client.Client,
-	divisionIds []string,
-	after string,
-	pageSize int,
+	opts *GetExternalcontactsNotesExportsOptions,
 ) (*NotesExportListing, error) {
 	path := "/api/v2/externalcontacts/notes/exports"
 
 	query := url.Values{}
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+	if opts != nil {
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *NotesExportListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -988,24 +1122,32 @@ func GetExternalcontactsNotesExports(
 	return out, nil
 }
 
+type GetExternalcontactsOrganizationOptions struct {
+	Expand          []string
+	IncludeTrustors *bool
+}
+
 // GetExternalcontactsOrganization: Fetch an external organization
 func GetExternalcontactsOrganization(
 	ctx context.Context,
 	c *client.Client,
 	externalOrganizationId string,
-	expand []string,
-	includeTrustors bool,
+	opts *GetExternalcontactsOrganizationOptions,
 ) (*ExternalOrganization, error) {
 	path := "/api/v2/externalcontacts/organizations/{externalOrganizationId}"
 	path = strings.ReplaceAll(path, "{"+"externalOrganizationId"+"}", url.PathEscape(fmt.Sprint(externalOrganizationId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.IncludeTrustors != nil {
+			query.Set("includeTrustors", fmt.Sprint(*opts.IncludeTrustors))
 		}
 	}
-	query.Set("includeTrustors", fmt.Sprint(includeTrustors))
 	var out *ExternalOrganization
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1013,32 +1155,42 @@ func GetExternalcontactsOrganization(
 	return out, nil
 }
 
+type GetExternalcontactsOrganizationContactsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Q          *string
+	SortOrder  *string
+	Expand     []string
+}
+
 // GetExternalcontactsOrganizationContacts: Search for external contacts in an external organization
 func GetExternalcontactsOrganizationContacts(
 	ctx context.Context,
 	c *client.Client,
 	externalOrganizationId string,
-	pageSize int,
-	pageNumber int,
-	q string,
-	sortOrder string,
-	expand []string,
+	opts *GetExternalcontactsOrganizationContactsOptions,
 ) (*ContactListing, error) {
 	path := "/api/v2/externalcontacts/organizations/{externalOrganizationId}/contacts"
 	path = strings.ReplaceAll(path, "{"+"externalOrganizationId"+"}", url.PathEscape(fmt.Sprint(externalOrganizationId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if q != "" {
-		query.Set("q", q)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Q != nil {
+			query.Set("q", *opts.Q)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ContactListing
@@ -1065,22 +1217,28 @@ func GetExternalcontactsOrganizationIdentifiers(
 	return out, nil
 }
 
+type GetExternalcontactsOrganizationNoteOptions struct {
+	Expand []string
+}
+
 // GetExternalcontactsOrganizationNote: Fetch a note for an external organization
 func GetExternalcontactsOrganizationNote(
 	ctx context.Context,
 	c *client.Client,
 	externalOrganizationId string,
 	noteId string,
-	expand []string,
+	opts *GetExternalcontactsOrganizationNoteOptions,
 ) (*Note, error) {
 	path := "/api/v2/externalcontacts/organizations/{externalOrganizationId}/notes/{noteId}"
 	path = strings.ReplaceAll(path, "{"+"externalOrganizationId"+"}", url.PathEscape(fmt.Sprint(externalOrganizationId)))
 	path = strings.ReplaceAll(path, "{"+"noteId"+"}", url.PathEscape(fmt.Sprint(noteId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *Note
@@ -1090,28 +1248,38 @@ func GetExternalcontactsOrganizationNote(
 	return out, nil
 }
 
+type GetExternalcontactsOrganizationNotesOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+	Expand     []string
+}
+
 // GetExternalcontactsOrganizationNotes: List notes for an external organization
 func GetExternalcontactsOrganizationNotes(
 	ctx context.Context,
 	c *client.Client,
 	externalOrganizationId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
-	expand []string,
+	opts *GetExternalcontactsOrganizationNotesOptions,
 ) (*NoteListing, error) {
 	path := "/api/v2/externalcontacts/organizations/{externalOrganizationId}/notes"
 	path = strings.ReplaceAll(path, "{"+"externalOrganizationId"+"}", url.PathEscape(fmt.Sprint(externalOrganizationId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *NoteListing
@@ -1121,29 +1289,39 @@ func GetExternalcontactsOrganizationNotes(
 	return out, nil
 }
 
+type GetExternalcontactsOrganizationRelationshipsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Expand     []string
+	SortOrder  *string
+}
+
 // GetExternalcontactsOrganizationRelationships: Fetch a relationship for an external organization
 func GetExternalcontactsOrganizationRelationships(
 	ctx context.Context,
 	c *client.Client,
 	externalOrganizationId string,
-	pageSize int,
-	pageNumber int,
-	expand []string,
-	sortOrder string,
+	opts *GetExternalcontactsOrganizationRelationshipsOptions,
 ) (*RelationshipListing, error) {
 	path := "/api/v2/externalcontacts/organizations/{externalOrganizationId}/relationships"
 	path = strings.ReplaceAll(path, "{"+"externalOrganizationId"+"}", url.PathEscape(fmt.Sprint(externalOrganizationId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *RelationshipListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1152,44 +1330,56 @@ func GetExternalcontactsOrganizationRelationships(
 	return out, nil
 }
 
+type GetExternalcontactsOrganizationsOptions struct {
+	PageSize        *int
+	PageNumber      *int
+	Q               *string
+	TrustorId       []string
+	SortOrder       *string
+	Expand          []string
+	IncludeTrustors *bool
+	DivisionIds     []string
+}
+
 // GetExternalcontactsOrganizations: Search for external organizations
 func GetExternalcontactsOrganizations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	q string,
-	trustorId []string,
-	sortOrder string,
-	expand []string,
-	includeTrustors bool,
-	divisionIds []string,
+	opts *GetExternalcontactsOrganizationsOptions,
 ) (*ExternalOrganizationListing, error) {
 	path := "/api/v2/externalcontacts/organizations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if q != "" {
-		query.Set("q", q)
-	}
-	for _, v := range trustorId {
-		if v != "" {
-			query.Add("trustorId", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	query.Set("includeTrustors", fmt.Sprint(includeTrustors))
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+		if opts.Q != nil {
+			query.Set("q", *opts.Q)
+		}
+		for _, v := range opts.TrustorId {
+			if v != "" {
+				query.Add("trustorId", v)
+			}
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.IncludeTrustors != nil {
+			query.Set("includeTrustors", fmt.Sprint(*opts.IncludeTrustors))
+		}
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
 		}
 	}
 	var out *ExternalOrganizationListing
@@ -1216,26 +1406,34 @@ func GetExternalcontactsOrganizationsExport(
 	return out, nil
 }
 
+type GetExternalcontactsOrganizationsExportsOptions struct {
+	DivisionIds []string
+	After       *string
+	PageSize    *int
+}
+
 // GetExternalcontactsOrganizationsExports: List organization exports for organization
 func GetExternalcontactsOrganizationsExports(
 	ctx context.Context,
 	c *client.Client,
-	divisionIds []string,
-	after string,
-	pageSize int,
+	opts *GetExternalcontactsOrganizationsExportsOptions,
 ) (*OrganizationsExportListing, error) {
 	path := "/api/v2/externalcontacts/organizations/exports"
 
 	query := url.Values{}
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+	if opts != nil {
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *OrganizationsExportListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1358,20 +1556,26 @@ func GetExternalcontactsOrganizationsSchemasLimits(
 	return out, nil
 }
 
+type GetExternalcontactsRelationshipOptions struct {
+	Expand []string
+}
+
 // GetExternalcontactsRelationship: Fetch a relationship
 func GetExternalcontactsRelationship(
 	ctx context.Context,
 	c *client.Client,
 	relationshipId string,
-	expand []string,
+	opts *GetExternalcontactsRelationshipOptions,
 ) (*Relationship, error) {
 	path := "/api/v2/externalcontacts/relationships/{relationshipId}"
 	path = strings.ReplaceAll(path, "{"+"relationshipId"+"}", url.PathEscape(fmt.Sprint(relationshipId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *Relationship
@@ -1398,26 +1602,34 @@ func GetExternalcontactsRelationshipsExport(
 	return out, nil
 }
 
+type GetExternalcontactsRelationshipsExportsOptions struct {
+	DivisionIds []string
+	After       *string
+	PageSize    *int
+}
+
 // GetExternalcontactsRelationshipsExports: List relationship exports for organization
 func GetExternalcontactsRelationshipsExports(
 	ctx context.Context,
 	c *client.Client,
-	divisionIds []string,
-	after string,
-	pageSize int,
+	opts *GetExternalcontactsRelationshipsExportsOptions,
 ) (*RelationshipsExportListing, error) {
 	path := "/api/v2/externalcontacts/relationships/exports"
 
 	query := url.Values{}
-	for _, v := range divisionIds {
-		if v != "" {
-			query.Add("divisionIds", v)
+	if opts != nil {
+		for _, v := range opts.DivisionIds {
+			if v != "" {
+				query.Add("divisionIds", v)
+			}
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *RelationshipsExportListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1425,13 +1637,17 @@ func GetExternalcontactsRelationshipsExports(
 	return out, nil
 }
 
+type GetExternalcontactsReversewhitepageslookupOptions struct {
+	Expand     []string
+	DivisionId *string
+}
+
 // GetExternalcontactsReversewhitepageslookup: Look up contacts based on an attribute. Maximum of 25 values returned.
 func GetExternalcontactsReversewhitepageslookup(
 	ctx context.Context,
 	c *client.Client,
 	lookupVal string,
-	expand []string,
-	divisionId string,
+	opts *GetExternalcontactsReversewhitepageslookupOptions,
 ) (*ReverseWhitepagesLookupResult, error) {
 	path := "/api/v2/externalcontacts/reversewhitepageslookup"
 
@@ -1439,13 +1655,15 @@ func GetExternalcontactsReversewhitepageslookup(
 	if lookupVal != "" {
 		query.Set("lookupVal", lookupVal)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if divisionId != "" {
-		query.Set("divisionId", divisionId)
+		if opts.DivisionId != nil {
+			query.Set("divisionId", *opts.DivisionId)
+		}
 	}
 	var out *ReverseWhitepagesLookupResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1454,44 +1672,60 @@ func GetExternalcontactsReversewhitepageslookup(
 	return out, nil
 }
 
+type GetExternalcontactsScanContactsOptions struct {
+	Limit      *int
+	Cursor     *string
+	DivisionId *string
+}
+
 // GetExternalcontactsScanContacts: Scan for external contacts using paging
 func GetExternalcontactsScanContacts(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
-	divisionId string,
+	opts *GetExternalcontactsScanContactsOptions,
 ) (*CursorContactListing, error) {
 	path := "/api/v2/externalcontacts/scan/contacts"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	if divisionId != "" {
-		query.Set("divisionId", divisionId)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.DivisionId != nil {
+			query.Set("divisionId", *opts.DivisionId)
+		}
 	}
 	var out *CursorContactListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetExternalcontactsScanContactsDivisionviewsAllOptions struct {
+	Limit  *int
+	Cursor *string
 }
 
 // GetExternalcontactsScanContactsDivisionviewsAll: Scan for external contacts using paging
 func GetExternalcontactsScanContactsDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
+	opts *GetExternalcontactsScanContactsDivisionviewsAllOptions,
 ) (*CursorContactListing, error) {
 	path := "/api/v2/externalcontacts/scan/contacts/divisionviews/all"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *CursorContactListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1500,44 +1734,60 @@ func GetExternalcontactsScanContactsDivisionviewsAll(
 	return out, nil
 }
 
+type GetExternalcontactsScanNotesOptions struct {
+	Limit      *int
+	Cursor     *string
+	DivisionId *string
+}
+
 // GetExternalcontactsScanNotes: Scan for notes using paging
 func GetExternalcontactsScanNotes(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
-	divisionId string,
+	opts *GetExternalcontactsScanNotesOptions,
 ) (*CursorNoteListing, error) {
 	path := "/api/v2/externalcontacts/scan/notes"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	if divisionId != "" {
-		query.Set("divisionId", divisionId)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.DivisionId != nil {
+			query.Set("divisionId", *opts.DivisionId)
+		}
 	}
 	var out *CursorNoteListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetExternalcontactsScanNotesDivisionviewsAllOptions struct {
+	Limit  *int
+	Cursor *string
 }
 
 // GetExternalcontactsScanNotesDivisionviewsAll: Scan for notes using paging
 func GetExternalcontactsScanNotesDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
+	opts *GetExternalcontactsScanNotesDivisionviewsAllOptions,
 ) (*CursorNoteListing, error) {
 	path := "/api/v2/externalcontacts/scan/notes/divisionviews/all"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *CursorNoteListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1546,44 +1796,60 @@ func GetExternalcontactsScanNotesDivisionviewsAll(
 	return out, nil
 }
 
+type GetExternalcontactsScanOrganizationsOptions struct {
+	Limit      *int
+	Cursor     *string
+	DivisionId *string
+}
+
 // GetExternalcontactsScanOrganizations: Scan for external organizations using paging
 func GetExternalcontactsScanOrganizations(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
-	divisionId string,
+	opts *GetExternalcontactsScanOrganizationsOptions,
 ) (*CursorOrganizationListing, error) {
 	path := "/api/v2/externalcontacts/scan/organizations"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	if divisionId != "" {
-		query.Set("divisionId", divisionId)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.DivisionId != nil {
+			query.Set("divisionId", *opts.DivisionId)
+		}
 	}
 	var out *CursorOrganizationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetExternalcontactsScanOrganizationsDivisionviewsAllOptions struct {
+	Limit  *int
+	Cursor *string
 }
 
 // GetExternalcontactsScanOrganizationsDivisionviewsAll: Scan for external organizations using paging
 func GetExternalcontactsScanOrganizationsDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
+	opts *GetExternalcontactsScanOrganizationsDivisionviewsAllOptions,
 ) (*CursorOrganizationListing, error) {
 	path := "/api/v2/externalcontacts/scan/organizations/divisionviews/all"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *CursorOrganizationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1592,23 +1858,31 @@ func GetExternalcontactsScanOrganizationsDivisionviewsAll(
 	return out, nil
 }
 
+type GetExternalcontactsScanRelationshipsOptions struct {
+	Limit      *int
+	Cursor     *string
+	DivisionId *string
+}
+
 // GetExternalcontactsScanRelationships: Scan for relationships
 func GetExternalcontactsScanRelationships(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
-	divisionId string,
+	opts *GetExternalcontactsScanRelationshipsOptions,
 ) (*CursorRelationshipListing, error) {
 	path := "/api/v2/externalcontacts/scan/relationships"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	if divisionId != "" {
-		query.Set("divisionId", divisionId)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.DivisionId != nil {
+			query.Set("divisionId", *opts.DivisionId)
+		}
 	}
 	var out *CursorRelationshipListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1617,19 +1891,27 @@ func GetExternalcontactsScanRelationships(
 	return out, nil
 }
 
+type GetExternalcontactsScanRelationshipsDivisionviewsAllOptions struct {
+	Limit  *int
+	Cursor *string
+}
+
 // GetExternalcontactsScanRelationshipsDivisionviewsAll: Scan for relationships
 func GetExternalcontactsScanRelationshipsDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
-	limit int,
-	cursor string,
+	opts *GetExternalcontactsScanRelationshipsDivisionviewsAllOptions,
 ) (*CursorRelationshipListing, error) {
 	path := "/api/v2/externalcontacts/scan/relationships/divisionviews/all"
 
 	query := url.Values{}
-	query.Set("limit", fmt.Sprint(limit))
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", fmt.Sprint(*opts.Limit))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *CursorRelationshipListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1816,17 +2098,25 @@ func PostExternalcontactsBulkContactsDivisionviews(
 	return out, nil
 }
 
+type PostExternalcontactsBulkContactsEnrichOptions struct {
+	DryRun *bool
+}
+
 // PostExternalcontactsBulkContactsEnrich: Bulk Enrich Contacts - Run up to 10 Enrich operations per request
 func PostExternalcontactsBulkContactsEnrich(
 	ctx context.Context,
 	c *client.Client,
-	dryRun bool,
 	body *BulkContactsEnrichRequest,
+	opts *PostExternalcontactsBulkContactsEnrichOptions,
 ) (*BulkContactsEnrichResponse, error) {
 	path := "/api/v2/externalcontacts/bulk/contacts/enrich"
 
 	query := url.Values{}
-	query.Set("dryRun", fmt.Sprint(dryRun))
+	if opts != nil {
+		if opts.DryRun != nil {
+			query.Set("dryRun", fmt.Sprint(*opts.DryRun))
+		}
+	}
 	var out *BulkContactsEnrichResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -1994,17 +2284,25 @@ func PostExternalcontactsBulkOrganizationsDivisionviews(
 	return out, nil
 }
 
+type PostExternalcontactsBulkOrganizationsEnrichOptions struct {
+	DryRun *bool
+}
+
 // PostExternalcontactsBulkOrganizationsEnrich: Bulk enrich external organizations - Run up to 10 Enrich operations per request
 func PostExternalcontactsBulkOrganizationsEnrich(
 	ctx context.Context,
 	c *client.Client,
-	dryRun bool,
 	body *BulkOrganizationsEnrichRequest,
+	opts *PostExternalcontactsBulkOrganizationsEnrichOptions,
 ) (*BulkOrganizationsEnrichResponse, error) {
 	path := "/api/v2/externalcontacts/bulk/organizations/enrich"
 
 	query := url.Values{}
-	query.Set("dryRun", fmt.Sprint(dryRun))
+	if opts != nil {
+		if opts.DryRun != nil {
+			query.Set("dryRun", fmt.Sprint(*opts.DryRun))
+		}
+	}
 	var out *BulkOrganizationsEnrichResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2177,17 +2475,25 @@ func PostExternalcontactsContacts(
 	return out, nil
 }
 
+type PostExternalcontactsContactsEnrichOptions struct {
+	DryRun *bool
+}
+
 // PostExternalcontactsContactsEnrich: Modify or create an External Contact, with powerful behaviors for finding and combining data with pre-existing Contacts.
 func PostExternalcontactsContactsEnrich(
 	ctx context.Context,
 	c *client.Client,
-	dryRun bool,
 	body *ContactEnrichRequest,
+	opts *PostExternalcontactsContactsEnrichOptions,
 ) (*ExternalContact, error) {
 	path := "/api/v2/externalcontacts/contacts/enrich"
 
 	query := url.Values{}
-	query.Set("dryRun", fmt.Sprint(dryRun))
+	if opts != nil {
+		if opts.DryRun != nil {
+			query.Set("dryRun", fmt.Sprint(*opts.DryRun))
+		}
+	}
 	var out *ExternalContact
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2275,19 +2581,25 @@ func PostExternalcontactsExternalsources(
 	return out, nil
 }
 
+type PostExternalcontactsIdentifierlookupOptions struct {
+	Expand []string
+}
+
 // PostExternalcontactsIdentifierlookup: Fetch a contact using an identifier type and value.
 func PostExternalcontactsIdentifierlookup(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
 	body *ContactIdentifier,
+	opts *PostExternalcontactsIdentifierlookupOptions,
 ) (*ExternalContact, error) {
 	path := "/api/v2/externalcontacts/identifierlookup"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ExternalContact
@@ -2295,21 +2607,27 @@ func PostExternalcontactsIdentifierlookup(
 		return out, err
 	}
 	return out, nil
+}
+
+type PostExternalcontactsIdentifierlookupContactsOptions struct {
+	Expand []string
 }
 
 // PostExternalcontactsIdentifierlookupContacts: Fetch a contact using an identifier type and value.
 func PostExternalcontactsIdentifierlookupContacts(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
 	body *ContactIdentifier,
+	opts *PostExternalcontactsIdentifierlookupContactsOptions,
 ) (*ExternalContact, error) {
 	path := "/api/v2/externalcontacts/identifierlookup/contacts"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ExternalContact
@@ -2319,19 +2637,25 @@ func PostExternalcontactsIdentifierlookupContacts(
 	return out, nil
 }
 
+type PostExternalcontactsIdentifierlookupOrganizationsOptions struct {
+	Expand []string
+}
+
 // PostExternalcontactsIdentifierlookupOrganizations: Fetch an external organization using an identifier type and value.
 func PostExternalcontactsIdentifierlookupOrganizations(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
 	body *ExternalOrganizationIdentifier,
+	opts *PostExternalcontactsIdentifierlookupOrganizationsOptions,
 ) (*ExternalOrganization, error) {
 	path := "/api/v2/externalcontacts/identifierlookup/organizations"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ExternalOrganization
@@ -2487,17 +2811,25 @@ func PostExternalcontactsOrganizations(
 	return out, nil
 }
 
+type PostExternalcontactsOrganizationsEnrichOptions struct {
+	DryRun *bool
+}
+
 // PostExternalcontactsOrganizationsEnrich: Modify or create an External Org, with powerful behaviors for finding and combining data with pre-existing External Orgs.
 func PostExternalcontactsOrganizationsEnrich(
 	ctx context.Context,
 	c *client.Client,
-	dryRun bool,
 	body *ExternalOrganizationEnrichRequest,
+	opts *PostExternalcontactsOrganizationsEnrichOptions,
 ) (*ExternalOrganization, error) {
 	path := "/api/v2/externalcontacts/organizations/enrich"
 
 	query := url.Values{}
-	query.Set("dryRun", fmt.Sprint(dryRun))
+	if opts != nil {
+		if opts.DryRun != nil {
+			query.Set("dryRun", fmt.Sprint(*opts.DryRun))
+		}
+	}
 	var out *ExternalOrganization
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

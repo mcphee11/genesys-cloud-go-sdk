@@ -50,20 +50,30 @@ func GetVoicemailGroupMailbox(
 	return out, nil
 }
 
+type GetVoicemailGroupMessagesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetVoicemailGroupMessages: List voicemail messages
 func GetVoicemailGroupMessages(
 	ctx context.Context,
 	c *client.Client,
 	groupId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetVoicemailGroupMessagesOptions,
 ) (*VoicemailMessageEntityListing, error) {
 	path := "/api/v2/voicemail/groups/{groupId}/messages"
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *VoicemailMessageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -118,18 +128,28 @@ func GetVoicemailMeMailbox(
 	return out, nil
 }
 
+type GetVoicemailMeMessagesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetVoicemailMeMessages: List voicemail messages
 func GetVoicemailMeMessages(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetVoicemailMeMessagesOptions,
 ) (*VoicemailMessageEntityListing, error) {
 	path := "/api/v2/voicemail/me/messages"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *VoicemailMessageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -152,20 +172,26 @@ func GetVoicemailMePolicy(
 	return out, nil
 }
 
+type GetVoicemailMessageOptions struct {
+	Expand []string
+}
+
 // GetVoicemailMessage: Get a voicemail message
 func GetVoicemailMessage(
 	ctx context.Context,
 	c *client.Client,
 	messageId string,
-	expand []string,
+	opts *GetVoicemailMessageOptions,
 ) (*VoicemailMessage, error) {
 	path := "/api/v2/voicemail/messages/{messageId}"
 	path = strings.ReplaceAll(path, "{"+"messageId"+"}", url.PathEscape(fmt.Sprint(messageId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *VoicemailMessage
@@ -175,19 +201,25 @@ func GetVoicemailMessage(
 	return out, nil
 }
 
+type GetVoicemailMessageMediaOptions struct {
+	FormatId *string
+}
+
 // GetVoicemailMessageMedia: Get media playback URI for this voicemail message
 func GetVoicemailMessageMedia(
 	ctx context.Context,
 	c *client.Client,
 	messageId string,
-	formatId string,
+	opts *GetVoicemailMessageMediaOptions,
 ) (*VoicemailMediaInfo, error) {
 	path := "/api/v2/voicemail/messages/{messageId}/media"
 	path = strings.ReplaceAll(path, "{"+"messageId"+"}", url.PathEscape(fmt.Sprint(messageId)))
 
 	query := url.Values{}
-	if formatId != "" {
-		query.Set("formatId", formatId)
+	if opts != nil {
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
 	}
 	var out *VoicemailMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -196,22 +228,28 @@ func GetVoicemailMessageMedia(
 	return out, nil
 }
 
+type GetVoicemailMessagesOptions struct {
+	Ids    *string
+	Expand []string
+}
+
 // GetVoicemailMessages: List voicemail messages
 func GetVoicemailMessages(
 	ctx context.Context,
 	c *client.Client,
-	ids string,
-	expand []string,
+	opts *GetVoicemailMessagesOptions,
 ) (*VoicemailMessageEntityListing, error) {
 	path := "/api/v2/voicemail/messages"
 
 	query := url.Values{}
-	if ids != "" {
-		query.Set("ids", ids)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Ids != nil {
+			query.Set("ids", *opts.Ids)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *VoicemailMessageEntityListing
@@ -236,20 +274,30 @@ func GetVoicemailPolicy(
 	return out, nil
 }
 
+type GetVoicemailQueueMessagesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetVoicemailQueueMessages: List voicemail messages
 func GetVoicemailQueueMessages(
 	ctx context.Context,
 	c *client.Client,
 	queueId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetVoicemailQueueMessagesOptions,
 ) (*VoicemailMessageEntityListing, error) {
 	path := "/api/v2/voicemail/queues/{queueId}/messages"
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *VoicemailMessageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -257,12 +305,16 @@ func GetVoicemailQueueMessages(
 	return out, nil
 }
 
+type GetVoicemailSearchOptions struct {
+	Expand []string
+}
+
 // GetVoicemailSearch: Search voicemails using the q64 value returned from a previous search
 func GetVoicemailSearch(
 	ctx context.Context,
 	c *client.Client,
 	q64 string,
-	expand []string,
+	opts *GetVoicemailSearchOptions,
 ) (*VoicemailsSearchResponse, error) {
 	path := "/api/v2/voicemail/search"
 
@@ -270,9 +322,11 @@ func GetVoicemailSearch(
 	if q64 != "" {
 		query.Set("q64", q64)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *VoicemailsSearchResponse
@@ -299,20 +353,30 @@ func GetVoicemailUserMailbox(
 	return out, nil
 }
 
+type GetVoicemailUserMessagesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetVoicemailUserMessages: List voicemail messages
 func GetVoicemailUserMessages(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetVoicemailUserMessagesOptions,
 ) (*VoicemailMessageEntityListing, error) {
 	path := "/api/v2/voicemail/users/{userId}/messages"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *VoicemailMessageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

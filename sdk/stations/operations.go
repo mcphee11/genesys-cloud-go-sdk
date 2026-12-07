@@ -39,41 +39,51 @@ func GetStation(
 	return out, nil
 }
 
+type GetStationsOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	SortBy           *string
+	Name             *string
+	UserSelectable   *string
+	WebRtcUserId     *string
+	Id               *string
+	LineAppearanceId *string
+}
+
 // GetStations: Get the list of available stations.
 func GetStations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	name string,
-	userSelectable string,
-	webRtcUserId string,
-	id string,
-	lineAppearanceId string,
+	opts *GetStationsOptions,
 ) (*StationEntityListing, error) {
 	path := "/api/v2/stations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if userSelectable != "" {
-		query.Set("userSelectable", userSelectable)
-	}
-	if webRtcUserId != "" {
-		query.Set("webRtcUserId", webRtcUserId)
-	}
-	if id != "" {
-		query.Set("id", id)
-	}
-	if lineAppearanceId != "" {
-		query.Set("lineAppearanceId", lineAppearanceId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.UserSelectable != nil {
+			query.Set("userSelectable", *opts.UserSelectable)
+		}
+		if opts.WebRtcUserId != nil {
+			query.Set("webRtcUserId", *opts.WebRtcUserId)
+		}
+		if opts.Id != nil {
+			query.Set("id", *opts.Id)
+		}
+		if opts.LineAppearanceId != nil {
+			query.Set("lineAppearanceId", *opts.LineAppearanceId)
+		}
 	}
 	var out *StationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

@@ -56,16 +56,24 @@ func GetDiagnosticsLogcaptureBrowserUser(
 	return out, nil
 }
 
+type GetDiagnosticsLogcaptureBrowserUsersOptions struct {
+	IncludeExpired *bool
+}
+
 // GetDiagnosticsLogcaptureBrowserUsers: Get all log capture enabled users for an org
 func GetDiagnosticsLogcaptureBrowserUsers(
 	ctx context.Context,
 	c *client.Client,
-	includeExpired bool,
+	opts *GetDiagnosticsLogcaptureBrowserUsersOptions,
 ) (*LogCaptureUserConfigurationListing, error) {
 	path := "/api/v2/diagnostics/logcapture/browser/users"
 
 	query := url.Values{}
-	query.Set("includeExpired", fmt.Sprint(includeExpired))
+	if opts != nil {
+		if opts.IncludeExpired != nil {
+			query.Set("includeExpired", fmt.Sprint(*opts.IncludeExpired))
+		}
+	}
 	var out *LogCaptureUserConfigurationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -89,22 +97,28 @@ func PostDiagnosticsLogcaptureBrowserEntriesDownloadJobs(
 	return out, nil
 }
 
+type PostDiagnosticsLogcaptureBrowserEntriesQueryOptions struct {
+	After    *string
+	PageSize *string
+}
+
 // PostDiagnosticsLogcaptureBrowserEntriesQuery: Query collected log entries. It returns a limited amount of records, to get all records use download endpoint.
 func PostDiagnosticsLogcaptureBrowserEntriesQuery(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize string,
 	body *LogCaptureQueryRequest,
+	opts *PostDiagnosticsLogcaptureBrowserEntriesQueryOptions,
 ) (*LogCaptureQueryResponse, error) {
 	path := "/api/v2/diagnostics/logcapture/browser/entries/query"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *LogCaptureQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {

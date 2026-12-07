@@ -9,21 +9,29 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
+type GetUsageAggregatesQueryJobOptions struct {
+	PageSize *int
+	After    *string
+}
+
 // GetUsageAggregatesQueryJob: Get the status and results of the usage query
 func GetUsageAggregatesQueryJob(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	pageSize int,
-	after string,
+	opts *GetUsageAggregatesQueryJobOptions,
 ) (*OrganizationPublicApiUsageResultsResponse, error) {
 	path := "/api/v2/usage/aggregates/query/jobs/{jobId}"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
 	}
 	var out *OrganizationPublicApiUsageResultsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -32,23 +40,31 @@ func GetUsageAggregatesQueryJob(
 	return out, nil
 }
 
+type GetUsageClientClientIdAggregatesQueryJobOptions struct {
+	PageSize *int
+	After    *string
+}
+
 // GetUsageClientClientIdAggregatesQueryJob: Get the status and results of the usage query
 func GetUsageClientClientIdAggregatesQueryJob(
 	ctx context.Context,
 	c *client.Client,
 	clientId string,
 	jobId string,
-	pageSize int,
-	after string,
+	opts *GetUsageClientClientIdAggregatesQueryJobOptions,
 ) (*ClientPublicApiUsageResultsResponse, error) {
 	path := "/api/v2/usage/client/{clientId}/aggregates/query/jobs/{jobId}"
 	path = strings.ReplaceAll(path, "{"+"clientId"+"}", url.PathEscape(fmt.Sprint(clientId)))
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
 	}
 	var out *ClientPublicApiUsageResultsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -74,22 +90,30 @@ func GetUsageQueryExecutionIdResults(
 	return out, nil
 }
 
+type GetUsageSimplesearchExecutionIdResultsOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetUsageSimplesearchExecutionIdResults: Get the results of a usage search. Number of records to be returned is limited to 20,000 results.
 func GetUsageSimplesearchExecutionIdResults(
 	ctx context.Context,
 	c *client.Client,
 	executionId string,
-	after string,
-	pageSize int,
+	opts *GetUsageSimplesearchExecutionIdResultsOptions,
 ) (*ApiUsageQueryResult, error) {
 	path := "/api/v2/usage/simplesearch/{executionId}/results"
 	path = strings.ReplaceAll(path, "{"+"executionId"+"}", url.PathEscape(fmt.Sprint(executionId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *ApiUsageQueryResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

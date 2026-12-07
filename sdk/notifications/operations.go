@@ -22,22 +22,30 @@ func DeleteNotificationsChannelSubscriptions(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetNotificationsAvailabletopicsOptions struct {
+	Expand         []string
+	IncludePreview *bool
+}
+
 // GetNotificationsAvailabletopics: Get available notification topics.
 func GetNotificationsAvailabletopics(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
-	includePreview bool,
+	opts *GetNotificationsAvailabletopicsOptions,
 ) (*AvailableTopicEntityListing, error) {
 	path := "/api/v2/notifications/availabletopics"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.IncludePreview != nil {
+			query.Set("includePreview", fmt.Sprint(*opts.IncludePreview))
 		}
 	}
-	query.Set("includePreview", fmt.Sprint(includePreview))
 	var out *AvailableTopicEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -62,17 +70,23 @@ func GetNotificationsChannelSubscriptions(
 	return out, nil
 }
 
+type GetNotificationsChannelsOptions struct {
+	Includechannels *string
+}
+
 // GetNotificationsChannels: The list of existing channels
 func GetNotificationsChannels(
 	ctx context.Context,
 	c *client.Client,
-	includechannels string,
+	opts *GetNotificationsChannelsOptions,
 ) (*ChannelEntityListing, error) {
 	path := "/api/v2/notifications/channels"
 
 	query := url.Values{}
-	if includechannels != "" {
-		query.Set("includechannels", includechannels)
+	if opts != nil {
+		if opts.Includechannels != nil {
+			query.Set("includechannels", *opts.Includechannels)
+		}
 	}
 	var out *ChannelEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -81,19 +95,27 @@ func GetNotificationsChannels(
 	return out, nil
 }
 
+type PostNotificationsChannelSubscriptionsOptions struct {
+	IgnoreErrors *bool
+}
+
 // PostNotificationsChannelSubscriptions: Add a list of subscriptions to the existing list of subscriptions
 func PostNotificationsChannelSubscriptions(
 	ctx context.Context,
 	c *client.Client,
 	channelId string,
-	ignoreErrors bool,
 	body []*ChannelTopic,
+	opts *PostNotificationsChannelSubscriptionsOptions,
 ) (*ChannelTopicEntityListing, error) {
 	path := "/api/v2/notifications/channels/{channelId}/subscriptions"
 	path = strings.ReplaceAll(path, "{"+"channelId"+"}", url.PathEscape(fmt.Sprint(channelId)))
 
 	query := url.Values{}
-	query.Set("ignoreErrors", fmt.Sprint(ignoreErrors))
+	if opts != nil {
+		if opts.IgnoreErrors != nil {
+			query.Set("ignoreErrors", fmt.Sprint(*opts.IgnoreErrors))
+		}
+	}
 	var out *ChannelTopicEntityListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -116,19 +138,27 @@ func PostNotificationsChannels(
 	return out, nil
 }
 
+type PutNotificationsChannelSubscriptionsOptions struct {
+	IgnoreErrors *bool
+}
+
 // PutNotificationsChannelSubscriptions: Replace the current list of subscriptions with a new list.
 func PutNotificationsChannelSubscriptions(
 	ctx context.Context,
 	c *client.Client,
 	channelId string,
-	ignoreErrors bool,
 	body []*ChannelTopic,
+	opts *PutNotificationsChannelSubscriptionsOptions,
 ) (*ChannelTopicEntityListing, error) {
 	path := "/api/v2/notifications/channels/{channelId}/subscriptions"
 	path = strings.ReplaceAll(path, "{"+"channelId"+"}", url.PathEscape(fmt.Sprint(channelId)))
 
 	query := url.Values{}
-	query.Set("ignoreErrors", fmt.Sprint(ignoreErrors))
+	if opts != nil {
+		if opts.IgnoreErrors != nil {
+			query.Set("ignoreErrors", fmt.Sprint(*opts.IgnoreErrors))
+		}
+	}
 	var out *ChannelTopicEntityListing
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err

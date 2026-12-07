@@ -148,30 +148,38 @@ func GetChatsRoomMessage(
 	return out, nil
 }
 
+type GetChatsRoomMessagesOptions struct {
+	Limit           *string
+	Before          *string
+	After           *string
+	ExcludeMetadata *bool
+}
+
 // GetChatsRoomMessages: Get a room's message history
 func GetChatsRoomMessages(
 	ctx context.Context,
 	c *client.Client,
 	roomJid string,
-	limit string,
-	before string,
-	after string,
-	excludeMetadata bool,
+	opts *GetChatsRoomMessagesOptions,
 ) (*ChatMessageEntityListing, error) {
 	path := "/api/v2/chats/rooms/{roomJid}/messages"
 	path = strings.ReplaceAll(path, "{"+"roomJid"+"}", url.PathEscape(fmt.Sprint(roomJid)))
 
 	query := url.Values{}
-	if limit != "" {
-		query.Set("limit", limit)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", *opts.Limit)
+		}
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.ExcludeMetadata != nil {
+			query.Set("excludeMetadata", fmt.Sprint(*opts.ExcludeMetadata))
+		}
 	}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("excludeMetadata", fmt.Sprint(excludeMetadata))
 	var out *ChatMessageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -198,18 +206,26 @@ func GetChatsRoomParticipant(
 	return out, nil
 }
 
+type GetChatsRoomParticipantsOptions struct {
+	Notify *bool
+}
+
 // GetChatsRoomParticipants: Get room participants in a room
 func GetChatsRoomParticipants(
 	ctx context.Context,
 	c *client.Client,
 	roomJid string,
-	notify bool,
+	opts *GetChatsRoomParticipantsOptions,
 ) (*RoomParticipantsResponse, error) {
 	path := "/api/v2/chats/rooms/{roomJid}/participants"
 	path = strings.ReplaceAll(path, "{"+"roomJid"+"}", url.PathEscape(fmt.Sprint(roomJid)))
 
 	query := url.Values{}
-	query.Set("notify", fmt.Sprint(notify))
+	if opts != nil {
+		if opts.Notify != nil {
+			query.Set("notify", fmt.Sprint(*opts.Notify))
+		}
+	}
 	var out *RoomParticipantsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -232,30 +248,38 @@ func GetChatsSettings(
 	return out, nil
 }
 
+type GetChatsThreadMessagesOptions struct {
+	Limit           *string
+	Before          *string
+	After           *string
+	ExcludeMetadata *bool
+}
+
 // GetChatsThreadMessages: Get history by thread
 func GetChatsThreadMessages(
 	ctx context.Context,
 	c *client.Client,
 	threadId string,
-	limit string,
-	before string,
-	after string,
-	excludeMetadata bool,
+	opts *GetChatsThreadMessagesOptions,
 ) (*ChatMessageEntityListing, error) {
 	path := "/api/v2/chats/threads/{threadId}/messages"
 	path = strings.ReplaceAll(path, "{"+"threadId"+"}", url.PathEscape(fmt.Sprint(threadId)))
 
 	query := url.Values{}
-	if limit != "" {
-		query.Set("limit", limit)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", *opts.Limit)
+		}
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.ExcludeMetadata != nil {
+			query.Set("excludeMetadata", fmt.Sprint(*opts.ExcludeMetadata))
+		}
 	}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("excludeMetadata", fmt.Sprint(excludeMetadata))
 	var out *ChatMessageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -299,30 +323,38 @@ func GetChatsUserMessage(
 	return out, nil
 }
 
+type GetChatsUserMessagesOptions struct {
+	Limit           *string
+	Before          *string
+	After           *string
+	ExcludeMetadata *bool
+}
+
 // GetChatsUserMessages: Get 1on1 History between a user
 func GetChatsUserMessages(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	limit string,
-	before string,
-	after string,
-	excludeMetadata bool,
+	opts *GetChatsUserMessagesOptions,
 ) (*ChatMessageResponse, error) {
 	path := "/api/v2/chats/users/{userId}/messages"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	if limit != "" {
-		query.Set("limit", limit)
+	if opts != nil {
+		if opts.Limit != nil {
+			query.Set("limit", *opts.Limit)
+		}
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.ExcludeMetadata != nil {
+			query.Set("excludeMetadata", fmt.Sprint(*opts.ExcludeMetadata))
+		}
 	}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("excludeMetadata", fmt.Sprint(excludeMetadata))
 	var out *ChatMessageResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

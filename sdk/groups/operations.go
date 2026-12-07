@@ -77,28 +77,38 @@ func GetGroupIndividuals(
 	return out, nil
 }
 
+type GetGroupMembersOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+	Expand     []string
+}
+
 // GetGroupMembers: Get group members, includes individuals, owners, and dynamically included people
 func GetGroupMembers(
 	ctx context.Context,
 	c *client.Client,
 	groupId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
-	expand []string,
+	opts *GetGroupMembersOptions,
 ) (*UserEntityListing, error) {
 	path := "/api/v2/groups/{groupId}/members"
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *UserEntityListing
@@ -108,19 +118,25 @@ func GetGroupMembers(
 	return out, nil
 }
 
+type GetGroupProfileOptions struct {
+	Fields *string
+}
+
 // GetGroupProfile: Get group profile
 func GetGroupProfile(
 	ctx context.Context,
 	c *client.Client,
 	groupId string,
-	fields string,
+	opts *GetGroupProfileOptions,
 ) (*GroupProfile, error) {
 	path := "/api/v2/groups/{groupId}/profile"
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	if fields != "" {
-		query.Set("fields", fields)
+	if opts != nil {
+		if opts.Fields != nil {
+			query.Set("fields", *opts.Fields)
+		}
 	}
 	var out *GroupProfile
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -129,33 +145,43 @@ func GetGroupProfile(
 	return out, nil
 }
 
+type GetGroupsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Id         []string
+	JabberId   []string
+	SortOrder  *string
+}
+
 // GetGroups: Get a group list
 func GetGroups(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	id []string,
-	jabberId []string,
-	sortOrder string,
+	opts *GetGroupsOptions,
 ) (*GroupEntityListing, error) {
 	path := "/api/v2/groups"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	for _, v := range jabberId {
-		if v != "" {
-			query.Add("jabberId", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		for _, v := range opts.JabberId {
+			if v != "" {
+				query.Add("jabberId", v)
+			}
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *GroupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -164,12 +190,16 @@ func GetGroups(
 	return out, nil
 }
 
+type GetGroupsSearchOptions struct {
+	Expand []string
+}
+
 // GetGroupsSearch: Search groups using the q64 value returned from a previous search
 func GetGroupsSearch(
 	ctx context.Context,
 	c *client.Client,
 	q64 string,
-	expand []string,
+	opts *GetGroupsSearchOptions,
 ) (*GroupsSearchResponse, error) {
 	path := "/api/v2/groups/search"
 
@@ -177,9 +207,11 @@ func GetGroupsSearch(
 	if q64 != "" {
 		query.Set("q64", q64)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *GroupsSearchResponse
@@ -189,33 +221,43 @@ func GetGroupsSearch(
 	return out, nil
 }
 
+type GetProfilesGroupsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Id         []string
+	JabberId   []string
+	SortOrder  *string
+}
+
 // GetProfilesGroups: Get group profile listing
 func GetProfilesGroups(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	id []string,
-	jabberId []string,
-	sortOrder string,
+	opts *GetProfilesGroupsOptions,
 ) (*GroupProfileEntityListing, error) {
 	path := "/api/v2/profiles/groups"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	for _, v := range jabberId {
-		if v != "" {
-			query.Add("jabberId", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		for _, v := range opts.JabberId {
+			if v != "" {
+				query.Add("jabberId", v)
+			}
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *GroupProfileEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

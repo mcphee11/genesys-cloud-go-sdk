@@ -1,69 +1,69 @@
 package journey
 
 type AchievedOutcome struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      string  `json:"id"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type ActionEventActionMap struct {
-	DisplayName string `json:"displayName,omitempty"`
-	Id          string `json:"id,omitempty"`
-	SelfUri     string `json:"selfUri,omitempty"`
-	Version     int    `json:"version,omitempty"`
+	DisplayName string  `json:"displayName"`
+	Id          string  `json:"id"`
+	SelfUri     *string `json:"selfUri,omitempty"`
+	Version     int     `json:"version"`
 }
 
 type ActionEventRequest struct {
-	ActionId     string `json:"actionId,omitempty"`
-	ActionState  string `json:"actionState,omitempty"`
-	ErrorCode    string `json:"errorCode,omitempty"`
-	ErrorMessage string `json:"errorMessage,omitempty"`
-	Id           string `json:"id,omitempty"`
-	SelfUri      string `json:"selfUri,omitempty"`
-	SessionId    string `json:"sessionId,omitempty"`
+	ActionId     string  `json:"actionId"`
+	ActionState  string  `json:"actionState"`
+	ErrorCode    *string `json:"errorCode,omitempty"`
+	ErrorMessage *string `json:"errorMessage,omitempty"`
+	Id           *string `json:"id,omitempty"`
+	SelfUri      *string `json:"selfUri,omitempty"`
+	SessionId    string  `json:"sessionId"`
 }
 
 type ActionMap struct {
 	Action                                  *ActionMapAction               `json:"action,omitempty"`
 	ActionMapScheduleGroups                 *ActionMapScheduleGroups       `json:"actionMapScheduleGroups,omitempty"`
 	Activation                              *Activation                    `json:"activation,omitempty"`
-	CreatedDate                             string                         `json:"createdDate,omitempty"`
-	DisplayName                             string                         `json:"displayName,omitempty"`
-	EndDate                                 string                         `json:"endDate,omitempty"`
-	Id                                      string                         `json:"id,omitempty"`
-	IgnoreFrequencyCap                      bool                           `json:"ignoreFrequencyCap,omitempty"`
-	IsActive                                bool                           `json:"isActive,omitempty"`
-	ModifiedDate                            string                         `json:"modifiedDate,omitempty"`
+	CreatedDate                             *string                        `json:"createdDate,omitempty"`
+	DisplayName                             string                         `json:"displayName"`
+	EndDate                                 *string                        `json:"endDate,omitempty"`
+	Id                                      *string                        `json:"id,omitempty"`
+	IgnoreFrequencyCap                      *bool                          `json:"ignoreFrequencyCap,omitempty"`
+	IsActive                                *bool                          `json:"isActive,omitempty"`
+	ModifiedDate                            *string                        `json:"modifiedDate,omitempty"`
 	PageUrlConditions                       []*UrlCondition                `json:"pageUrlConditions,omitempty"`
-	SelfUri                                 string                         `json:"selfUri,omitempty"`
-	StartDate                               string                         `json:"startDate,omitempty"`
+	SelfUri                                 *string                        `json:"selfUri,omitempty"`
+	StartDate                               *string                        `json:"startDate,omitempty"`
 	TriggerWithEventConditions              []*EventCondition              `json:"triggerWithEventConditions,omitempty"`
 	TriggerWithOutcomePercentileConditions  []*OutcomePercentileCondition  `json:"triggerWithOutcomePercentileConditions,omitempty"`
 	TriggerWithOutcomeProbabilityConditions []*OutcomeProbabilityCondition `json:"triggerWithOutcomeProbabilityConditions,omitempty"`
 	TriggerWithOutcomeQuantileConditions    []*OutcomeQuantileCondition    `json:"triggerWithOutcomeQuantileConditions,omitempty"`
 	TriggerWithSegments                     []string                       `json:"triggerWithSegments,omitempty"`
-	Version                                 int                            `json:"version,omitempty"`
-	Weight                                  int                            `json:"weight,omitempty"`
+	Version                                 *int                           `json:"version,omitempty"`
+	Weight                                  *int                           `json:"weight,omitempty"`
 }
 
 type ActionMapAction struct {
 	ActionTemplate          *ActionMapActionTemplate `json:"actionTemplate,omitempty"`
 	ArchitectFlowFields     *ArchitectFlowFields     `json:"architectFlowFields,omitempty"`
-	MediaType               string                   `json:"mediaType,omitempty"`
+	MediaType               *string                  `json:"mediaType,omitempty"`
 	OpenActionFields        *OpenActionFields        `json:"openActionFields,omitempty"`
 	WebMessagingOfferFields *WebMessagingOfferFields `json:"webMessagingOfferFields,omitempty"`
 }
 
 type ActionMapActionTemplate struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type ActionMapEstimateOutcomeCriteria struct {
-	MaxProbability float32 `json:"maxProbability,omitempty"`
-	MaxQuantile    float32 `json:"maxQuantile,omitempty"`
-	OutcomeId      string  `json:"outcomeId,omitempty"`
-	Probability    float32 `json:"probability,omitempty"`
-	Quantile       float32 `json:"quantile,omitempty"`
+	MaxProbability *float32 `json:"maxProbability,omitempty"`
+	MaxQuantile    *float32 `json:"maxQuantile,omitempty"`
+	OutcomeId      string   `json:"outcomeId"`
+	Probability    *float32 `json:"probability,omitempty"`
+	Quantile       *float32 `json:"quantile,omitempty"`
 }
 
 type ActionMapEstimateRequest struct {
@@ -72,171 +72,171 @@ type ActionMapEstimateRequest struct {
 }
 
 type ActionMapEstimateResult struct {
-	OutcomesScoresCount   int                     `json:"outcomesScoresCount,omitempty"`
+	OutcomesScoresCount   *int                    `json:"outcomesScoresCount,omitempty"`
 	PerSegmentCounts      []*SegmentEstimateCount `json:"perSegmentCounts,omitempty"`
-	QualifiedSessionCount int                     `json:"qualifiedSessionCount,omitempty"`
-	TotalSessionCount     int                     `json:"totalSessionCount,omitempty"`
+	QualifiedSessionCount *int                    `json:"qualifiedSessionCount,omitempty"`
+	TotalSessionCount     *int                    `json:"totalSessionCount,omitempty"`
 }
 
 type ActionMapListing struct {
 	Entities    []*ActionMap `json:"entities,omitempty"`
-	FirstUri    string       `json:"firstUri,omitempty"`
-	LastUri     string       `json:"lastUri,omitempty"`
-	NextUri     string       `json:"nextUri,omitempty"`
-	PageCount   int          `json:"pageCount,omitempty"`
-	PageNumber  int          `json:"pageNumber,omitempty"`
-	PageSize    int          `json:"pageSize,omitempty"`
-	PreviousUri string       `json:"previousUri,omitempty"`
-	SelfUri     string       `json:"selfUri,omitempty"`
-	Total       int64        `json:"total,omitempty"`
+	FirstUri    *string      `json:"firstUri,omitempty"`
+	LastUri     *string      `json:"lastUri,omitempty"`
+	NextUri     *string      `json:"nextUri,omitempty"`
+	PageCount   *int         `json:"pageCount,omitempty"`
+	PageNumber  *int         `json:"pageNumber,omitempty"`
+	PageSize    *int         `json:"pageSize,omitempty"`
+	PreviousUri *string      `json:"previousUri,omitempty"`
+	SelfUri     *string      `json:"selfUri,omitempty"`
+	Total       *int64       `json:"total,omitempty"`
 }
 
 type ActionMapScheduleGroup struct {
-	Id string `json:"id,omitempty"`
+	Id string `json:"id"`
 }
 
 type ActionMapScheduleGroups struct {
-	ActionMapScheduleGroup          *ActionMapScheduleGroup `json:"actionMapScheduleGroup,omitempty"`
+	ActionMapScheduleGroup          *ActionMapScheduleGroup `json:"actionMapScheduleGroup"`
 	EmergencyActionMapScheduleGroup *ActionMapScheduleGroup `json:"emergencyActionMapScheduleGroup,omitempty"`
 }
 
 type ActionTarget struct {
-	CreatedDate           string        `json:"createdDate,omitempty"`
-	Description           string        `json:"description,omitempty"`
-	Id                    string        `json:"id,omitempty"`
-	ModifiedDate          string        `json:"modifiedDate,omitempty"`
-	Name                  string        `json:"name,omitempty"`
-	SelfUri               string        `json:"selfUri,omitempty"`
+	CreatedDate           *string       `json:"createdDate,omitempty"`
+	Description           *string       `json:"description,omitempty"`
+	Id                    *string       `json:"id,omitempty"`
+	ModifiedDate          *string       `json:"modifiedDate,omitempty"`
+	Name                  *string       `json:"name,omitempty"`
+	SelfUri               *string       `json:"selfUri,omitempty"`
 	ServiceLevel          *ServiceLevel `json:"serviceLevel,omitempty"`
-	ShortAbandonThreshold int           `json:"shortAbandonThreshold,omitempty"`
-	State                 string        `json:"state,omitempty"`
+	ShortAbandonThreshold *int          `json:"shortAbandonThreshold,omitempty"`
+	State                 *string       `json:"state,omitempty"`
 	SupportedMediaTypes   []string      `json:"supportedMediaTypes,omitempty"`
 	UserData              []*KeyValue   `json:"userData,omitempty"`
 }
 
 type ActionTargetListing struct {
 	Entities    []*ActionTarget `json:"entities,omitempty"`
-	FirstUri    string          `json:"firstUri,omitempty"`
-	LastUri     string          `json:"lastUri,omitempty"`
-	NextUri     string          `json:"nextUri,omitempty"`
-	PageCount   int             `json:"pageCount,omitempty"`
-	PageNumber  int             `json:"pageNumber,omitempty"`
-	PageSize    int             `json:"pageSize,omitempty"`
-	PreviousUri string          `json:"previousUri,omitempty"`
-	SelfUri     string          `json:"selfUri,omitempty"`
-	Total       int64           `json:"total,omitempty"`
+	FirstUri    *string         `json:"firstUri,omitempty"`
+	LastUri     *string         `json:"lastUri,omitempty"`
+	NextUri     *string         `json:"nextUri,omitempty"`
+	PageCount   *int            `json:"pageCount,omitempty"`
+	PageNumber  *int            `json:"pageNumber,omitempty"`
+	PageSize    *int            `json:"pageSize,omitempty"`
+	PreviousUri *string         `json:"previousUri,omitempty"`
+	SelfUri     *string         `json:"selfUri,omitempty"`
+	Total       *int64          `json:"total,omitempty"`
 }
 
 type ActionTemplate struct {
 	ContentOffer *ContentOffer `json:"contentOffer,omitempty"`
-	CreatedDate  string        `json:"createdDate,omitempty"`
-	Description  string        `json:"description,omitempty"`
-	Id           string        `json:"id,omitempty"`
-	MediaType    string        `json:"mediaType,omitempty"`
-	ModifiedDate string        `json:"modifiedDate,omitempty"`
-	Name         string        `json:"name,omitempty"`
-	SelfUri      string        `json:"selfUri,omitempty"`
-	State        string        `json:"state,omitempty"`
-	Version      int           `json:"version,omitempty"`
+	CreatedDate  *string       `json:"createdDate,omitempty"`
+	Description  *string       `json:"description,omitempty"`
+	Id           *string       `json:"id,omitempty"`
+	MediaType    string        `json:"mediaType"`
+	ModifiedDate *string       `json:"modifiedDate,omitempty"`
+	Name         string        `json:"name"`
+	SelfUri      *string       `json:"selfUri,omitempty"`
+	State        string        `json:"state"`
+	Version      *int          `json:"version,omitempty"`
 }
 
 type ActionTemplateListing struct {
 	Entities    []*ActionTemplate `json:"entities,omitempty"`
-	FirstUri    string            `json:"firstUri,omitempty"`
-	LastUri     string            `json:"lastUri,omitempty"`
-	NextUri     string            `json:"nextUri,omitempty"`
-	PageCount   int               `json:"pageCount,omitempty"`
-	PageNumber  int               `json:"pageNumber,omitempty"`
-	PageSize    int               `json:"pageSize,omitempty"`
-	PreviousUri string            `json:"previousUri,omitempty"`
-	SelfUri     string            `json:"selfUri,omitempty"`
-	Total       int64             `json:"total,omitempty"`
+	FirstUri    *string           `json:"firstUri,omitempty"`
+	LastUri     *string           `json:"lastUri,omitempty"`
+	NextUri     *string           `json:"nextUri,omitempty"`
+	PageCount   *int              `json:"pageCount,omitempty"`
+	PageNumber  *int              `json:"pageNumber,omitempty"`
+	PageSize    *int              `json:"pageSize,omitempty"`
+	PreviousUri *string           `json:"previousUri,omitempty"`
+	SelfUri     *string           `json:"selfUri,omitempty"`
+	Total       *int64            `json:"total,omitempty"`
 }
 
 type ActivateExternalEventRequest struct {
-	DisplayName string `json:"displayName,omitempty"`
-	Rank        int    `json:"rank,omitempty"`
+	DisplayName string `json:"displayName"`
+	Rank        int    `json:"rank"`
 }
 
 type ActivateExternalEventResponse struct {
-	ActivationStatus string `json:"activationStatus,omitempty"`
-	DisplayName      string `json:"displayName,omitempty"`
-	EventName        string `json:"eventName,omitempty"`
-	Rank             int    `json:"rank,omitempty"`
-	SchemaId         string `json:"schemaId,omitempty"`
+	ActivationStatus *string `json:"activationStatus,omitempty"`
+	DisplayName      *string `json:"displayName,omitempty"`
+	EventName        *string `json:"eventName,omitempty"`
+	Rank             *int    `json:"rank,omitempty"`
+	SchemaId         *string `json:"schemaId,omitempty"`
 }
 
 type Activation struct {
-	DelayInSeconds int    `json:"delayInSeconds,omitempty"`
-	Type           string `json:"type,omitempty"`
+	DelayInSeconds *int   `json:"delayInSeconds,omitempty"`
+	Type           string `json:"type"`
 }
 
 type AddressableEntityRef struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type AppEvent struct {
-	App                 *JourneyApp          `json:"app,omitempty"`
-	Attributes          map[string]any       `json:"attributes,omitempty"`
-	Device              *Device              `json:"device,omitempty"`
-	EventName           string               `json:"eventName,omitempty"`
-	Geolocation         *JourneyGeolocation  `json:"geolocation,omitempty"`
-	IpAddress           string               `json:"ipAddress,omitempty"`
-	IpOrganization      string               `json:"ipOrganization,omitempty"`
-	MktCampaign         *JourneyCampaign     `json:"mktCampaign,omitempty"`
-	NetworkConnectivity *NetworkConnectivity `json:"networkConnectivity,omitempty"`
-	ScreenName          string               `json:"screenName,omitempty"`
-	SdkLibrary          *SdkLibrary          `json:"sdkLibrary,omitempty"`
-	SearchQuery         string               `json:"searchQuery,omitempty"`
-	Traits              map[string]any       `json:"traits,omitempty"`
+	App                 *JourneyApp                      `json:"app"`
+	Attributes          map[string]*CustomEventAttribute `json:"attributes"`
+	Device              *Device                          `json:"device"`
+	EventName           string                           `json:"eventName"`
+	Geolocation         *JourneyGeolocation              `json:"geolocation,omitempty"`
+	IpAddress           *string                          `json:"ipAddress,omitempty"`
+	IpOrganization      *string                          `json:"ipOrganization,omitempty"`
+	MktCampaign         *JourneyCampaign                 `json:"mktCampaign,omitempty"`
+	NetworkConnectivity *NetworkConnectivity             `json:"networkConnectivity,omitempty"`
+	ScreenName          string                           `json:"screenName"`
+	SdkLibrary          *SdkLibrary                      `json:"sdkLibrary,omitempty"`
+	SearchQuery         *string                          `json:"searchQuery,omitempty"`
+	Traits              map[string]*CustomEventAttribute `json:"traits"`
 }
 
 type AppEventRequest struct {
-	App                 *JourneyApp          `json:"app,omitempty"`
-	Attributes          map[string]any       `json:"attributes,omitempty"`
-	CreatedDate         string               `json:"createdDate,omitempty"`
-	CustomerCookieId    string               `json:"customerCookieId,omitempty"`
-	Device              *RequestDevice       `json:"device,omitempty"`
-	EventName           string               `json:"eventName,omitempty"`
-	ExternalId          string               `json:"externalId,omitempty"`
-	NetworkConnectivity *NetworkConnectivity `json:"networkConnectivity,omitempty"`
-	ReferrerUrl         string               `json:"referrerUrl,omitempty"`
-	ScreenName          string               `json:"screenName,omitempty"`
-	SdkLibrary          *SdkLibrary          `json:"sdkLibrary,omitempty"`
-	SearchQuery         string               `json:"searchQuery,omitempty"`
-	Traits              map[string]any       `json:"traits,omitempty"`
+	App                 *JourneyApp                      `json:"app"`
+	Attributes          map[string]*CustomEventAttribute `json:"attributes,omitempty"`
+	CreatedDate         string                           `json:"createdDate"`
+	CustomerCookieId    string                           `json:"customerCookieId"`
+	Device              *RequestDevice                   `json:"device"`
+	EventName           string                           `json:"eventName"`
+	ExternalId          *string                          `json:"externalId,omitempty"`
+	NetworkConnectivity *NetworkConnectivity             `json:"networkConnectivity,omitempty"`
+	ReferrerUrl         *string                          `json:"referrerUrl,omitempty"`
+	ScreenName          string                           `json:"screenName"`
+	SdkLibrary          *SdkLibrary                      `json:"sdkLibrary,omitempty"`
+	SearchQuery         *string                          `json:"searchQuery,omitempty"`
+	Traits              map[string]*CustomEventAttribute `json:"traits,omitempty"`
 }
 
 type AppEventResponse struct {
-	App                 *JourneyApp              `json:"app,omitempty"`
-	Attributes          map[string]any           `json:"attributes,omitempty"`
-	CreatedDate         string                   `json:"createdDate,omitempty"`
-	CustomerId          string                   `json:"customerId,omitempty"`
-	CustomerIdType      string                   `json:"customerIdType,omitempty"`
-	Device              *Device                  `json:"device,omitempty"`
-	EventName           string                   `json:"eventName,omitempty"`
-	ExternalId          string                   `json:"externalId,omitempty"`
-	Geolocation         *JourneyGeolocation      `json:"geolocation,omitempty"`
-	Id                  string                   `json:"id,omitempty"`
-	IpOrganization      string                   `json:"ipOrganization,omitempty"`
-	MktCampaign         *JourneyCampaign         `json:"mktCampaign,omitempty"`
-	NetworkConnectivity *NetworkConnectivity     `json:"networkConnectivity,omitempty"`
-	ScreenName          string                   `json:"screenName,omitempty"`
-	SdkLibrary          *SdkLibrary              `json:"sdkLibrary,omitempty"`
-	SearchQuery         string                   `json:"searchQuery,omitempty"`
-	Session             *AppEventResponseSession `json:"session,omitempty"`
-	Traits              map[string]any           `json:"traits,omitempty"`
+	App                 *JourneyApp                      `json:"app"`
+	Attributes          map[string]*CustomEventAttribute `json:"attributes"`
+	CreatedDate         string                           `json:"createdDate"`
+	CustomerId          string                           `json:"customerId"`
+	CustomerIdType      string                           `json:"customerIdType"`
+	Device              *Device                          `json:"device"`
+	EventName           string                           `json:"eventName"`
+	ExternalId          *string                          `json:"externalId,omitempty"`
+	Geolocation         *JourneyGeolocation              `json:"geolocation,omitempty"`
+	Id                  string                           `json:"id"`
+	IpOrganization      *string                          `json:"ipOrganization,omitempty"`
+	MktCampaign         *JourneyCampaign                 `json:"mktCampaign,omitempty"`
+	NetworkConnectivity *NetworkConnectivity             `json:"networkConnectivity,omitempty"`
+	ScreenName          string                           `json:"screenName"`
+	SdkLibrary          *SdkLibrary                      `json:"sdkLibrary,omitempty"`
+	SearchQuery         *string                          `json:"searchQuery,omitempty"`
+	Session             *AppEventResponseSession         `json:"session"`
+	Traits              map[string]*CustomEventAttribute `json:"traits"`
 }
 
 type AppEventResponseSession struct {
-	CreatedDate       string    `json:"createdDate,omitempty"`
-	DurationInSeconds int       `json:"durationInSeconds,omitempty"`
-	EventCount        int       `json:"eventCount,omitempty"`
-	Id                string    `json:"id,omitempty"`
+	CreatedDate       string    `json:"createdDate"`
+	DurationInSeconds int       `json:"durationInSeconds"`
+	EventCount        int       `json:"eventCount"`
+	Id                string    `json:"id"`
 	Referrer          *Referrer `json:"referrer,omitempty"`
-	ScreenviewCount   int       `json:"screenviewCount,omitempty"`
-	SelfUri           string    `json:"selfUri,omitempty"`
+	ScreenviewCount   int       `json:"screenviewCount"`
+	SelfUri           *string   `json:"selfUri,omitempty"`
 }
 
 type ArchitectFlowFields struct {
@@ -245,66 +245,66 @@ type ArchitectFlowFields struct {
 }
 
 type AssignedSegment struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      string  `json:"id"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type AssociatedValueField struct {
-	DataType string `json:"dataType,omitempty"`
-	Name     string `json:"name,omitempty"`
+	DataType string `json:"dataType"`
+	Name     string `json:"name"`
 }
 
 type Browser struct {
-	Family         string `json:"family,omitempty"`
-	FeaturesFlash  bool   `json:"featuresFlash,omitempty"`
-	FeaturesJava   bool   `json:"featuresJava,omitempty"`
-	FeaturesPdf    bool   `json:"featuresPdf,omitempty"`
-	FeaturesWebrtc bool   `json:"featuresWebrtc,omitempty"`
-	Fingerprint    string `json:"fingerprint,omitempty"`
-	IsMobile       bool   `json:"isMobile,omitempty"`
-	Lang           string `json:"lang,omitempty"`
-	Version        string `json:"version,omitempty"`
-	ViewHeight     int    `json:"viewHeight,omitempty"`
-	ViewWidth      int    `json:"viewWidth,omitempty"`
+	Family         string  `json:"family"`
+	FeaturesFlash  bool    `json:"featuresFlash"`
+	FeaturesJava   bool    `json:"featuresJava"`
+	FeaturesPdf    bool    `json:"featuresPdf"`
+	FeaturesWebrtc bool    `json:"featuresWebrtc"`
+	Fingerprint    *string `json:"fingerprint,omitempty"`
+	IsMobile       *bool   `json:"isMobile,omitempty"`
+	Lang           *string `json:"lang,omitempty"`
+	Version        string  `json:"version"`
+	ViewHeight     *int    `json:"viewHeight,omitempty"`
+	ViewWidth      *int    `json:"viewWidth,omitempty"`
 }
 
 type CallToAction struct {
-	Target string `json:"target,omitempty"`
-	Text   string `json:"text,omitempty"`
-	Url    string `json:"url,omitempty"`
+	Target *string `json:"target,omitempty"`
+	Text   *string `json:"text,omitempty"`
+	Url    string  `json:"url"`
 }
 
 type CloseButtonStyleProperties struct {
-	Color   string  `json:"color,omitempty"`
-	Opacity float32 `json:"opacity,omitempty"`
+	Color   *string  `json:"color,omitempty"`
+	Opacity *float32 `json:"opacity,omitempty"`
 }
 
 type ConnectedQueue struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type ConnectedUser struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type ContentOffer struct {
-	Body         string                            `json:"body,omitempty"`
+	Body         *string                           `json:"body,omitempty"`
 	CallToAction *CallToAction                     `json:"callToAction,omitempty"`
-	DisplayMode  string                            `json:"displayMode,omitempty"`
-	Headline     string                            `json:"headline,omitempty"`
-	ImageAltText string                            `json:"imageAltText,omitempty"`
-	ImageUrl     string                            `json:"imageUrl,omitempty"`
-	LayoutMode   string                            `json:"layoutMode,omitempty"`
+	DisplayMode  string                            `json:"displayMode"`
+	Headline     *string                           `json:"headline,omitempty"`
+	ImageAltText *string                           `json:"imageAltText,omitempty"`
+	ImageUrl     *string                           `json:"imageUrl,omitempty"`
+	LayoutMode   string                            `json:"layoutMode"`
 	Style        *ContentOfferStylingConfiguration `json:"style,omitempty"`
-	Title        string                            `json:"title,omitempty"`
+	Title        *string                           `json:"title,omitempty"`
 }
 
 type ContentOfferStyleProperties struct {
-	BackgroundColor string `json:"backgroundColor,omitempty"`
-	Color           string `json:"color,omitempty"`
-	Padding         string `json:"padding,omitempty"`
+	BackgroundColor *string `json:"backgroundColor,omitempty"`
+	Color           *string `json:"color,omitempty"`
+	Padding         *string `json:"padding,omitempty"`
 }
 
 type ContentOfferStylingConfiguration struct {
@@ -318,115 +318,125 @@ type ContentOfferStylingConfiguration struct {
 }
 
 type ContentPositionProperties struct {
-	Bottom string `json:"bottom,omitempty"`
-	Left   string `json:"left,omitempty"`
-	Right  string `json:"right,omitempty"`
-	Top    string `json:"top,omitempty"`
+	Bottom *string `json:"bottom,omitempty"`
+	Left   *string `json:"left,omitempty"`
+	Right  *string `json:"right,omitempty"`
+	Top    *string `json:"top,omitempty"`
 }
 
 type Context struct {
-	Patterns []*ContextPattern `json:"patterns,omitempty"`
+	Patterns []*ContextPattern `json:"patterns"`
 }
 
 type ContextPattern struct {
-	Criteria []*EntityTypeCriteria `json:"criteria,omitempty"`
+	Criteria []*EntityTypeCriteria `json:"criteria"`
 }
 
 type ConversationChannel struct {
-	MessageType string `json:"messageType,omitempty"`
-	Platform    string `json:"platform,omitempty"`
-	Type        string `json:"type,omitempty"`
+	MessageType *string `json:"messageType,omitempty"`
+	Platform    *string `json:"platform,omitempty"`
+	Type        string  `json:"type"`
 }
 
 type ConversationUserDisposition struct {
-	Code  string                `json:"code,omitempty"`
-	Notes string                `json:"notes,omitempty"`
-	User  *AddressableEntityRef `json:"user,omitempty"`
+	Code  string                `json:"code"`
+	Notes *string               `json:"notes,omitempty"`
+	User  *AddressableEntityRef `json:"user"`
 }
 
 type Coretype struct {
-	Current              bool                  `json:"current,omitempty"`
-	DateCreated          string                `json:"dateCreated,omitempty"`
-	Id                   string                `json:"id,omitempty"`
+	Current              *bool                 `json:"current,omitempty"`
+	DateCreated          *string               `json:"dateCreated,omitempty"`
+	Id                   *string               `json:"id,omitempty"`
 	ItemValidationFields []string              `json:"itemValidationFields,omitempty"`
 	ItemValidationLimits *ItemValidationLimits `json:"itemValidationLimits,omitempty"`
-	Name                 string                `json:"name,omitempty"`
+	Name                 *string               `json:"name,omitempty"`
 	Schema               *Schema               `json:"schema,omitempty"`
-	SelfUri              string                `json:"selfUri,omitempty"`
+	SelfUri              *string               `json:"selfUri,omitempty"`
 	ValidationFields     []string              `json:"validationFields,omitempty"`
 	ValidationLimits     *ValidationLimits     `json:"validationLimits,omitempty"`
-	Version              int                   `json:"version,omitempty"`
+	Version              *int                  `json:"version,omitempty"`
 }
 
 type CoretypeListing struct {
 	Entities []*Coretype `json:"entities,omitempty"`
-	SelfUri  string      `json:"selfUri,omitempty"`
-	Total    int64       `json:"total,omitempty"`
+	SelfUri  *string     `json:"selfUri,omitempty"`
+	Total    *int64      `json:"total,omitempty"`
 }
 
 type CreateExternalEventsConfigurationRequest struct {
-	Description string `json:"description,omitempty"`
-	DivisionId  string `json:"divisionId,omitempty"`
-	Name        string `json:"name,omitempty"`
-	SchemaId    string `json:"schemaId,omitempty"`
-	Source      string `json:"source,omitempty"`
+	Description string `json:"description"`
+	DivisionId  string `json:"divisionId"`
+	Name        string `json:"name"`
+	SchemaId    string `json:"schemaId"`
+	Source      string `json:"source"`
 }
 
 type Criteria struct {
-	Key              string   `json:"key,omitempty"`
-	Operator         string   `json:"operator,omitempty"`
-	ShouldIgnoreCase bool     `json:"shouldIgnoreCase,omitempty"`
-	Values           []string `json:"values,omitempty"`
+	Key              string   `json:"key"`
+	Operator         string   `json:"operator"`
+	ShouldIgnoreCase bool     `json:"shouldIgnoreCase"`
+	Values           []string `json:"values"`
 }
 
 type CtaButtonStyleProperties struct {
-	BackgroundColor string `json:"backgroundColor,omitempty"`
-	Color           string `json:"color,omitempty"`
-	Font            string `json:"font,omitempty"`
-	FontSize        string `json:"fontSize,omitempty"`
-	TextAlign       string `json:"textAlign,omitempty"`
+	BackgroundColor *string `json:"backgroundColor,omitempty"`
+	Color           *string `json:"color,omitempty"`
+	Font            *string `json:"font,omitempty"`
+	FontSize        *string `json:"fontSize,omitempty"`
+	TextAlign       *string `json:"textAlign,omitempty"`
+}
+
+type CustomEventAttribute struct {
+	DataType string `json:"dataType"`
+	Value    string `json:"value"`
+}
+
+type CustomEventAttributeList struct {
+	DataType string   `json:"dataType"`
+	Values   []string `json:"values"`
 }
 
 type DataRange struct {
-	DateMax string `json:"dateMax,omitempty"`
-	DateMin string `json:"dateMin,omitempty"`
+	DateMax *string `json:"dateMax,omitempty"`
+	DateMin *string `json:"dateMin,omitempty"`
 }
 
 type DeploymentPing struct {
 	Actions                  []*DeploymentWebAction `json:"actions,omitempty"`
-	PollIntervalMilliseconds int                    `json:"pollIntervalMilliseconds,omitempty"`
+	PollIntervalMilliseconds *int                   `json:"pollIntervalMilliseconds,omitempty"`
 }
 
 type DeploymentWebAction struct {
-	ActionMapId                 string                       `json:"actionMapId,omitempty"`
-	ActionMapVersion            int                          `json:"actionMapVersion,omitempty"`
+	ActionMapId                 string                       `json:"actionMapId"`
+	ActionMapVersion            int                          `json:"actionMapVersion"`
 	ContentOfferProperties      *ContentOffer                `json:"contentOfferProperties,omitempty"`
-	CustomerId                  string                       `json:"customerId,omitempty"`
-	CustomerIdType              string                       `json:"customerIdType,omitempty"`
-	Id                          string                       `json:"id,omitempty"`
-	MediaType                   string                       `json:"mediaType,omitempty"`
+	CustomerId                  *string                      `json:"customerId,omitempty"`
+	CustomerIdType              *string                      `json:"customerIdType,omitempty"`
+	Id                          string                       `json:"id"`
+	MediaType                   string                       `json:"mediaType"`
 	OpenActionProperties        *OpenActionProperties        `json:"openActionProperties,omitempty"`
-	SessionId                   string                       `json:"sessionId,omitempty"`
+	SessionId                   string                       `json:"sessionId"`
 	WebMessagingOfferProperties *WebMessagingOfferProperties `json:"webMessagingOfferProperties,omitempty"`
 }
 
 type Device struct {
-	Category      string `json:"category,omitempty"`
-	Fingerprint   string `json:"fingerprint,omitempty"`
-	IsMobile      bool   `json:"isMobile,omitempty"`
-	Manufacturer  string `json:"manufacturer,omitempty"`
-	OsFamily      string `json:"osFamily,omitempty"`
-	OsVersion     string `json:"osVersion,omitempty"`
-	ScreenDensity int    `json:"screenDensity,omitempty"`
-	ScreenHeight  int    `json:"screenHeight,omitempty"`
-	ScreenWidth   int    `json:"screenWidth,omitempty"`
-	Type          string `json:"type,omitempty"`
+	Category      string  `json:"category"`
+	Fingerprint   *string `json:"fingerprint,omitempty"`
+	IsMobile      bool    `json:"isMobile"`
+	Manufacturer  *string `json:"manufacturer,omitempty"`
+	OsFamily      string  `json:"osFamily"`
+	OsVersion     string  `json:"osVersion"`
+	ScreenDensity *int    `json:"screenDensity,omitempty"`
+	ScreenHeight  *int    `json:"screenHeight,omitempty"`
+	ScreenWidth   *int    `json:"screenWidth,omitempty"`
+	Type          string  `json:"type"`
 }
 
 type DomainEntityRef struct {
-	Id      string `json:"id,omitempty"`
-	Name    string `json:"name,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	Name    *string `json:"name,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type EntityListing struct {
@@ -434,78 +444,78 @@ type EntityListing struct {
 }
 
 type EntityTypeCriteria struct {
-	EntityType       string   `json:"entityType,omitempty"`
-	Key              string   `json:"key,omitempty"`
-	Operator         string   `json:"operator,omitempty"`
-	ShouldIgnoreCase bool     `json:"shouldIgnoreCase,omitempty"`
-	Values           []string `json:"values,omitempty"`
+	EntityType       string   `json:"entityType"`
+	Key              string   `json:"key"`
+	Operator         string   `json:"operator"`
+	ShouldIgnoreCase bool     `json:"shouldIgnoreCase"`
+	Values           []string `json:"values"`
 }
 
 type EstimateJobAsyncResponse struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type Event struct {
 	AppEvent               *AppEvent               `json:"appEvent,omitempty"`
-	CorrelationId          string                  `json:"correlationId,omitempty"`
-	CreatedDate            string                  `json:"createdDate,omitempty"`
-	CustomerId             string                  `json:"customerId,omitempty"`
-	CustomerIdType         string                  `json:"customerIdType,omitempty"`
-	EventType              string                  `json:"eventType,omitempty"`
-	Id                     string                  `json:"id,omitempty"`
+	CorrelationId          string                  `json:"correlationId"`
+	CreatedDate            string                  `json:"createdDate"`
+	CustomerId             *string                 `json:"customerId,omitempty"`
+	CustomerIdType         *string                 `json:"customerIdType,omitempty"`
+	EventType              string                  `json:"eventType"`
+	Id                     string                  `json:"id"`
 	OutcomeAchievedEvent   *OutcomeAchievedEvent   `json:"outcomeAchievedEvent,omitempty"`
 	SegmentAssignmentEvent *SegmentAssignmentEvent `json:"segmentAssignmentEvent,omitempty"`
-	Session                *EventSession           `json:"session,omitempty"`
+	Session                *EventSession           `json:"session"`
 	WebActionEvent         *WebActionEvent         `json:"webActionEvent,omitempty"`
 	WebEvent               *WebEvent               `json:"webEvent,omitempty"`
 }
 
 type EventAction struct {
-	CreatedDate string `json:"createdDate,omitempty"`
-	Id          string `json:"id,omitempty"`
-	MediaType   string `json:"mediaType,omitempty"`
-	Prompt      string `json:"prompt,omitempty"`
-	State       string `json:"state,omitempty"`
+	CreatedDate string `json:"createdDate"`
+	Id          string `json:"id"`
+	MediaType   string `json:"mediaType"`
+	Prompt      string `json:"prompt"`
+	State       string `json:"state"`
 }
 
 type EventCondition struct {
-	EventName   string   `json:"eventName,omitempty"`
-	Key         string   `json:"key,omitempty"`
-	Operator    string   `json:"operator,omitempty"`
-	SessionType string   `json:"sessionType,omitempty"`
-	StreamType  string   `json:"streamType,omitempty"`
-	Values      []string `json:"values,omitempty"`
+	EventName   *string  `json:"eventName,omitempty"`
+	Key         string   `json:"key"`
+	Operator    *string  `json:"operator,omitempty"`
+	SessionType string   `json:"sessionType"`
+	StreamType  string   `json:"streamType"`
+	Values      []string `json:"values"`
 }
 
 type EventListing struct {
 	Entities    []*Event `json:"entities,omitempty"`
-	NextUri     string   `json:"nextUri,omitempty"`
-	PreviousUri string   `json:"previousUri,omitempty"`
-	SelfUri     string   `json:"selfUri,omitempty"`
+	NextUri     *string  `json:"nextUri,omitempty"`
+	PreviousUri *string  `json:"previousUri,omitempty"`
+	SelfUri     *string  `json:"selfUri,omitempty"`
 }
 
 type EventSession struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
-	Type    string `json:"type,omitempty"`
+	Id      string  `json:"id"`
+	SelfUri *string `json:"selfUri,omitempty"`
+	Type    string  `json:"type"`
 }
 
 type ExternalEvent struct {
-	Attributes  map[string]any            `json:"attributes,omitempty"`
-	DateCreated string                    `json:"dateCreated,omitempty"`
-	Id          string                    `json:"id,omitempty"`
-	Identifiers *ExternalEventIdentifiers `json:"identifiers,omitempty"`
+	Attributes  map[string]map[string]any `json:"attributes"`
+	DateCreated string                    `json:"dateCreated"`
+	Id          string                    `json:"id"`
+	Identifiers *ExternalEventIdentifiers `json:"identifiers"`
 }
 
 type ExternalEventChange struct {
-	ChangeCategory   string `json:"changeCategory,omitempty"`
-	DateDetected     string `json:"dateDetected,omitempty"`
-	ErrorCode        string `json:"errorCode,omitempty"`
-	ErrorDescription string `json:"errorDescription,omitempty"`
-	EventName        string `json:"eventName,omitempty"`
-	SchemaId         string `json:"schemaId,omitempty"`
-	SystemStatus     string `json:"systemStatus,omitempty"`
+	ChangeCategory   *string `json:"changeCategory,omitempty"`
+	DateDetected     *string `json:"dateDetected,omitempty"`
+	ErrorCode        *string `json:"errorCode,omitempty"`
+	ErrorDescription *string `json:"errorDescription,omitempty"`
+	EventName        *string `json:"eventName,omitempty"`
+	SchemaId         *string `json:"schemaId,omitempty"`
+	SystemStatus     *string `json:"systemStatus,omitempty"`
 }
 
 type ExternalEventChangesResponse struct {
@@ -513,80 +523,97 @@ type ExternalEventChangesResponse struct {
 }
 
 type ExternalEventExternalId struct {
-	ExternalSourceId string `json:"externalSourceId,omitempty"`
-	Value            string `json:"value,omitempty"`
+	ExternalSourceId string `json:"externalSourceId"`
+	Value            string `json:"value"`
 }
 
 type ExternalEventIdentifiers struct {
-	ExternalIds []*ExternalEventExternalId `json:"externalIds,omitempty"`
+	ExternalIds []*ExternalEventExternalId `json:"externalIds"`
 }
 
 type ExternalEventSummary struct {
-	ActivationStatus   string `json:"activationStatus,omitempty"`
-	DateCreated        string `json:"dateCreated,omitempty"`
-	DateFirstActivated string `json:"dateFirstActivated,omitempty"`
-	DateModified       string `json:"dateModified,omitempty"`
-	DisplayName        string `json:"displayName,omitempty"`
-	EventName          string `json:"eventName,omitempty"`
-	Rank               int    `json:"rank,omitempty"`
-	SchemaId           string `json:"schemaId,omitempty"`
-	SystemStatus       string `json:"systemStatus,omitempty"`
+	ActivationStatus   *string `json:"activationStatus,omitempty"`
+	DateCreated        *string `json:"dateCreated,omitempty"`
+	DateFirstActivated *string `json:"dateFirstActivated,omitempty"`
+	DateModified       *string `json:"dateModified,omitempty"`
+	DisplayName        *string `json:"displayName,omitempty"`
+	EventName          *string `json:"eventName,omitempty"`
+	Rank               *int    `json:"rank,omitempty"`
+	SchemaId           *string `json:"schemaId,omitempty"`
+	SystemStatus       *string `json:"systemStatus,omitempty"`
 }
 
 type ExternalEventsConfiguration struct {
-	DateLastModified string `json:"dateLastModified,omitempty"`
-	Description      string `json:"description,omitempty"`
-	DivisionId       string `json:"divisionId,omitempty"`
-	DivisionIdActive bool   `json:"divisionIdActive,omitempty"`
-	Id               string `json:"id,omitempty"`
-	Name             string `json:"name,omitempty"`
-	SchemaActive     bool   `json:"schemaActive,omitempty"`
-	SchemaId         string `json:"schemaId,omitempty"`
-	SelfUri          string `json:"selfUri,omitempty"`
-	Source           string `json:"source,omitempty"`
+	DateLastModified string  `json:"dateLastModified"`
+	Description      string  `json:"description"`
+	DivisionId       string  `json:"divisionId"`
+	DivisionIdActive bool    `json:"divisionIdActive"`
+	Id               string  `json:"id"`
+	Name             *string `json:"name,omitempty"`
+	SchemaActive     bool    `json:"schemaActive"`
+	SchemaId         string  `json:"schemaId"`
+	SelfUri          *string `json:"selfUri,omitempty"`
+	Source           string  `json:"source"`
 }
 
 type ExternalEventsConfigurationListing struct {
 	Entities    []*ExternalEventsConfiguration `json:"entities,omitempty"`
-	FirstUri    string                         `json:"firstUri,omitempty"`
-	LastUri     string                         `json:"lastUri,omitempty"`
-	NextUri     string                         `json:"nextUri,omitempty"`
-	PageCount   int                            `json:"pageCount,omitempty"`
-	PageNumber  int                            `json:"pageNumber,omitempty"`
-	PageSize    int                            `json:"pageSize,omitempty"`
-	PreviousUri string                         `json:"previousUri,omitempty"`
-	SelfUri     string                         `json:"selfUri,omitempty"`
-	Total       int64                          `json:"total,omitempty"`
+	FirstUri    *string                        `json:"firstUri,omitempty"`
+	LastUri     *string                        `json:"lastUri,omitempty"`
+	NextUri     *string                        `json:"nextUri,omitempty"`
+	PageCount   *int                           `json:"pageCount,omitempty"`
+	PageNumber  *int                           `json:"pageNumber,omitempty"`
+	PageSize    *int                           `json:"pageSize,omitempty"`
+	PreviousUri *string                        `json:"previousUri,omitempty"`
+	SelfUri     *string                        `json:"selfUri,omitempty"`
+	Total       *int64                         `json:"total,omitempty"`
 }
 
 type ExternalEventsRequest struct {
-	Entities []*ExternalEvent `json:"entities,omitempty"`
+	Entities []*ExternalEvent `json:"entities"`
 }
 
 type ExternalEventsResponse struct {
-	UnprocessedEntities []*UnprocessedExternalEvent `json:"unprocessedEntities,omitempty"`
+	UnprocessedEntities []*UnprocessedExternalEvent `json:"unprocessedEntities"`
 }
 
 type ExternalSegment struct {
-	Id     string `json:"id,omitempty"`
-	Name   string `json:"name,omitempty"`
-	Source string `json:"source,omitempty"`
+	Id     string `json:"id"`
+	Name   string `json:"name"`
+	Source string `json:"source"`
 }
 
 type FlowPaths struct {
-	Category  string         `json:"category,omitempty"`
-	DateEnd   string         `json:"dateEnd,omitempty"`
-	DateStart string         `json:"dateStart,omitempty"`
-	Elements  map[string]any `json:"elements,omitempty"`
+	Category  string                       `json:"category"`
+	DateEnd   *string                      `json:"dateEnd,omitempty"`
+	DateStart *string                      `json:"dateStart,omitempty"`
+	Elements  map[string]*FlowPathsElement `json:"elements"`
+}
+
+type FlowPathsElement struct {
+	Count            int                     `json:"count"`
+	FlowMilestone    *AddressableEntityRef   `json:"flowMilestone,omitempty"`
+	FlowOutcome      *AddressableEntityRef   `json:"flowOutcome,omitempty"`
+	FlowOutcomeValue *string                 `json:"flowOutcomeValue,omitempty"`
+	Flows            []*FlowPathsFlowDetails `json:"flows"`
+	ParentId         *string                 `json:"parentId,omitempty"`
+	Type             string                  `json:"type"`
+}
+
+type FlowPathsFlowDetails struct {
+	Count   int                   `json:"count"`
+	Flow    *AddressableEntityRef `json:"flow"`
+	Type    string                `json:"type"`
+	Version string                `json:"version"`
 }
 
 type FlowPathsFlowFilter struct {
-	Id string `json:"id,omitempty"`
+	Id string `json:"id"`
 }
 
 type FlowPathsQuery struct {
-	Category string                 `json:"category,omitempty"`
-	Flows    []*FlowPathsFlowFilter `json:"flows,omitempty"`
+	Category string                 `json:"category"`
+	Flows    []*FlowPathsFlowFilter `json:"flows"`
 }
 
 type GetExternalEventsResponse struct {
@@ -594,221 +621,221 @@ type GetExternalEventsResponse struct {
 }
 
 type GroupByAttribute struct {
-	Attribute string `json:"attribute,omitempty"`
-	Value     string `json:"value,omitempty"`
+	Attribute *string `json:"attribute,omitempty"`
+	Value     *string `json:"value,omitempty"`
 }
 
 type ItemValidationLimits struct {
-	MaxLength *MaxLength `json:"maxLength,omitempty"`
-	MinLength *MinLength `json:"minLength,omitempty"`
+	MaxLength *MaxLength `json:"maxLength"`
+	MinLength *MinLength `json:"minLength"`
 }
 
 type Items struct {
-	Pattern string `json:"pattern,omitempty"`
-	Type    string `json:"type,omitempty"`
+	Pattern *string `json:"pattern,omitempty"`
+	Type    *string `json:"type,omitempty"`
 }
 
 type Journey struct {
-	Patterns []*JourneyPattern `json:"patterns,omitempty"`
+	Patterns []*JourneyPattern `json:"patterns"`
 }
 
 type JourneyApp struct {
-	BuildNumber string `json:"buildNumber,omitempty"`
-	Name        string `json:"name,omitempty"`
-	Namespace   string `json:"namespace,omitempty"`
-	Version     string `json:"version,omitempty"`
+	BuildNumber string `json:"buildNumber"`
+	Name        string `json:"name"`
+	Namespace   string `json:"namespace"`
+	Version     string `json:"version"`
 }
 
 type JourneyCampaign struct {
-	ClickId string `json:"clickId,omitempty"`
-	Content string `json:"content,omitempty"`
-	Medium  string `json:"medium,omitempty"`
-	Name    string `json:"name,omitempty"`
-	Network string `json:"network,omitempty"`
-	Source  string `json:"source,omitempty"`
-	Term    string `json:"term,omitempty"`
+	ClickId *string `json:"clickId,omitempty"`
+	Content *string `json:"content,omitempty"`
+	Medium  *string `json:"medium,omitempty"`
+	Name    *string `json:"name,omitempty"`
+	Network *string `json:"network,omitempty"`
+	Source  *string `json:"source,omitempty"`
+	Term    *string `json:"term,omitempty"`
 }
 
 type JourneyCaseAssociation struct {
 	AssociatedCase *AddressableEntityRef `json:"associatedCase,omitempty"`
-	CaseReference  string                `json:"caseReference,omitempty"`
-	DateAssociated string                `json:"dateAssociated,omitempty"`
-	Id             string                `json:"id,omitempty"`
-	SelfUri        string                `json:"selfUri,omitempty"`
+	CaseReference  *string               `json:"caseReference,omitempty"`
+	DateAssociated *string               `json:"dateAssociated,omitempty"`
+	Id             string                `json:"id"`
+	SelfUri        *string               `json:"selfUri,omitempty"`
 }
 
 type JourneyEventDefinition struct {
-	Description string              `json:"description,omitempty"`
-	DisplayName string              `json:"displayName,omitempty"`
-	Id          string              `json:"id,omitempty"`
-	JsonSchema  *JsonSchemaDocument `json:"jsonSchema,omitempty"`
-	Name        string              `json:"name,omitempty"`
-	Rank        int                 `json:"rank,omitempty"`
-	SelfUri     string              `json:"selfUri,omitempty"`
-	Source      string              `json:"source,omitempty"`
+	Description string              `json:"description"`
+	DisplayName *string             `json:"displayName,omitempty"`
+	Id          *string             `json:"id,omitempty"`
+	JsonSchema  *JsonSchemaDocument `json:"jsonSchema"`
+	Name        string              `json:"name"`
+	Rank        *int                `json:"rank,omitempty"`
+	SelfUri     *string             `json:"selfUri,omitempty"`
+	Source      string              `json:"source"`
 }
 
 type JourneyEventDefinitionListing struct {
 	Entities []*JourneyEventDefinition `json:"entities,omitempty"`
-	SelfUri  string                    `json:"selfUri,omitempty"`
-	Total    int64                     `json:"total,omitempty"`
+	SelfUri  *string                   `json:"selfUri,omitempty"`
+	Total    *int64                    `json:"total,omitempty"`
 }
 
 type JourneyExternalEventsSchema struct {
 	CreatedBy   *DomainEntityRef           `json:"createdBy,omitempty"`
-	DateCreated string                     `json:"dateCreated,omitempty"`
-	Enabled     bool                       `json:"enabled,omitempty"`
-	Id          string                     `json:"id,omitempty"`
+	DateCreated *string                    `json:"dateCreated,omitempty"`
+	Enabled     *bool                      `json:"enabled,omitempty"`
+	Id          *string                    `json:"id,omitempty"`
 	JsonSchema  *JourneyJsonSchemaDocument `json:"jsonSchema,omitempty"`
-	SelfUri     string                     `json:"selfUri,omitempty"`
-	Version     int                        `json:"version,omitempty"`
+	SelfUri     *string                    `json:"selfUri,omitempty"`
+	Version     *int                       `json:"version,omitempty"`
 }
 
 type JourneyExternalEventsSchemaListing struct {
 	Entities []*JourneyExternalEventsSchema `json:"entities,omitempty"`
-	SelfUri  string                         `json:"selfUri,omitempty"`
-	Total    int64                          `json:"total,omitempty"`
+	SelfUri  *string                        `json:"selfUri,omitempty"`
+	Total    *int64                         `json:"total,omitempty"`
 }
 
 type JourneyGeolocation struct {
-	Country     string  `json:"country,omitempty"`
-	CountryName string  `json:"countryName,omitempty"`
-	Latitude    float64 `json:"latitude,omitempty"`
-	Locality    string  `json:"locality,omitempty"`
-	Longitude   float64 `json:"longitude,omitempty"`
-	PostalCode  string  `json:"postalCode,omitempty"`
-	Region      string  `json:"region,omitempty"`
-	RegionName  string  `json:"regionName,omitempty"`
-	Source      string  `json:"source,omitempty"`
-	Timezone    string  `json:"timezone,omitempty"`
+	Country     *string  `json:"country,omitempty"`
+	CountryName *string  `json:"countryName,omitempty"`
+	Latitude    *float64 `json:"latitude,omitempty"`
+	Locality    *string  `json:"locality,omitempty"`
+	Longitude   *float64 `json:"longitude,omitempty"`
+	PostalCode  *string  `json:"postalCode,omitempty"`
+	Region      *string  `json:"region,omitempty"`
+	RegionName  *string  `json:"regionName,omitempty"`
+	Source      *string  `json:"source,omitempty"`
+	Timezone    *string  `json:"timezone,omitempty"`
 }
 
 type JourneyJsonSchemaDocument struct {
-	Description string         `json:"description,omitempty"`
-	Properties  map[string]any `json:"properties,omitempty"`
-	Required    []string       `json:"required,omitempty"`
-	Schema      string         `json:"$schema,omitempty"`
-	Title       string         `json:"title,omitempty"`
+	Description *string                   `json:"description,omitempty"`
+	Properties  map[string]map[string]any `json:"properties,omitempty"`
+	Required    []string                  `json:"required,omitempty"`
+	Schema      string                    `json:"$schema"`
+	Title       string                    `json:"title"`
 }
 
 type JourneyJsonSchemaRequest struct {
-	Description string         `json:"description,omitempty"`
-	Properties  map[string]any `json:"properties,omitempty"`
-	Required    []string       `json:"required,omitempty"`
-	Schema      string         `json:"$schema,omitempty"`
-	Title       string         `json:"title,omitempty"`
+	Description *string                   `json:"description,omitempty"`
+	Properties  map[string]map[string]any `json:"properties"`
+	Required    []string                  `json:"required,omitempty"`
+	Schema      string                    `json:"$schema"`
+	Title       string                    `json:"title"`
 }
 
 type JourneyPage struct {
-	Breadcrumb  []string `json:"breadcrumb,omitempty"`
-	Domain      string   `json:"domain,omitempty"`
-	Fragment    string   `json:"fragment,omitempty"`
-	Hostname    string   `json:"hostname,omitempty"`
-	Keywords    string   `json:"keywords,omitempty"`
-	Lang        string   `json:"lang,omitempty"`
-	Pathname    string   `json:"pathname,omitempty"`
-	QueryString string   `json:"queryString,omitempty"`
-	Title       string   `json:"title,omitempty"`
-	Url         string   `json:"url,omitempty"`
+	Breadcrumb  []string `json:"breadcrumb"`
+	Domain      string   `json:"domain"`
+	Fragment    *string  `json:"fragment,omitempty"`
+	Hostname    string   `json:"hostname"`
+	Keywords    *string  `json:"keywords,omitempty"`
+	Lang        *string  `json:"lang,omitempty"`
+	Pathname    string   `json:"pathname"`
+	QueryString *string  `json:"queryString,omitempty"`
+	Title       *string  `json:"title,omitempty"`
+	Url         string   `json:"url"`
 }
 
 type JourneyPattern struct {
-	Count       int         `json:"count,omitempty"`
-	Criteria    []*Criteria `json:"criteria,omitempty"`
-	EventName   string      `json:"eventName,omitempty"`
-	SessionType string      `json:"sessionType,omitempty"`
-	StreamType  string      `json:"streamType,omitempty"`
+	Count       int         `json:"count"`
+	Criteria    []*Criteria `json:"criteria"`
+	EventName   *string     `json:"eventName,omitempty"`
+	SessionType string      `json:"sessionType"`
+	StreamType  string      `json:"streamType"`
 }
 
 type JourneySchemaUpdateRequest struct {
-	Enabled    bool                      `json:"enabled,omitempty"`
-	JsonSchema *JourneyJsonSchemaRequest `json:"jsonSchema,omitempty"`
-	Version    int                       `json:"version,omitempty"`
+	Enabled    bool                      `json:"enabled"`
+	JsonSchema *JourneyJsonSchemaRequest `json:"jsonSchema"`
+	Version    int                       `json:"version"`
 }
 
 type JourneySegment struct {
-	AssignmentExpirationDays int              `json:"assignmentExpirationDays,omitempty"`
-	Color                    string           `json:"color,omitempty"`
-	Context                  *Context         `json:"context,omitempty"`
-	CreatedDate              string           `json:"createdDate,omitempty"`
-	Description              string           `json:"description,omitempty"`
-	DisplayName              string           `json:"displayName,omitempty"`
+	AssignmentExpirationDays *int             `json:"assignmentExpirationDays,omitempty"`
+	Color                    string           `json:"color"`
+	Context                  *Context         `json:"context"`
+	CreatedDate              string           `json:"createdDate"`
+	Description              *string          `json:"description,omitempty"`
+	DisplayName              string           `json:"displayName"`
 	ExternalSegment          *ExternalSegment `json:"externalSegment,omitempty"`
-	Id                       string           `json:"id,omitempty"`
-	IsActive                 bool             `json:"isActive,omitempty"`
-	Journey                  *Journey         `json:"journey,omitempty"`
-	ModifiedDate             string           `json:"modifiedDate,omitempty"`
-	Scope                    string           `json:"scope,omitempty"`
-	SelfUri                  string           `json:"selfUri,omitempty"`
-	ShouldDisplayToAgent     bool             `json:"shouldDisplayToAgent,omitempty"`
-	Version                  int              `json:"version,omitempty"`
+	Id                       string           `json:"id"`
+	IsActive                 bool             `json:"isActive"`
+	Journey                  *Journey         `json:"journey"`
+	ModifiedDate             string           `json:"modifiedDate"`
+	Scope                    string           `json:"scope"`
+	SelfUri                  *string          `json:"selfUri,omitempty"`
+	ShouldDisplayToAgent     bool             `json:"shouldDisplayToAgent"`
+	Version                  int              `json:"version"`
 }
 
 type JourneySegmentRequest struct {
-	AssignmentExpirationDays int                     `json:"assignmentExpirationDays,omitempty"`
-	Color                    string                  `json:"color,omitempty"`
+	AssignmentExpirationDays *int                    `json:"assignmentExpirationDays,omitempty"`
+	Color                    *string                 `json:"color,omitempty"`
 	Context                  *RequestContext         `json:"context,omitempty"`
-	Description              string                  `json:"description,omitempty"`
-	DisplayName              string                  `json:"displayName,omitempty"`
+	Description              *string                 `json:"description,omitempty"`
+	DisplayName              string                  `json:"displayName"`
 	ExternalSegment          *RequestExternalSegment `json:"externalSegment,omitempty"`
-	IsActive                 bool                    `json:"isActive,omitempty"`
+	IsActive                 *bool                   `json:"isActive,omitempty"`
 	Journey                  *RequestJourney         `json:"journey,omitempty"`
-	ShouldDisplayToAgent     bool                    `json:"shouldDisplayToAgent,omitempty"`
-	Version                  int                     `json:"version,omitempty"`
+	ShouldDisplayToAgent     *bool                   `json:"shouldDisplayToAgent,omitempty"`
+	Version                  *int                    `json:"version,omitempty"`
 }
 
 type JourneyView struct {
 	Charts       []*JourneyViewChart   `json:"charts,omitempty"`
 	CreatedBy    *JourneyViewUser      `json:"createdBy,omitempty"`
-	DateCreated  string                `json:"dateCreated,omitempty"`
-	DateModified string                `json:"dateModified,omitempty"`
-	Description  string                `json:"description,omitempty"`
-	Duration     string                `json:"duration,omitempty"`
-	Elements     []*JourneyViewElement `json:"elements,omitempty"`
-	Id           string                `json:"id,omitempty"`
-	Interval     string                `json:"interval,omitempty"`
+	DateCreated  *string               `json:"dateCreated,omitempty"`
+	DateModified *string               `json:"dateModified,omitempty"`
+	Description  *string               `json:"description,omitempty"`
+	Duration     *string               `json:"duration,omitempty"`
+	Elements     []*JourneyViewElement `json:"elements"`
+	Id           *string               `json:"id,omitempty"`
+	Interval     *string               `json:"interval,omitempty"`
 	ModifiedBy   *JourneyViewUser      `json:"modifiedBy,omitempty"`
-	Name         string                `json:"name,omitempty"`
-	SelfUri      string                `json:"selfUri,omitempty"`
-	Version      int                   `json:"version,omitempty"`
+	Name         *string               `json:"name,omitempty"`
+	SelfUri      *string               `json:"selfUri,omitempty"`
+	Version      *int                  `json:"version,omitempty"`
 }
 
 type JourneyViewChart struct {
 	DisplayAttributes *JourneyViewChartDisplayAttributes  `json:"displayAttributes,omitempty"`
 	GroupByAttributes []*JourneyViewChartGroupByAttribute `json:"groupByAttributes,omitempty"`
-	GroupByMax        int64                               `json:"groupByMax,omitempty"`
-	GroupByTime       string                              `json:"groupByTime,omitempty"`
-	Id                string                              `json:"id,omitempty"`
-	Metrics           []*JourneyViewChartMetric           `json:"metrics,omitempty"`
-	Name              string                              `json:"name,omitempty"`
-	Rank              int                                 `json:"rank,omitempty"`
-	SelfUri           string                              `json:"selfUri,omitempty"`
-	Version           int                                 `json:"version,omitempty"`
+	GroupByMax        *int64                              `json:"groupByMax,omitempty"`
+	GroupByTime       *string                             `json:"groupByTime,omitempty"`
+	Id                *string                             `json:"id,omitempty"`
+	Metrics           []*JourneyViewChartMetric           `json:"metrics"`
+	Name              *string                             `json:"name,omitempty"`
+	Rank              *int                                `json:"rank,omitempty"`
+	SelfUri           *string                             `json:"selfUri,omitempty"`
+	Version           *int                                `json:"version,omitempty"`
 }
 
 type JourneyViewChartDisplayAttributes struct {
-	GroupByTitle          string `json:"groupByTitle,omitempty"`
-	MetricsTitle          string `json:"metricsTitle,omitempty"`
-	SecondaryMetricsTitle string `json:"secondaryMetricsTitle,omitempty"`
-	ShowLegend            bool   `json:"showLegend,omitempty"`
-	Type                  string `json:"type,omitempty"`
+	GroupByTitle          *string `json:"groupByTitle,omitempty"`
+	MetricsTitle          *string `json:"metricsTitle,omitempty"`
+	SecondaryMetricsTitle *string `json:"secondaryMetricsTitle,omitempty"`
+	ShowLegend            *bool   `json:"showLegend,omitempty"`
+	Type                  *string `json:"type,omitempty"`
 }
 
 type JourneyViewChartGroupByAttribute struct {
-	Attribute string `json:"attribute,omitempty"`
-	ElementId string `json:"elementId,omitempty"`
+	Attribute string `json:"attribute"`
+	ElementId string `json:"elementId"`
 }
 
 type JourneyViewChartMetric struct {
-	Aggregate    string `json:"aggregate,omitempty"`
-	Attribute    string `json:"attribute,omitempty"`
-	DisplayLabel string `json:"displayLabel,omitempty"`
-	ElementId    string `json:"elementId,omitempty"`
-	Id           string `json:"id,omitempty"`
+	Aggregate    *string `json:"aggregate,omitempty"`
+	Attribute    *string `json:"attribute,omitempty"`
+	DisplayLabel *string `json:"displayLabel,omitempty"`
+	ElementId    string  `json:"elementId"`
+	Id           string  `json:"id"`
 }
 
 type JourneyViewChartMetricResult struct {
-	Id     string                               `json:"id,omitempty"`
+	Id     *string                              `json:"id,omitempty"`
 	Values []*JourneyViewChartMetricResultValue `json:"values,omitempty"`
 }
 
@@ -818,52 +845,52 @@ type JourneyViewChartMetricResultValue struct {
 }
 
 type JourneyViewChartResult struct {
-	Id      string                          `json:"id,omitempty"`
+	Id      *string                         `json:"id,omitempty"`
 	Metrics []*JourneyViewChartMetricResult `json:"metrics,omitempty"`
-	SelfUri string                          `json:"selfUri,omitempty"`
-	Version int                             `json:"version,omitempty"`
+	SelfUri *string                         `json:"selfUri,omitempty"`
+	Version *int                            `json:"version,omitempty"`
 }
 
 type JourneyViewElement struct {
-	Attributes        *JourneyViewElementAttributes        `json:"attributes,omitempty"`
+	Attributes        *JourneyViewElementAttributes        `json:"attributes"`
 	DisplayAttributes *JourneyViewElementDisplayAttributes `json:"displayAttributes,omitempty"`
 	Filter            *JourneyViewElementFilter            `json:"filter,omitempty"`
 	FollowedBy        []*JourneyViewLink                   `json:"followedBy,omitempty"`
-	Id                string                               `json:"id,omitempty"`
-	Name              string                               `json:"name,omitempty"`
+	Id                string                               `json:"id"`
+	Name              string                               `json:"name"`
 }
 
 type JourneyViewElementAttributes struct {
-	Id     string `json:"id,omitempty"`
-	Source string `json:"source,omitempty"`
-	Type   string `json:"type,omitempty"`
+	Id     *string `json:"id,omitempty"`
+	Source *string `json:"source,omitempty"`
+	Type   string  `json:"type"`
 }
 
 type JourneyViewElementDisplayAttributes struct {
-	Col int `json:"col,omitempty"`
-	X   int `json:"x,omitempty"`
-	Y   int `json:"y,omitempty"`
+	Col int `json:"col"`
+	X   int `json:"x"`
+	Y   int `json:"y"`
 }
 
 type JourneyViewElementFilter struct {
 	NumberPredicates []*JourneyViewElementFilterNumberPredicate `json:"numberPredicates,omitempty"`
 	Predicates       []*JourneyViewElementFilterPredicate       `json:"predicates,omitempty"`
-	Type             string                                     `json:"type,omitempty"`
+	Type             string                                     `json:"type"`
 }
 
 type JourneyViewElementFilterNumberPredicate struct {
-	Dimension string                         `json:"dimension,omitempty"`
-	NoValue   bool                           `json:"noValue,omitempty"`
-	Operator  string                         `json:"operator,omitempty"`
-	Range     *JourneyViewElementFilterRange `json:"range,omitempty"`
+	Dimension string                         `json:"dimension"`
+	NoValue   *bool                          `json:"noValue,omitempty"`
+	Operator  *string                        `json:"operator,omitempty"`
+	Range     *JourneyViewElementFilterRange `json:"range"`
 }
 
 type JourneyViewElementFilterPredicate struct {
-	ArrayOperator string   `json:"arrayOperator,omitempty"`
-	Dimension     string   `json:"dimension,omitempty"`
-	NoValue       bool     `json:"noValue,omitempty"`
-	Operator      string   `json:"operator,omitempty"`
-	Values        []string `json:"values,omitempty"`
+	ArrayOperator *string  `json:"arrayOperator,omitempty"`
+	Dimension     string   `json:"dimension"`
+	NoValue       *bool    `json:"noValue,omitempty"`
+	Operator      *string  `json:"operator,omitempty"`
+	Values        []string `json:"values"`
 }
 
 type JourneyViewElementFilterRange struct {
@@ -876,59 +903,59 @@ type JourneyViewElementFilterRange struct {
 }
 
 type JourneyViewElementFilterRangeData struct {
-	Duration string  `json:"duration,omitempty"`
-	Number   float64 `json:"number,omitempty"`
+	Duration *string  `json:"duration,omitempty"`
+	Number   *float64 `json:"number,omitempty"`
 }
 
 type JourneyViewJob struct {
-	DateCompleted             string       `json:"dateCompleted,omitempty"`
-	DateCompletionEstimated   string       `json:"dateCompletionEstimated,omitempty"`
-	DateCreated               string       `json:"dateCreated,omitempty"`
-	EstimatedCompletionMargin int64        `json:"estimatedCompletionMargin,omitempty"`
-	Id                        string       `json:"id,omitempty"`
-	JourneyView               *JourneyView `json:"journeyView,omitempty"`
-	SelfUri                   string       `json:"selfUri,omitempty"`
-	Status                    string       `json:"status,omitempty"`
-	UserId                    string       `json:"userId,omitempty"`
+	DateCompleted             string       `json:"dateCompleted"`
+	DateCompletionEstimated   string       `json:"dateCompletionEstimated"`
+	DateCreated               string       `json:"dateCreated"`
+	EstimatedCompletionMargin int64        `json:"estimatedCompletionMargin"`
+	Id                        *string      `json:"id,omitempty"`
+	JourneyView               *JourneyView `json:"journeyView"`
+	SelfUri                   *string      `json:"selfUri,omitempty"`
+	Status                    string       `json:"status"`
+	UserId                    string       `json:"userId"`
 }
 
 type JourneyViewJobListing struct {
 	Entities    []*JourneyViewJob `json:"entities,omitempty"`
-	FirstUri    string            `json:"firstUri,omitempty"`
-	LastUri     string            `json:"lastUri,omitempty"`
-	NextUri     string            `json:"nextUri,omitempty"`
-	PageCount   int               `json:"pageCount,omitempty"`
-	PageNumber  int               `json:"pageNumber,omitempty"`
-	PageSize    int               `json:"pageSize,omitempty"`
-	PreviousUri string            `json:"previousUri,omitempty"`
-	SelfUri     string            `json:"selfUri,omitempty"`
-	Total       int64             `json:"total,omitempty"`
+	FirstUri    *string           `json:"firstUri,omitempty"`
+	LastUri     *string           `json:"lastUri,omitempty"`
+	NextUri     *string           `json:"nextUri,omitempty"`
+	PageCount   *int              `json:"pageCount,omitempty"`
+	PageNumber  *int              `json:"pageNumber,omitempty"`
+	PageSize    *int              `json:"pageSize,omitempty"`
+	PreviousUri *string           `json:"previousUri,omitempty"`
+	SelfUri     *string           `json:"selfUri,omitempty"`
+	Total       *int64            `json:"total,omitempty"`
 }
 
 type JourneyViewLink struct {
 	ConstraintAfter  *JourneyViewLinkTimeConstraint `json:"constraintAfter,omitempty"`
 	ConstraintWithin *JourneyViewLinkTimeConstraint `json:"constraintWithin,omitempty"`
-	EventCountType   string                         `json:"eventCountType,omitempty"`
-	Id               string                         `json:"id,omitempty"`
+	EventCountType   *string                        `json:"eventCountType,omitempty"`
+	Id               string                         `json:"id"`
 	JoinAttributes   []string                       `json:"joinAttributes,omitempty"`
 }
 
 type JourneyViewLinkTimeConstraint struct {
-	Unit  string `json:"unit,omitempty"`
-	Value int    `json:"value,omitempty"`
+	Unit  *string `json:"unit,omitempty"`
+	Value *int    `json:"value,omitempty"`
 }
 
 type JourneyViewListing struct {
 	Entities    []*JourneyView `json:"entities,omitempty"`
-	FirstUri    string         `json:"firstUri,omitempty"`
-	LastUri     string         `json:"lastUri,omitempty"`
-	NextUri     string         `json:"nextUri,omitempty"`
-	PageCount   int            `json:"pageCount,omitempty"`
-	PageNumber  int            `json:"pageNumber,omitempty"`
-	PageSize    int            `json:"pageSize,omitempty"`
-	PreviousUri string         `json:"previousUri,omitempty"`
-	SelfUri     string         `json:"selfUri,omitempty"`
-	Total       int64          `json:"total,omitempty"`
+	FirstUri    *string        `json:"firstUri,omitempty"`
+	LastUri     *string        `json:"lastUri,omitempty"`
+	NextUri     *string        `json:"nextUri,omitempty"`
+	PageCount   *int           `json:"pageCount,omitempty"`
+	PageNumber  *int           `json:"pageNumber,omitempty"`
+	PageSize    *int           `json:"pageSize,omitempty"`
+	PreviousUri *string        `json:"previousUri,omitempty"`
+	SelfUri     *string        `json:"selfUri,omitempty"`
+	Total       *int64         `json:"total,omitempty"`
 }
 
 type JourneyViewResult struct {
@@ -938,169 +965,169 @@ type JourneyViewResult struct {
 
 type JourneyViewResultElement struct {
 	FollowedBy []*JourneyViewResultLink  `json:"followedBy,omitempty"`
-	Id         string                    `json:"id,omitempty"`
+	Id         *string                   `json:"id,omitempty"`
 	Metrics    *JourneyViewResultMetrics `json:"metrics,omitempty"`
-	SelfUri    string                    `json:"selfUri,omitempty"`
+	SelfUri    *string                   `json:"selfUri,omitempty"`
 }
 
 type JourneyViewResultLink struct {
-	ConnectionCount int64  `json:"connectionCount,omitempty"`
-	Id              string `json:"id,omitempty"`
-	SelfUri         string `json:"selfUri,omitempty"`
+	ConnectionCount *int64  `json:"connectionCount,omitempty"`
+	Id              *string `json:"id,omitempty"`
+	SelfUri         *string `json:"selfUri,omitempty"`
 }
 
 type JourneyViewResultMetrics struct {
-	ActiveCount      int64 `json:"activeCount,omitempty"`
-	CompletedCount   int64 `json:"completedCount,omitempty"`
-	DropoutCount     int64 `json:"dropoutCount,omitempty"`
-	FlowCount        int64 `json:"flowCount,omitempty"`
-	ParticipantCount int64 `json:"participantCount,omitempty"`
+	ActiveCount      *int64 `json:"activeCount,omitempty"`
+	CompletedCount   *int64 `json:"completedCount,omitempty"`
+	DropoutCount     *int64 `json:"dropoutCount,omitempty"`
+	FlowCount        *int64 `json:"flowCount,omitempty"`
+	ParticipantCount *int64 `json:"participantCount,omitempty"`
 }
 
 type JourneyViewSchedule struct {
-	DateModified string                `json:"dateModified,omitempty"`
-	Frequency    string                `json:"frequency,omitempty"`
-	Id           string                `json:"id,omitempty"`
-	SelfUri      string                `json:"selfUri,omitempty"`
-	User         *AddressableEntityRef `json:"user,omitempty"`
+	DateModified string                `json:"dateModified"`
+	Frequency    string                `json:"frequency"`
+	Id           *string               `json:"id,omitempty"`
+	SelfUri      *string               `json:"selfUri,omitempty"`
+	User         *AddressableEntityRef `json:"user"`
 }
 
 type JourneyViewScheduleListing struct {
 	Entities    []*JourneyViewSchedule `json:"entities,omitempty"`
-	FirstUri    string                 `json:"firstUri,omitempty"`
-	LastUri     string                 `json:"lastUri,omitempty"`
-	NextUri     string                 `json:"nextUri,omitempty"`
-	PageCount   int                    `json:"pageCount,omitempty"`
-	PageNumber  int                    `json:"pageNumber,omitempty"`
-	PageSize    int                    `json:"pageSize,omitempty"`
-	PreviousUri string                 `json:"previousUri,omitempty"`
-	SelfUri     string                 `json:"selfUri,omitempty"`
-	Total       int64                  `json:"total,omitempty"`
+	FirstUri    *string                `json:"firstUri,omitempty"`
+	LastUri     *string                `json:"lastUri,omitempty"`
+	NextUri     *string                `json:"nextUri,omitempty"`
+	PageCount   *int                   `json:"pageCount,omitempty"`
+	PageNumber  *int                   `json:"pageNumber,omitempty"`
+	PageSize    *int                   `json:"pageSize,omitempty"`
+	PreviousUri *string                `json:"previousUri,omitempty"`
+	SelfUri     *string                `json:"selfUri,omitempty"`
+	Total       *int64                 `json:"total,omitempty"`
 }
 
 type JourneyViewUser struct {
-	EmailAddress string `json:"emailAddress,omitempty"`
-	Id           string `json:"id,omitempty"`
-	SelfUri      string `json:"selfUri,omitempty"`
+	EmailAddress *string `json:"emailAddress,omitempty"`
+	Id           *string `json:"id,omitempty"`
+	SelfUri      *string `json:"selfUri,omitempty"`
 }
 
 type JsonSchemaDocument struct {
-	AdditionalProperties map[string]any `json:"additionalProperties,omitempty"`
-	Description          string         `json:"description,omitempty"`
-	Id                   string         `json:"id,omitempty"`
-	Properties           map[string]any `json:"properties,omitempty"`
-	Required             []string       `json:"required,omitempty"`
-	Schema               string         `json:"$schema,omitempty"`
-	Title                string         `json:"title,omitempty"`
-	Type                 string         `json:"type,omitempty"`
+	AdditionalProperties map[string]any            `json:"additionalProperties,omitempty"`
+	Description          *string                   `json:"description,omitempty"`
+	Id                   *string                   `json:"id,omitempty"`
+	Properties           map[string]map[string]any `json:"properties,omitempty"`
+	Required             []string                  `json:"required,omitempty"`
+	Schema               *string                   `json:"$schema,omitempty"`
+	Title                *string                   `json:"title,omitempty"`
+	Type                 *string                   `json:"type,omitempty"`
 }
 
 type KeyValue struct {
-	Key   string `json:"key,omitempty"`
-	Value string `json:"value,omitempty"`
+	Key   string `json:"key"`
+	Value string `json:"value"`
 }
 
 type Label struct {
-	Encoded bool   `json:"encoded,omitempty"`
-	Name    string `json:"name,omitempty"`
-	Value   string `json:"value,omitempty"`
+	Encoded bool   `json:"encoded"`
+	Name    string `json:"name"`
+	Value   string `json:"value"`
 }
 
 type MaxLength struct {
-	Max int64 `json:"max,omitempty"`
-	Min int64 `json:"min,omitempty"`
+	Max int64 `json:"max"`
+	Min int64 `json:"min"`
 }
 
 type MinLength struct {
-	Max int64 `json:"max,omitempty"`
-	Min int64 `json:"min,omitempty"`
+	Max int64 `json:"max"`
+	Min int64 `json:"min"`
 }
 
 type NetworkConnectivity struct {
-	BluetoothEnabled bool   `json:"bluetoothEnabled,omitempty"`
-	Carrier          string `json:"carrier,omitempty"`
-	CellularEnabled  bool   `json:"cellularEnabled,omitempty"`
-	WifiEnabled      bool   `json:"wifiEnabled,omitempty"`
+	BluetoothEnabled bool    `json:"bluetoothEnabled"`
+	Carrier          *string `json:"carrier,omitempty"`
+	CellularEnabled  bool    `json:"cellularEnabled"`
+	WifiEnabled      bool    `json:"wifiEnabled"`
 }
 
 type Number struct {
-	End   string `json:"end,omitempty"`
-	Start string `json:"start,omitempty"`
+	End   *string `json:"end,omitempty"`
+	Start *string `json:"start,omitempty"`
 }
 
 type OpenActionFields struct {
-	ConfigurationFields map[string]any   `json:"configurationFields,omitempty"`
-	OpenAction          *DomainEntityRef `json:"openAction,omitempty"`
+	ConfigurationFields map[string]map[string]any `json:"configurationFields,omitempty"`
+	OpenAction          *DomainEntityRef          `json:"openAction"`
 }
 
 type OpenActionProperties struct {
-	ConfigurationFields map[string]any `json:"configurationFields,omitempty"`
-	OpenActionName      string         `json:"openActionName,omitempty"`
+	ConfigurationFields map[string]map[string]any `json:"configurationFields,omitempty"`
+	OpenActionName      *string                   `json:"openActionName,omitempty"`
 }
 
 type Outcome struct {
 	AssociatedValueField *AssociatedValueField `json:"associatedValueField,omitempty"`
-	Context              *Context              `json:"context,omitempty"`
-	CreatedDate          string                `json:"createdDate,omitempty"`
-	Description          string                `json:"description,omitempty"`
-	DisplayName          string                `json:"displayName,omitempty"`
-	Id                   string                `json:"id,omitempty"`
-	IsActive             bool                  `json:"isActive,omitempty"`
-	IsPositive           bool                  `json:"isPositive,omitempty"`
-	Journey              *Journey              `json:"journey,omitempty"`
-	ModifiedDate         string                `json:"modifiedDate,omitempty"`
-	SelfUri              string                `json:"selfUri,omitempty"`
-	Version              int                   `json:"version,omitempty"`
+	Context              *Context              `json:"context"`
+	CreatedDate          string                `json:"createdDate"`
+	Description          *string               `json:"description,omitempty"`
+	DisplayName          string                `json:"displayName"`
+	Id                   string                `json:"id"`
+	IsActive             bool                  `json:"isActive"`
+	IsPositive           bool                  `json:"isPositive"`
+	Journey              *Journey              `json:"journey"`
+	ModifiedDate         string                `json:"modifiedDate"`
+	SelfUri              *string               `json:"selfUri,omitempty"`
+	Version              int                   `json:"version"`
 }
 
 type OutcomeAchievedEvent struct {
 	Browser          *Browser                     `json:"browser,omitempty"`
 	Device           *Device                      `json:"device,omitempty"`
 	Geolocation      *JourneyGeolocation          `json:"geolocation,omitempty"`
-	IpAddress        string                       `json:"ipAddress,omitempty"`
-	IpOrganization   string                       `json:"ipOrganization,omitempty"`
+	IpAddress        *string                      `json:"ipAddress,omitempty"`
+	IpOrganization   *string                      `json:"ipOrganization,omitempty"`
 	MktCampaign      *JourneyCampaign             `json:"mktCampaign,omitempty"`
-	Outcome          *OutcomeAchievedEventOutcome `json:"outcome,omitempty"`
-	UserAgentString  string                       `json:"userAgentString,omitempty"`
-	VisitCreatedDate string                       `json:"visitCreatedDate,omitempty"`
+	Outcome          *OutcomeAchievedEventOutcome `json:"outcome"`
+	UserAgentString  *string                      `json:"userAgentString,omitempty"`
+	VisitCreatedDate *string                      `json:"visitCreatedDate,omitempty"`
 	VisitReferrer    *Referrer                    `json:"visitReferrer,omitempty"`
 }
 
 type OutcomeAchievedEventOutcome struct {
-	DisplayName string `json:"displayName,omitempty"`
-	Id          string `json:"id,omitempty"`
-	SelfUri     string `json:"selfUri,omitempty"`
-	Version     int    `json:"version,omitempty"`
+	DisplayName string  `json:"displayName"`
+	Id          string  `json:"id"`
+	SelfUri     *string `json:"selfUri,omitempty"`
+	Version     int     `json:"version"`
 }
 
 type OutcomeAchievement struct {
-	AchievedDate string           `json:"achievedDate,omitempty"`
-	Outcome      *AchievedOutcome `json:"outcome,omitempty"`
+	AchievedDate string           `json:"achievedDate"`
+	Outcome      *AchievedOutcome `json:"outcome"`
 }
 
 type OutcomeListing struct {
 	Entities    []*Outcome `json:"entities,omitempty"`
-	FirstUri    string     `json:"firstUri,omitempty"`
-	LastUri     string     `json:"lastUri,omitempty"`
-	NextUri     string     `json:"nextUri,omitempty"`
-	PageCount   int        `json:"pageCount,omitempty"`
-	PageNumber  int        `json:"pageNumber,omitempty"`
-	PageSize    int        `json:"pageSize,omitempty"`
-	PreviousUri string     `json:"previousUri,omitempty"`
-	SelfUri     string     `json:"selfUri,omitempty"`
-	Total       int64      `json:"total,omitempty"`
+	FirstUri    *string    `json:"firstUri,omitempty"`
+	LastUri     *string    `json:"lastUri,omitempty"`
+	NextUri     *string    `json:"nextUri,omitempty"`
+	PageCount   *int       `json:"pageCount,omitempty"`
+	PageNumber  *int       `json:"pageNumber,omitempty"`
+	PageSize    *int       `json:"pageSize,omitempty"`
+	PreviousUri *string    `json:"previousUri,omitempty"`
+	SelfUri     *string    `json:"selfUri,omitempty"`
+	Total       *int64     `json:"total,omitempty"`
 }
 
 type OutcomePercentileCondition struct {
-	FallbackPercentile float32 `json:"fallbackPercentile,omitempty"`
-	MaximumPercentile  float32 `json:"maximumPercentile,omitempty"`
-	OutcomeId          string  `json:"outcomeId,omitempty"`
+	FallbackPercentile *float32 `json:"fallbackPercentile,omitempty"`
+	MaximumPercentile  float32  `json:"maximumPercentile"`
+	OutcomeId          string   `json:"outcomeId"`
 }
 
 type OutcomePredictor struct {
-	Id      string      `json:"id,omitempty"`
+	Id      *string     `json:"id,omitempty"`
 	Outcome *OutcomeRef `json:"outcome,omitempty"`
-	SelfUri string      `json:"selfUri,omitempty"`
+	SelfUri *string     `json:"selfUri,omitempty"`
 }
 
 type OutcomePredictorListing struct {
@@ -1108,60 +1135,60 @@ type OutcomePredictorListing struct {
 }
 
 type OutcomePredictorRequest struct {
-	Outcome *OutcomeRefRequest `json:"outcome,omitempty"`
+	Outcome *OutcomeRefRequest `json:"outcome"`
 }
 
 type OutcomeProbabilityCondition struct {
-	MaximumProbability float32 `json:"maximumProbability,omitempty"`
-	OutcomeId          string  `json:"outcomeId,omitempty"`
-	Probability        float32 `json:"probability,omitempty"`
+	MaximumProbability float32  `json:"maximumProbability"`
+	OutcomeId          string   `json:"outcomeId"`
+	Probability        *float32 `json:"probability,omitempty"`
 }
 
 type OutcomeQuantileCondition struct {
-	FallbackQuantileThreshold float32 `json:"fallbackQuantileThreshold,omitempty"`
-	MaxQuantileThreshold      float32 `json:"maxQuantileThreshold,omitempty"`
-	OutcomeId                 string  `json:"outcomeId,omitempty"`
+	FallbackQuantileThreshold *float32 `json:"fallbackQuantileThreshold,omitempty"`
+	MaxQuantileThreshold      float32  `json:"maxQuantileThreshold"`
+	OutcomeId                 string   `json:"outcomeId"`
 }
 
 type OutcomeRef struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type OutcomeRefRequest struct {
-	Id string `json:"id,omitempty"`
+	Id string `json:"id"`
 }
 
 type OutcomeRequest struct {
 	AssociatedValueField *AssociatedValueField `json:"associatedValueField,omitempty"`
 	Context              *RequestContext       `json:"context,omitempty"`
-	Description          string                `json:"description,omitempty"`
-	DisplayName          string                `json:"displayName,omitempty"`
-	IsActive             bool                  `json:"isActive,omitempty"`
-	IsPositive           bool                  `json:"isPositive,omitempty"`
+	Description          *string               `json:"description,omitempty"`
+	DisplayName          string                `json:"displayName"`
+	IsActive             *bool                 `json:"isActive,omitempty"`
+	IsPositive           *bool                 `json:"isPositive,omitempty"`
 	Journey              *RequestJourney       `json:"journey,omitempty"`
-	Version              int                   `json:"version,omitempty"`
+	Version              *int                  `json:"version,omitempty"`
 }
 
 type OutcomeScore struct {
 	Outcome               *AddressableEntityRef `json:"outcome,omitempty"`
-	Percentile            int                   `json:"percentile,omitempty"`
-	Probability           float32               `json:"probability,omitempty"`
-	Quantile              float32               `json:"quantile,omitempty"`
-	SessionMaxPercentile  int                   `json:"sessionMaxPercentile,omitempty"`
-	SessionMaxProbability float32               `json:"sessionMaxProbability,omitempty"`
-	SessionMaxQuantile    float32               `json:"sessionMaxQuantile,omitempty"`
+	Percentile            *int                  `json:"percentile,omitempty"`
+	Probability           *float32              `json:"probability,omitempty"`
+	Quantile              *float32              `json:"quantile,omitempty"`
+	SessionMaxPercentile  *int                  `json:"sessionMaxPercentile,omitempty"`
+	SessionMaxProbability *float32              `json:"sessionMaxProbability,omitempty"`
+	SessionMaxQuantile    *float32              `json:"sessionMaxQuantile,omitempty"`
 }
 
 type OutcomeScoresResult struct {
-	ModifiedDate  string          `json:"modifiedDate,omitempty"`
+	ModifiedDate  *string         `json:"modifiedDate,omitempty"`
 	OutcomeScores []*OutcomeScore `json:"outcomeScores,omitempty"`
 }
 
 type PatchAction struct {
 	ActionTemplate          *ActionMapActionTemplate      `json:"actionTemplate,omitempty"`
 	ArchitectFlowFields     *ArchitectFlowFields          `json:"architectFlowFields,omitempty"`
-	MediaType               string                        `json:"mediaType,omitempty"`
+	MediaType               string                        `json:"mediaType"`
 	OpenActionFields        *OpenActionFields             `json:"openActionFields,omitempty"`
 	WebMessagingOfferFields *PatchWebMessagingOfferFields `json:"webMessagingOfferFields,omitempty"`
 }
@@ -1170,71 +1197,71 @@ type PatchActionMap struct {
 	Action                                  *PatchAction                   `json:"action,omitempty"`
 	ActionMapScheduleGroups                 *PatchActionMapScheduleGroups  `json:"actionMapScheduleGroups,omitempty"`
 	Activation                              *Activation                    `json:"activation,omitempty"`
-	CreatedDate                             string                         `json:"createdDate,omitempty"`
-	DisplayName                             string                         `json:"displayName,omitempty"`
-	EndDate                                 string                         `json:"endDate,omitempty"`
-	Id                                      string                         `json:"id,omitempty"`
-	IgnoreFrequencyCap                      bool                           `json:"ignoreFrequencyCap,omitempty"`
-	IsActive                                bool                           `json:"isActive,omitempty"`
-	ModifiedDate                            string                         `json:"modifiedDate,omitempty"`
-	PageUrlConditions                       []*UrlCondition                `json:"pageUrlConditions,omitempty"`
-	SelfUri                                 string                         `json:"selfUri,omitempty"`
-	StartDate                               string                         `json:"startDate,omitempty"`
+	CreatedDate                             *string                        `json:"createdDate,omitempty"`
+	DisplayName                             string                         `json:"displayName"`
+	EndDate                                 *string                        `json:"endDate,omitempty"`
+	Id                                      *string                        `json:"id,omitempty"`
+	IgnoreFrequencyCap                      *bool                          `json:"ignoreFrequencyCap,omitempty"`
+	IsActive                                *bool                          `json:"isActive,omitempty"`
+	ModifiedDate                            *string                        `json:"modifiedDate,omitempty"`
+	PageUrlConditions                       []*UrlCondition                `json:"pageUrlConditions"`
+	SelfUri                                 *string                        `json:"selfUri,omitempty"`
+	StartDate                               *string                        `json:"startDate,omitempty"`
 	TriggerWithEventConditions              []*EventCondition              `json:"triggerWithEventConditions,omitempty"`
 	TriggerWithOutcomePercentileConditions  []*OutcomePercentileCondition  `json:"triggerWithOutcomePercentileConditions,omitempty"`
 	TriggerWithOutcomeProbabilityConditions []*OutcomeProbabilityCondition `json:"triggerWithOutcomeProbabilityConditions,omitempty"`
 	TriggerWithOutcomeQuantileConditions    []*OutcomeQuantileCondition    `json:"triggerWithOutcomeQuantileConditions,omitempty"`
-	TriggerWithSegments                     []string                       `json:"triggerWithSegments,omitempty"`
-	Version                                 int                            `json:"version,omitempty"`
-	Weight                                  int                            `json:"weight,omitempty"`
+	TriggerWithSegments                     []string                       `json:"triggerWithSegments"`
+	Version                                 *int                           `json:"version,omitempty"`
+	Weight                                  *int                           `json:"weight,omitempty"`
 }
 
 type PatchActionMapScheduleGroups struct {
-	ActionMapScheduleGroup          *ActionMapScheduleGroup `json:"actionMapScheduleGroup,omitempty"`
+	ActionMapScheduleGroup          *ActionMapScheduleGroup `json:"actionMapScheduleGroup"`
 	EmergencyActionMapScheduleGroup *ActionMapScheduleGroup `json:"emergencyActionMapScheduleGroup,omitempty"`
 }
 
 type PatchActionTemplate struct {
 	ContentOffer *PatchContentOffer `json:"contentOffer,omitempty"`
-	Description  string             `json:"description,omitempty"`
-	MediaType    string             `json:"mediaType,omitempty"`
-	Name         string             `json:"name,omitempty"`
-	State        string             `json:"state,omitempty"`
-	Version      int                `json:"version,omitempty"`
+	Description  *string            `json:"description,omitempty"`
+	MediaType    *string            `json:"mediaType,omitempty"`
+	Name         string             `json:"name"`
+	State        *string            `json:"state,omitempty"`
+	Version      *int               `json:"version,omitempty"`
 }
 
 type PatchAssociatedValueField struct {
-	DataType string `json:"dataType,omitempty"`
-	Name     string `json:"name,omitempty"`
+	DataType *string `json:"dataType,omitempty"`
+	Name     *string `json:"name,omitempty"`
 }
 
 type PatchCallToAction struct {
-	Target string `json:"target,omitempty"`
-	Text   string `json:"text,omitempty"`
-	Url    string `json:"url,omitempty"`
+	Target *string `json:"target,omitempty"`
+	Text   *string `json:"text,omitempty"`
+	Url    *string `json:"url,omitempty"`
 }
 
 type PatchCloseButtonStyleProperties struct {
-	Color   string  `json:"color,omitempty"`
-	Opacity float32 `json:"opacity,omitempty"`
+	Color   *string  `json:"color,omitempty"`
+	Opacity *float32 `json:"opacity,omitempty"`
 }
 
 type PatchContentOffer struct {
-	Body         string                                 `json:"body,omitempty"`
+	Body         *string                                `json:"body,omitempty"`
 	CallToAction *PatchCallToAction                     `json:"callToAction,omitempty"`
-	DisplayMode  string                                 `json:"displayMode,omitempty"`
-	Headline     string                                 `json:"headline,omitempty"`
-	ImageAltText string                                 `json:"imageAltText,omitempty"`
-	ImageUrl     string                                 `json:"imageUrl,omitempty"`
-	LayoutMode   string                                 `json:"layoutMode,omitempty"`
+	DisplayMode  *string                                `json:"displayMode,omitempty"`
+	Headline     *string                                `json:"headline,omitempty"`
+	ImageAltText *string                                `json:"imageAltText,omitempty"`
+	ImageUrl     *string                                `json:"imageUrl,omitempty"`
+	LayoutMode   *string                                `json:"layoutMode,omitempty"`
 	Style        *PatchContentOfferStylingConfiguration `json:"style,omitempty"`
-	Title        string                                 `json:"title,omitempty"`
+	Title        *string                                `json:"title,omitempty"`
 }
 
 type PatchContentOfferStyleProperties struct {
-	BackgroundColor string `json:"backgroundColor,omitempty"`
-	Color           string `json:"color,omitempty"`
-	Padding         string `json:"padding,omitempty"`
+	BackgroundColor *string `json:"backgroundColor,omitempty"`
+	Color           *string `json:"color,omitempty"`
+	Padding         *string `json:"padding,omitempty"`
 }
 
 type PatchContentOfferStylingConfiguration struct {
@@ -1248,10 +1275,10 @@ type PatchContentOfferStylingConfiguration struct {
 }
 
 type PatchContentPositionProperties struct {
-	Bottom string `json:"bottom,omitempty"`
-	Left   string `json:"left,omitempty"`
-	Right  string `json:"right,omitempty"`
-	Top    string `json:"top,omitempty"`
+	Bottom *string `json:"bottom,omitempty"`
+	Left   *string `json:"left,omitempty"`
+	Right  *string `json:"right,omitempty"`
+	Top    *string `json:"top,omitempty"`
 }
 
 type PatchContext struct {
@@ -1263,30 +1290,30 @@ type PatchContextPattern struct {
 }
 
 type PatchCriteria struct {
-	Key              string   `json:"key,omitempty"`
-	Operator         string   `json:"operator,omitempty"`
-	ShouldIgnoreCase bool     `json:"shouldIgnoreCase,omitempty"`
+	Key              *string  `json:"key,omitempty"`
+	Operator         *string  `json:"operator,omitempty"`
+	ShouldIgnoreCase *bool    `json:"shouldIgnoreCase,omitempty"`
 	Values           []string `json:"values,omitempty"`
 }
 
 type PatchCtaButtonStyleProperties struct {
-	BackgroundColor string `json:"backgroundColor,omitempty"`
-	Color           string `json:"color,omitempty"`
-	Font            string `json:"font,omitempty"`
-	FontSize        string `json:"fontSize,omitempty"`
-	TextAlign       string `json:"textAlign,omitempty"`
+	BackgroundColor *string `json:"backgroundColor,omitempty"`
+	Color           *string `json:"color,omitempty"`
+	Font            *string `json:"font,omitempty"`
+	FontSize        *string `json:"fontSize,omitempty"`
+	TextAlign       *string `json:"textAlign,omitempty"`
 }
 
 type PatchEntityTypeCriteria struct {
-	EntityType       string   `json:"entityType,omitempty"`
-	Key              string   `json:"key,omitempty"`
-	Operator         string   `json:"operator,omitempty"`
-	ShouldIgnoreCase bool     `json:"shouldIgnoreCase,omitempty"`
+	EntityType       *string  `json:"entityType,omitempty"`
+	Key              *string  `json:"key,omitempty"`
+	Operator         *string  `json:"operator,omitempty"`
+	ShouldIgnoreCase *bool    `json:"shouldIgnoreCase,omitempty"`
 	Values           []string `json:"values,omitempty"`
 }
 
 type PatchExternalSegment struct {
-	Name string `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 }
 
 type PatchJourney struct {
@@ -1294,59 +1321,59 @@ type PatchJourney struct {
 }
 
 type PatchJourneyPattern struct {
-	Count       int              `json:"count,omitempty"`
+	Count       *int             `json:"count,omitempty"`
 	Criteria    []*PatchCriteria `json:"criteria,omitempty"`
-	EventName   string           `json:"eventName,omitempty"`
-	SessionType string           `json:"sessionType,omitempty"`
-	StreamType  string           `json:"streamType,omitempty"`
+	EventName   *string          `json:"eventName,omitempty"`
+	SessionType *string          `json:"sessionType,omitempty"`
+	StreamType  *string          `json:"streamType,omitempty"`
 }
 
 type PatchOutcome struct {
 	AssociatedValueField *PatchAssociatedValueField `json:"associatedValueField,omitempty"`
 	Context              *PatchContext              `json:"context,omitempty"`
-	Description          string                     `json:"description,omitempty"`
-	DisplayName          string                     `json:"displayName,omitempty"`
-	IsActive             bool                       `json:"isActive,omitempty"`
-	IsPositive           bool                       `json:"isPositive,omitempty"`
+	Description          *string                    `json:"description,omitempty"`
+	DisplayName          string                     `json:"displayName"`
+	IsActive             *bool                      `json:"isActive,omitempty"`
+	IsPositive           *bool                      `json:"isPositive,omitempty"`
 	Journey              *PatchJourney              `json:"journey,omitempty"`
-	Version              int                        `json:"version,omitempty"`
+	Version              *int                       `json:"version,omitempty"`
 }
 
 type PatchSegment struct {
-	AssignmentExpirationDays int                   `json:"assignmentExpirationDays,omitempty"`
-	Color                    string                `json:"color,omitempty"`
+	AssignmentExpirationDays *int                  `json:"assignmentExpirationDays,omitempty"`
+	Color                    *string               `json:"color,omitempty"`
 	Context                  *PatchContext         `json:"context,omitempty"`
-	Description              string                `json:"description,omitempty"`
-	DisplayName              string                `json:"displayName,omitempty"`
+	Description              *string               `json:"description,omitempty"`
+	DisplayName              *string               `json:"displayName,omitempty"`
 	ExternalSegment          *PatchExternalSegment `json:"externalSegment,omitempty"`
-	IsActive                 bool                  `json:"isActive,omitempty"`
+	IsActive                 *bool                 `json:"isActive,omitempty"`
 	Journey                  *PatchJourney         `json:"journey,omitempty"`
-	ShouldDisplayToAgent     bool                  `json:"shouldDisplayToAgent,omitempty"`
-	Version                  int                   `json:"version,omitempty"`
+	ShouldDisplayToAgent     *bool                 `json:"shouldDisplayToAgent,omitempty"`
+	Version                  *int                  `json:"version,omitempty"`
 }
 
 type PatchTextStyleProperties struct {
-	Color     string `json:"color,omitempty"`
-	Font      string `json:"font,omitempty"`
-	FontSize  string `json:"fontSize,omitempty"`
-	TextAlign string `json:"textAlign,omitempty"`
+	Color     *string `json:"color,omitempty"`
+	Font      *string `json:"font,omitempty"`
+	FontSize  *string `json:"fontSize,omitempty"`
+	TextAlign *string `json:"textAlign,omitempty"`
 }
 
 type PatchWebMessagingOfferFields struct {
 	ArchitectFlow *AddressableEntityRef `json:"architectFlow,omitempty"`
-	OfferText     string                `json:"offerText,omitempty"`
+	OfferText     *string               `json:"offerText,omitempty"`
 }
 
 type Referrer struct {
-	Domain      string `json:"domain,omitempty"`
-	Fragment    string `json:"fragment,omitempty"`
-	Hostname    string `json:"hostname,omitempty"`
-	Keywords    string `json:"keywords,omitempty"`
-	Medium      string `json:"medium,omitempty"`
-	Name        string `json:"name,omitempty"`
-	Pathname    string `json:"pathname,omitempty"`
-	QueryString string `json:"queryString,omitempty"`
-	Url         string `json:"url,omitempty"`
+	Domain      string  `json:"domain"`
+	Fragment    *string `json:"fragment,omitempty"`
+	Hostname    string  `json:"hostname"`
+	Keywords    *string `json:"keywords,omitempty"`
+	Medium      string  `json:"medium"`
+	Name        *string `json:"name,omitempty"`
+	Pathname    string  `json:"pathname"`
+	QueryString *string `json:"queryString,omitempty"`
+	Url         string  `json:"url"`
 }
 
 type RequestContext struct {
@@ -1354,41 +1381,41 @@ type RequestContext struct {
 }
 
 type RequestContextPattern struct {
-	Criteria []*RequestEntityTypeCriteria `json:"criteria,omitempty"`
+	Criteria []*RequestEntityTypeCriteria `json:"criteria"`
 }
 
 type RequestCriteria struct {
-	Key              string   `json:"key,omitempty"`
-	Operator         string   `json:"operator,omitempty"`
-	ShouldIgnoreCase bool     `json:"shouldIgnoreCase,omitempty"`
-	Values           []string `json:"values,omitempty"`
+	Key              string   `json:"key"`
+	Operator         *string  `json:"operator,omitempty"`
+	ShouldIgnoreCase *bool    `json:"shouldIgnoreCase,omitempty"`
+	Values           []string `json:"values"`
 }
 
 type RequestDevice struct {
-	Category      string `json:"category,omitempty"`
-	Fingerprint   string `json:"fingerprint,omitempty"`
-	IsMobile      bool   `json:"isMobile,omitempty"`
-	Manufacturer  string `json:"manufacturer,omitempty"`
-	OsFamily      string `json:"osFamily,omitempty"`
-	OsVersion     string `json:"osVersion,omitempty"`
-	ScreenDensity int    `json:"screenDensity,omitempty"`
-	ScreenHeight  int    `json:"screenHeight,omitempty"`
-	ScreenWidth   int    `json:"screenWidth,omitempty"`
-	Type          string `json:"type,omitempty"`
+	Category      string  `json:"category"`
+	Fingerprint   *string `json:"fingerprint,omitempty"`
+	IsMobile      *bool   `json:"isMobile,omitempty"`
+	Manufacturer  *string `json:"manufacturer,omitempty"`
+	OsFamily      string  `json:"osFamily"`
+	OsVersion     string  `json:"osVersion"`
+	ScreenDensity *int    `json:"screenDensity,omitempty"`
+	ScreenHeight  *int    `json:"screenHeight,omitempty"`
+	ScreenWidth   *int    `json:"screenWidth,omitempty"`
+	Type          string  `json:"type"`
 }
 
 type RequestEntityTypeCriteria struct {
-	EntityType       string   `json:"entityType,omitempty"`
-	Key              string   `json:"key,omitempty"`
-	Operator         string   `json:"operator,omitempty"`
-	ShouldIgnoreCase bool     `json:"shouldIgnoreCase,omitempty"`
-	Values           []string `json:"values,omitempty"`
+	EntityType       string   `json:"entityType"`
+	Key              string   `json:"key"`
+	Operator         *string  `json:"operator,omitempty"`
+	ShouldIgnoreCase *bool    `json:"shouldIgnoreCase,omitempty"`
+	Values           []string `json:"values"`
 }
 
 type RequestExternalSegment struct {
-	Id     string `json:"id,omitempty"`
-	Name   string `json:"name,omitempty"`
-	Source string `json:"source,omitempty"`
+	Id     string  `json:"id"`
+	Name   string  `json:"name"`
+	Source *string `json:"source,omitempty"`
 }
 
 type RequestJourney struct {
@@ -1396,199 +1423,199 @@ type RequestJourney struct {
 }
 
 type RequestJourneyPattern struct {
-	Count       int                `json:"count,omitempty"`
-	Criteria    []*RequestCriteria `json:"criteria,omitempty"`
-	EventName   string             `json:"eventName,omitempty"`
-	SessionType string             `json:"sessionType,omitempty"`
-	StreamType  string             `json:"streamType,omitempty"`
+	Count       int                `json:"count"`
+	Criteria    []*RequestCriteria `json:"criteria"`
+	EventName   *string            `json:"eventName,omitempty"`
+	SessionType string             `json:"sessionType"`
+	StreamType  string             `json:"streamType"`
 }
 
 type RequestMapping struct {
-	AttributeType string `json:"attributeType,omitempty"`
-	MappingType   string `json:"mappingType,omitempty"`
-	Name          string `json:"name,omitempty"`
-	Value         string `json:"value,omitempty"`
+	AttributeType *string `json:"attributeType,omitempty"`
+	MappingType   *string `json:"mappingType,omitempty"`
+	Name          *string `json:"name,omitempty"`
+	Value         *string `json:"value,omitempty"`
 }
 
 type RequestPage struct {
-	Keywords string `json:"keywords,omitempty"`
-	Lang     string `json:"lang,omitempty"`
-	Title    string `json:"title,omitempty"`
-	Url      string `json:"url,omitempty"`
+	Keywords *string `json:"keywords,omitempty"`
+	Lang     *string `json:"lang,omitempty"`
+	Title    string  `json:"title"`
+	Url      string  `json:"url"`
 }
 
 type ResponsePage struct {
-	Domain      string `json:"domain,omitempty"`
-	Fragment    string `json:"fragment,omitempty"`
-	Hostname    string `json:"hostname,omitempty"`
-	Keywords    string `json:"keywords,omitempty"`
-	Lang        string `json:"lang,omitempty"`
-	Pathname    string `json:"pathname,omitempty"`
-	QueryString string `json:"queryString,omitempty"`
-	Title       string `json:"title,omitempty"`
-	Url         string `json:"url,omitempty"`
+	Domain      string  `json:"domain"`
+	Fragment    *string `json:"fragment,omitempty"`
+	Hostname    string  `json:"hostname"`
+	Keywords    *string `json:"keywords,omitempty"`
+	Lang        *string `json:"lang,omitempty"`
+	Pathname    string  `json:"pathname"`
+	QueryString *string `json:"queryString,omitempty"`
+	Title       string  `json:"title"`
+	Url         string  `json:"url"`
 }
 
 type Schema struct {
-	Description string   `json:"description,omitempty"`
+	Description *string  `json:"description,omitempty"`
 	Items       *Items   `json:"items,omitempty"`
-	Pattern     string   `json:"pattern,omitempty"`
-	Title       string   `json:"title,omitempty"`
+	Pattern     *string  `json:"pattern,omitempty"`
+	Title       *string  `json:"title,omitempty"`
 	Type        []string `json:"type,omitempty"`
 }
 
 type SchemaQuantityLimits struct {
-	Id                             string `json:"id,omitempty"`
-	MaxFieldDescriptionCharacters  int    `json:"maxFieldDescriptionCharacters,omitempty"`
-	MaxFieldNameCharacters         int    `json:"maxFieldNameCharacters,omitempty"`
-	MaxFieldTitleCharacters        int    `json:"maxFieldTitleCharacters,omitempty"`
-	MaxNumberOfFieldsPerOrg        int    `json:"maxNumberOfFieldsPerOrg,omitempty"`
-	MaxNumberOfFieldsPerSchema     int    `json:"maxNumberOfFieldsPerSchema,omitempty"`
-	MaxNumberOfSchemasPerOrg       int    `json:"maxNumberOfSchemasPerOrg,omitempty"`
-	MaxSchemaDescriptionCharacters int    `json:"maxSchemaDescriptionCharacters,omitempty"`
-	MaxSchemaNameCharacters        int    `json:"maxSchemaNameCharacters,omitempty"`
-	MinFieldDescriptionCharacters  int    `json:"minFieldDescriptionCharacters,omitempty"`
-	MinFieldNameCharacters         int    `json:"minFieldNameCharacters,omitempty"`
-	MinFieldTitleCharacters        int    `json:"minFieldTitleCharacters,omitempty"`
-	MinSchemaDescriptionCharacters int    `json:"minSchemaDescriptionCharacters,omitempty"`
-	MinSchemaNameCharacters        int    `json:"minSchemaNameCharacters,omitempty"`
-	Name                           string `json:"name,omitempty"`
-	SelfUri                        string `json:"selfUri,omitempty"`
+	Id                             *string `json:"id,omitempty"`
+	MaxFieldDescriptionCharacters  *int    `json:"maxFieldDescriptionCharacters,omitempty"`
+	MaxFieldNameCharacters         *int    `json:"maxFieldNameCharacters,omitempty"`
+	MaxFieldTitleCharacters        *int    `json:"maxFieldTitleCharacters,omitempty"`
+	MaxNumberOfFieldsPerOrg        *int    `json:"maxNumberOfFieldsPerOrg,omitempty"`
+	MaxNumberOfFieldsPerSchema     *int    `json:"maxNumberOfFieldsPerSchema,omitempty"`
+	MaxNumberOfSchemasPerOrg       *int    `json:"maxNumberOfSchemasPerOrg,omitempty"`
+	MaxSchemaDescriptionCharacters *int    `json:"maxSchemaDescriptionCharacters,omitempty"`
+	MaxSchemaNameCharacters        *int    `json:"maxSchemaNameCharacters,omitempty"`
+	MinFieldDescriptionCharacters  *int    `json:"minFieldDescriptionCharacters,omitempty"`
+	MinFieldNameCharacters         *int    `json:"minFieldNameCharacters,omitempty"`
+	MinFieldTitleCharacters        *int    `json:"minFieldTitleCharacters,omitempty"`
+	MinSchemaDescriptionCharacters *int    `json:"minSchemaDescriptionCharacters,omitempty"`
+	MinSchemaNameCharacters        *int    `json:"minSchemaNameCharacters,omitempty"`
+	Name                           *string `json:"name,omitempty"`
+	SelfUri                        *string `json:"selfUri,omitempty"`
 }
 
 type SdkLibrary struct {
-	Name    string `json:"name,omitempty"`
-	Version string `json:"version,omitempty"`
+	Name    string `json:"name"`
+	Version string `json:"version"`
 }
 
 type SegmentAssignmentEvent struct {
-	Segment *AddressableEntityRef `json:"segment,omitempty"`
+	Segment *AddressableEntityRef `json:"segment"`
 }
 
 type SegmentEstimateCount struct {
-	Count     int    `json:"count,omitempty"`
-	SegmentId string `json:"segmentId,omitempty"`
+	Count     *int    `json:"count,omitempty"`
+	SegmentId *string `json:"segmentId,omitempty"`
 }
 
 type SegmentListing struct {
 	Entities    []*JourneySegment `json:"entities,omitempty"`
-	FirstUri    string            `json:"firstUri,omitempty"`
-	LastUri     string            `json:"lastUri,omitempty"`
-	NextUri     string            `json:"nextUri,omitempty"`
-	PageCount   int               `json:"pageCount,omitempty"`
-	PageNumber  int               `json:"pageNumber,omitempty"`
-	PageSize    int               `json:"pageSize,omitempty"`
-	PreviousUri string            `json:"previousUri,omitempty"`
-	SelfUri     string            `json:"selfUri,omitempty"`
-	Total       int64             `json:"total,omitempty"`
+	FirstUri    *string           `json:"firstUri,omitempty"`
+	LastUri     *string           `json:"lastUri,omitempty"`
+	NextUri     *string           `json:"nextUri,omitempty"`
+	PageCount   *int              `json:"pageCount,omitempty"`
+	PageNumber  *int              `json:"pageNumber,omitempty"`
+	PageSize    *int              `json:"pageSize,omitempty"`
+	PreviousUri *string           `json:"previousUri,omitempty"`
+	SelfUri     *string           `json:"selfUri,omitempty"`
+	Total       *int64            `json:"total,omitempty"`
 }
 
 type ServiceLevel struct {
-	DurationMs int64   `json:"durationMs,omitempty"`
-	Percentage float64 `json:"percentage,omitempty"`
+	DurationMs *int64   `json:"durationMs,omitempty"`
+	Percentage *float64 `json:"percentage,omitempty"`
 }
 
 type Session struct {
-	App                    *JourneyApp                  `json:"app,omitempty"`
-	AttributeLists         map[string]any               `json:"attributeLists,omitempty"`
-	Attributes             map[string]any               `json:"attributes,omitempty"`
-	Authenticated          bool                         `json:"authenticated,omitempty"`
-	AwayDate               string                       `json:"awayDate,omitempty"`
-	Browser                *Browser                     `json:"browser,omitempty"`
-	CaseAssociations       []*JourneyCaseAssociation    `json:"caseAssociations,omitempty"`
-	CaseEntity             *AddressableEntityRef        `json:"caseEntity,omitempty"`
-	CaseReference          string                       `json:"caseReference,omitempty"`
-	CaseStatus             string                       `json:"caseStatus,omitempty"`
-	Conversation           *AddressableEntityRef        `json:"conversation,omitempty"`
-	ConversationChannels   []*ConversationChannel       `json:"conversationChannels,omitempty"`
-	ConversationSubject    string                       `json:"conversationSubject,omitempty"`
-	CreatedDate            string                       `json:"createdDate,omitempty"`
-	CustomerId             string                       `json:"customerId,omitempty"`
-	CustomerIdType         string                       `json:"customerIdType,omitempty"`
-	Device                 *Device                      `json:"device,omitempty"`
-	DivisionIds            []string                     `json:"divisionIds,omitempty"`
-	DurationInSeconds      int                          `json:"durationInSeconds,omitempty"`
-	EndedDate              string                       `json:"endedDate,omitempty"`
-	EventCount             int                          `json:"eventCount,omitempty"`
-	ExternalContact        *AddressableEntityRef        `json:"externalContact,omitempty"`
-	ExternalId             string                       `json:"externalId,omitempty"`
-	ExternalUrl            string                       `json:"externalUrl,omitempty"`
-	Geolocation            *JourneyGeolocation          `json:"geolocation,omitempty"`
-	Id                     string                       `json:"id,omitempty"`
-	IdleDate               string                       `json:"idleDate,omitempty"`
-	IpAddress              string                       `json:"ipAddress,omitempty"`
-	IpOrganization         string                       `json:"ipOrganization,omitempty"`
-	LastAcdOutcome         string                       `json:"lastAcdOutcome,omitempty"`
-	LastConnectedQueue     *ConnectedQueue              `json:"lastConnectedQueue,omitempty"`
-	LastConnectedUser      *ConnectedUser               `json:"lastConnectedUser,omitempty"`
-	LastEvent              *SessionLastEvent            `json:"lastEvent,omitempty"`
-	LastPage               *JourneyPage                 `json:"lastPage,omitempty"`
-	LastScreen             string                       `json:"lastScreen,omitempty"`
-	LastUserDisconnectType string                       `json:"lastUserDisconnectType,omitempty"`
-	LastUserDisposition    *ConversationUserDisposition `json:"lastUserDisposition,omitempty"`
-	MktCampaign            *JourneyCampaign             `json:"mktCampaign,omitempty"`
-	NetworkConnectivity    *NetworkConnectivity         `json:"networkConnectivity,omitempty"`
-	OriginatingDirection   string                       `json:"originatingDirection,omitempty"`
-	OutcomeAchievements    []*OutcomeAchievement        `json:"outcomeAchievements,omitempty"`
-	PageviewCount          int                          `json:"pageviewCount,omitempty"`
-	Referrer               *Referrer                    `json:"referrer,omitempty"`
-	ScreenviewCount        int                          `json:"screenviewCount,omitempty"`
-	SdkLibrary             *SdkLibrary                  `json:"sdkLibrary,omitempty"`
-	SearchTerms            []string                     `json:"searchTerms,omitempty"`
-	SegmentAssignments     []*SessionSegmentAssignment  `json:"segmentAssignments,omitempty"`
-	SelfUri                string                       `json:"selfUri,omitempty"`
-	ShortId                string                       `json:"shortId,omitempty"`
-	Type                   string                       `json:"type,omitempty"`
-	UserAgentString        string                       `json:"userAgentString,omitempty"`
+	App                    *JourneyApp                          `json:"app,omitempty"`
+	AttributeLists         map[string]*CustomEventAttributeList `json:"attributeLists,omitempty"`
+	Attributes             map[string]*CustomEventAttribute     `json:"attributes,omitempty"`
+	Authenticated          bool                                 `json:"authenticated"`
+	AwayDate               *string                              `json:"awayDate,omitempty"`
+	Browser                *Browser                             `json:"browser,omitempty"`
+	CaseAssociations       []*JourneyCaseAssociation            `json:"caseAssociations,omitempty"`
+	CaseEntity             *AddressableEntityRef                `json:"caseEntity,omitempty"`
+	CaseReference          *string                              `json:"caseReference,omitempty"`
+	CaseStatus             *string                              `json:"caseStatus,omitempty"`
+	Conversation           *AddressableEntityRef                `json:"conversation,omitempty"`
+	ConversationChannels   []*ConversationChannel               `json:"conversationChannels,omitempty"`
+	ConversationSubject    *string                              `json:"conversationSubject,omitempty"`
+	CreatedDate            string                               `json:"createdDate"`
+	CustomerId             *string                              `json:"customerId,omitempty"`
+	CustomerIdType         *string                              `json:"customerIdType,omitempty"`
+	Device                 *Device                              `json:"device,omitempty"`
+	DivisionIds            []string                             `json:"divisionIds,omitempty"`
+	DurationInSeconds      *int                                 `json:"durationInSeconds,omitempty"`
+	EndedDate              *string                              `json:"endedDate,omitempty"`
+	EventCount             int                                  `json:"eventCount"`
+	ExternalContact        *AddressableEntityRef                `json:"externalContact,omitempty"`
+	ExternalId             *string                              `json:"externalId,omitempty"`
+	ExternalUrl            *string                              `json:"externalUrl,omitempty"`
+	Geolocation            *JourneyGeolocation                  `json:"geolocation,omitempty"`
+	Id                     string                               `json:"id"`
+	IdleDate               *string                              `json:"idleDate,omitempty"`
+	IpAddress              *string                              `json:"ipAddress,omitempty"`
+	IpOrganization         *string                              `json:"ipOrganization,omitempty"`
+	LastAcdOutcome         *string                              `json:"lastAcdOutcome,omitempty"`
+	LastConnectedQueue     *ConnectedQueue                      `json:"lastConnectedQueue,omitempty"`
+	LastConnectedUser      *ConnectedUser                       `json:"lastConnectedUser,omitempty"`
+	LastEvent              *SessionLastEvent                    `json:"lastEvent"`
+	LastPage               *JourneyPage                         `json:"lastPage,omitempty"`
+	LastScreen             *string                              `json:"lastScreen,omitempty"`
+	LastUserDisconnectType *string                              `json:"lastUserDisconnectType,omitempty"`
+	LastUserDisposition    *ConversationUserDisposition         `json:"lastUserDisposition,omitempty"`
+	MktCampaign            *JourneyCampaign                     `json:"mktCampaign,omitempty"`
+	NetworkConnectivity    *NetworkConnectivity                 `json:"networkConnectivity,omitempty"`
+	OriginatingDirection   *string                              `json:"originatingDirection,omitempty"`
+	OutcomeAchievements    []*OutcomeAchievement                `json:"outcomeAchievements,omitempty"`
+	PageviewCount          *int                                 `json:"pageviewCount,omitempty"`
+	Referrer               *Referrer                            `json:"referrer,omitempty"`
+	ScreenviewCount        *int                                 `json:"screenviewCount,omitempty"`
+	SdkLibrary             *SdkLibrary                          `json:"sdkLibrary,omitempty"`
+	SearchTerms            []string                             `json:"searchTerms,omitempty"`
+	SegmentAssignments     []*SessionSegmentAssignment          `json:"segmentAssignments,omitempty"`
+	SelfUri                *string                              `json:"selfUri,omitempty"`
+	ShortId                *string                              `json:"shortId,omitempty"`
+	Type                   string                               `json:"type"`
+	UserAgentString        *string                              `json:"userAgentString,omitempty"`
 }
 
 type SessionLastEvent struct {
-	CreatedDate string `json:"createdDate,omitempty"`
-	EventName   string `json:"eventName,omitempty"`
-	Id          string `json:"id,omitempty"`
+	CreatedDate string `json:"createdDate"`
+	EventName   string `json:"eventName"`
+	Id          string `json:"id"`
 }
 
 type SessionSegmentAssignment struct {
-	AssignedDate string           `json:"assignedDate,omitempty"`
-	Segment      *AssignedSegment `json:"segment,omitempty"`
+	AssignedDate string           `json:"assignedDate"`
+	Segment      *AssignedSegment `json:"segment"`
 }
 
 type TextStyleProperties struct {
-	Color     string `json:"color,omitempty"`
-	Font      string `json:"font,omitempty"`
-	FontSize  string `json:"fontSize,omitempty"`
-	TextAlign string `json:"textAlign,omitempty"`
+	Color     *string `json:"color,omitempty"`
+	Font      *string `json:"font,omitempty"`
+	FontSize  *string `json:"fontSize,omitempty"`
+	TextAlign *string `json:"textAlign,omitempty"`
 }
 
 type UnprocessedExternalEvent struct {
-	ErrorMessage         string         `json:"errorMessage,omitempty"`
-	Event                *ExternalEvent `json:"event,omitempty"`
-	IsRetryable          bool           `json:"isRetryable,omitempty"`
-	OriginalRequestIndex int            `json:"originalRequestIndex,omitempty"`
-	StatusCode           int            `json:"statusCode,omitempty"`
+	ErrorMessage         string         `json:"errorMessage"`
+	Event                *ExternalEvent `json:"event"`
+	IsRetryable          bool           `json:"isRetryable"`
+	OriginalRequestIndex int            `json:"originalRequestIndex"`
+	StatusCode           *int           `json:"statusCode,omitempty"`
 }
 
 type UpdateExternalEventRequest struct {
-	DisplayName string `json:"displayName,omitempty"`
-	Rank        int    `json:"rank,omitempty"`
+	DisplayName string `json:"displayName"`
+	Rank        int    `json:"rank"`
 }
 
 type UpdateExternalEventResponse struct {
-	ActivationStatus string `json:"activationStatus,omitempty"`
-	DisplayName      string `json:"displayName,omitempty"`
-	EventName        string `json:"eventName,omitempty"`
-	Rank             int    `json:"rank,omitempty"`
-	SchemaId         string `json:"schemaId,omitempty"`
+	ActivationStatus *string `json:"activationStatus,omitempty"`
+	DisplayName      *string `json:"displayName,omitempty"`
+	EventName        *string `json:"eventName,omitempty"`
+	Rank             *int    `json:"rank,omitempty"`
+	SchemaId         *string `json:"schemaId,omitempty"`
 }
 
 type UpdateExternalEventsConfigurationRequest struct {
-	Description string `json:"description,omitempty"`
-	Name        string `json:"name,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Name        *string `json:"name,omitempty"`
 }
 
 type UrlCondition struct {
-	Operator string   `json:"operator,omitempty"`
-	Values   []string `json:"values,omitempty"`
+	Operator string   `json:"operator"`
+	Values   []string `json:"values"`
 }
 
 type ValidationLimits struct {
@@ -1601,110 +1628,110 @@ type ValidationLimits struct {
 }
 
 type WebActionEvent struct {
-	Action            *EventAction          `json:"action,omitempty"`
-	ActionMap         *ActionEventActionMap `json:"actionMap,omitempty"`
-	Browser           *Browser              `json:"browser,omitempty"`
-	Device            *Device               `json:"device,omitempty"`
-	ErrorCode         string                `json:"errorCode,omitempty"`
-	ErrorMessage      string                `json:"errorMessage,omitempty"`
+	Action            *EventAction          `json:"action"`
+	ActionMap         *ActionEventActionMap `json:"actionMap"`
+	Browser           *Browser              `json:"browser"`
+	Device            *Device               `json:"device"`
+	ErrorCode         *string               `json:"errorCode,omitempty"`
+	ErrorMessage      *string               `json:"errorMessage,omitempty"`
 	Geolocation       *JourneyGeolocation   `json:"geolocation,omitempty"`
-	IpAddress         string                `json:"ipAddress,omitempty"`
-	IpOrganization    string                `json:"ipOrganization,omitempty"`
+	IpAddress         *string               `json:"ipAddress,omitempty"`
+	IpOrganization    *string               `json:"ipOrganization,omitempty"`
 	MktCampaign       *JourneyCampaign      `json:"mktCampaign,omitempty"`
-	TimeToDisposition int64                 `json:"timeToDisposition,omitempty"`
-	UserAgentString   string                `json:"userAgentString,omitempty"`
+	TimeToDisposition *int64                `json:"timeToDisposition,omitempty"`
+	UserAgentString   string                `json:"userAgentString"`
 	VisitReferrer     *Referrer             `json:"visitReferrer,omitempty"`
 }
 
 type WebEvent struct {
-	Attributes         map[string]any      `json:"attributes,omitempty"`
-	Authenticated      bool                `json:"authenticated,omitempty"`
-	Browser            *Browser            `json:"browser,omitempty"`
-	Device             *Device             `json:"device,omitempty"`
-	EventName          string              `json:"eventName,omitempty"`
-	Geolocation        *JourneyGeolocation `json:"geolocation,omitempty"`
-	IpAddress          string              `json:"ipAddress,omitempty"`
-	IpOrganization     string              `json:"ipOrganization,omitempty"`
-	MktCampaign        *JourneyCampaign    `json:"mktCampaign,omitempty"`
-	Page               *JourneyPage        `json:"page,omitempty"`
-	Referrer           *Referrer           `json:"referrer,omitempty"`
-	SearchQuery        string              `json:"searchQuery,omitempty"`
-	TotalEventCount    int                 `json:"totalEventCount,omitempty"`
-	TotalPageviewCount int                 `json:"totalPageviewCount,omitempty"`
-	Traits             map[string]any      `json:"traits,omitempty"`
-	UserAgentString    string              `json:"userAgentString,omitempty"`
+	Attributes         map[string]*CustomEventAttribute `json:"attributes"`
+	Authenticated      bool                             `json:"authenticated"`
+	Browser            *Browser                         `json:"browser"`
+	Device             *Device                          `json:"device"`
+	EventName          string                           `json:"eventName"`
+	Geolocation        *JourneyGeolocation              `json:"geolocation,omitempty"`
+	IpAddress          *string                          `json:"ipAddress,omitempty"`
+	IpOrganization     *string                          `json:"ipOrganization,omitempty"`
+	MktCampaign        *JourneyCampaign                 `json:"mktCampaign,omitempty"`
+	Page               *JourneyPage                     `json:"page"`
+	Referrer           *Referrer                        `json:"referrer,omitempty"`
+	SearchQuery        *string                          `json:"searchQuery,omitempty"`
+	TotalEventCount    int                              `json:"totalEventCount"`
+	TotalPageviewCount int                              `json:"totalPageviewCount"`
+	Traits             map[string]*CustomEventAttribute `json:"traits"`
+	UserAgentString    string                           `json:"userAgentString"`
 }
 
 type WebEventBrowser struct {
-	Family  string `json:"family,omitempty"`
-	Lang    string `json:"lang,omitempty"`
-	Version string `json:"version,omitempty"`
+	Family  string  `json:"family"`
+	Lang    *string `json:"lang,omitempty"`
+	Version string  `json:"version"`
 }
 
 type WebEventDevice struct {
-	Category      string `json:"category,omitempty"`
-	IsMobile      bool   `json:"isMobile,omitempty"`
-	Manufacturer  string `json:"manufacturer,omitempty"`
-	OsFamily      string `json:"osFamily,omitempty"`
-	OsVersion     string `json:"osVersion,omitempty"`
-	ScreenDensity int    `json:"screenDensity,omitempty"`
-	ScreenHeight  int    `json:"screenHeight,omitempty"`
-	ScreenWidth   int    `json:"screenWidth,omitempty"`
-	Type          string `json:"type,omitempty"`
+	Category      string  `json:"category"`
+	IsMobile      *bool   `json:"isMobile,omitempty"`
+	Manufacturer  *string `json:"manufacturer,omitempty"`
+	OsFamily      string  `json:"osFamily"`
+	OsVersion     string  `json:"osVersion"`
+	ScreenDensity *int    `json:"screenDensity,omitempty"`
+	ScreenHeight  *int    `json:"screenHeight,omitempty"`
+	ScreenWidth   *int    `json:"screenWidth,omitempty"`
+	Type          string  `json:"type"`
 }
 
 type WebEventRequest struct {
-	Attributes       map[string]any   `json:"attributes,omitempty"`
-	Browser          *WebEventBrowser `json:"browser,omitempty"`
-	CreatedDate      string           `json:"createdDate,omitempty"`
-	CustomerCookieId string           `json:"customerCookieId,omitempty"`
-	Device           *WebEventDevice  `json:"device,omitempty"`
-	EventName        string           `json:"eventName,omitempty"`
-	ExternalId       string           `json:"externalId,omitempty"`
-	IpAddress        string           `json:"ipAddress,omitempty"`
-	Page             *RequestPage     `json:"page,omitempty"`
-	ReferrerUrl      string           `json:"referrerUrl,omitempty"`
-	SearchQuery      string           `json:"searchQuery,omitempty"`
-	Traits           map[string]any   `json:"traits,omitempty"`
-	UserAgentString  string           `json:"userAgentString,omitempty"`
+	Attributes       map[string]*CustomEventAttribute `json:"attributes,omitempty"`
+	Browser          *WebEventBrowser                 `json:"browser,omitempty"`
+	CreatedDate      string                           `json:"createdDate"`
+	CustomerCookieId string                           `json:"customerCookieId"`
+	Device           *WebEventDevice                  `json:"device,omitempty"`
+	EventName        string                           `json:"eventName"`
+	ExternalId       *string                          `json:"externalId,omitempty"`
+	IpAddress        *string                          `json:"ipAddress,omitempty"`
+	Page             *RequestPage                     `json:"page"`
+	ReferrerUrl      *string                          `json:"referrerUrl,omitempty"`
+	SearchQuery      *string                          `json:"searchQuery,omitempty"`
+	Traits           map[string]*CustomEventAttribute `json:"traits,omitempty"`
+	UserAgentString  *string                          `json:"userAgentString,omitempty"`
 }
 
 type WebEventResponse struct {
-	Attributes      map[string]any           `json:"attributes,omitempty"`
-	Authenticated   bool                     `json:"authenticated,omitempty"`
-	Browser         *WebEventBrowser         `json:"browser,omitempty"`
-	CreatedDate     string                   `json:"createdDate,omitempty"`
-	CustomerId      string                   `json:"customerId,omitempty"`
-	CustomerIdType  string                   `json:"customerIdType,omitempty"`
-	Device          *WebEventDevice          `json:"device,omitempty"`
-	EventName       string                   `json:"eventName,omitempty"`
-	ExternalId      string                   `json:"externalId,omitempty"`
-	Geolocation     *JourneyGeolocation      `json:"geolocation,omitempty"`
-	IpOrganization  string                   `json:"ipOrganization,omitempty"`
-	MktCampaign     *JourneyCampaign         `json:"mktCampaign,omitempty"`
-	Page            *ResponsePage            `json:"page,omitempty"`
-	Referrer        *Referrer                `json:"referrer,omitempty"`
-	SearchQuery     string                   `json:"searchQuery,omitempty"`
-	Session         *WebEventResponseSession `json:"session,omitempty"`
-	Traits          map[string]any           `json:"traits,omitempty"`
-	UserAgentString string                   `json:"userAgentString,omitempty"`
+	Attributes      map[string]*CustomEventAttribute `json:"attributes"`
+	Authenticated   bool                             `json:"authenticated"`
+	Browser         *WebEventBrowser                 `json:"browser"`
+	CreatedDate     string                           `json:"createdDate"`
+	CustomerId      string                           `json:"customerId"`
+	CustomerIdType  string                           `json:"customerIdType"`
+	Device          *WebEventDevice                  `json:"device"`
+	EventName       string                           `json:"eventName"`
+	ExternalId      *string                          `json:"externalId,omitempty"`
+	Geolocation     *JourneyGeolocation              `json:"geolocation,omitempty"`
+	IpOrganization  *string                          `json:"ipOrganization,omitempty"`
+	MktCampaign     *JourneyCampaign                 `json:"mktCampaign,omitempty"`
+	Page            *ResponsePage                    `json:"page"`
+	Referrer        *Referrer                        `json:"referrer,omitempty"`
+	SearchQuery     *string                          `json:"searchQuery,omitempty"`
+	Session         *WebEventResponseSession         `json:"session"`
+	Traits          map[string]*CustomEventAttribute `json:"traits"`
+	UserAgentString string                           `json:"userAgentString"`
 }
 
 type WebEventResponseSession struct {
-	CreatedDate       string    `json:"createdDate,omitempty"`
-	DurationInSeconds int       `json:"durationInSeconds,omitempty"`
-	EventCount        int       `json:"eventCount,omitempty"`
-	Id                string    `json:"id,omitempty"`
-	PageviewCount     int       `json:"pageviewCount,omitempty"`
+	CreatedDate       string    `json:"createdDate"`
+	DurationInSeconds int       `json:"durationInSeconds"`
+	EventCount        int       `json:"eventCount"`
+	Id                *string   `json:"id,omitempty"`
+	PageviewCount     int       `json:"pageviewCount"`
 	Referrer          *Referrer `json:"referrer,omitempty"`
-	SelfUri           string    `json:"selfUri,omitempty"`
+	SelfUri           *string   `json:"selfUri,omitempty"`
 }
 
 type WebMessagingOfferFields struct {
 	ArchitectFlow *AddressableEntityRef `json:"architectFlow,omitempty"`
-	OfferText     string                `json:"offerText,omitempty"`
+	OfferText     *string               `json:"offerText,omitempty"`
 }
 
 type WebMessagingOfferProperties struct {
-	OfferText string `json:"offerText,omitempty"`
+	OfferText *string `json:"offerText,omitempty"`
 }

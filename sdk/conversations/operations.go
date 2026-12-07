@@ -379,22 +379,32 @@ func GetConversationCommunicationInternalmessage(
 	return out, nil
 }
 
+type GetConversationCommunicationInternalmessagesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetConversationCommunicationInternalmessages: Get messages for communication
 func GetConversationCommunicationInternalmessages(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
 	communicationId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetConversationCommunicationInternalmessagesOptions,
 ) (*InternalMessageDataEntityListing, error) {
 	path := "/api/v2/conversations/{conversationId}/communications/{communicationId}/internalmessages"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *InternalMessageDataEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -478,20 +488,28 @@ func GetConversationParticipantSecureivrsessions(
 	return out, nil
 }
 
+type GetConversationParticipantWrapupOptions struct {
+	Provisional *bool
+}
+
 // GetConversationParticipantWrapup: Get the wrap-up for this conversation participant.
 func GetConversationParticipantWrapup(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
 	participantId string,
-	provisional bool,
+	opts *GetConversationParticipantWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/{conversationId}/participants/{participantId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -554,35 +572,41 @@ func GetConversationSuggestion(
 	return out, nil
 }
 
+type GetConversationSuggestionsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+	Type     *string
+	State    *string
+}
+
 // GetConversationSuggestions: Get all suggestions for a conversation.
 func GetConversationSuggestions(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
-	before string,
-	after string,
-	pageSize string,
-	pType string,
-	state string,
+	opts *GetConversationSuggestionsOptions,
 ) (*SuggestionListing, error) {
 	path := "/api/v2/conversations/{conversationId}/suggestions"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if pType != "" {
-		query.Set("type", pType)
-	}
-	if state != "" {
-		query.Set("state", state)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Type != nil {
+			query.Set("type", *opts.Type)
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
 	}
 	var out *SuggestionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -608,17 +632,23 @@ func GetConversationSummaries(
 	return out, nil
 }
 
+type GetConversationsOptions struct {
+	CommunicationType *string
+}
+
 // GetConversations: Get active conversations for the logged in user
 func GetConversations(
 	ctx context.Context,
 	c *client.Client,
-	communicationType string,
+	opts *GetConversationsOptions,
 ) (*ConversationEntityListing, error) {
 	path := "/api/v2/conversations"
 
 	query := url.Values{}
-	if communicationType != "" {
-		query.Set("communicationType", communicationType)
+	if opts != nil {
+		if opts.CommunicationType != nil {
+			query.Set("communicationType", *opts.CommunicationType)
+		}
 	}
 	var out *ConversationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -644,6 +674,10 @@ func GetConversationsCall(
 	return out, nil
 }
 
+type GetConversationsCallParticipantCommunicationWrapupOptions struct {
+	Provisional *bool
+}
+
 // GetConversationsCallParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
 func GetConversationsCallParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -651,7 +685,7 @@ func GetConversationsCallParticipantCommunicationWrapup(
 	conversationId string,
 	participantId string,
 	communicationId string,
-	provisional bool,
+	opts *GetConversationsCallParticipantCommunicationWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
@@ -659,12 +693,20 @@ func GetConversationsCallParticipantCommunicationWrapup(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetConversationsCallParticipantWrapupOptions struct {
+	Provisional *bool
 }
 
 // GetConversationsCallParticipantWrapup: Get the wrap-up for this conversation participant.
@@ -673,14 +715,18 @@ func GetConversationsCallParticipantWrapup(
 	c *client.Client,
 	conversationId string,
 	participantId string,
-	provisional bool,
+	opts *GetConversationsCallParticipantWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/calls/{conversationId}/participants/{participantId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -724,6 +770,10 @@ func GetConversationsCallback(
 	return out, nil
 }
 
+type GetConversationsCallbackParticipantCommunicationWrapupOptions struct {
+	Provisional *bool
+}
+
 // GetConversationsCallbackParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
 func GetConversationsCallbackParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -731,7 +781,7 @@ func GetConversationsCallbackParticipantCommunicationWrapup(
 	conversationId string,
 	participantId string,
 	communicationId string,
-	provisional bool,
+	opts *GetConversationsCallbackParticipantCommunicationWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
@@ -739,12 +789,20 @@ func GetConversationsCallbackParticipantCommunicationWrapup(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetConversationsCallbackParticipantWrapupOptions struct {
+	Provisional *bool
 }
 
 // GetConversationsCallbackParticipantWrapup: Get the wrap-up for this conversation participant.
@@ -753,14 +811,18 @@ func GetConversationsCallbackParticipantWrapup(
 	c *client.Client,
 	conversationId string,
 	participantId string,
-	provisional bool,
+	opts *GetConversationsCallbackParticipantWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -817,26 +879,36 @@ func GetConversationsCalls(
 	return out, nil
 }
 
+type GetConversationsCallsHistoryOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Interval   *string
+	Expand     []string
+}
+
 // GetConversationsCallsHistory: Get call history
 func GetConversationsCallsHistory(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	interval string,
-	expand []string,
+	opts *GetConversationsCallsHistoryOptions,
 ) (*CallHistoryConversationEntityListing, error) {
 	path := "/api/v2/conversations/calls/history"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *CallHistoryConversationEntityListing
@@ -878,6 +950,10 @@ func GetConversationsCobrowsesession(
 	return out, nil
 }
 
+type GetConversationsCobrowsesessionParticipantCommunicationWrapupOptions struct {
+	Provisional *bool
+}
+
 // GetConversationsCobrowsesessionParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
 func GetConversationsCobrowsesessionParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -885,7 +961,7 @@ func GetConversationsCobrowsesessionParticipantCommunicationWrapup(
 	conversationId string,
 	participantId string,
 	communicationId string,
-	provisional bool,
+	opts *GetConversationsCobrowsesessionParticipantCommunicationWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
@@ -893,12 +969,20 @@ func GetConversationsCobrowsesessionParticipantCommunicationWrapup(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetConversationsCobrowsesessionParticipantWrapupOptions struct {
+	Provisional *bool
 }
 
 // GetConversationsCobrowsesessionParticipantWrapup: Get the wrap-up for this conversation participant.
@@ -907,14 +991,18 @@ func GetConversationsCobrowsesessionParticipantWrapup(
 	c *client.Client,
 	conversationId string,
 	participantId string,
-	provisional bool,
+	opts *GetConversationsCobrowsesessionParticipantWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1107,18 +1195,26 @@ func GetConversationsEmailMessage(
 	return out, nil
 }
 
+type GetConversationsEmailMessagesOptions struct {
+	IncludeAgentlessStitchedMessages *bool
+}
+
 // GetConversationsEmailMessages: Get conversation messages
 func GetConversationsEmailMessages(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
-	includeAgentlessStitchedMessages bool,
+	opts *GetConversationsEmailMessagesOptions,
 ) (*EmailMessagePreviewListing, error) {
 	path := "/api/v2/conversations/emails/{conversationId}/messages"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	query.Set("includeAgentlessStitchedMessages", fmt.Sprint(includeAgentlessStitchedMessages))
+	if opts != nil {
+		if opts.IncludeAgentlessStitchedMessages != nil {
+			query.Set("includeAgentlessStitchedMessages", fmt.Sprint(*opts.IncludeAgentlessStitchedMessages))
+		}
+	}
 	var out *EmailMessagePreviewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1143,6 +1239,10 @@ func GetConversationsEmailMessagesDraft(
 	return out, nil
 }
 
+type GetConversationsEmailParticipantCommunicationWrapupOptions struct {
+	Provisional *bool
+}
+
 // GetConversationsEmailParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
 func GetConversationsEmailParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -1150,7 +1250,7 @@ func GetConversationsEmailParticipantCommunicationWrapup(
 	conversationId string,
 	participantId string,
 	communicationId string,
-	provisional bool,
+	opts *GetConversationsEmailParticipantCommunicationWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/emails/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
@@ -1158,12 +1258,20 @@ func GetConversationsEmailParticipantCommunicationWrapup(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetConversationsEmailParticipantWrapupOptions struct {
+	Provisional *bool
 }
 
 // GetConversationsEmailParticipantWrapup: Get the wrap-up for this conversation participant.
@@ -1172,14 +1280,18 @@ func GetConversationsEmailParticipantWrapup(
 	c *client.Client,
 	conversationId string,
 	participantId string,
-	provisional bool,
+	opts *GetConversationsEmailParticipantWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/emails/{conversationId}/participants/{participantId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1319,26 +1431,36 @@ func GetConversationsMessage(
 	return out, nil
 }
 
+type GetConversationsMessageCommunicationMessagesMediaOptions struct {
+	Status     *string
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetConversationsMessageCommunicationMessagesMedia: Get message media list by status
 func GetConversationsMessageCommunicationMessagesMedia(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
 	communicationId string,
-	status string,
-	pageNumber int,
-	pageSize int,
+	opts *GetConversationsMessageCommunicationMessagesMediaOptions,
 ) (*MessageMediaListing, error) {
 	path := "/api/v2/conversations/messages/{conversationId}/communications/{communicationId}/messages/media"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	if status != "" {
-		query.Set("status", status)
+	if opts != nil {
+		if opts.Status != nil {
+			query.Set("status", *opts.Status)
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *MessageMediaListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1403,6 +1525,10 @@ func GetConversationsMessageMessage(
 	return out, nil
 }
 
+type GetConversationsMessageParticipantCommunicationWrapupOptions struct {
+	Provisional *bool
+}
+
 // GetConversationsMessageParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
 func GetConversationsMessageParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -1410,7 +1536,7 @@ func GetConversationsMessageParticipantCommunicationWrapup(
 	conversationId string,
 	participantId string,
 	communicationId string,
-	provisional bool,
+	opts *GetConversationsMessageParticipantCommunicationWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/messages/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
@@ -1418,12 +1544,20 @@ func GetConversationsMessageParticipantCommunicationWrapup(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetConversationsMessageParticipantWrapupOptions struct {
+	Provisional *bool
 }
 
 // GetConversationsMessageParticipantWrapup: Get the wrap-up for this conversation participant.
@@ -1432,14 +1566,18 @@ func GetConversationsMessageParticipantWrapup(
 	c *client.Client,
 	conversationId string,
 	participantId string,
-	provisional bool,
+	opts *GetConversationsMessageParticipantWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/messages/{conversationId}/participants/{participantId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"participantId"+"}", url.PathEscape(fmt.Sprint(participantId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1481,21 +1619,31 @@ func GetConversationsMessages(
 	return out, nil
 }
 
+type GetConversationsMessagesCachedmediaOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Url        *string
+}
+
 // GetConversationsMessagesCachedmedia: Get a list of cached media items
 func GetConversationsMessagesCachedmedia(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	pUrl string,
+	opts *GetConversationsMessagesCachedmediaOptions,
 ) (*CachedMediaItemEntityListing, error) {
 	path := "/api/v2/conversations/messages/cachedmedia"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if pUrl != "" {
-		query.Set("url", pUrl)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Url != nil {
+			query.Set("url", *opts.Url)
+		}
 	}
 	var out *CachedMediaItemEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1670,31 +1818,41 @@ func GetConversationsMessagingIntegrationTwitterOauthSettings(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	Expand             []string
+	SupportedContentId *string
+	MessagingSettingId *string
+}
+
 // GetConversationsMessagingIntegrations: Get a list of Integrations
 func GetConversationsMessagingIntegrations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand []string,
-	supportedContentId string,
-	messagingSettingId string,
+	opts *GetConversationsMessagingIntegrationsOptions,
 ) (*MessagingIntegrationEntityListing, error) {
 	path := "/api/v2/conversations/messaging/integrations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if supportedContentId != "" {
-		query.Set("supportedContent.id", supportedContentId)
-	}
-	if messagingSettingId != "" {
-		query.Set("messagingSetting.id", messagingSettingId)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.SupportedContentId != nil {
+			query.Set("supportedContent.id", *opts.SupportedContentId)
+		}
+		if opts.MessagingSettingId != nil {
+			query.Set("messagingSetting.id", *opts.MessagingSettingId)
+		}
 	}
 	var out *MessagingIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1703,29 +1861,39 @@ func GetConversationsMessagingIntegrations(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsAppleOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	Expand             *string
+	SupportedContentId *string
+	MessagingSettingId *string
+}
+
 // GetConversationsMessagingIntegrationsApple: Get a list of Apple Integrations
 func GetConversationsMessagingIntegrationsApple(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand string,
-	supportedContentId string,
-	messagingSettingId string,
+	opts *GetConversationsMessagingIntegrationsAppleOptions,
 ) (*AppleIntegrationEntityListing, error) {
 	path := "/api/v2/conversations/messaging/integrations/apple"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if supportedContentId != "" {
-		query.Set("supportedContent.id", supportedContentId)
-	}
-	if messagingSettingId != "" {
-		query.Set("messagingSetting.id", messagingSettingId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.SupportedContentId != nil {
+			query.Set("supportedContent.id", *opts.SupportedContentId)
+		}
+		if opts.MessagingSettingId != nil {
+			query.Set("messagingSetting.id", *opts.MessagingSettingId)
+		}
 	}
 	var out *AppleIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1734,19 +1902,25 @@ func GetConversationsMessagingIntegrationsApple(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsAppleIntegrationIdOptions struct {
+	Expand *string
+}
+
 // GetConversationsMessagingIntegrationsAppleIntegrationId: Get an Apple messaging integration
 func GetConversationsMessagingIntegrationsAppleIntegrationId(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	expand string,
+	opts *GetConversationsMessagingIntegrationsAppleIntegrationIdOptions,
 ) (*AppleIntegration, error) {
 	path := "/api/v2/conversations/messaging/integrations/apple/{integrationId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *AppleIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1755,29 +1929,39 @@ func GetConversationsMessagingIntegrationsAppleIntegrationId(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsFacebookOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	Expand             *string
+	SupportedContentId *string
+	MessagingSettingId *string
+}
+
 // GetConversationsMessagingIntegrationsFacebook: Get a list of Facebook Integrations
 func GetConversationsMessagingIntegrationsFacebook(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand string,
-	supportedContentId string,
-	messagingSettingId string,
+	opts *GetConversationsMessagingIntegrationsFacebookOptions,
 ) (*FacebookIntegrationEntityListing, error) {
 	path := "/api/v2/conversations/messaging/integrations/facebook"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if supportedContentId != "" {
-		query.Set("supportedContent.id", supportedContentId)
-	}
-	if messagingSettingId != "" {
-		query.Set("messagingSetting.id", messagingSettingId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.SupportedContentId != nil {
+			query.Set("supportedContent.id", *opts.SupportedContentId)
+		}
+		if opts.MessagingSettingId != nil {
+			query.Set("messagingSetting.id", *opts.MessagingSettingId)
+		}
 	}
 	var out *FacebookIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1786,19 +1970,25 @@ func GetConversationsMessagingIntegrationsFacebook(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsFacebookIntegrationIdOptions struct {
+	Expand *string
+}
+
 // GetConversationsMessagingIntegrationsFacebookIntegrationId: Get a Facebook messaging integration
 func GetConversationsMessagingIntegrationsFacebookIntegrationId(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	expand string,
+	opts *GetConversationsMessagingIntegrationsFacebookIntegrationIdOptions,
 ) (*FacebookIntegration, error) {
 	path := "/api/v2/conversations/messaging/integrations/facebook/{integrationId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *FacebookIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1807,29 +1997,39 @@ func GetConversationsMessagingIntegrationsFacebookIntegrationId(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsInstagramOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	Expand             *string
+	SupportedContentId *string
+	MessagingSettingId *string
+}
+
 // GetConversationsMessagingIntegrationsInstagram: Get a list of Instagram Integrations
 func GetConversationsMessagingIntegrationsInstagram(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand string,
-	supportedContentId string,
-	messagingSettingId string,
+	opts *GetConversationsMessagingIntegrationsInstagramOptions,
 ) (*InstagramIntegrationEntityListing, error) {
 	path := "/api/v2/conversations/messaging/integrations/instagram"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if supportedContentId != "" {
-		query.Set("supportedContent.id", supportedContentId)
-	}
-	if messagingSettingId != "" {
-		query.Set("messagingSetting.id", messagingSettingId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.SupportedContentId != nil {
+			query.Set("supportedContent.id", *opts.SupportedContentId)
+		}
+		if opts.MessagingSettingId != nil {
+			query.Set("messagingSetting.id", *opts.MessagingSettingId)
+		}
 	}
 	var out *InstagramIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1838,19 +2038,25 @@ func GetConversationsMessagingIntegrationsInstagram(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsInstagramIntegrationIdOptions struct {
+	Expand *string
+}
+
 // GetConversationsMessagingIntegrationsInstagramIntegrationId: Get Instagram messaging integration
 func GetConversationsMessagingIntegrationsInstagramIntegrationId(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	expand string,
+	opts *GetConversationsMessagingIntegrationsInstagramIntegrationIdOptions,
 ) (*InstagramIntegration, error) {
 	path := "/api/v2/conversations/messaging/integrations/instagram/{integrationId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *InstagramIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1859,29 +2065,39 @@ func GetConversationsMessagingIntegrationsInstagramIntegrationId(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsOpenOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	Expand             *string
+	SupportedContentId *string
+	MessagingSettingId *string
+}
+
 // GetConversationsMessagingIntegrationsOpen: Get a list of Open messaging integrations
 func GetConversationsMessagingIntegrationsOpen(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand string,
-	supportedContentId string,
-	messagingSettingId string,
+	opts *GetConversationsMessagingIntegrationsOpenOptions,
 ) (*OpenIntegrationEntityListing, error) {
 	path := "/api/v2/conversations/messaging/integrations/open"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if supportedContentId != "" {
-		query.Set("supportedContent.id", supportedContentId)
-	}
-	if messagingSettingId != "" {
-		query.Set("messagingSetting.id", messagingSettingId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.SupportedContentId != nil {
+			query.Set("supportedContent.id", *opts.SupportedContentId)
+		}
+		if opts.MessagingSettingId != nil {
+			query.Set("messagingSetting.id", *opts.MessagingSettingId)
+		}
 	}
 	var out *OpenIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1890,19 +2106,25 @@ func GetConversationsMessagingIntegrationsOpen(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsOpenIntegrationIdOptions struct {
+	Expand *string
+}
+
 // GetConversationsMessagingIntegrationsOpenIntegrationId: Get an Open messaging integration
 func GetConversationsMessagingIntegrationsOpenIntegrationId(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	expand string,
+	opts *GetConversationsMessagingIntegrationsOpenIntegrationIdOptions,
 ) (*OpenIntegration, error) {
 	path := "/api/v2/conversations/messaging/integrations/open/{integrationId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *OpenIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1911,29 +2133,39 @@ func GetConversationsMessagingIntegrationsOpenIntegrationId(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsTwitterOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	Expand             *string
+	SupportedContentId *string
+	MessagingSettingId *string
+}
+
 // GetConversationsMessagingIntegrationsTwitter: Get a list of Twitter Integrations
 func GetConversationsMessagingIntegrationsTwitter(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand string,
-	supportedContentId string,
-	messagingSettingId string,
+	opts *GetConversationsMessagingIntegrationsTwitterOptions,
 ) (*TwitterIntegrationEntityListing, error) {
 	path := "/api/v2/conversations/messaging/integrations/twitter"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if supportedContentId != "" {
-		query.Set("supportedContent.id", supportedContentId)
-	}
-	if messagingSettingId != "" {
-		query.Set("messagingSetting.id", messagingSettingId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.SupportedContentId != nil {
+			query.Set("supportedContent.id", *opts.SupportedContentId)
+		}
+		if opts.MessagingSettingId != nil {
+			query.Set("messagingSetting.id", *opts.MessagingSettingId)
+		}
 	}
 	var out *TwitterIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1942,19 +2174,25 @@ func GetConversationsMessagingIntegrationsTwitter(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsTwitterIntegrationIdOptions struct {
+	Expand *string
+}
+
 // GetConversationsMessagingIntegrationsTwitterIntegrationId: Get Twitter messaging integration
 func GetConversationsMessagingIntegrationsTwitterIntegrationId(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	expand string,
+	opts *GetConversationsMessagingIntegrationsTwitterIntegrationIdOptions,
 ) (*TwitterIntegration, error) {
 	path := "/api/v2/conversations/messaging/integrations/twitter/{integrationId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *TwitterIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1978,29 +2216,39 @@ func GetConversationsMessagingIntegrationsTwitterOauthSettings(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsWhatsappOptions struct {
+	PageSize           *int
+	PageNumber         *int
+	Expand             *string
+	SupportedContentId *string
+	MessagingSettingId *string
+}
+
 // GetConversationsMessagingIntegrationsWhatsapp: Get a list of WhatsApp Integrations
 func GetConversationsMessagingIntegrationsWhatsapp(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand string,
-	supportedContentId string,
-	messagingSettingId string,
+	opts *GetConversationsMessagingIntegrationsWhatsappOptions,
 ) (*WhatsAppIntegrationEntityListing, error) {
 	path := "/api/v2/conversations/messaging/integrations/whatsapp"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if supportedContentId != "" {
-		query.Set("supportedContent.id", supportedContentId)
-	}
-	if messagingSettingId != "" {
-		query.Set("messagingSetting.id", messagingSettingId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.SupportedContentId != nil {
+			query.Set("supportedContent.id", *opts.SupportedContentId)
+		}
+		if opts.MessagingSettingId != nil {
+			query.Set("messagingSetting.id", *opts.MessagingSettingId)
+		}
 	}
 	var out *WhatsAppIntegrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2009,19 +2257,25 @@ func GetConversationsMessagingIntegrationsWhatsapp(
 	return out, nil
 }
 
+type GetConversationsMessagingIntegrationsWhatsappIntegrationIdOptions struct {
+	Expand *string
+}
+
 // GetConversationsMessagingIntegrationsWhatsappIntegrationId: Get a WhatsApp messaging integration
 func GetConversationsMessagingIntegrationsWhatsappIntegrationId(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	expand string,
+	opts *GetConversationsMessagingIntegrationsWhatsappIntegrationIdOptions,
 ) (*WhatsAppIntegration, error) {
 	path := "/api/v2/conversations/messaging/integrations/whatsapp/{integrationId}"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *WhatsAppIntegration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2030,13 +2284,17 @@ func GetConversationsMessagingIntegrationsWhatsappIntegrationId(
 	return out, nil
 }
 
+type GetConversationsMessagingOauthAppleCallbackOptions struct {
+	Error *string
+}
+
 // GetConversationsMessagingOauthAppleCallback: Call Authentication provider callback to validate state and code
 func GetConversationsMessagingOauthAppleCallback(
 	ctx context.Context,
 	c *client.Client,
 	code string,
 	state string,
-	error string,
+	opts *GetConversationsMessagingOauthAppleCallbackOptions,
 ) (*OAuthAppleAuthorizationResponse, error) {
 	path := "/api/v2/conversations/messaging/oauth/apple/callback"
 
@@ -2047,8 +2305,10 @@ func GetConversationsMessagingOauthAppleCallback(
 	if state != "" {
 		query.Set("state", state)
 	}
-	if error != "" {
-		query.Set("error", error)
+	if opts != nil {
+		if opts.Error != nil {
+			query.Set("error", *opts.Error)
+		}
 	}
 	var out *OAuthAppleAuthorizationResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2074,18 +2334,28 @@ func GetConversationsMessagingSetting(
 	return out, nil
 }
 
+type GetConversationsMessagingSettingsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetConversationsMessagingSettings: Get a list of messaging settings
 func GetConversationsMessagingSettings(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetConversationsMessagingSettingsOptions,
 ) (*MessagingConfigListing, error) {
 	path := "/api/v2/conversations/messaging/settings"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *MessagingConfigListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2108,18 +2378,28 @@ func GetConversationsMessagingSettingsDefault(
 	return out, nil
 }
 
+type GetConversationsMessagingSupportedcontentOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetConversationsMessagingSupportedcontent: Get a list of Supported Content profiles
 func GetConversationsMessagingSupportedcontent(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetConversationsMessagingSupportedcontentOptions,
 ) (*SupportedContentListing, error) {
 	path := "/api/v2/conversations/messaging/supportedcontent"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *SupportedContentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2206,6 +2486,10 @@ func GetConversationsScreenmonitors(
 	return out, nil
 }
 
+type GetConversationsScreenshareParticipantCommunicationWrapupOptions struct {
+	Provisional *bool
+}
+
 // GetConversationsScreenshareParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
 func GetConversationsScreenshareParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -2213,7 +2497,7 @@ func GetConversationsScreenshareParticipantCommunicationWrapup(
 	conversationId string,
 	participantId string,
 	communicationId string,
-	provisional bool,
+	opts *GetConversationsScreenshareParticipantCommunicationWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/screenshares/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
@@ -2221,7 +2505,11 @@ func GetConversationsScreenshareParticipantCommunicationWrapup(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2244,6 +2532,10 @@ func GetConversationsSettings(
 	return out, nil
 }
 
+type GetConversationsSocialParticipantCommunicationWrapupOptions struct {
+	Provisional *bool
+}
+
 // GetConversationsSocialParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
 func GetConversationsSocialParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -2251,7 +2543,7 @@ func GetConversationsSocialParticipantCommunicationWrapup(
 	conversationId string,
 	participantId string,
 	communicationId string,
-	provisional bool,
+	opts *GetConversationsSocialParticipantCommunicationWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/socials/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
@@ -2259,12 +2551,20 @@ func GetConversationsSocialParticipantCommunicationWrapup(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetConversationsVideoParticipantCommunicationWrapupOptions struct {
+	Provisional *bool
 }
 
 // GetConversationsVideoParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
@@ -2274,7 +2574,7 @@ func GetConversationsVideoParticipantCommunicationWrapup(
 	conversationId string,
 	participantId string,
 	communicationId string,
-	provisional bool,
+	opts *GetConversationsVideoParticipantCommunicationWrapupOptions,
 ) (*AssignedWrapupCode, error) {
 	path := "/api/v2/conversations/videos/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
@@ -2282,7 +2582,11 @@ func GetConversationsVideoParticipantCommunicationWrapup(
 	path = strings.ReplaceAll(path, "{"+"communicationId"+"}", url.PathEscape(fmt.Sprint(communicationId)))
 
 	query := url.Values{}
-	query.Set("provisional", fmt.Sprint(provisional))
+	if opts != nil {
+		if opts.Provisional != nil {
+			query.Set("provisional", fmt.Sprint(*opts.Provisional))
+		}
+	}
 	var out *AssignedWrapupCode
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2845,21 +3149,31 @@ func PatchConversationsEmailDraft(
 	return out, nil
 }
 
+type PatchConversationsEmailMessagesDraftOptions struct {
+	AutoFill *bool
+	Discard  *bool
+}
+
 // PatchConversationsEmailMessagesDraft: Reset conversation draft to its initial state and/or auto-fill draft content
 func PatchConversationsEmailMessagesDraft(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
-	autoFill bool,
-	discard bool,
 	body *DraftManipulationRequest,
+	opts *PatchConversationsEmailMessagesDraftOptions,
 ) (*EmailMessage, error) {
 	path := "/api/v2/conversations/emails/{conversationId}/messages/draft"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	query.Set("autoFill", fmt.Sprint(autoFill))
-	query.Set("discard", fmt.Sprint(discard))
+	if opts != nil {
+		if opts.AutoFill != nil {
+			query.Set("autoFill", fmt.Sprint(*opts.AutoFill))
+		}
+		if opts.Discard != nil {
+			query.Set("discard", fmt.Sprint(*opts.Discard))
+		}
+	}
 	var out *EmailMessage
 	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
 		return out, err
@@ -4382,19 +4696,27 @@ func PostConversationsMessageInboundOpenEvent(
 	return out, nil
 }
 
+type PostConversationsMessageInboundOpenMessageOptions struct {
+	PrefetchConversationId *bool
+}
+
 // PostConversationsMessageInboundOpenMessage: Send inbound Open Message
 func PostConversationsMessageInboundOpenMessage(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	prefetchConversationId bool,
 	body *OpenInboundNormalizedMessage,
+	opts *PostConversationsMessageInboundOpenMessageOptions,
 ) (*OpenMessageNormalizedMessage, error) {
 	path := "/api/v2/conversations/messages/{integrationId}/inbound/open/message"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	query.Set("prefetchConversationId", fmt.Sprint(prefetchConversationId))
+	if opts != nil {
+		if opts.PrefetchConversationId != nil {
+			query.Set("prefetchConversationId", fmt.Sprint(*opts.PrefetchConversationId))
+		}
+	}
 	var out *OpenMessageNormalizedMessage
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

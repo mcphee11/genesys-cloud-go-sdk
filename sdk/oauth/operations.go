@@ -3,6 +3,7 @@ package oauth
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"net/url"
 	"strings"
 
@@ -22,33 +23,61 @@ func DeleteOauthClient(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetOauthAuthorizationOptions struct {
+	AcceptLanguage *string
+}
+
 // GetOauthAuthorization: Get a client that is authorized by the resource owner
 func GetOauthAuthorization(
 	ctx context.Context,
 	c *client.Client,
 	clientId string,
+	opts *GetOauthAuthorizationOptions,
 ) (*OAuthAuthorization, error) {
 	path := "/api/v2/oauth/authorizations/{clientId}"
 	path = strings.ReplaceAll(path, "{"+"clientId"+"}", url.PathEscape(fmt.Sprint(clientId)))
 
 	query := url.Values{}
+	var headers http.Header
+	if opts != nil {
+		if opts.AcceptLanguage != nil {
+			if headers == nil {
+				headers = make(http.Header)
+			}
+			headers.Set("Accept-Language", *opts.AcceptLanguage)
+		}
+	}
 	var out *OAuthAuthorization
-	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+	if err := c.DoJSONWithHeaders(ctx, "GET", path, query, headers, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetOauthAuthorizationsOptions struct {
+	AcceptLanguage *string
 }
 
 // GetOauthAuthorizations: List clients that have been authorized, requested, or revoked by the resource owner
 func GetOauthAuthorizations(
 	ctx context.Context,
 	c *client.Client,
+	opts *GetOauthAuthorizationsOptions,
 ) (*OAuthAuthorizationListing, error) {
 	path := "/api/v2/oauth/authorizations"
 
 	query := url.Values{}
+	var headers http.Header
+	if opts != nil {
+		if opts.AcceptLanguage != nil {
+			if headers == nil {
+				headers = make(http.Header)
+			}
+			headers.Set("Accept-Language", *opts.AcceptLanguage)
+		}
+	}
 	var out *OAuthAuthorizationListing
-	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+	if err := c.DoJSONWithHeaders(ctx, "GET", path, query, headers, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
@@ -90,19 +119,25 @@ func GetOauthClientUsageQueryResult(
 	return out, nil
 }
 
+type GetOauthClientUsageSummaryOptions struct {
+	Days *string
+}
+
 // GetOauthClientUsageSummary: Get a summary of OAuth client API usage
 func GetOauthClientUsageSummary(
 	ctx context.Context,
 	c *client.Client,
 	clientId string,
-	days string,
+	opts *GetOauthClientUsageSummaryOptions,
 ) (*UsageExecutionResult, error) {
 	path := "/api/v2/oauth/clients/{clientId}/usage/summary"
 	path = strings.ReplaceAll(path, "{"+"clientId"+"}", url.PathEscape(fmt.Sprint(clientId)))
 
 	query := url.Values{}
-	if days != "" {
-		query.Set("days", days)
+	if opts != nil {
+		if opts.Days != nil {
+			query.Set("days", *opts.Days)
+		}
 	}
 	var out *UsageExecutionResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -126,33 +161,61 @@ func GetOauthClients(
 	return out, nil
 }
 
+type GetOauthScopeOptions struct {
+	AcceptLanguage *string
+}
+
 // GetOauthScope: An OAuth scope
 func GetOauthScope(
 	ctx context.Context,
 	c *client.Client,
 	scopeId string,
+	opts *GetOauthScopeOptions,
 ) (*OAuthScope, error) {
 	path := "/api/v2/oauth/scopes/{scopeId}"
 	path = strings.ReplaceAll(path, "{"+"scopeId"+"}", url.PathEscape(fmt.Sprint(scopeId)))
 
 	query := url.Values{}
+	var headers http.Header
+	if opts != nil {
+		if opts.AcceptLanguage != nil {
+			if headers == nil {
+				headers = make(http.Header)
+			}
+			headers.Set("Accept-Language", *opts.AcceptLanguage)
+		}
+	}
 	var out *OAuthScope
-	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+	if err := c.DoJSONWithHeaders(ctx, "GET", path, query, headers, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetOauthScopesOptions struct {
+	AcceptLanguage *string
 }
 
 // GetOauthScopes: The list of OAuth scopes
 func GetOauthScopes(
 	ctx context.Context,
 	c *client.Client,
+	opts *GetOauthScopesOptions,
 ) (*OAuthScopeListing, error) {
 	path := "/api/v2/oauth/scopes"
 
 	query := url.Values{}
+	var headers http.Header
+	if opts != nil {
+		if opts.AcceptLanguage != nil {
+			if headers == nil {
+				headers = make(http.Header)
+			}
+			headers.Set("Accept-Language", *opts.AcceptLanguage)
+		}
+	}
 	var out *OAuthScopeListing
-	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+	if err := c.DoJSONWithHeaders(ctx, "GET", path, query, headers, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil

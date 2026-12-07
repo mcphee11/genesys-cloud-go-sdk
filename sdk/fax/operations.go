@@ -56,18 +56,28 @@ func GetFaxDocumentContent(
 	return out, nil
 }
 
+type GetFaxDocumentsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetFaxDocuments: Get a list of fax documents.
 func GetFaxDocuments(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetFaxDocumentsOptions,
 ) (*FaxDocumentEntityListing, error) {
 	path := "/api/v2/fax/documents"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *FaxDocumentEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

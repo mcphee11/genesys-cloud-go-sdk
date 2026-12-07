@@ -244,20 +244,30 @@ func GetOrgauthorizationTrusteeGroupRoles(
 	return out, nil
 }
 
+type GetOrgauthorizationTrusteeGroupsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetOrgauthorizationTrusteeGroups: The list of trustee groups for this organization (i.e. groups granted access to this organization).
 func GetOrgauthorizationTrusteeGroups(
 	ctx context.Context,
 	c *client.Client,
 	trusteeOrgId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetOrgauthorizationTrusteeGroupsOptions,
 ) (*TrustGroupEntityListing, error) {
 	path := "/api/v2/orgauthorization/trustees/{trusteeOrgId}/groups"
 	path = strings.ReplaceAll(path, "{"+"trusteeOrgId"+"}", url.PathEscape(fmt.Sprint(trusteeOrgId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TrustGroupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -303,20 +313,30 @@ func GetOrgauthorizationTrusteeUserRoles(
 	return out, nil
 }
 
+type GetOrgauthorizationTrusteeUsersOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetOrgauthorizationTrusteeUsers: The list of trustee users for this organization (i.e. users granted access to this organization).
 func GetOrgauthorizationTrusteeUsers(
 	ctx context.Context,
 	c *client.Client,
 	trusteeOrgId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetOrgauthorizationTrusteeUsersOptions,
 ) (*TrustUserEntityListing, error) {
 	path := "/api/v2/orgauthorization/trustees/{trusteeOrgId}/users"
 	path = strings.ReplaceAll(path, "{"+"trusteeOrgId"+"}", url.PathEscape(fmt.Sprint(trusteeOrgId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TrustUserEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -324,18 +344,28 @@ func GetOrgauthorizationTrusteeUsers(
 	return out, nil
 }
 
+type GetOrgauthorizationTrusteesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetOrgauthorizationTrustees: The list of trustees for this organization (i.e. organizations granted access to this organization).
 func GetOrgauthorizationTrustees(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetOrgauthorizationTrusteesOptions,
 ) (*TrustEntityListing, error) {
 	path := "/api/v2/orgauthorization/trustees"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TrustEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -445,20 +475,30 @@ func GetOrgauthorizationTrustorGroup(
 	return out, nil
 }
 
+type GetOrgauthorizationTrustorGroupsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetOrgauthorizationTrustorGroups: The list of groups in the trustor organization (i.e. groups granted access).
 func GetOrgauthorizationTrustorGroups(
 	ctx context.Context,
 	c *client.Client,
 	trustorOrgId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetOrgauthorizationTrustorGroupsOptions,
 ) (*TrustGroupEntityListing, error) {
 	path := "/api/v2/orgauthorization/trustors/{trustorOrgId}/groups"
 	path = strings.ReplaceAll(path, "{"+"trustorOrgId"+"}", url.PathEscape(fmt.Sprint(trustorOrgId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TrustGroupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -485,20 +525,30 @@ func GetOrgauthorizationTrustorUser(
 	return out, nil
 }
 
+type GetOrgauthorizationTrustorUsersOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetOrgauthorizationTrustorUsers: The list of users in the trustor organization (i.e. users granted access).
 func GetOrgauthorizationTrustorUsers(
 	ctx context.Context,
 	c *client.Client,
 	trustorOrgId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetOrgauthorizationTrustorUsersOptions,
 ) (*TrustUserEntityListing, error) {
 	path := "/api/v2/orgauthorization/trustors/{trustorOrgId}/users"
 	path = strings.ReplaceAll(path, "{"+"trustorOrgId"+"}", url.PathEscape(fmt.Sprint(trustorOrgId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TrustUserEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -506,18 +556,28 @@ func GetOrgauthorizationTrustorUsers(
 	return out, nil
 }
 
+type GetOrgauthorizationTrustorsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetOrgauthorizationTrustors: The list of organizations that have authorized/trusted your organization.
 func GetOrgauthorizationTrustors(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetOrgauthorizationTrustorsOptions,
 ) (*TrustorEntityListing, error) {
 	path := "/api/v2/orgauthorization/trustors"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TrustorEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -593,26 +653,36 @@ func PostOrgauthorizationTrustees(
 	return out, nil
 }
 
+type PostOrgauthorizationTrusteesAuditsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortBy     *string
+	SortOrder  *string
+}
+
 // PostOrgauthorizationTrusteesAudits: Get Org Trustee Audits
 func PostOrgauthorizationTrusteesAudits(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	sortOrder string,
 	body *TrusteeAuditQueryRequest,
+	opts *PostOrgauthorizationTrusteesAuditsOptions,
 ) (*AuditQueryResponse, error) {
 	path := "/api/v2/orgauthorization/trustees/audits"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *AuditQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -621,22 +691,36 @@ func PostOrgauthorizationTrusteesAudits(
 	return out, nil
 }
 
+type PostOrgauthorizationTrusteesCareOptions struct {
+	AssignDefaultRole      *bool
+	AutoExpire             *bool
+	AssignFullAccess       *bool
+	AllowTrustedUserAccess *bool
+}
+
 // PostOrgauthorizationTrusteesCare: Create a new organization authorization trust with Customer Care. This is required to grant your regional Customer Care organization access to your organization.
 func PostOrgauthorizationTrusteesCare(
 	ctx context.Context,
 	c *client.Client,
-	assignDefaultRole bool,
-	autoExpire bool,
-	assignFullAccess bool,
-	allowTrustedUserAccess bool,
+	opts *PostOrgauthorizationTrusteesCareOptions,
 ) (*TrustEntityListing, error) {
 	path := "/api/v2/orgauthorization/trustees/care"
 
 	query := url.Values{}
-	query.Set("assignDefaultRole", fmt.Sprint(assignDefaultRole))
-	query.Set("autoExpire", fmt.Sprint(autoExpire))
-	query.Set("assignFullAccess", fmt.Sprint(assignFullAccess))
-	query.Set("allowTrustedUserAccess", fmt.Sprint(allowTrustedUserAccess))
+	if opts != nil {
+		if opts.AssignDefaultRole != nil {
+			query.Set("assignDefaultRole", fmt.Sprint(*opts.AssignDefaultRole))
+		}
+		if opts.AutoExpire != nil {
+			query.Set("autoExpire", fmt.Sprint(*opts.AutoExpire))
+		}
+		if opts.AssignFullAccess != nil {
+			query.Set("assignFullAccess", fmt.Sprint(*opts.AssignFullAccess))
+		}
+		if opts.AllowTrustedUserAccess != nil {
+			query.Set("allowTrustedUserAccess", fmt.Sprint(*opts.AllowTrustedUserAccess))
+		}
+	}
 	var out *TrustEntityListing
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -644,18 +728,28 @@ func PostOrgauthorizationTrusteesCare(
 	return out, nil
 }
 
+type PostOrgauthorizationTrusteesDefaultOptions struct {
+	AssignDefaultRole *bool
+	AutoExpire        *bool
+}
+
 // PostOrgauthorizationTrusteesDefault: Create a new organization authorization trust with Customer Care. This is required to grant your regional Customer Care organization access to your organization.
 func PostOrgauthorizationTrusteesDefault(
 	ctx context.Context,
 	c *client.Client,
-	assignDefaultRole bool,
-	autoExpire bool,
+	opts *PostOrgauthorizationTrusteesDefaultOptions,
 ) (*Trustee, error) {
 	path := "/api/v2/orgauthorization/trustees/default"
 
 	query := url.Values{}
-	query.Set("assignDefaultRole", fmt.Sprint(assignDefaultRole))
-	query.Set("autoExpire", fmt.Sprint(autoExpire))
+	if opts != nil {
+		if opts.AssignDefaultRole != nil {
+			query.Set("assignDefaultRole", fmt.Sprint(*opts.AssignDefaultRole))
+		}
+		if opts.AutoExpire != nil {
+			query.Set("autoExpire", fmt.Sprint(*opts.AutoExpire))
+		}
+	}
 	var out *Trustee
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -663,26 +757,36 @@ func PostOrgauthorizationTrusteesDefault(
 	return out, nil
 }
 
+type PostOrgauthorizationTrustorAuditsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortBy     *string
+	SortOrder  *string
+}
+
 // PostOrgauthorizationTrustorAudits: Get Org Trustor Audits
 func PostOrgauthorizationTrustorAudits(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	sortOrder string,
 	body *TrustorAuditQueryRequest,
+	opts *PostOrgauthorizationTrustorAuditsOptions,
 ) (*AuditQueryResponse, error) {
 	path := "/api/v2/orgauthorization/trustor/audits"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *AuditQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {

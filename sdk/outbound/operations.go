@@ -224,19 +224,31 @@ func DeleteOutboundDnclist(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type DeleteOutboundDnclistCustomexclusioncolumnsOptions struct {
+	ExpiredOnly *bool
+}
+
 // DeleteOutboundDnclistCustomexclusioncolumns: Deletes all or expired custom exclusion column entries from a DNC list.
 func DeleteOutboundDnclistCustomexclusioncolumns(
 	ctx context.Context,
 	c *client.Client,
 	dncListId string,
-	expiredOnly bool,
+	opts *DeleteOutboundDnclistCustomexclusioncolumnsOptions,
 ) error {
 	path := "/api/v2/outbound/dnclists/{dncListId}/customexclusioncolumns"
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	query.Set("expiredOnly", fmt.Sprint(expiredOnly))
+	if opts != nil {
+		if opts.ExpiredOnly != nil {
+			query.Set("expiredOnly", fmt.Sprint(*opts.ExpiredOnly))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+type DeleteOutboundDnclistEmailaddressesOptions struct {
+	ExpiredOnly *bool
 }
 
 // DeleteOutboundDnclistEmailaddresses: Deletes all or expired email addresses from a DNC list.
@@ -244,14 +256,22 @@ func DeleteOutboundDnclistEmailaddresses(
 	ctx context.Context,
 	c *client.Client,
 	dncListId string,
-	expiredOnly bool,
+	opts *DeleteOutboundDnclistEmailaddressesOptions,
 ) error {
 	path := "/api/v2/outbound/dnclists/{dncListId}/emailaddresses"
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	query.Set("expiredOnly", fmt.Sprint(expiredOnly))
+	if opts != nil {
+		if opts.ExpiredOnly != nil {
+			query.Set("expiredOnly", fmt.Sprint(*opts.ExpiredOnly))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+type DeleteOutboundDnclistPhonenumbersOptions struct {
+	ExpiredOnly *bool
 }
 
 // DeleteOutboundDnclistPhonenumbers: Deletes all or expired phone numbers from a DNC list.
@@ -259,14 +279,22 @@ func DeleteOutboundDnclistPhonenumbers(
 	ctx context.Context,
 	c *client.Client,
 	dncListId string,
-	expiredOnly bool,
+	opts *DeleteOutboundDnclistPhonenumbersOptions,
 ) error {
 	path := "/api/v2/outbound/dnclists/{dncListId}/phonenumbers"
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	query.Set("expiredOnly", fmt.Sprint(expiredOnly))
+	if opts != nil {
+		if opts.ExpiredOnly != nil {
+			query.Set("expiredOnly", fmt.Sprint(*opts.ExpiredOnly))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+type DeleteOutboundDnclistWhatsappnumbersOptions struct {
+	ExpiredOnly *bool
 }
 
 // DeleteOutboundDnclistWhatsappnumbers: Deletes all or expired whatsApp numbers from a DNC list.
@@ -274,13 +302,17 @@ func DeleteOutboundDnclistWhatsappnumbers(
 	ctx context.Context,
 	c *client.Client,
 	dncListId string,
-	expiredOnly bool,
+	opts *DeleteOutboundDnclistWhatsappnumbersOptions,
 ) error {
 	path := "/api/v2/outbound/dnclists/{dncListId}/whatsappnumbers"
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	query.Set("expiredOnly", fmt.Sprint(expiredOnly))
+	if opts != nil {
+		if opts.ExpiredOnly != nil {
+			query.Set("expiredOnly", fmt.Sprint(*opts.ExpiredOnly))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -482,35 +514,47 @@ func GetOutboundAttemptlimit(
 	return out, nil
 }
 
+type GetOutboundAttemptlimitsOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	SortBy           *string
+	SortOrder        *string
+}
+
 // GetOutboundAttemptlimits: Query attempt limits list
 func GetOutboundAttemptlimits(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundAttemptlimitsOptions,
 ) (*AttemptLimitsEntityListing, error) {
 	path := "/api/v2/outbound/attemptlimits"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *AttemptLimitsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -536,35 +580,47 @@ func GetOutboundCallabletimeset(
 	return out, nil
 }
 
+type GetOutboundCallabletimesetsOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	SortBy           *string
+	SortOrder        *string
+}
+
 // GetOutboundCallabletimesets: Query callable time set list
 func GetOutboundCallabletimesets(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundCallabletimesetsOptions,
 ) (*CallableTimeSetEntityListing, error) {
 	path := "/api/v2/outbound/callabletimesets"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *CallableTimeSetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -590,35 +646,47 @@ func GetOutboundCallanalysisresponseset(
 	return out, nil
 }
 
+type GetOutboundCallanalysisresponsesetsOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	SortBy           *string
+	SortOrder        *string
+}
+
 // GetOutboundCallanalysisresponsesets: Query a list of dialer call analysis response sets.
 func GetOutboundCallanalysisresponsesets(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundCallanalysisresponsesetsOptions,
 ) (*ResponseSetEntityListing, error) {
 	path := "/api/v2/outbound/callanalysisresponsesets"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *ResponseSetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -695,32 +763,46 @@ func GetOutboundCampaignInteractions(
 	return out, nil
 }
 
+type GetOutboundCampaignLinedistributionOptions struct {
+	IncludeOnlyActiveCampaigns *bool
+	EdgeGroupId                *string
+	SiteId                     *string
+	UseWeight                  *bool
+	RelativeWeight             *int
+	OutboundLineCount          *int
+}
+
 // GetOutboundCampaignLinedistribution: Get line distribution information for campaigns using same Edge Group or Site as given campaign
 func GetOutboundCampaignLinedistribution(
 	ctx context.Context,
 	c *client.Client,
 	campaignId string,
-	includeOnlyActiveCampaigns bool,
-	edgeGroupId string,
-	siteId string,
-	useWeight bool,
-	relativeWeight int,
-	outboundLineCount int,
+	opts *GetOutboundCampaignLinedistributionOptions,
 ) (*CampaignOutboundLinesDistribution, error) {
 	path := "/api/v2/outbound/campaigns/{campaignId}/linedistribution"
 	path = strings.ReplaceAll(path, "{"+"campaignId"+"}", url.PathEscape(fmt.Sprint(campaignId)))
 
 	query := url.Values{}
-	query.Set("includeOnlyActiveCampaigns", fmt.Sprint(includeOnlyActiveCampaigns))
-	if edgeGroupId != "" {
-		query.Set("edgeGroupId", edgeGroupId)
+	if opts != nil {
+		if opts.IncludeOnlyActiveCampaigns != nil {
+			query.Set("includeOnlyActiveCampaigns", fmt.Sprint(*opts.IncludeOnlyActiveCampaigns))
+		}
+		if opts.EdgeGroupId != nil {
+			query.Set("edgeGroupId", *opts.EdgeGroupId)
+		}
+		if opts.SiteId != nil {
+			query.Set("siteId", *opts.SiteId)
+		}
+		if opts.UseWeight != nil {
+			query.Set("useWeight", fmt.Sprint(*opts.UseWeight))
+		}
+		if opts.RelativeWeight != nil {
+			query.Set("relativeWeight", fmt.Sprint(*opts.RelativeWeight))
+		}
+		if opts.OutboundLineCount != nil {
+			query.Set("outboundLineCount", fmt.Sprint(*opts.OutboundLineCount))
+		}
 	}
-	if siteId != "" {
-		query.Set("siteId", siteId)
-	}
-	query.Set("useWeight", fmt.Sprint(useWeight))
-	query.Set("relativeWeight", fmt.Sprint(relativeWeight))
-	query.Set("outboundLineCount", fmt.Sprint(outboundLineCount))
 	var out *CampaignOutboundLinesDistribution
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -745,20 +827,30 @@ func GetOutboundCampaignProgress(
 	return out, nil
 }
 
+type GetOutboundCampaignSkillcombinationsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetOutboundCampaignSkillcombinations: Get the remaining and total contact count for each skill combination in a skills campaign
 func GetOutboundCampaignSkillcombinations(
 	ctx context.Context,
 	c *client.Client,
 	campaignId string,
-	pageNumber int,
-	pageSize int,
+	opts *GetOutboundCampaignSkillcombinationsOptions,
 ) (*PagedSkillCombinationListing, error) {
 	path := "/api/v2/outbound/campaigns/{campaignId}/skillcombinations"
 	path = strings.ReplaceAll(path, "{"+"campaignId"+"}", url.PathEscape(fmt.Sprint(campaignId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *PagedSkillCombinationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -800,35 +892,47 @@ func GetOutboundCampaignrule(
 	return out, nil
 }
 
+type GetOutboundCampaignrulesOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	SortBy           *string
+	SortOrder        *string
+}
+
 // GetOutboundCampaignrules: Query Campaign Rule list
 func GetOutboundCampaignrules(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundCampaignrulesOptions,
 ) (*CampaignRuleEntityListing, error) {
 	path := "/api/v2/outbound/campaignrules"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *CampaignRuleEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -837,65 +941,75 @@ func GetOutboundCampaignrules(
 	return out, nil
 }
 
+type GetOutboundCampaignsOptions struct {
+	PageSize                  *int
+	PageNumber                *int
+	FilterType                *string
+	Name                      *string
+	Id                        []string
+	ContactListId             *string
+	DncListIds                *string
+	DistributionQueueId       *string
+	EdgeGroupId               *string
+	CallAnalysisResponseSetId *string
+	DivisionId                []string
+	SortBy                    *string
+	SortOrder                 *string
+}
+
 // GetOutboundCampaigns: Query a list of dialer campaigns.
 func GetOutboundCampaigns(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	filterType string,
-	name string,
-	id []string,
-	contactListId string,
-	dncListIds string,
-	distributionQueueId string,
-	edgeGroupId string,
-	callAnalysisResponseSetId string,
-	divisionId []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundCampaignsOptions,
 ) (*CampaignEntityListing, error) {
 	path := "/api/v2/outbound/campaigns"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if contactListId != "" {
-		query.Set("contactListId", contactListId)
-	}
-	if dncListIds != "" {
-		query.Set("dncListIds", dncListIds)
-	}
-	if distributionQueueId != "" {
-		query.Set("distributionQueueId", distributionQueueId)
-	}
-	if edgeGroupId != "" {
-		query.Set("edgeGroupId", edgeGroupId)
-	}
-	if callAnalysisResponseSetId != "" {
-		query.Set("callAnalysisResponseSetId", callAnalysisResponseSetId)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.ContactListId != nil {
+			query.Set("contactListId", *opts.ContactListId)
+		}
+		if opts.DncListIds != nil {
+			query.Set("dncListIds", *opts.DncListIds)
+		}
+		if opts.DistributionQueueId != nil {
+			query.Set("distributionQueueId", *opts.DistributionQueueId)
+		}
+		if opts.EdgeGroupId != nil {
+			query.Set("edgeGroupId", *opts.EdgeGroupId)
+		}
+		if opts.CallAnalysisResponseSetId != nil {
+			query.Set("callAnalysisResponseSetId", *opts.CallAnalysisResponseSetId)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *CampaignEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -904,43 +1018,53 @@ func GetOutboundCampaigns(
 	return out, nil
 }
 
+type GetOutboundCampaignsAllOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Id         []string
+	Name       *string
+	DivisionId []string
+	MediaType  []string
+	SortOrder  *string
+}
+
 // GetOutboundCampaignsAll: Query across all types of campaigns by division
 func GetOutboundCampaignsAll(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	id []string,
-	name string,
-	divisionId []string,
-	mediaType []string,
-	sortOrder string,
+	opts *GetOutboundCampaignsAllOptions,
 ) (*CommonCampaignEntityListing, error) {
 	path := "/api/v2/outbound/campaigns/all"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	for _, v := range mediaType {
-		if v != "" {
-			query.Add("mediaType", v)
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		for _, v := range opts.MediaType {
+			if v != "" {
+				query.Add("mediaType", v)
+			}
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *CommonCampaignEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -949,43 +1073,53 @@ func GetOutboundCampaignsAll(
 	return out, nil
 }
 
+type GetOutboundCampaignsAllDivisionviewsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Id         []string
+	Name       *string
+	DivisionId []string
+	MediaType  []string
+	SortOrder  *string
+}
+
 // GetOutboundCampaignsAllDivisionviews: Query across all types of campaigns
 func GetOutboundCampaignsAllDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	id []string,
-	name string,
-	divisionId []string,
-	mediaType []string,
-	sortOrder string,
+	opts *GetOutboundCampaignsAllDivisionviewsOptions,
 ) (*CommonCampaignDivisionViewEntityListing, error) {
 	path := "/api/v2/outbound/campaigns/all/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	for _, v := range mediaType {
-		if v != "" {
-			query.Add("mediaType", v)
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		for _, v := range opts.MediaType {
+			if v != "" {
+				query.Add("mediaType", v)
+			}
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *CommonCampaignDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1011,39 +1145,49 @@ func GetOutboundCampaignsDivisionview(
 	return out, nil
 }
 
+type GetOutboundCampaignsDivisionviewsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	FilterType *string
+	Name       *string
+	Id         []string
+	SortBy     *string
+	SortOrder  *string
+}
+
 // GetOutboundCampaignsDivisionviews: Query a list of basic Campaign information objects
 func GetOutboundCampaignsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	filterType string,
-	name string,
-	id []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundCampaignsDivisionviewsOptions,
 ) (*CampaignDivisionViewListing, error) {
 	path := "/api/v2/outbound/campaigns/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *CampaignDivisionViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1052,20 +1196,30 @@ func GetOutboundCampaignsDivisionviews(
 	return out, nil
 }
 
+type GetOutboundContactlistOptions struct {
+	IncludeImportStatus *bool
+	IncludeSize         *bool
+}
+
 // GetOutboundContactlist: Get a dialer contact list.
 func GetOutboundContactlist(
 	ctx context.Context,
 	c *client.Client,
 	contactListId string,
-	includeImportStatus bool,
-	includeSize bool,
+	opts *GetOutboundContactlistOptions,
 ) (*ContactList, error) {
 	path := "/api/v2/outbound/contactlists/{contactListId}"
 	path = strings.ReplaceAll(path, "{"+"contactListId"+"}", url.PathEscape(fmt.Sprint(contactListId)))
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("includeSize", fmt.Sprint(includeSize))
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
+		}
+		if opts.IncludeSize != nil {
+			query.Set("includeSize", fmt.Sprint(*opts.IncludeSize))
+		}
+	}
 	var out *ContactList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1128,19 +1282,25 @@ func GetOutboundContactlistContactsBulkJobs(
 	return out, nil
 }
 
+type GetOutboundContactlistExportOptions struct {
+	Download *string
+}
+
 // GetOutboundContactlistExport: Get the URI of a contact list export.
 func GetOutboundContactlistExport(
 	ctx context.Context,
 	c *client.Client,
 	contactListId string,
-	download string,
+	opts *GetOutboundContactlistExportOptions,
 ) (*ExportUri, error) {
 	path := "/api/v2/outbound/contactlists/{contactListId}/export"
 	path = strings.ReplaceAll(path, "{"+"contactListId"+"}", url.PathEscape(fmt.Sprint(contactListId)))
 
 	query := url.Values{}
-	if download != "" {
-		query.Set("download", download)
+	if opts != nil {
+		if opts.Download != nil {
+			query.Set("download", *opts.Download)
+		}
 	}
 	var out *ExportUri
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1200,39 +1360,51 @@ func GetOutboundContactlistfilter(
 	return out, nil
 }
 
+type GetOutboundContactlistfiltersOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	SortBy           *string
+	SortOrder        *string
+	ContactListId    *string
+}
+
 // GetOutboundContactlistfilters: Query Contact list filters
 func GetOutboundContactlistfilters(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
-	contactListId string,
+	opts *GetOutboundContactlistfiltersOptions,
 ) (*ContactListFilterEntityListing, error) {
 	path := "/api/v2/outbound/contactlistfilters"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if contactListId != "" {
-		query.Set("contactListId", contactListId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.ContactListId != nil {
+			query.Set("contactListId", *opts.ContactListId)
+		}
 	}
 	var out *ContactListFilterEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1241,61 +1413,77 @@ func GetOutboundContactlistfilters(
 	return out, nil
 }
 
+type GetOutboundContactlistsOptions struct {
+	IncludeImportStatus *bool
+	IncludeSize         *bool
+	PageSize            *int
+	PageNumber          *int
+	AllowEmptyResult    *bool
+	FilterType          *string
+	Name                *string
+	Id                  []string
+	DivisionId          []string
+	TimeZone            *string
+	DateExpiration      []string
+	SortBy              *string
+	SortOrder           *string
+}
+
 // GetOutboundContactlists: Query a list of contact lists.
 func GetOutboundContactlists(
 	ctx context.Context,
 	c *client.Client,
-	includeImportStatus bool,
-	includeSize bool,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	id []string,
-	divisionId []string,
-	timeZone string,
-	dateExpiration []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundContactlistsOptions,
 ) (*ContactListEntityListing, error) {
 	path := "/api/v2/outbound/contactlists"
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("includeSize", fmt.Sprint(includeSize))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
 		}
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.IncludeSize != nil {
+			query.Set("includeSize", fmt.Sprint(*opts.IncludeSize))
 		}
-	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
-	}
-	for _, v := range dateExpiration {
-		if v != "" {
-			query.Add("dateExpiration", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
+		for _, v := range opts.DateExpiration {
+			if v != "" {
+				query.Add("dateExpiration", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *ContactListEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1304,20 +1492,30 @@ func GetOutboundContactlists(
 	return out, nil
 }
 
+type GetOutboundContactlistsDivisionviewOptions struct {
+	IncludeImportStatus *bool
+	IncludeSize         *bool
+}
+
 // GetOutboundContactlistsDivisionview: Get a basic ContactList information object
 func GetOutboundContactlistsDivisionview(
 	ctx context.Context,
 	c *client.Client,
 	contactListId string,
-	includeImportStatus bool,
-	includeSize bool,
+	opts *GetOutboundContactlistsDivisionviewOptions,
 ) (*ContactListDivisionView, error) {
 	path := "/api/v2/outbound/contactlists/divisionviews/{contactListId}"
 	path = strings.ReplaceAll(path, "{"+"contactListId"+"}", url.PathEscape(fmt.Sprint(contactListId)))
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("includeSize", fmt.Sprint(includeSize))
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
+		}
+		if opts.IncludeSize != nil {
+			query.Set("includeSize", fmt.Sprint(*opts.IncludeSize))
+		}
+	}
 	var out *ContactListDivisionView
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1325,43 +1523,57 @@ func GetOutboundContactlistsDivisionview(
 	return out, nil
 }
 
+type GetOutboundContactlistsDivisionviewsOptions struct {
+	IncludeImportStatus *bool
+	IncludeSize         *bool
+	PageSize            *int
+	PageNumber          *int
+	FilterType          *string
+	Name                *string
+	Id                  []string
+	SortBy              *string
+	SortOrder           *string
+}
+
 // GetOutboundContactlistsDivisionviews: Query a list of simplified contact list objects.
 func GetOutboundContactlistsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	includeImportStatus bool,
-	includeSize bool,
-	pageSize int,
-	pageNumber int,
-	filterType string,
-	name string,
-	id []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundContactlistsDivisionviewsOptions,
 ) (*ContactListDivisionViewListing, error) {
 	path := "/api/v2/outbound/contactlists/divisionviews"
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("includeSize", fmt.Sprint(includeSize))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.IncludeSize != nil {
+			query.Set("includeSize", fmt.Sprint(*opts.IncludeSize))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *ContactListDivisionViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1387,39 +1599,51 @@ func GetOutboundContactlisttemplate(
 	return out, nil
 }
 
+type GetOutboundContactlisttemplatesOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	TimeZone         *string
+	SortBy           *string
+	SortOrder        *string
+}
+
 // GetOutboundContactlisttemplates: Query a list of contact list templates
 func GetOutboundContactlisttemplates(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	timeZone string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundContactlisttemplatesOptions,
 ) (*ContactListTemplateEntityListing, error) {
 	path := "/api/v2/outbound/contactlisttemplates"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *ContactListTemplateEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1470,34 +1694,44 @@ func GetOutboundDigitalruleset(
 	return out, nil
 }
 
+type GetOutboundDigitalrulesetsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortBy     *string
+	SortOrder  *string
+	Name       *string
+	Id         []string
+}
+
 // GetOutboundDigitalrulesets: Query a list of Outbound Digital Rule Sets
 func GetOutboundDigitalrulesets(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	sortOrder string,
-	name string,
-	id []string,
+	opts *GetOutboundDigitalrulesetsOptions,
 ) (*DigitalRuleSetEntityListing, error) {
 	path := "/api/v2/outbound/digitalrulesets"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
 	}
 	var out *DigitalRuleSetEntityListing
@@ -1507,20 +1741,30 @@ func GetOutboundDigitalrulesets(
 	return out, nil
 }
 
+type GetOutboundDnclistOptions struct {
+	IncludeImportStatus *bool
+	IncludeSize         *bool
+}
+
 // GetOutboundDnclist: Get dialer DNC list
 func GetOutboundDnclist(
 	ctx context.Context,
 	c *client.Client,
 	dncListId string,
-	includeImportStatus bool,
-	includeSize bool,
+	opts *GetOutboundDnclistOptions,
 ) (*DncList, error) {
 	path := "/api/v2/outbound/dnclists/{dncListId}"
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("includeSize", fmt.Sprint(includeSize))
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
+		}
+		if opts.IncludeSize != nil {
+			query.Set("includeSize", fmt.Sprint(*opts.IncludeSize))
+		}
+	}
 	var out *DncList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1528,19 +1772,25 @@ func GetOutboundDnclist(
 	return out, nil
 }
 
+type GetOutboundDnclistExportOptions struct {
+	Download *string
+}
+
 // GetOutboundDnclistExport: Get the URI of a DNC list export.
 func GetOutboundDnclistExport(
 	ctx context.Context,
 	c *client.Client,
 	dncListId string,
-	download string,
+	opts *GetOutboundDnclistExportOptions,
 ) (*ExportUri, error) {
 	path := "/api/v2/outbound/dnclists/{dncListId}/export"
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	if download != "" {
-		query.Set("download", download)
+	if opts != nil {
+		if opts.Download != nil {
+			query.Set("download", *opts.Download)
+		}
 	}
 	var out *ExportUri
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1566,49 +1816,65 @@ func GetOutboundDnclistImportstatus(
 	return out, nil
 }
 
+type GetOutboundDnclistsOptions struct {
+	IncludeImportStatus *bool
+	IncludeSize         *bool
+	PageSize            *int
+	PageNumber          *int
+	AllowEmptyResult    *bool
+	FilterType          *string
+	Name                *string
+	DncSourceType       *string
+	DivisionId          []string
+	SortBy              *string
+	SortOrder           *string
+}
+
 // GetOutboundDnclists: Query dialer DNC lists
 func GetOutboundDnclists(
 	ctx context.Context,
 	c *client.Client,
-	includeImportStatus bool,
-	includeSize bool,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	dncSourceType string,
-	divisionId []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundDnclistsOptions,
 ) (*DncListEntityListing, error) {
 	path := "/api/v2/outbound/dnclists"
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("includeSize", fmt.Sprint(includeSize))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if dncSourceType != "" {
-		query.Set("dncSourceType", dncSourceType)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.IncludeSize != nil {
+			query.Set("includeSize", fmt.Sprint(*opts.IncludeSize))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.DncSourceType != nil {
+			query.Set("dncSourceType", *opts.DncSourceType)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *DncListEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1617,20 +1883,30 @@ func GetOutboundDnclists(
 	return out, nil
 }
 
+type GetOutboundDnclistsDivisionviewOptions struct {
+	IncludeImportStatus *bool
+	IncludeSize         *bool
+}
+
 // GetOutboundDnclistsDivisionview: Get a basic DncList information object
 func GetOutboundDnclistsDivisionview(
 	ctx context.Context,
 	c *client.Client,
 	dncListId string,
-	includeImportStatus bool,
-	includeSize bool,
+	opts *GetOutboundDnclistsDivisionviewOptions,
 ) (*DncListDivisionView, error) {
 	path := "/api/v2/outbound/dnclists/divisionviews/{dncListId}"
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("includeSize", fmt.Sprint(includeSize))
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
+		}
+		if opts.IncludeSize != nil {
+			query.Set("includeSize", fmt.Sprint(*opts.IncludeSize))
+		}
+	}
 	var out *DncListDivisionView
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1638,47 +1914,61 @@ func GetOutboundDnclistsDivisionview(
 	return out, nil
 }
 
+type GetOutboundDnclistsDivisionviewsOptions struct {
+	IncludeImportStatus *bool
+	IncludeSize         *bool
+	PageSize            *int
+	PageNumber          *int
+	FilterType          *string
+	Name                *string
+	DncSourceType       *string
+	Id                  []string
+	SortBy              *string
+	SortOrder           *string
+}
+
 // GetOutboundDnclistsDivisionviews: Query a list of simplified dnc list objects.
 func GetOutboundDnclistsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	includeImportStatus bool,
-	includeSize bool,
-	pageSize int,
-	pageNumber int,
-	filterType string,
-	name string,
-	dncSourceType string,
-	id []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundDnclistsDivisionviewsOptions,
 ) (*DncListDivisionViewListing, error) {
 	path := "/api/v2/outbound/dnclists/divisionviews"
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("includeSize", fmt.Sprint(includeSize))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if dncSourceType != "" {
-		query.Set("dncSourceType", dncSourceType)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.IncludeSize != nil {
+			query.Set("includeSize", fmt.Sprint(*opts.IncludeSize))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.DncSourceType != nil {
+			query.Set("dncSourceType", *opts.DncSourceType)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *DncListDivisionViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1704,37 +1994,47 @@ func GetOutboundEvent(
 	return out, nil
 }
 
+type GetOutboundEventsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	FilterType *string
+	Category   *string
+	Level      *string
+	SortBy     *string
+	SortOrder  *string
+}
+
 // GetOutboundEvents: Query Event Logs
 func GetOutboundEvents(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	filterType string,
-	category string,
-	level string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundEventsOptions,
 ) (*DialerEventEntityListing, error) {
 	path := "/api/v2/outbound/events"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if category != "" {
-		query.Set("category", category)
-	}
-	if level != "" {
-		query.Set("level", level)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Category != nil {
+			query.Set("category", *opts.Category)
+		}
+		if opts.Level != nil {
+			query.Set("level", *opts.Level)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *DialerEventEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1760,35 +2060,47 @@ func GetOutboundFilespecificationtemplate(
 	return out, nil
 }
 
+type GetOutboundFilespecificationtemplatesOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	SortBy           *string
+	SortOrder        *string
+}
+
 // GetOutboundFilespecificationtemplates: Query File Specification Templates
 func GetOutboundFilespecificationtemplates(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundFilespecificationtemplatesOptions,
 ) (*FileSpecificationTemplateEntityListing, error) {
 	path := "/api/v2/outbound/filespecificationtemplates"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *FileSpecificationTemplateEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1797,18 +2109,26 @@ func GetOutboundFilespecificationtemplates(
 	return out, nil
 }
 
+type GetOutboundImporttemplateOptions struct {
+	IncludeImportStatus *bool
+}
+
 // GetOutboundImporttemplate: Get Import Template
 func GetOutboundImporttemplate(
 	ctx context.Context,
 	c *client.Client,
 	importTemplateId string,
-	includeImportStatus bool,
+	opts *GetOutboundImporttemplateOptions,
 ) (*ImportTemplate, error) {
 	path := "/api/v2/outbound/importtemplates/{importTemplateId}"
 	path = strings.ReplaceAll(path, "{"+"importTemplateId"+"}", url.PathEscape(fmt.Sprint(importTemplateId)))
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
+		}
+	}
 	var out *ImportTemplate
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1816,19 +2136,25 @@ func GetOutboundImporttemplate(
 	return out, nil
 }
 
+type GetOutboundImporttemplateImportstatusOptions struct {
+	ListNamePrefix *string
+}
+
 // GetOutboundImporttemplateImportstatus: Get the import status for an import template.
 func GetOutboundImporttemplateImportstatus(
 	ctx context.Context,
 	c *client.Client,
 	importTemplateId string,
-	listNamePrefix string,
+	opts *GetOutboundImporttemplateImportstatusOptions,
 ) (*ImportStatus, error) {
 	path := "/api/v2/outbound/importtemplates/{importTemplateId}/importstatus"
 	path = strings.ReplaceAll(path, "{"+"importTemplateId"+"}", url.PathEscape(fmt.Sprint(importTemplateId)))
 
 	query := url.Values{}
-	if listNamePrefix != "" {
-		query.Set("listNamePrefix", listNamePrefix)
+	if opts != nil {
+		if opts.ListNamePrefix != nil {
+			query.Set("listNamePrefix", *opts.ListNamePrefix)
+		}
 	}
 	var out *ImportStatus
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1837,41 +2163,55 @@ func GetOutboundImporttemplateImportstatus(
 	return out, nil
 }
 
+type GetOutboundImporttemplatesOptions struct {
+	IncludeImportStatus   *bool
+	PageSize              *int
+	PageNumber            *int
+	AllowEmptyResult      *bool
+	FilterType            *string
+	Name                  *string
+	SortBy                *string
+	SortOrder             *string
+	ContactListTemplateId *string
+}
+
 // GetOutboundImporttemplates: Query Import Templates
 func GetOutboundImporttemplates(
 	ctx context.Context,
 	c *client.Client,
-	includeImportStatus bool,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
-	contactListTemplateId string,
+	opts *GetOutboundImporttemplatesOptions,
 ) (*ImportTemplateEntityListing, error) {
 	path := "/api/v2/outbound/importtemplates"
 
 	query := url.Values{}
-	query.Set("includeImportStatus", fmt.Sprint(includeImportStatus))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if contactListTemplateId != "" {
-		query.Set("contactListTemplateId", contactListTemplateId)
+	if opts != nil {
+		if opts.IncludeImportStatus != nil {
+			query.Set("includeImportStatus", fmt.Sprint(*opts.IncludeImportStatus))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.ContactListTemplateId != nil {
+			query.Set("contactListTemplateId", *opts.ContactListTemplateId)
+		}
 	}
 	var out *ImportTemplateEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1931,66 +2271,76 @@ func GetOutboundMessagingcampaignProgress(
 	return out, nil
 }
 
+type GetOutboundMessagingcampaignsOptions struct {
+	PageSize             *int
+	PageNumber           *int
+	SortBy               *string
+	SortOrder            *string
+	Name                 *string
+	ContactListId        *string
+	DivisionId           []string
+	Type                 *string
+	SenderSmsPhoneNumber *string
+	Id                   []string
+	ContentTemplateId    *string
+	CampaignStatus       *string
+	RuleSetIds           []string
+}
+
 // GetOutboundMessagingcampaigns: Query a list of Messaging Campaigns
 func GetOutboundMessagingcampaigns(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	sortOrder string,
-	name string,
-	contactListId string,
-	divisionId []string,
-	pType string,
-	senderSmsPhoneNumber string,
-	id []string,
-	contentTemplateId string,
-	campaignStatus string,
-	ruleSetIds []string,
+	opts *GetOutboundMessagingcampaignsOptions,
 ) (*MessagingCampaignEntityListing, error) {
 	path := "/api/v2/outbound/messagingcampaigns"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if contactListId != "" {
-		query.Set("contactListId", contactListId)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if pType != "" {
-		query.Set("type", pType)
-	}
-	if senderSmsPhoneNumber != "" {
-		query.Set("senderSmsPhoneNumber", senderSmsPhoneNumber)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if contentTemplateId != "" {
-		query.Set("contentTemplateId", contentTemplateId)
-	}
-	if campaignStatus != "" {
-		query.Set("campaignStatus", campaignStatus)
-	}
-	for _, v := range ruleSetIds {
-		if v != "" {
-			query.Add("ruleSetIds", v)
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.ContactListId != nil {
+			query.Set("contactListId", *opts.ContactListId)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		if opts.Type != nil {
+			query.Set("type", *opts.Type)
+		}
+		if opts.SenderSmsPhoneNumber != nil {
+			query.Set("senderSmsPhoneNumber", *opts.SenderSmsPhoneNumber)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.ContentTemplateId != nil {
+			query.Set("contentTemplateId", *opts.ContentTemplateId)
+		}
+		if opts.CampaignStatus != nil {
+			query.Set("campaignStatus", *opts.CampaignStatus)
+		}
+		for _, v := range opts.RuleSetIds {
+			if v != "" {
+				query.Add("ruleSetIds", v)
+			}
 		}
 	}
 	var out *MessagingCampaignEntityListing
@@ -2017,47 +2367,57 @@ func GetOutboundMessagingcampaignsDivisionview(
 	return out, nil
 }
 
+type GetOutboundMessagingcampaignsDivisionviewsOptions struct {
+	PageSize             *int
+	PageNumber           *int
+	SortOrder            *string
+	Name                 *string
+	Type                 *string
+	Id                   []string
+	SenderSmsPhoneNumber *string
+	ContentTemplateId    *string
+	CampaignStatus       *string
+}
+
 // GetOutboundMessagingcampaignsDivisionviews: Query a list of basic Messaging Campaign information objects
 func GetOutboundMessagingcampaignsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
-	name string,
-	pType string,
-	id []string,
-	senderSmsPhoneNumber string,
-	contentTemplateId string,
-	campaignStatus string,
+	opts *GetOutboundMessagingcampaignsDivisionviewsOptions,
 ) (*MessagingCampaignDivisionViewEntityListing, error) {
 	path := "/api/v2/outbound/messagingcampaigns/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if pType != "" {
-		query.Set("type", pType)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if senderSmsPhoneNumber != "" {
-		query.Set("senderSmsPhoneNumber", senderSmsPhoneNumber)
-	}
-	if contentTemplateId != "" {
-		query.Set("contentTemplateId", contentTemplateId)
-	}
-	if campaignStatus != "" {
-		query.Set("campaignStatus", campaignStatus)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Type != nil {
+			query.Set("type", *opts.Type)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.SenderSmsPhoneNumber != nil {
+			query.Set("senderSmsPhoneNumber", *opts.SenderSmsPhoneNumber)
+		}
+		if opts.ContentTemplateId != nil {
+			query.Set("contentTemplateId", *opts.ContentTemplateId)
+		}
+		if opts.CampaignStatus != nil {
+			query.Set("campaignStatus", *opts.CampaignStatus)
+		}
 	}
 	var out *MessagingCampaignDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2083,35 +2443,47 @@ func GetOutboundRuleset(
 	return out, nil
 }
 
+type GetOutboundRulesetsOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	SortBy           *string
+	SortOrder        *string
+}
+
 // GetOutboundRulesets: Query a list of Rule Sets.
 func GetOutboundRulesets(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundRulesetsOptions,
 ) (*RuleSetEntityListing, error) {
 	path := "/api/v2/outbound/rulesets"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *RuleSetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2297,35 +2669,47 @@ func GetOutboundSequence(
 	return out, nil
 }
 
+type GetOutboundSequencesOptions struct {
+	PageSize         *int
+	PageNumber       *int
+	AllowEmptyResult *bool
+	FilterType       *string
+	Name             *string
+	SortBy           *string
+	SortOrder        *string
+}
+
 // GetOutboundSequences: Query a list of dialer campaign sequences.
 func GetOutboundSequences(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	allowEmptyResult bool,
-	filterType string,
-	name string,
-	sortBy string,
-	sortOrder string,
+	opts *GetOutboundSequencesOptions,
 ) (*CampaignSequenceEntityListing, error) {
 	path := "/api/v2/outbound/sequences"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("allowEmptyResult", fmt.Sprint(allowEmptyResult))
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.AllowEmptyResult != nil {
+			query.Set("allowEmptyResult", fmt.Sprint(*opts.AllowEmptyResult))
+		}
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *CampaignSequenceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2434,17 +2818,25 @@ func PatchOutboundDnclistWhatsappnumbers(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
+type PatchOutboundSettingsOptions struct {
+	UseMaxCallsPerAgentDecimal *bool
+}
+
 // PatchOutboundSettings: Update the outbound settings for this organization
 func PatchOutboundSettings(
 	ctx context.Context,
 	c *client.Client,
-	useMaxCallsPerAgentDecimal bool,
 	body *OutboundSettings,
+	opts *PatchOutboundSettingsOptions,
 ) error {
 	path := "/api/v2/outbound/settings"
 
 	query := url.Values{}
-	query.Set("useMaxCallsPerAgentDecimal", fmt.Sprint(useMaxCallsPerAgentDecimal))
+	if opts != nil {
+		if opts.UseMaxCallsPerAgentDecimal != nil {
+			query.Set("useMaxCallsPerAgentDecimal", fmt.Sprint(*opts.UseMaxCallsPerAgentDecimal))
+		}
+	}
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
@@ -2573,17 +2965,25 @@ func PostOutboundCampaignrules(
 	return out, nil
 }
 
+type PostOutboundCampaignsOptions struct {
+	UseMaxCallsPerAgentDecimal *bool
+}
+
 // PostOutboundCampaigns: Create a campaign.
 func PostOutboundCampaigns(
 	ctx context.Context,
 	c *client.Client,
-	useMaxCallsPerAgentDecimal bool,
 	body *Campaign,
+	opts *PostOutboundCampaignsOptions,
 ) (*Campaign, error) {
 	path := "/api/v2/outbound/campaigns"
 
 	query := url.Values{}
-	query.Set("useMaxCallsPerAgentDecimal", fmt.Sprint(useMaxCallsPerAgentDecimal))
+	if opts != nil {
+		if opts.UseMaxCallsPerAgentDecimal != nil {
+			query.Set("useMaxCallsPerAgentDecimal", fmt.Sprint(*opts.UseMaxCallsPerAgentDecimal))
+		}
+	}
 	var out *Campaign
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2636,23 +3036,35 @@ func PostOutboundContactlistClear(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
+type PostOutboundContactlistContactsOptions struct {
+	Priority        *bool
+	ClearSystemData *bool
+	DoNotQueue      *bool
+}
+
 // PostOutboundContactlistContacts: Add contacts to a contact list.
 func PostOutboundContactlistContacts(
 	ctx context.Context,
 	c *client.Client,
 	contactListId string,
-	priority bool,
-	clearSystemData bool,
-	doNotQueue bool,
 	body []*WritableDialerContact,
+	opts *PostOutboundContactlistContactsOptions,
 ) ([]*DialerContact, error) {
 	path := "/api/v2/outbound/contactlists/{contactListId}/contacts"
 	path = strings.ReplaceAll(path, "{"+"contactListId"+"}", url.PathEscape(fmt.Sprint(contactListId)))
 
 	query := url.Values{}
-	query.Set("priority", fmt.Sprint(priority))
-	query.Set("clearSystemData", fmt.Sprint(clearSystemData))
-	query.Set("doNotQueue", fmt.Sprint(doNotQueue))
+	if opts != nil {
+		if opts.Priority != nil {
+			query.Set("priority", fmt.Sprint(*opts.Priority))
+		}
+		if opts.ClearSystemData != nil {
+			query.Set("clearSystemData", fmt.Sprint(*opts.ClearSystemData))
+		}
+		if opts.DoNotQueue != nil {
+			query.Set("doNotQueue", fmt.Sprint(*opts.DoNotQueue))
+		}
+	}
 	var out []*DialerContact
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -2954,20 +3366,26 @@ func PostOutboundDnclistExport(
 	return out, nil
 }
 
+type PostOutboundDnclistPhonenumbersOptions struct {
+	ExpirationDateTime *string
+}
+
 // PostOutboundDnclistPhonenumbers: Add phone numbers to a DNC list.
 func PostOutboundDnclistPhonenumbers(
 	ctx context.Context,
 	c *client.Client,
 	dncListId string,
-	expirationDateTime string,
 	body []string,
+	opts *PostOutboundDnclistPhonenumbersOptions,
 ) error {
 	path := "/api/v2/outbound/dnclists/{dncListId}/phonenumbers"
 	path = strings.ReplaceAll(path, "{"+"dncListId"+"}", url.PathEscape(fmt.Sprint(dncListId)))
 
 	query := url.Values{}
-	if expirationDateTime != "" {
-		query.Set("expirationDateTime", expirationDateTime)
+	if opts != nil {
+		if opts.ExpirationDateTime != nil {
+			query.Set("expirationDateTime", *opts.ExpirationDateTime)
+		}
 	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
@@ -3196,19 +3614,27 @@ func PutOutboundCallanalysisresponseset(
 	return out, nil
 }
 
+type PutOutboundCampaignOptions struct {
+	UseMaxCallsPerAgentDecimal *bool
+}
+
 // PutOutboundCampaign: Update a campaign.
 func PutOutboundCampaign(
 	ctx context.Context,
 	c *client.Client,
 	campaignId string,
-	useMaxCallsPerAgentDecimal bool,
 	body *Campaign,
+	opts *PutOutboundCampaignOptions,
 ) (*Campaign, error) {
 	path := "/api/v2/outbound/campaigns/{campaignId}"
 	path = strings.ReplaceAll(path, "{"+"campaignId"+"}", url.PathEscape(fmt.Sprint(campaignId)))
 
 	query := url.Values{}
-	query.Set("useMaxCallsPerAgentDecimal", fmt.Sprint(useMaxCallsPerAgentDecimal))
+	if opts != nil {
+		if opts.UseMaxCallsPerAgentDecimal != nil {
+			query.Set("useMaxCallsPerAgentDecimal", fmt.Sprint(*opts.UseMaxCallsPerAgentDecimal))
+		}
+	}
 	var out *Campaign
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err

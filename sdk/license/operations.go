@@ -75,18 +75,28 @@ func GetLicenseUser(
 	return out, nil
 }
 
+type GetLicenseUsersOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetLicenseUsers: Get a page of users and their licenses
 func GetLicenseUsers(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetLicenseUsersOptions,
 ) (*UserLicensesEntityListing, error) {
 	path := "/api/v2/license/users"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *UserLicensesEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -148,11 +158,11 @@ func PostLicenseUsers(
 	ctx context.Context,
 	c *client.Client,
 	body []string,
-) (map[string]any, error) {
+) (map[string]map[string]any, error) {
 	path := "/api/v2/license/users"
 
 	query := url.Values{}
-	var out map[string]any
+	var out map[string]map[string]any
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
 	}

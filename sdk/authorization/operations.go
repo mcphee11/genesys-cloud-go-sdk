@@ -22,18 +22,26 @@ func DeleteAuthorizationCustomattributesItemtype(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type DeleteAuthorizationDivisionOptions struct {
+	Force *bool
+}
+
 // DeleteAuthorizationDivision: Delete a division.
 func DeleteAuthorizationDivision(
 	ctx context.Context,
 	c *client.Client,
 	divisionId string,
-	force bool,
+	opts *DeleteAuthorizationDivisionOptions,
 ) error {
 	path := "/api/v2/authorization/divisions/{divisionId}"
 	path = strings.ReplaceAll(path, "{"+"divisionId"+"}", url.PathEscape(fmt.Sprint(divisionId)))
 
 	query := url.Values{}
-	query.Set("force", fmt.Sprint(force))
+	if opts != nil {
+		if opts.Force != nil {
+			query.Set("force", fmt.Sprint(*opts.Force))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -99,18 +107,26 @@ func GetAuthorizationCustomattributesItemtype(
 	return out, nil
 }
 
+type GetAuthorizationDivisionOptions struct {
+	ObjectCount *bool
+}
+
 // GetAuthorizationDivision: Returns an authorization division.
 func GetAuthorizationDivision(
 	ctx context.Context,
 	c *client.Client,
 	divisionId string,
-	objectCount bool,
+	opts *GetAuthorizationDivisionOptions,
 ) (*AuthzDivision, error) {
 	path := "/api/v2/authorization/divisions/{divisionId}"
 	path = strings.ReplaceAll(path, "{"+"divisionId"+"}", url.PathEscape(fmt.Sprint(divisionId)))
 
 	query := url.Values{}
-	query.Set("objectCount", fmt.Sprint(objectCount))
+	if opts != nil {
+		if opts.ObjectCount != nil {
+			query.Set("objectCount", fmt.Sprint(*opts.ObjectCount))
+		}
+	}
 	var out *AuthzDivision
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -118,20 +134,30 @@ func GetAuthorizationDivision(
 	return out, nil
 }
 
+type GetAuthorizationDivisionGrantsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetAuthorizationDivisionGrants: Gets all grants for a given division.
 func GetAuthorizationDivisionGrants(
 	ctx context.Context,
 	c *client.Client,
 	divisionId string,
-	pageNumber int,
-	pageSize int,
+	opts *GetAuthorizationDivisionGrantsOptions,
 ) (*AuthzDivisionGrantEntityListing, error) {
 	path := "/api/v2/authorization/divisions/{divisionId}/grants"
 	path = strings.ReplaceAll(path, "{"+"divisionId"+"}", url.PathEscape(fmt.Sprint(divisionId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *AuthzDivisionGrantEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -139,47 +165,59 @@ func GetAuthorizationDivisionGrants(
 	return out, nil
 }
 
+type GetAuthorizationDivisionsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+	ObjectCount  *bool
+	Id           []string
+	Name         *string
+}
+
 // GetAuthorizationDivisions: Retrieve a list of all divisions defined for the organization
 func GetAuthorizationDivisions(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	objectCount bool,
-	id []string,
-	name string,
+	opts *GetAuthorizationDivisionsOptions,
 ) (*AuthzDivisionEntityListing, error) {
 	path := "/api/v2/authorization/divisions"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	query.Set("objectCount", fmt.Sprint(objectCount))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.ObjectCount != nil {
+			query.Set("objectCount", fmt.Sprint(*opts.ObjectCount))
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *AuthzDivisionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -188,18 +226,28 @@ func GetAuthorizationDivisions(
 	return out, nil
 }
 
+type GetAuthorizationDivisionsDeletedOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetAuthorizationDivisionsDeleted: Get a list of soft deleted divisions for the org
 func GetAuthorizationDivisionsDeleted(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetAuthorizationDivisionsDeletedOptions,
 ) (*AuthzDivisionEntityListing, error) {
 	path := "/api/v2/authorization/divisions/deleted"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *AuthzDivisionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -237,35 +285,41 @@ func GetAuthorizationDivisionsLimit(
 	return out, nil
 }
 
+type GetAuthorizationDivisionsQueryOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+	Id       []string
+	Name     *string
+}
+
 // GetAuthorizationDivisionsQuery: Retrieve a list of all divisions defined for the organization with cursor
 func GetAuthorizationDivisionsQuery(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
-	id []string,
-	name string,
+	opts *GetAuthorizationDivisionsQueryOptions,
 ) (*AuthzDivisionCursorListing, error) {
 	path := "/api/v2/authorization/divisions/query"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *AuthzDivisionCursorListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -274,21 +328,27 @@ func GetAuthorizationDivisionsQuery(
 	return out, nil
 }
 
+type GetAuthorizationDivisionspermittedMeOptions struct {
+	Name *string
+}
+
 // GetAuthorizationDivisionspermittedMe: Returns which divisions the current user has the given permission in.
 func GetAuthorizationDivisionspermittedMe(
 	ctx context.Context,
 	c *client.Client,
-	name string,
 	permission string,
+	opts *GetAuthorizationDivisionspermittedMeOptions,
 ) ([]*AuthzDivision, error) {
 	path := "/api/v2/authorization/divisionspermitted/me"
 
 	query := url.Values{}
-	if name != "" {
-		query.Set("name", name)
-	}
 	if permission != "" {
 		query.Set("permission", permission)
+	}
+	if opts != nil {
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out []*AuthzDivision
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -297,13 +357,17 @@ func GetAuthorizationDivisionspermittedMe(
 	return out, nil
 }
 
+type GetAuthorizationDivisionspermittedPagedMeOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetAuthorizationDivisionspermittedPagedMe: Returns which divisions the current user has the given permission in.
 func GetAuthorizationDivisionspermittedPagedMe(
 	ctx context.Context,
 	c *client.Client,
 	permission string,
-	pageNumber int,
-	pageSize int,
+	opts *GetAuthorizationDivisionspermittedPagedMeOptions,
 ) (*DivsPermittedEntityListing, error) {
 	path := "/api/v2/authorization/divisionspermitted/paged/me"
 
@@ -311,13 +375,24 @@ func GetAuthorizationDivisionspermittedPagedMe(
 	if permission != "" {
 		query.Set("permission", permission)
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *DivsPermittedEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetAuthorizationDivisionspermittedPagedSubjectIdOptions struct {
+	PageNumber *int
+	PageSize   *int
 }
 
 // GetAuthorizationDivisionspermittedPagedSubjectId: Returns which divisions the specified user has the given permission in.
@@ -326,8 +401,7 @@ func GetAuthorizationDivisionspermittedPagedSubjectId(
 	c *client.Client,
 	subjectId string,
 	permission string,
-	pageNumber int,
-	pageSize int,
+	opts *GetAuthorizationDivisionspermittedPagedSubjectIdOptions,
 ) (*DivsPermittedEntityListing, error) {
 	path := "/api/v2/authorization/divisionspermitted/paged/{subjectId}"
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
@@ -336,8 +410,14 @@ func GetAuthorizationDivisionspermittedPagedSubjectId(
 	if permission != "" {
 		query.Set("permission", permission)
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *DivsPermittedEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -345,25 +425,35 @@ func GetAuthorizationDivisionspermittedPagedSubjectId(
 	return out, nil
 }
 
+type GetAuthorizationPermissionsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	QueryType  *string
+	Query      *string
+}
+
 // GetAuthorizationPermissions: Get all permissions.
 func GetAuthorizationPermissions(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	queryType string,
-	pQuery string,
+	opts *GetAuthorizationPermissionsOptions,
 ) (*PermissionCollectionEntityListing, error) {
 	path := "/api/v2/authorization/permissions"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if queryType != "" {
-		query.Set("queryType", queryType)
-	}
-	if pQuery != "" {
-		query.Set("query", pQuery)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.QueryType != nil {
+			query.Set("queryType", *opts.QueryType)
+		}
+		if opts.Query != nil {
+			query.Set("query", *opts.Query)
+		}
 	}
 	var out *PermissionCollectionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -372,25 +462,38 @@ func GetAuthorizationPermissions(
 	return out, nil
 }
 
+type GetAuthorizationPoliciesOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetAuthorizationPolicies: Get a page of access policies for an organization
 func GetAuthorizationPolicies(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize int,
+	opts *GetAuthorizationPoliciesOptions,
 ) (*AuthorizationPolicyEntityListing, error) {
 	path := "/api/v2/authorization/policies"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AuthorizationPolicyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetAuthorizationPoliciesSubjectSubjectIdOptions struct {
+	After    *string
+	PageSize *int
 }
 
 // GetAuthorizationPoliciesSubjectSubjectId: Get a page of access policies for a given subject
@@ -398,17 +501,20 @@ func GetAuthorizationPoliciesSubjectSubjectId(
 	ctx context.Context,
 	c *client.Client,
 	subjectId string,
-	after string,
-	pageSize int,
+	opts *GetAuthorizationPoliciesSubjectSubjectIdOptions,
 ) (*AuthorizationPolicyEntityListing, error) {
 	path := "/api/v2/authorization/policies/subject/{subjectId}"
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AuthorizationPolicyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -416,22 +522,30 @@ func GetAuthorizationPoliciesSubjectSubjectId(
 	return out, nil
 }
 
+type GetAuthorizationPoliciesTargetOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetAuthorizationPoliciesTarget: Get a page of access policies for a given policy target
 func GetAuthorizationPoliciesTarget(
 	ctx context.Context,
 	c *client.Client,
 	targetName string,
-	after string,
-	pageSize int,
+	opts *GetAuthorizationPoliciesTargetOptions,
 ) (*AuthorizationPolicyEntityListing, error) {
 	path := "/api/v2/authorization/policies/targets/{targetName}"
 	path = strings.ReplaceAll(path, "{"+"targetName"+"}", url.PathEscape(fmt.Sprint(targetName)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AuthorizationPolicyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -522,22 +636,30 @@ func GetAuthorizationProducts(
 	return out, nil
 }
 
+type GetAuthorizationRoleOptions struct {
+	UserCount *bool
+	Expand    []string
+}
+
 // GetAuthorizationRole: Get a single organization role.
 func GetAuthorizationRole(
 	ctx context.Context,
 	c *client.Client,
 	roleId string,
-	userCount bool,
-	expand []string,
+	opts *GetAuthorizationRoleOptions,
 ) (*DomainOrganizationRole, error) {
 	path := "/api/v2/authorization/roles/{roleId}"
 	path = strings.ReplaceAll(path, "{"+"roleId"+"}", url.PathEscape(fmt.Sprint(roleId)))
 
 	query := url.Values{}
-	query.Set("userCount", fmt.Sprint(userCount))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.UserCount != nil {
+			query.Set("userCount", fmt.Sprint(*opts.UserCount))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *DomainOrganizationRole
@@ -566,37 +688,47 @@ func GetAuthorizationRoleComparedefaultRightRoleId(
 	return out, nil
 }
 
+type GetAuthorizationRoleSubjectgrantsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+}
+
 // GetAuthorizationRoleSubjectgrants: Get the subjects' granted divisions in the specified role.
 func GetAuthorizationRoleSubjectgrants(
 	ctx context.Context,
 	c *client.Client,
 	roleId string,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
+	opts *GetAuthorizationRoleSubjectgrantsOptions,
 ) (*SubjectDivisionGrantsEntityListing, error) {
 	path := "/api/v2/authorization/roles/{roleId}/subjectgrants"
 	path = strings.ReplaceAll(path, "{"+"roleId"+"}", url.PathEscape(fmt.Sprint(roleId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
 	}
 	var out *SubjectDivisionGrantsEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -605,20 +737,30 @@ func GetAuthorizationRoleSubjectgrants(
 	return out, nil
 }
 
+type GetAuthorizationRoleUsersOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetAuthorizationRoleUsers: Get a list of the users in a specified role.
 func GetAuthorizationRoleUsers(
 	ctx context.Context,
 	c *client.Client,
 	roleId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetAuthorizationRoleUsersOptions,
 ) (*UserReferenceEntityListing, error) {
 	path := "/api/v2/authorization/roles/{roleId}/users"
 	path = strings.ReplaceAll(path, "{"+"roleId"+"}", url.PathEscape(fmt.Sprint(roleId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *UserReferenceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -626,58 +768,70 @@ func GetAuthorizationRoleUsers(
 	return out, nil
 }
 
+type GetAuthorizationRolesOptions struct {
+	PageSize      *int
+	PageNumber    *int
+	SortBy        *string
+	Expand        []string
+	NextPage      *string
+	PreviousPage  *string
+	Name          *string
+	Permission    []string
+	DefaultRoleId []string
+	UserCount     *bool
+	Id            []string
+}
+
 // GetAuthorizationRoles: Retrieve a list of all roles defined for the organization
 func GetAuthorizationRoles(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	name string,
-	permission []string,
-	defaultRoleId []string,
-	userCount bool,
-	id []string,
+	opts *GetAuthorizationRolesOptions,
 ) (*OrganizationRoleEntityListing, error) {
 	path := "/api/v2/authorization/roles"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range permission {
-		if v != "" {
-			query.Add("permission", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	for _, v := range defaultRoleId {
-		if v != "" {
-			query.Add("defaultRoleId", v)
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
 		}
-	}
-	query.Set("userCount", fmt.Sprint(userCount))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Permission {
+			if v != "" {
+				query.Add("permission", v)
+			}
+		}
+		for _, v := range opts.DefaultRoleId {
+			if v != "" {
+				query.Add("defaultRoleId", v)
+			}
+		}
+		if opts.UserCount != nil {
+			query.Set("userCount", fmt.Sprint(*opts.UserCount))
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
 	}
 	var out *OrganizationRoleEntityListing
@@ -717,39 +871,59 @@ func GetAuthorizationSettings(
 	return out, nil
 }
 
+type GetAuthorizationSubjectOptions struct {
+	IncludeDuplicates *bool
+	IncludeFullRoles  *bool
+}
+
 // GetAuthorizationSubject: Returns a listing of roles and permissions for a user.
 func GetAuthorizationSubject(
 	ctx context.Context,
 	c *client.Client,
 	subjectId string,
-	includeDuplicates bool,
-	includeFullRoles bool,
+	opts *GetAuthorizationSubjectOptions,
 ) (*AuthzSubject, error) {
 	path := "/api/v2/authorization/subjects/{subjectId}"
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
 
 	query := url.Values{}
-	query.Set("includeDuplicates", fmt.Sprint(includeDuplicates))
-	query.Set("includeFullRoles", fmt.Sprint(includeFullRoles))
+	if opts != nil {
+		if opts.IncludeDuplicates != nil {
+			query.Set("includeDuplicates", fmt.Sprint(*opts.IncludeDuplicates))
+		}
+		if opts.IncludeFullRoles != nil {
+			query.Set("includeFullRoles", fmt.Sprint(*opts.IncludeFullRoles))
+		}
+	}
 	var out *AuthzSubject
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetAuthorizationSubjectsMeOptions struct {
+	IncludeDuplicates *bool
+	IncludeFullRoles  *bool
 }
 
 // GetAuthorizationSubjectsMe: Returns a listing of roles and permissions for the currently authenticated user.
 func GetAuthorizationSubjectsMe(
 	ctx context.Context,
 	c *client.Client,
-	includeDuplicates bool,
-	includeFullRoles bool,
+	opts *GetAuthorizationSubjectsMeOptions,
 ) (*AuthzSubject, error) {
 	path := "/api/v2/authorization/subjects/me"
 
 	query := url.Values{}
-	query.Set("includeDuplicates", fmt.Sprint(includeDuplicates))
-	query.Set("includeFullRoles", fmt.Sprint(includeFullRoles))
+	if opts != nil {
+		if opts.IncludeDuplicates != nil {
+			query.Set("includeDuplicates", fmt.Sprint(*opts.IncludeDuplicates))
+		}
+		if opts.IncludeFullRoles != nil {
+			query.Set("includeFullRoles", fmt.Sprint(*opts.IncludeFullRoles))
+		}
+	}
 	var out *AuthzSubject
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -757,21 +931,27 @@ func GetAuthorizationSubjectsMe(
 	return out, nil
 }
 
+type GetAuthorizationSubjectsRolecountsOptions struct {
+	Id []string
+}
+
 // GetAuthorizationSubjectsRolecounts: Get the count of roles granted to a list of subjects
 func GetAuthorizationSubjectsRolecounts(
 	ctx context.Context,
 	c *client.Client,
-	id []string,
-) (map[string]any, error) {
+	opts *GetAuthorizationSubjectsRolecountsOptions,
+) (map[string]map[string]any, error) {
 	path := "/api/v2/authorization/subjects/rolecounts"
 
 	query := url.Values{}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
 	}
-	var out map[string]any
+	var out map[string]map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
@@ -897,19 +1077,27 @@ func PostAuthorizationDivisions(
 	return out, nil
 }
 
+type PostAuthorizationPoliciesTargetOptions struct {
+	SkipLockoutCheck *bool
+}
+
 // PostAuthorizationPoliciesTarget: Add an access control policy for a specified resource target and subject
 func PostAuthorizationPoliciesTarget(
 	ctx context.Context,
 	c *client.Client,
 	targetName string,
-	skipLockoutCheck bool,
 	body *AuthorizationPolicy,
+	opts *PostAuthorizationPoliciesTargetOptions,
 ) (*AuthorizationPolicy, error) {
 	path := "/api/v2/authorization/policies/targets/{targetName}"
 	path = strings.ReplaceAll(path, "{"+"targetName"+"}", url.PathEscape(fmt.Sprint(targetName)))
 
 	query := url.Values{}
-	query.Set("skipLockoutCheck", fmt.Sprint(skipLockoutCheck))
+	if opts != nil {
+		if opts.SkipLockoutCheck != nil {
+			query.Set("skipLockoutCheck", fmt.Sprint(*opts.SkipLockoutCheck))
+		}
+	}
 	var out *AuthorizationPolicy
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -953,20 +1141,26 @@ func PostAuthorizationPolicySimulate(
 	return out, nil
 }
 
+type PostAuthorizationRoleOptions struct {
+	SubjectType *string
+}
+
 // PostAuthorizationRole: Bulk-grant subjects and divisions with an organization role.
 func PostAuthorizationRole(
 	ctx context.Context,
 	c *client.Client,
 	roleId string,
-	subjectType string,
 	body *SubjectDivisions,
+	opts *PostAuthorizationRoleOptions,
 ) error {
 	path := "/api/v2/authorization/roles/{roleId}"
 	path = strings.ReplaceAll(path, "{"+"roleId"+"}", url.PathEscape(fmt.Sprint(roleId)))
 
 	query := url.Values{}
-	if subjectType != "" {
-		query.Set("subjectType", subjectType)
+	if opts != nil {
+		if opts.SubjectType != nil {
+			query.Set("subjectType", *opts.SubjectType)
+		}
 	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
@@ -1007,16 +1201,24 @@ func PostAuthorizationRoles(
 	return out, nil
 }
 
+type PostAuthorizationRolesDefaultOptions struct {
+	Force *bool
+}
+
 // PostAuthorizationRolesDefault: Restores all default roles
 func PostAuthorizationRolesDefault(
 	ctx context.Context,
 	c *client.Client,
-	force bool,
+	opts *PostAuthorizationRolesDefaultOptions,
 ) (*OrganizationRoleEntityListing, error) {
 	path := "/api/v2/authorization/roles/default"
 
 	query := url.Values{}
-	query.Set("force", fmt.Sprint(force))
+	if opts != nil {
+		if opts.Force != nil {
+			query.Set("force", fmt.Sprint(*opts.Force))
+		}
+	}
 	var out *OrganizationRoleEntityListing
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
 		return out, err
@@ -1024,20 +1226,26 @@ func PostAuthorizationRolesDefault(
 	return out, nil
 }
 
+type PostAuthorizationSubjectBulkaddOptions struct {
+	SubjectType *string
+}
+
 // PostAuthorizationSubjectBulkadd: Bulk-grant roles and divisions to a subject.
 func PostAuthorizationSubjectBulkadd(
 	ctx context.Context,
 	c *client.Client,
 	subjectId string,
-	subjectType string,
 	body *RoleDivisionGrants,
+	opts *PostAuthorizationSubjectBulkaddOptions,
 ) error {
 	path := "/api/v2/authorization/subjects/{subjectId}/bulkadd"
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
 
 	query := url.Values{}
-	if subjectType != "" {
-		query.Set("subjectType", subjectType)
+	if opts != nil {
+		if opts.SubjectType != nil {
+			query.Set("subjectType", *opts.SubjectType)
+		}
 	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
@@ -1056,22 +1264,32 @@ func PostAuthorizationSubjectBulkremove(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
+type PostAuthorizationSubjectBulkreplaceOptions struct {
+	SubjectType *string
+}
+
 // PostAuthorizationSubjectBulkreplace: Replace subject's roles and divisions with the exact list supplied in the request.
 func PostAuthorizationSubjectBulkreplace(
 	ctx context.Context,
 	c *client.Client,
 	subjectId string,
-	subjectType string,
 	body *RoleDivisionGrants,
+	opts *PostAuthorizationSubjectBulkreplaceOptions,
 ) error {
 	path := "/api/v2/authorization/subjects/{subjectId}/bulkreplace"
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
 
 	query := url.Values{}
-	if subjectType != "" {
-		query.Set("subjectType", subjectType)
+	if opts != nil {
+		if opts.SubjectType != nil {
+			query.Set("subjectType", *opts.SubjectType)
+		}
 	}
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
+}
+
+type PostAuthorizationSubjectDivisionRoleOptions struct {
+	SubjectType *string
 }
 
 // PostAuthorizationSubjectDivisionRole: Make a grant of a role in a division
@@ -1081,7 +1299,7 @@ func PostAuthorizationSubjectDivisionRole(
 	subjectId string,
 	divisionId string,
 	roleId string,
-	subjectType string,
+	opts *PostAuthorizationSubjectDivisionRoleOptions,
 ) error {
 	path := "/api/v2/authorization/subjects/{subjectId}/divisions/{divisionId}/roles/{roleId}"
 	path = strings.ReplaceAll(path, "{"+"subjectId"+"}", url.PathEscape(fmt.Sprint(subjectId)))
@@ -1089,8 +1307,10 @@ func PostAuthorizationSubjectDivisionRole(
 	path = strings.ReplaceAll(path, "{"+"roleId"+"}", url.PathEscape(fmt.Sprint(roleId)))
 
 	query := url.Values{}
-	if subjectType != "" {
-		query.Set("subjectType", subjectType)
+	if opts != nil {
+		if opts.SubjectType != nil {
+			query.Set("subjectType", *opts.SubjectType)
+		}
 	}
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
@@ -1131,19 +1351,27 @@ func PutAuthorizationDivision(
 	return out, nil
 }
 
+type PutAuthorizationPoliciesTargetOptions struct {
+	SkipLockoutCheck *bool
+}
+
 // PutAuthorizationPoliciesTarget: Add an access control policy for a specified resource target and subject, overwriting any existing policy
 func PutAuthorizationPoliciesTarget(
 	ctx context.Context,
 	c *client.Client,
 	targetName string,
-	skipLockoutCheck bool,
 	body *AuthorizationPolicy,
+	opts *PutAuthorizationPoliciesTargetOptions,
 ) (*AuthorizationPolicy, error) {
 	path := "/api/v2/authorization/policies/targets/{targetName}"
 	path = strings.ReplaceAll(path, "{"+"targetName"+"}", url.PathEscape(fmt.Sprint(targetName)))
 
 	query := url.Values{}
-	query.Set("skipLockoutCheck", fmt.Sprint(skipLockoutCheck))
+	if opts != nil {
+		if opts.SkipLockoutCheck != nil {
+			query.Set("skipLockoutCheck", fmt.Sprint(*opts.SkipLockoutCheck))
+		}
+	}
 	var out *AuthorizationPolicy
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err
@@ -1151,19 +1379,27 @@ func PutAuthorizationPoliciesTarget(
 	return out, nil
 }
 
+type PutAuthorizationPolicyOptions struct {
+	SkipLockoutCheck *bool
+}
+
 // PutAuthorizationPolicy: Update an access control policy with a given ID
 func PutAuthorizationPolicy(
 	ctx context.Context,
 	c *client.Client,
 	policyId string,
-	skipLockoutCheck bool,
 	body *AuthorizationPolicy,
+	opts *PutAuthorizationPolicyOptions,
 ) (*AuthorizationPolicy, error) {
 	path := "/api/v2/authorization/policies/{policyId}"
 	path = strings.ReplaceAll(path, "{"+"policyId"+"}", url.PathEscape(fmt.Sprint(policyId)))
 
 	query := url.Values{}
-	query.Set("skipLockoutCheck", fmt.Sprint(skipLockoutCheck))
+	if opts != nil {
+		if opts.SkipLockoutCheck != nil {
+			query.Set("skipLockoutCheck", fmt.Sprint(*opts.SkipLockoutCheck))
+		}
+	}
 	var out *AuthorizationPolicy
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err

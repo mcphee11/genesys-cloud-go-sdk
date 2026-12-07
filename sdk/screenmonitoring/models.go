@@ -1,27 +1,27 @@
 package screenmonitoring
 
 type AddressableEntityRef struct {
-	Id      string `json:"id,omitempty"`
-	SelfUri string `json:"selfUri,omitempty"`
+	Id      *string `json:"id,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
 }
 
 type ScreenMonitorSettings struct {
-	EnableAgentNotifications                bool `json:"enableAgentNotifications,omitempty"`
-	MaxSimultaneousScreenMonitoringSessions int  `json:"maxSimultaneousScreenMonitoringSessions,omitempty"`
+	EnableAgentNotifications                *bool `json:"enableAgentNotifications,omitempty"`
+	MaxSimultaneousScreenMonitoringSessions *int  `json:"maxSimultaneousScreenMonitoringSessions,omitempty"`
 }
 
 type ScreenMonitoringDetails struct {
-	Count int `json:"count,omitempty"`
+	Count int `json:"count"`
 }
 
 type ScreenMonitoringSession struct {
 	Conversation       *AddressableEntityRef `json:"conversation,omitempty"`
-	DateCreated        string                `json:"dateCreated,omitempty"`
-	MonitoringType     string                `json:"monitoringType,omitempty"`
-	ParticipantId      string                `json:"participantId,omitempty"`
-	ScreenMonitoringId string                `json:"screenMonitoringId,omitempty"`
-	SelfUri            string                `json:"selfUri,omitempty"`
-	SourceUser         *AddressableEntityRef `json:"sourceUser,omitempty"`
+	DateCreated        string                `json:"dateCreated"`
+	MonitoringType     string                `json:"monitoringType"`
+	ParticipantId      *string               `json:"participantId,omitempty"`
+	ScreenMonitoringId string                `json:"screenMonitoringId"`
+	SelfUri            *string               `json:"selfUri,omitempty"`
+	SourceUser         *AddressableEntityRef `json:"sourceUser"`
 	TargetUser         *AddressableEntityRef `json:"targetUser,omitempty"`
 }
 
@@ -30,8 +30,8 @@ type ScreenMonitoringSessionEntityListing struct {
 }
 
 type ScreenMonitoringUserDetails struct {
-	Count      int                   `json:"count,omitempty"`
-	TargetUser *AddressableEntityRef `json:"targetUser,omitempty"`
+	Count      *int                  `json:"count,omitempty"`
+	TargetUser *AddressableEntityRef `json:"targetUser"`
 }
 
 type ScreenMonitoringUserDetailsEntityListing struct {
@@ -39,5 +39,5 @@ type ScreenMonitoringUserDetailsEntityListing struct {
 }
 
 type StartScreenMonitorResponseBody struct {
-	ScreenMonitoringId string `json:"screenMonitoringId,omitempty"`
+	ScreenMonitoringId *string `json:"screenMonitoringId,omitempty"`
 }

@@ -39,19 +39,25 @@ func DeleteTeamMembers(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetTeamOptions struct {
+	Expand *string
+}
+
 // GetTeam: Get team
 func GetTeam(
 	ctx context.Context,
 	c *client.Client,
 	teamId string,
-	expand string,
+	opts *GetTeamOptions,
 ) (*Team, error) {
 	path := "/api/v2/teams/{teamId}"
 	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *Team
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -60,29 +66,37 @@ func GetTeam(
 	return out, nil
 }
 
+type GetTeamMembersOptions struct {
+	PageSize *int
+	Before   *string
+	After    *string
+	Expand   *string
+}
+
 // GetTeamMembers: Get team membership
 func GetTeamMembers(
 	ctx context.Context,
 	c *client.Client,
 	teamId string,
-	pageSize int,
-	before string,
-	after string,
-	expand string,
+	opts *GetTeamMembersOptions,
 ) (*TeamMemberEntityListing, error) {
 	path := "/api/v2/teams/{teamId}/members"
 	path = strings.ReplaceAll(path, "{"+"teamId"+"}", url.PathEscape(fmt.Sprint(teamId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *TeamMemberEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -91,31 +105,39 @@ func GetTeamMembers(
 	return out, nil
 }
 
+type GetTeamsOptions struct {
+	PageSize *int
+	Name     *string
+	After    *string
+	Before   *string
+	Expand   *string
+}
+
 // GetTeams: Get Team listing
 func GetTeams(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	name string,
-	after string,
-	before string,
-	expand string,
+	opts *GetTeamsOptions,
 ) (*TeamEntityListing, error) {
 	path := "/api/v2/teams"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if name != "" {
-		query.Set("name", name)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *TeamEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

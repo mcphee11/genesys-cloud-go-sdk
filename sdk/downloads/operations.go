@@ -9,24 +9,34 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
+type GetDownloadOptions struct {
+	ContentDisposition *string
+	IssueRedirect      *bool
+	RedirectToAuth     *bool
+}
+
 // GetDownload: Issues a redirect to a signed secure download URL for specified download
 func GetDownload(
 	ctx context.Context,
 	c *client.Client,
 	downloadId string,
-	contentDisposition string,
-	issueRedirect bool,
-	redirectToAuth bool,
+	opts *GetDownloadOptions,
 ) (*UrlResponse, error) {
 	path := "/api/v2/downloads/{downloadId}"
 	path = strings.ReplaceAll(path, "{"+"downloadId"+"}", url.PathEscape(fmt.Sprint(downloadId)))
 
 	query := url.Values{}
-	if contentDisposition != "" {
-		query.Set("contentDisposition", contentDisposition)
+	if opts != nil {
+		if opts.ContentDisposition != nil {
+			query.Set("contentDisposition", *opts.ContentDisposition)
+		}
+		if opts.IssueRedirect != nil {
+			query.Set("issueRedirect", fmt.Sprint(*opts.IssueRedirect))
+		}
+		if opts.RedirectToAuth != nil {
+			query.Set("redirectToAuth", fmt.Sprint(*opts.RedirectToAuth))
+		}
 	}
-	query.Set("issueRedirect", fmt.Sprint(issueRedirect))
-	query.Set("redirectToAuth", fmt.Sprint(redirectToAuth))
 	var out *UrlResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

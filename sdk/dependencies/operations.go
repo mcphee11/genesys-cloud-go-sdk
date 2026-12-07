@@ -9,37 +9,43 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
+type GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredbyOptions struct {
+	PageSize         *string
+	BeforeSourceType *string
+	BeforeSourceId   *string
+	AfterSourceType  *string
+	AfterSourceId    *string
+}
+
 // GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredby: Get entities that require the given entity
 func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredby(
 	ctx context.Context,
 	c *client.Client,
 	entityType string,
 	entityId string,
-	pageSize string,
-	beforeSourceType string,
-	beforeSourceId string,
-	afterSourceType string,
-	afterSourceId string,
+	opts *GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredbyOptions,
 ) (*DependencyEntityListing, error) {
 	path := "/api/v2/dependencies/type/{entityType}/id/{entityId}/connections/requiredby"
 	path = strings.ReplaceAll(path, "{"+"entityType"+"}", url.PathEscape(fmt.Sprint(entityType)))
 	path = strings.ReplaceAll(path, "{"+"entityId"+"}", url.PathEscape(fmt.Sprint(entityId)))
 
 	query := url.Values{}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if beforeSourceType != "" {
-		query.Set("beforeSourceType", beforeSourceType)
-	}
-	if beforeSourceId != "" {
-		query.Set("beforeSourceId", beforeSourceId)
-	}
-	if afterSourceType != "" {
-		query.Set("afterSourceType", afterSourceType)
-	}
-	if afterSourceId != "" {
-		query.Set("afterSourceId", afterSourceId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.BeforeSourceType != nil {
+			query.Set("beforeSourceType", *opts.BeforeSourceType)
+		}
+		if opts.BeforeSourceId != nil {
+			query.Set("beforeSourceId", *opts.BeforeSourceId)
+		}
+		if opts.AfterSourceType != nil {
+			query.Set("afterSourceType", *opts.AfterSourceType)
+		}
+		if opts.AfterSourceId != nil {
+			query.Set("afterSourceId", *opts.AfterSourceId)
+		}
 	}
 	var out *DependencyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -67,37 +73,43 @@ func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredbycounts(
 	return out, nil
 }
 
+type GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiresOptions struct {
+	PageSize         *string
+	BeforeSourceType *string
+	BeforeSourceId   *string
+	AfterSourceType  *string
+	AfterSourceId    *string
+}
+
 // GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequires: Get entities that the given entity requires
 func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequires(
 	ctx context.Context,
 	c *client.Client,
 	entityType string,
 	entityId string,
-	pageSize string,
-	beforeSourceType string,
-	beforeSourceId string,
-	afterSourceType string,
-	afterSourceId string,
+	opts *GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiresOptions,
 ) (*DependencyEntityListing, error) {
 	path := "/api/v2/dependencies/type/{entityType}/id/{entityId}/connections/requires"
 	path = strings.ReplaceAll(path, "{"+"entityType"+"}", url.PathEscape(fmt.Sprint(entityType)))
 	path = strings.ReplaceAll(path, "{"+"entityId"+"}", url.PathEscape(fmt.Sprint(entityId)))
 
 	query := url.Values{}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if beforeSourceType != "" {
-		query.Set("beforeSourceType", beforeSourceType)
-	}
-	if beforeSourceId != "" {
-		query.Set("beforeSourceId", beforeSourceId)
-	}
-	if afterSourceType != "" {
-		query.Set("afterSourceType", afterSourceType)
-	}
-	if afterSourceId != "" {
-		query.Set("afterSourceId", afterSourceId)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.BeforeSourceType != nil {
+			query.Set("beforeSourceType", *opts.BeforeSourceType)
+		}
+		if opts.BeforeSourceId != nil {
+			query.Set("beforeSourceId", *opts.BeforeSourceId)
+		}
+		if opts.AfterSourceType != nil {
+			query.Set("afterSourceType", *opts.AfterSourceType)
+		}
+		if opts.AfterSourceId != nil {
+			query.Set("afterSourceId", *opts.AfterSourceId)
+		}
 	}
 	var out *DependencyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

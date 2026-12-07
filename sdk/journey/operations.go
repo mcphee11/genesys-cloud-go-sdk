@@ -22,18 +22,26 @@ func DeleteJourneyActionmap(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type DeleteJourneyActiontemplateOptions struct {
+	HardDelete *bool
+}
+
 // DeleteJourneyActiontemplate: Delete a single action template.
 func DeleteJourneyActiontemplate(
 	ctx context.Context,
 	c *client.Client,
 	actionTemplateId string,
-	hardDelete bool,
+	opts *DeleteJourneyActiontemplateOptions,
 ) error {
 	path := "/api/v2/journey/actiontemplates/{actionTemplateId}"
 	path = strings.ReplaceAll(path, "{"+"actionTemplateId"+"}", url.PathEscape(fmt.Sprint(actionTemplateId)))
 
 	query := url.Values{}
-	query.Set("hardDelete", fmt.Sprint(hardDelete))
+	if opts != nil {
+		if opts.HardDelete != nil {
+			query.Set("hardDelete", fmt.Sprint(*opts.HardDelete))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -149,45 +157,55 @@ func GetJourneyActionmap(
 	return out, nil
 }
 
+type GetJourneyActionmapsOptions struct {
+	PageNumber   *int
+	PageSize     *int
+	SortBy       *string
+	FilterField  *string
+	FilterValue  *string
+	ActionMapIds []string
+	QueryFields  []string
+	QueryValue   *string
+}
+
 // GetJourneyActionmaps: Retrieve all action maps.
 func GetJourneyActionmaps(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	filterField string,
-	filterValue string,
-	actionMapIds []string,
-	queryFields []string,
-	queryValue string,
+	opts *GetJourneyActionmapsOptions,
 ) (*ActionMapListing, error) {
 	path := "/api/v2/journey/actionmaps"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if filterField != "" {
-		query.Set("filterField", filterField)
-	}
-	if filterValue != "" {
-		query.Set("filterValue", filterValue)
-	}
-	for _, v := range actionMapIds {
-		if v != "" {
-			query.Add("actionMapIds", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	for _, v := range queryFields {
-		if v != "" {
-			query.Add("queryFields", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if queryValue != "" {
-		query.Set("queryValue", queryValue)
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.FilterField != nil {
+			query.Set("filterField", *opts.FilterField)
+		}
+		if opts.FilterValue != nil {
+			query.Set("filterValue", *opts.FilterValue)
+		}
+		for _, v := range opts.ActionMapIds {
+			if v != "" {
+				query.Add("actionMapIds", v)
+			}
+		}
+		for _, v := range opts.QueryFields {
+			if v != "" {
+				query.Add("queryFields", v)
+			}
+		}
+		if opts.QueryValue != nil {
+			query.Set("queryValue", *opts.QueryValue)
+		}
 	}
 	var out *ActionMapListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -247,18 +265,28 @@ func GetJourneyActiontarget(
 	return out, nil
 }
 
+type GetJourneyActiontargetsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetJourneyActiontargets: Deprecated. Retrieve all action targets.
 func GetJourneyActiontargets(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetJourneyActiontargetsOptions,
 ) (*ActionTargetListing, error) {
 	path := "/api/v2/journey/actiontargets"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *ActionTargetListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -283,39 +311,49 @@ func GetJourneyActiontemplate(
 	return out, nil
 }
 
+type GetJourneyActiontemplatesOptions struct {
+	PageNumber  *int
+	PageSize    *int
+	SortBy      *string
+	MediaType   *string
+	State       *string
+	QueryFields []string
+	QueryValue  *string
+}
+
 // GetJourneyActiontemplates: Retrieve all action templates.
 func GetJourneyActiontemplates(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	mediaType string,
-	state string,
-	queryFields []string,
-	queryValue string,
+	opts *GetJourneyActiontemplatesOptions,
 ) (*ActionTemplateListing, error) {
 	path := "/api/v2/journey/actiontemplates"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if mediaType != "" {
-		query.Set("mediaType", mediaType)
-	}
-	if state != "" {
-		query.Set("state", state)
-	}
-	for _, v := range queryFields {
-		if v != "" {
-			query.Add("queryFields", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if queryValue != "" {
-		query.Set("queryValue", queryValue)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.MediaType != nil {
+			query.Set("mediaType", *opts.MediaType)
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
+		for _, v := range opts.QueryFields {
+			if v != "" {
+				query.Add("queryFields", v)
+			}
+		}
+		if opts.QueryValue != nil {
+			query.Set("queryValue", *opts.QueryValue)
+		}
 	}
 	var out *ActionTemplateListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -324,36 +362,44 @@ func GetJourneyActiontemplates(
 	return out, nil
 }
 
+type GetJourneyDeploymentCustomerPingOptions struct {
+	Dl                          *string
+	Dt                          *string
+	AppNamespace                *string
+	SessionId                   *string
+	SinceLastBeaconMilliseconds *int64
+}
+
 // GetJourneyDeploymentCustomerPing: Send a ping.
 func GetJourneyDeploymentCustomerPing(
 	ctx context.Context,
 	c *client.Client,
 	deploymentId string,
 	customerCookieId string,
-	dl string,
-	dt string,
-	appNamespace string,
-	sessionId string,
-	sinceLastBeaconMilliseconds int64,
+	opts *GetJourneyDeploymentCustomerPingOptions,
 ) (*DeploymentPing, error) {
 	path := "/api/v2/journey/deployments/{deploymentId}/customers/{customerCookieId}/ping"
 	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
 	path = strings.ReplaceAll(path, "{"+"customerCookieId"+"}", url.PathEscape(fmt.Sprint(customerCookieId)))
 
 	query := url.Values{}
-	if dl != "" {
-		query.Set("dl", dl)
+	if opts != nil {
+		if opts.Dl != nil {
+			query.Set("dl", *opts.Dl)
+		}
+		if opts.Dt != nil {
+			query.Set("dt", *opts.Dt)
+		}
+		if opts.AppNamespace != nil {
+			query.Set("appNamespace", *opts.AppNamespace)
+		}
+		if opts.SessionId != nil {
+			query.Set("sessionId", *opts.SessionId)
+		}
+		if opts.SinceLastBeaconMilliseconds != nil {
+			query.Set("sinceLastBeaconMilliseconds", fmt.Sprint(*opts.SinceLastBeaconMilliseconds))
+		}
 	}
-	if dt != "" {
-		query.Set("dt", dt)
-	}
-	if appNamespace != "" {
-		query.Set("appNamespace", appNamespace)
-	}
-	if sessionId != "" {
-		query.Set("sessionId", sessionId)
-	}
-	query.Set("sinceLastBeaconMilliseconds", fmt.Sprint(sinceLastBeaconMilliseconds))
 	var out *DeploymentPing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -378,18 +424,28 @@ func GetJourneyExternaleventsConfiguration(
 	return out, nil
 }
 
+type GetJourneyExternaleventsConfigurationsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetJourneyExternaleventsConfigurations: Get all external event configurations.
 func GetJourneyExternaleventsConfigurations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetJourneyExternaleventsConfigurationsOptions,
 ) (*ExternalEventsConfigurationListing, error) {
 	path := "/api/v2/journey/externalevents/configurations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *ExternalEventsConfigurationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -529,37 +585,47 @@ func GetJourneyOutcome(
 	return out, nil
 }
 
+type GetJourneyOutcomesOptions struct {
+	PageNumber  *int
+	PageSize    *int
+	SortBy      *string
+	OutcomeIds  []string
+	QueryFields []string
+	QueryValue  *string
+}
+
 // GetJourneyOutcomes: Deprecated. Retrieve all outcomes.
 func GetJourneyOutcomes(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	outcomeIds []string,
-	queryFields []string,
-	queryValue string,
+	opts *GetJourneyOutcomesOptions,
 ) (*OutcomeListing, error) {
 	path := "/api/v2/journey/outcomes"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range outcomeIds {
-		if v != "" {
-			query.Add("outcomeIds", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	for _, v := range queryFields {
-		if v != "" {
-			query.Add("queryFields", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if queryValue != "" {
-		query.Set("queryValue", queryValue)
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.OutcomeIds {
+			if v != "" {
+				query.Add("outcomeIds", v)
+			}
+		}
+		for _, v := range opts.QueryFields {
+			if v != "" {
+				query.Add("queryFields", v)
+			}
+		}
+		if opts.QueryValue != nil {
+			query.Set("queryValue", *opts.QueryValue)
+		}
 	}
 	var out *OutcomeListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -617,44 +683,56 @@ func GetJourneySegment(
 	return out, nil
 }
 
+type GetJourneySegmentsOptions struct {
+	SortBy       *string
+	PageSize     *int
+	PageNumber   *int
+	IsActive     *bool
+	SegmentIds   []string
+	QueryFields  []string
+	QueryValue   *string
+	DisplayNames []string
+}
+
 // GetJourneySegments: Retrieve all segments.
 func GetJourneySegments(
 	ctx context.Context,
 	c *client.Client,
-	sortBy string,
-	pageSize int,
-	pageNumber int,
-	isActive bool,
-	segmentIds []string,
-	queryFields []string,
-	queryValue string,
-	displayNames []string,
+	opts *GetJourneySegmentsOptions,
 ) (*SegmentListing, error) {
 	path := "/api/v2/journey/segments"
 
 	query := url.Values{}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("isActive", fmt.Sprint(isActive))
-	for _, v := range segmentIds {
-		if v != "" {
-			query.Add("segmentIds", v)
+	if opts != nil {
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
 		}
-	}
-	for _, v := range queryFields {
-		if v != "" {
-			query.Add("queryFields", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if queryValue != "" {
-		query.Set("queryValue", queryValue)
-	}
-	for _, v := range displayNames {
-		if v != "" {
-			query.Add("displayNames", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.IsActive != nil {
+			query.Set("isActive", fmt.Sprint(*opts.IsActive))
+		}
+		for _, v := range opts.SegmentIds {
+			if v != "" {
+				query.Add("segmentIds", v)
+			}
+		}
+		for _, v := range opts.QueryFields {
+			if v != "" {
+				query.Add("queryFields", v)
+			}
+		}
+		if opts.QueryValue != nil {
+			query.Set("queryValue", *opts.QueryValue)
+		}
+		for _, v := range opts.DisplayNames {
+			if v != "" {
+				query.Add("displayNames", v)
+			}
 		}
 	}
 	var out *SegmentListing
@@ -681,27 +759,33 @@ func GetJourneySession(
 	return out, nil
 }
 
+type GetJourneySessionEventsOptions struct {
+	PageSize  *string
+	After     *string
+	EventType *string
+}
+
 // GetJourneySessionEvents: Retrieve all events for a given session.
 func GetJourneySessionEvents(
 	ctx context.Context,
 	c *client.Client,
 	sessionId string,
-	pageSize string,
-	after string,
-	eventType string,
+	opts *GetJourneySessionEventsOptions,
 ) (*EventListing, error) {
 	path := "/api/v2/journey/sessions/{sessionId}/events"
 	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
 
 	query := url.Values{}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if eventType != "" {
-		query.Set("eventType", eventType)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.EventType != nil {
+			query.Set("eventType", *opts.EventType)
+		}
 	}
 	var out *EventListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -908,29 +992,39 @@ func GetJourneyViewVersionJobsLatest(
 	return out, nil
 }
 
+type GetJourneyViewsOptions struct {
+	PageNumber      *int
+	PageSize        *int
+	NameOrCreatedBy *string
+	Expand          *string
+	Id              *string
+}
+
 // GetJourneyViews: Get a list of Journey Views
 func GetJourneyViews(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	nameOrCreatedBy string,
-	expand string,
-	id string,
+	opts *GetJourneyViewsOptions,
 ) (*JourneyViewListing, error) {
 	path := "/api/v2/journey/views"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if nameOrCreatedBy != "" {
-		query.Set("nameOrCreatedBy", nameOrCreatedBy)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if id != "" {
-		query.Set("id", id)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.NameOrCreatedBy != nil {
+			query.Set("nameOrCreatedBy", *opts.NameOrCreatedBy)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.Id != nil {
+			query.Set("id", *opts.Id)
+		}
 	}
 	var out *JourneyViewListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1016,52 +1110,72 @@ func GetJourneyViewsEventdefinitionsExternalChanges(
 	return out, nil
 }
 
+type GetJourneyViewsJobsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Interval   *string
+	Statuses   *string
+}
+
 // GetJourneyViewsJobs: Get the jobs for an organization.
 func GetJourneyViewsJobs(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	interval string,
-	statuses string,
+	opts *GetJourneyViewsJobsOptions,
 ) (*JourneyViewJobListing, error) {
 	path := "/api/v2/journey/views/jobs"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	if statuses != "" {
-		query.Set("statuses", statuses)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
+		}
+		if opts.Statuses != nil {
+			query.Set("statuses", *opts.Statuses)
+		}
 	}
 	var out *JourneyViewJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetJourneyViewsJobsMeOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Interval   *string
+	Statuses   *string
 }
 
 // GetJourneyViewsJobsMe: Get my jobs
 func GetJourneyViewsJobsMe(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	interval string,
-	statuses string,
+	opts *GetJourneyViewsJobsMeOptions,
 ) (*JourneyViewJobListing, error) {
 	path := "/api/v2/journey/views/jobs/me"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	if statuses != "" {
-		query.Set("statuses", statuses)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
+		}
+		if opts.Statuses != nil {
+			query.Set("statuses", *opts.Statuses)
+		}
 	}
 	var out *JourneyViewJobListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1070,18 +1184,28 @@ func GetJourneyViewsJobsMe(
 	return out, nil
 }
 
+type GetJourneyViewsSchedulesOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetJourneyViewsSchedules: Get the journey schedules for an organization.
 func GetJourneyViewsSchedules(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetJourneyViewsSchedulesOptions,
 ) (*JourneyViewScheduleListing, error) {
 	path := "/api/v2/journey/views/schedules"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *JourneyViewScheduleListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

@@ -52,18 +52,28 @@ func GetEmployeeperformanceExternalmetricsDefinition(
 	return out, nil
 }
 
+type GetEmployeeperformanceExternalmetricsDefinitionsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetEmployeeperformanceExternalmetricsDefinitions: Get a list of External Metric Definitions of an organization, sorted by name in ascending order
 func GetEmployeeperformanceExternalmetricsDefinitions(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetEmployeeperformanceExternalmetricsDefinitionsOptions,
 ) (*ExternalMetricDefinitionListing, error) {
 	path := "/api/v2/employeeperformance/externalmetrics/definitions"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *ExternalMetricDefinitionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -88,27 +98,37 @@ func GetGamificationContest(
 	return out, nil
 }
 
+type GetGamificationContestAgentsScoresOptions struct {
+	PageNumber  *int
+	PageSize    *int
+	Workday     *string
+	ReturnsView *string
+}
+
 // GetGamificationContestAgentsScores: Get Contest Scores (Admin)
 func GetGamificationContestAgentsScores(
 	ctx context.Context,
 	c *client.Client,
 	contestId string,
-	pageNumber int,
-	pageSize int,
-	workday string,
-	returnsView string,
+	opts *GetGamificationContestAgentsScoresOptions,
 ) (*ContestScoresAgentsPagedList, error) {
 	path := "/api/v2/gamification/contests/{contestId}/agents/scores"
 	path = strings.ReplaceAll(path, "{"+"contestId"+"}", url.PathEscape(fmt.Sprint(contestId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if workday != "" {
-		query.Set("workday", workday)
-	}
-	if returnsView != "" {
-		query.Set("returnsView", returnsView)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Workday != nil {
+			query.Set("workday", *opts.Workday)
+		}
+		if opts.ReturnsView != nil {
+			query.Set("returnsView", *opts.ReturnsView)
+		}
 	}
 	var out *ContestScoresAgentsPagedList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -117,27 +137,37 @@ func GetGamificationContestAgentsScores(
 	return out, nil
 }
 
+type GetGamificationContestAgentsScoresMeOptions struct {
+	PageNumber  *int
+	PageSize    *int
+	Workday     *string
+	ReturnsView *string
+}
+
 // GetGamificationContestAgentsScoresMe: Get Contest Scores for the requesting Agent/Supervisor
 func GetGamificationContestAgentsScoresMe(
 	ctx context.Context,
 	c *client.Client,
 	contestId string,
-	pageNumber int,
-	pageSize int,
-	workday string,
-	returnsView string,
+	opts *GetGamificationContestAgentsScoresMeOptions,
 ) (*ContestScoresAgentsPagedList, error) {
 	path := "/api/v2/gamification/contests/{contestId}/agents/scores/me"
 	path = strings.ReplaceAll(path, "{"+"contestId"+"}", url.PathEscape(fmt.Sprint(contestId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if workday != "" {
-		query.Set("workday", workday)
-	}
-	if returnsView != "" {
-		query.Set("returnsView", returnsView)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Workday != nil {
+			query.Set("workday", *opts.Workday)
+		}
+		if opts.ReturnsView != nil {
+			query.Set("returnsView", *opts.ReturnsView)
+		}
 	}
 	var out *ContestScoresAgentsPagedList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -199,39 +229,49 @@ func GetGamificationContestPrizeimage(
 	return out, nil
 }
 
+type GetGamificationContestsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	DateStart  *string
+	DateEnd    *string
+	Status     []string
+	SortBy     *string
+	SortOrder  *string
+}
+
 // GetGamificationContests: Get a List of Contests (Admin)
 func GetGamificationContests(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	dateStart string,
-	dateEnd string,
-	status []string,
-	sortBy string,
-	sortOrder string,
+	opts *GetGamificationContestsOptions,
 ) (*GetContestsEssentialsListing, error) {
 	path := "/api/v2/gamification/contests"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if dateStart != "" {
-		query.Set("dateStart", dateStart)
-	}
-	if dateEnd != "" {
-		query.Set("dateEnd", dateEnd)
-	}
-	for _, v := range status {
-		if v != "" {
-			query.Add("status", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.DateStart != nil {
+			query.Set("dateStart", *opts.DateStart)
+		}
+		if opts.DateEnd != nil {
+			query.Set("dateEnd", *opts.DateEnd)
+		}
+		for _, v := range opts.Status {
+			if v != "" {
+				query.Add("status", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *GetContestsEssentialsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -240,49 +280,69 @@ func GetGamificationContests(
 	return out, nil
 }
 
+type GetGamificationContestsMeOptions struct {
+	PageNumber *int
+	PageSize   *int
+	DateStart  *string
+	DateEnd    *string
+	Status     []string
+	SortBy     *string
+	SortOrder  *string
+	View       *string
+}
+
 // GetGamificationContestsMe: Get a List of Contests (Agent/Supervisor)
 func GetGamificationContestsMe(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	dateStart string,
-	dateEnd string,
-	status []string,
-	sortBy string,
-	sortOrder string,
-	view string,
+	opts *GetGamificationContestsMeOptions,
 ) (*GetContestsEssentialsListing, error) {
 	path := "/api/v2/gamification/contests/me"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if dateStart != "" {
-		query.Set("dateStart", dateStart)
-	}
-	if dateEnd != "" {
-		query.Set("dateEnd", dateEnd)
-	}
-	for _, v := range status {
-		if v != "" {
-			query.Add("status", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if view != "" {
-		query.Set("view", view)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.DateStart != nil {
+			query.Set("dateStart", *opts.DateStart)
+		}
+		if opts.DateEnd != nil {
+			query.Set("dateEnd", *opts.DateEnd)
+		}
+		for _, v := range opts.Status {
+			if v != "" {
+				query.Add("status", v)
+			}
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.View != nil {
+			query.Set("view", *opts.View)
+		}
 	}
 	var out *GetContestsEssentialsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationInsightsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortKey      *string
+	SortMetricId *string
+	SortOrder    *string
+	UserIds      *string
+	ReportsTo    *string
 }
 
 // GetGamificationInsights: Get insights summary
@@ -294,13 +354,7 @@ func GetGamificationInsights(
 	granularity string,
 	comparativePeriodStartWorkday string,
 	primaryPeriodStartWorkday string,
-	pageSize int,
-	pageNumber int,
-	sortKey string,
-	sortMetricId string,
-	sortOrder string,
-	userIds string,
-	reportsTo string,
+	opts *GetGamificationInsightsOptions,
 ) (*InsightsSummary, error) {
 	path := "/api/v2/gamification/insights"
 
@@ -320,22 +374,28 @@ func GetGamificationInsights(
 	if primaryPeriodStartWorkday != "" {
 		query.Set("primaryPeriodStartWorkday", primaryPeriodStartWorkday)
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortKey != "" {
-		query.Set("sortKey", sortKey)
-	}
-	if sortMetricId != "" {
-		query.Set("sortMetricId", sortMetricId)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if userIds != "" {
-		query.Set("userIds", userIds)
-	}
-	if reportsTo != "" {
-		query.Set("reportsTo", reportsTo)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortKey != nil {
+			query.Set("sortKey", *opts.SortKey)
+		}
+		if opts.SortMetricId != nil {
+			query.Set("sortMetricId", *opts.SortMetricId)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.UserIds != nil {
+			query.Set("userIds", *opts.UserIds)
+		}
+		if opts.ReportsTo != nil {
+			query.Set("reportsTo", *opts.ReportsTo)
+		}
 	}
 	var out *InsightsSummary
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -465,6 +525,11 @@ func GetGamificationInsightsGroupsTrendsAll(
 	return out, nil
 }
 
+type GetGamificationInsightsManagersOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetGamificationInsightsManagers: Query managers in a profile during a period of time
 func GetGamificationInsightsManagers(
 	ctx context.Context,
@@ -473,8 +538,7 @@ func GetGamificationInsightsManagers(
 	filterId string,
 	granularity string,
 	startWorkday string,
-	pageSize int,
-	pageNumber int,
+	opts *GetGamificationInsightsManagersOptions,
 ) (*InsightsAgents, error) {
 	path := "/api/v2/gamification/insights/managers"
 
@@ -491,13 +555,23 @@ func GetGamificationInsightsManagers(
 	if startWorkday != "" {
 		query.Set("startWorkday", startWorkday)
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *InsightsAgents
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationInsightsMembersOptions struct {
+	ReportsTo *string
 }
 
 // GetGamificationInsightsMembers: Query users in a profile during a period of time
@@ -508,7 +582,7 @@ func GetGamificationInsightsMembers(
 	filterId string,
 	granularity string,
 	startWorkday string,
-	reportsTo string,
+	opts *GetGamificationInsightsMembersOptions,
 ) (*InsightsAgents, error) {
 	path := "/api/v2/gamification/insights/members"
 
@@ -525,14 +599,23 @@ func GetGamificationInsightsMembers(
 	if startWorkday != "" {
 		query.Set("startWorkday", startWorkday)
 	}
-	if reportsTo != "" {
-		query.Set("reportsTo", reportsTo)
+	if opts != nil {
+		if opts.ReportsTo != nil {
+			query.Set("reportsTo", *opts.ReportsTo)
+		}
 	}
 	var out *InsightsAgents
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationInsightsRankingsOptions struct {
+	SortMetricId *string
+	SectionSize  *int
+	UserIds      *string
+	ReportsTo    *string
 }
 
 // GetGamificationInsightsRankings: Get insights rankings
@@ -545,10 +628,7 @@ func GetGamificationInsightsRankings(
 	comparativePeriodStartWorkday string,
 	primaryPeriodStartWorkday string,
 	sortKey string,
-	sortMetricId string,
-	sectionSize int,
-	userIds string,
-	reportsTo string,
+	opts *GetGamificationInsightsRankingsOptions,
 ) (*InsightsRankings, error) {
 	path := "/api/v2/gamification/insights/rankings"
 
@@ -571,15 +651,19 @@ func GetGamificationInsightsRankings(
 	if sortKey != "" {
 		query.Set("sortKey", sortKey)
 	}
-	if sortMetricId != "" {
-		query.Set("sortMetricId", sortMetricId)
-	}
-	query.Set("sectionSize", fmt.Sprint(sectionSize))
-	if userIds != "" {
-		query.Set("userIds", userIds)
-	}
-	if reportsTo != "" {
-		query.Set("reportsTo", reportsTo)
+	if opts != nil {
+		if opts.SortMetricId != nil {
+			query.Set("sortMetricId", *opts.SortMetricId)
+		}
+		if opts.SectionSize != nil {
+			query.Set("sectionSize", fmt.Sprint(*opts.SectionSize))
+		}
+		if opts.UserIds != nil {
+			query.Set("userIds", *opts.UserIds)
+		}
+		if opts.ReportsTo != nil {
+			query.Set("reportsTo", *opts.ReportsTo)
+		}
 	}
 	var out *InsightsRankings
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -713,13 +797,17 @@ func GetGamificationInsightsUserTrends(
 	return out, nil
 }
 
+type GetGamificationLeaderboardOptions struct {
+	MetricId *string
+}
+
 // GetGamificationLeaderboard: Leaderboard of the requesting user's division or performance profile
 func GetGamificationLeaderboard(
 	ctx context.Context,
 	c *client.Client,
 	startWorkday string,
 	endWorkday string,
-	metricId string,
+	opts *GetGamificationLeaderboardOptions,
 ) (*Leaderboard, error) {
 	path := "/api/v2/gamification/leaderboard"
 
@@ -730,14 +818,20 @@ func GetGamificationLeaderboard(
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if metricId != "" {
-		query.Set("metricId", metricId)
+	if opts != nil {
+		if opts.MetricId != nil {
+			query.Set("metricId", *opts.MetricId)
+		}
 	}
 	var out *Leaderboard
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationLeaderboardAllOptions struct {
+	MetricId *string
 }
 
 // GetGamificationLeaderboardAll: Leaderboard by filter type
@@ -748,7 +842,7 @@ func GetGamificationLeaderboardAll(
 	filterId string,
 	startWorkday string,
 	endWorkday string,
-	metricId string,
+	opts *GetGamificationLeaderboardAllOptions,
 ) (*Leaderboard, error) {
 	path := "/api/v2/gamification/leaderboard/all"
 
@@ -765,8 +859,10 @@ func GetGamificationLeaderboardAll(
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if metricId != "" {
-		query.Set("metricId", metricId)
+	if opts != nil {
+		if opts.MetricId != nil {
+			query.Set("metricId", *opts.MetricId)
+		}
 	}
 	var out *Leaderboard
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -879,21 +975,27 @@ func GetGamificationProfileMembers(
 	return out, nil
 }
 
+type GetGamificationProfileMetricOptions struct {
+	Workday *string
+}
+
 // GetGamificationProfileMetric: Performance profile gamified metric by id
 func GetGamificationProfileMetric(
 	ctx context.Context,
 	c *client.Client,
 	profileId string,
 	metricId string,
-	workday string,
+	opts *GetGamificationProfileMetricOptions,
 ) (*Metric, error) {
 	path := "/api/v2/gamification/profiles/{profileId}/metrics/{metricId}"
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
 	path = strings.ReplaceAll(path, "{"+"metricId"+"}", url.PathEscape(fmt.Sprint(metricId)))
 
 	query := url.Values{}
-	if workday != "" {
-		query.Set("workday", workday)
+	if opts != nil {
+		if opts.Workday != nil {
+			query.Set("workday", *opts.Workday)
+		}
 	}
 	var out *Metric
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -902,29 +1004,35 @@ func GetGamificationProfileMetric(
 	return out, nil
 }
 
+type GetGamificationProfileMetricsOptions struct {
+	Expand    []string
+	Workday   *string
+	MetricIds *string
+}
+
 // GetGamificationProfileMetrics: All gamified metrics for a given performance profile
 func GetGamificationProfileMetrics(
 	ctx context.Context,
 	c *client.Client,
 	profileId string,
-	expand []string,
-	workday string,
-	metricIds string,
+	opts *GetGamificationProfileMetricsOptions,
 ) (*GetMetricResponse, error) {
 	path := "/api/v2/gamification/profiles/{profileId}/metrics"
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if workday != "" {
-		query.Set("workday", workday)
-	}
-	if metricIds != "" {
-		query.Set("metricIds", metricIds)
+		if opts.Workday != nil {
+			query.Set("workday", *opts.Workday)
+		}
+		if opts.MetricIds != nil {
+			query.Set("metricIds", *opts.MetricIds)
+		}
 	}
 	var out *GetMetricResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -933,19 +1041,25 @@ func GetGamificationProfileMetrics(
 	return out, nil
 }
 
+type GetGamificationProfileMetricsObjectivedetailsOptions struct {
+	Workday *string
+}
+
 // GetGamificationProfileMetricsObjectivedetails: All metrics for a given performance profile with objective details such as order and maxPoints
 func GetGamificationProfileMetricsObjectivedetails(
 	ctx context.Context,
 	c *client.Client,
 	profileId string,
-	workday string,
+	opts *GetGamificationProfileMetricsObjectivedetailsOptions,
 ) (*GetMetricsResponse, error) {
 	path := "/api/v2/gamification/profiles/{profileId}/metrics/objectivedetails"
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
 
 	query := url.Values{}
-	if workday != "" {
-		query.Set("workday", workday)
+	if opts != nil {
+		if opts.Workday != nil {
+			query.Set("workday", *opts.Workday)
+		}
 	}
 	var out *GetMetricsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -969,19 +1083,25 @@ func GetGamificationProfiles(
 	return out, nil
 }
 
+type GetGamificationProfilesUserOptions struct {
+	Workday *string
+}
+
 // GetGamificationProfilesUser: Performance profile of a user
 func GetGamificationProfilesUser(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	workday string,
+	opts *GetGamificationProfilesUserOptions,
 ) (*PerformanceProfile, error) {
 	path := "/api/v2/gamification/profiles/users/{userId}"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	if workday != "" {
-		query.Set("workday", workday)
+	if opts != nil {
+		if opts.Workday != nil {
+			query.Set("workday", *opts.Workday)
+		}
 	}
 	var out *PerformanceProfile
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -990,23 +1110,33 @@ func GetGamificationProfilesUser(
 	return out, nil
 }
 
+type GetGamificationProfilesUsersMeOptions struct {
+	Workday *string
+}
+
 // GetGamificationProfilesUsersMe: Performance profile of the requesting user
 func GetGamificationProfilesUsersMe(
 	ctx context.Context,
 	c *client.Client,
-	workday string,
+	opts *GetGamificationProfilesUsersMeOptions,
 ) (*PerformanceProfile, error) {
 	path := "/api/v2/gamification/profiles/users/me"
 
 	query := url.Values{}
-	if workday != "" {
-		query.Set("workday", workday)
+	if opts != nil {
+		if opts.Workday != nil {
+			query.Set("workday", *opts.Workday)
+		}
 	}
 	var out *PerformanceProfile
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationScorecardsOptions struct {
+	Expand []string
 }
 
 // GetGamificationScorecards: Workday performance metrics of the requesting user
@@ -1014,7 +1144,7 @@ func GetGamificationScorecards(
 	ctx context.Context,
 	c *client.Client,
 	workday string,
-	expand []string,
+	opts *GetGamificationScorecardsOptions,
 ) (*WorkdayMetricListing, error) {
 	path := "/api/v2/gamification/scorecards"
 
@@ -1022,9 +1152,11 @@ func GetGamificationScorecards(
 	if workday != "" {
 		query.Set("workday", workday)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *WorkdayMetricListing
@@ -1110,13 +1242,17 @@ func GetGamificationScorecardsPointsAverage(
 	return out, nil
 }
 
+type GetGamificationScorecardsPointsTrendsOptions struct {
+	DayOfWeek *string
+}
+
 // GetGamificationScorecardsPointsTrends: Points trends of the requesting user
 func GetGamificationScorecardsPointsTrends(
 	ctx context.Context,
 	c *client.Client,
 	startWorkday string,
 	endWorkday string,
-	dayOfWeek string,
+	opts *GetGamificationScorecardsPointsTrendsOptions,
 ) (*WorkdayPointsTrend, error) {
 	path := "/api/v2/gamification/scorecards/points/trends"
 
@@ -1127,14 +1263,21 @@ func GetGamificationScorecardsPointsTrends(
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if dayOfWeek != "" {
-		query.Set("dayOfWeek", dayOfWeek)
+	if opts != nil {
+		if opts.DayOfWeek != nil {
+			query.Set("dayOfWeek", *opts.DayOfWeek)
+		}
 	}
 	var out *WorkdayPointsTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationScorecardsProfileMetricUserValuesTrendsOptions struct {
+	ReferenceWorkday *string
+	TimeZone         *string
 }
 
 // GetGamificationScorecardsProfileMetricUserValuesTrends: Average performance values trends by metric of a user
@@ -1146,8 +1289,7 @@ func GetGamificationScorecardsProfileMetricUserValuesTrends(
 	userId string,
 	startWorkday string,
 	endWorkday string,
-	referenceWorkday string,
-	timeZone string,
+	opts *GetGamificationScorecardsProfileMetricUserValuesTrendsOptions,
 ) (*MetricValueTrendAverage, error) {
 	path := "/api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/users/{userId}/values/trends"
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
@@ -1161,17 +1303,25 @@ func GetGamificationScorecardsProfileMetricUserValuesTrends(
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if referenceWorkday != "" {
-		query.Set("referenceWorkday", referenceWorkday)
-	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
+	if opts != nil {
+		if opts.ReferenceWorkday != nil {
+			query.Set("referenceWorkday", *opts.ReferenceWorkday)
+		}
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
 	}
 	var out *MetricValueTrendAverage
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationScorecardsProfileMetricUsersValuesTrendsOptions struct {
+	FilterId         *string
+	ReferenceWorkday *string
+	TimeZone         *string
 }
 
 // GetGamificationScorecardsProfileMetricUsersValuesTrends: Average performance values trends by metric of a division or a performance profile
@@ -1181,11 +1331,9 @@ func GetGamificationScorecardsProfileMetricUsersValuesTrends(
 	profileId string,
 	metricId string,
 	filterType string,
-	filterId string,
 	startWorkday string,
 	endWorkday string,
-	referenceWorkday string,
-	timeZone string,
+	opts *GetGamificationScorecardsProfileMetricUsersValuesTrendsOptions,
 ) (*MetricValueTrendAverage, error) {
 	path := "/api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/users/values/trends"
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
@@ -1195,26 +1343,34 @@ func GetGamificationScorecardsProfileMetricUsersValuesTrends(
 	if filterType != "" {
 		query.Set("filterType", filterType)
 	}
-	if filterId != "" {
-		query.Set("filterId", filterId)
-	}
 	if startWorkday != "" {
 		query.Set("startWorkday", startWorkday)
 	}
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if referenceWorkday != "" {
-		query.Set("referenceWorkday", referenceWorkday)
-	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
+	if opts != nil {
+		if opts.FilterId != nil {
+			query.Set("filterId", *opts.FilterId)
+		}
+		if opts.ReferenceWorkday != nil {
+			query.Set("referenceWorkday", *opts.ReferenceWorkday)
+		}
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
 	}
 	var out *MetricValueTrendAverage
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationScorecardsProfileMetricValuesTrendsOptions struct {
+	FilterType       *string
+	ReferenceWorkday *string
+	TimeZone         *string
 }
 
 // GetGamificationScorecardsProfileMetricValuesTrends: Average performance values trends by metric of the requesting user
@@ -1223,31 +1379,31 @@ func GetGamificationScorecardsProfileMetricValuesTrends(
 	c *client.Client,
 	profileId string,
 	metricId string,
-	filterType string,
 	startWorkday string,
 	endWorkday string,
-	referenceWorkday string,
-	timeZone string,
+	opts *GetGamificationScorecardsProfileMetricValuesTrendsOptions,
 ) (*MetricValueTrendAverage, error) {
 	path := "/api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/values/trends"
 	path = strings.ReplaceAll(path, "{"+"profileId"+"}", url.PathEscape(fmt.Sprint(profileId)))
 	path = strings.ReplaceAll(path, "{"+"metricId"+"}", url.PathEscape(fmt.Sprint(metricId)))
 
 	query := url.Values{}
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
 	if startWorkday != "" {
 		query.Set("startWorkday", startWorkday)
 	}
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if referenceWorkday != "" {
-		query.Set("referenceWorkday", referenceWorkday)
-	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
+	if opts != nil {
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.ReferenceWorkday != nil {
+			query.Set("referenceWorkday", *opts.ReferenceWorkday)
+		}
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
 	}
 	var out *MetricValueTrendAverage
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1256,13 +1412,17 @@ func GetGamificationScorecardsProfileMetricValuesTrends(
 	return out, nil
 }
 
+type GetGamificationScorecardsUserOptions struct {
+	Expand []string
+}
+
 // GetGamificationScorecardsUser: Workday performance metrics for a user
 func GetGamificationScorecardsUser(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
 	workday string,
-	expand []string,
+	opts *GetGamificationScorecardsUserOptions,
 ) (*WorkdayMetricListing, error) {
 	path := "/api/v2/gamification/scorecards/users/{userId}"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
@@ -1271,9 +1431,11 @@ func GetGamificationScorecardsUser(
 	if workday != "" {
 		query.Set("workday", workday)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *WorkdayMetricListing
@@ -1346,6 +1508,10 @@ func GetGamificationScorecardsUserPointsAlltime(
 	return out, nil
 }
 
+type GetGamificationScorecardsUserPointsTrendsOptions struct {
+	DayOfWeek *string
+}
+
 // GetGamificationScorecardsUserPointsTrends: Points trend for a user
 func GetGamificationScorecardsUserPointsTrends(
 	ctx context.Context,
@@ -1353,7 +1519,7 @@ func GetGamificationScorecardsUserPointsTrends(
 	userId string,
 	startWorkday string,
 	endWorkday string,
-	dayOfWeek string,
+	opts *GetGamificationScorecardsUserPointsTrendsOptions,
 ) (*WorkdayPointsTrend, error) {
 	path := "/api/v2/gamification/scorecards/users/{userId}/points/trends"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
@@ -1365,14 +1531,20 @@ func GetGamificationScorecardsUserPointsTrends(
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if dayOfWeek != "" {
-		query.Set("dayOfWeek", dayOfWeek)
+	if opts != nil {
+		if opts.DayOfWeek != nil {
+			query.Set("dayOfWeek", *opts.DayOfWeek)
+		}
 	}
 	var out *WorkdayPointsTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationScorecardsUserValuesTrendsOptions struct {
+	TimeZone *string
 }
 
 // GetGamificationScorecardsUserValuesTrends: Values trends of a user
@@ -1382,7 +1554,7 @@ func GetGamificationScorecardsUserValuesTrends(
 	userId string,
 	startWorkday string,
 	endWorkday string,
-	timeZone string,
+	opts *GetGamificationScorecardsUserValuesTrendsOptions,
 ) (*WorkdayValuesTrend, error) {
 	path := "/api/v2/gamification/scorecards/users/{userId}/values/trends"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
@@ -1394,8 +1566,10 @@ func GetGamificationScorecardsUserValuesTrends(
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
+	if opts != nil {
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
 	}
 	var out *WorkdayValuesTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1431,6 +1605,10 @@ func GetGamificationScorecardsUsersPointsAverage(
 	return out, nil
 }
 
+type GetGamificationScorecardsUsersValuesAverageOptions struct {
+	TimeZone *string
+}
+
 // GetGamificationScorecardsUsersValuesAverage: Workday average values by target group
 func GetGamificationScorecardsUsersValuesAverage(
 	ctx context.Context,
@@ -1438,7 +1616,7 @@ func GetGamificationScorecardsUsersValuesAverage(
 	filterType string,
 	filterId string,
 	workday string,
-	timeZone string,
+	opts *GetGamificationScorecardsUsersValuesAverageOptions,
 ) (*SingleWorkdayAverageValues, error) {
 	path := "/api/v2/gamification/scorecards/users/values/average"
 
@@ -1452,14 +1630,20 @@ func GetGamificationScorecardsUsersValuesAverage(
 	if workday != "" {
 		query.Set("workday", workday)
 	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
+	if opts != nil {
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
 	}
 	var out *SingleWorkdayAverageValues
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGamificationScorecardsUsersValuesTrendsOptions struct {
+	TimeZone *string
 }
 
 // GetGamificationScorecardsUsersValuesTrends: Values trend by target group
@@ -1470,7 +1654,7 @@ func GetGamificationScorecardsUsersValuesTrends(
 	filterId string,
 	startWorkday string,
 	endWorkday string,
-	timeZone string,
+	opts *GetGamificationScorecardsUsersValuesTrendsOptions,
 ) (*WorkdayValuesTrend, error) {
 	path := "/api/v2/gamification/scorecards/users/values/trends"
 
@@ -1487,8 +1671,10 @@ func GetGamificationScorecardsUsersValuesTrends(
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
+	if opts != nil {
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
 	}
 	var out *WorkdayValuesTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1497,12 +1683,16 @@ func GetGamificationScorecardsUsersValuesTrends(
 	return out, nil
 }
 
+type GetGamificationScorecardsValuesAverageOptions struct {
+	TimeZone *string
+}
+
 // GetGamificationScorecardsValuesAverage: Average values of the requesting user's division or performance profile
 func GetGamificationScorecardsValuesAverage(
 	ctx context.Context,
 	c *client.Client,
 	workday string,
-	timeZone string,
+	opts *GetGamificationScorecardsValuesAverageOptions,
 ) (*SingleWorkdayAverageValues, error) {
 	path := "/api/v2/gamification/scorecards/values/average"
 
@@ -1510,8 +1700,10 @@ func GetGamificationScorecardsValuesAverage(
 	if workday != "" {
 		query.Set("workday", workday)
 	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
+	if opts != nil {
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
 	}
 	var out *SingleWorkdayAverageValues
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1520,33 +1712,39 @@ func GetGamificationScorecardsValuesAverage(
 	return out, nil
 }
 
+type GetGamificationScorecardsValuesTrendsOptions struct {
+	FilterType       *string
+	ReferenceWorkday *string
+	TimeZone         *string
+}
+
 // GetGamificationScorecardsValuesTrends: Values trends of the requesting user or group
 func GetGamificationScorecardsValuesTrends(
 	ctx context.Context,
 	c *client.Client,
-	filterType string,
-	referenceWorkday string,
 	startWorkday string,
 	endWorkday string,
-	timeZone string,
+	opts *GetGamificationScorecardsValuesTrendsOptions,
 ) (*WorkdayValuesTrend, error) {
 	path := "/api/v2/gamification/scorecards/values/trends"
 
 	query := url.Values{}
-	if filterType != "" {
-		query.Set("filterType", filterType)
-	}
-	if referenceWorkday != "" {
-		query.Set("referenceWorkday", referenceWorkday)
-	}
 	if startWorkday != "" {
 		query.Set("startWorkday", startWorkday)
 	}
 	if endWorkday != "" {
 		query.Set("endWorkday", endWorkday)
 	}
-	if timeZone != "" {
-		query.Set("timeZone", timeZone)
+	if opts != nil {
+		if opts.FilterType != nil {
+			query.Set("filterType", *opts.FilterType)
+		}
+		if opts.ReferenceWorkday != nil {
+			query.Set("referenceWorkday", *opts.ReferenceWorkday)
+		}
+		if opts.TimeZone != nil {
+			query.Set("timeZone", *opts.TimeZone)
+		}
 	}
 	var out *WorkdayValuesTrend
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1810,17 +2008,25 @@ func PostGamificationProfileMetrics(
 	return out, nil
 }
 
+type PostGamificationProfilesOptions struct {
+	CopyMetrics *bool
+}
+
 // PostGamificationProfiles: Create a new custom performance profile
 func PostGamificationProfiles(
 	ctx context.Context,
 	c *client.Client,
-	copyMetrics bool,
 	body *CreatePerformanceProfile,
+	opts *PostGamificationProfilesOptions,
 ) (*PerformanceProfile, error) {
 	path := "/api/v2/gamification/profiles"
 
 	query := url.Values{}
-	query.Set("copyMetrics", fmt.Sprint(copyMetrics))
+	if opts != nil {
+		if opts.CopyMetrics != nil {
+			query.Set("copyMetrics", fmt.Sprint(*opts.CopyMetrics))
+		}
+	}
 	var out *PerformanceProfile
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

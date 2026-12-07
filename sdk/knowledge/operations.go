@@ -248,20 +248,26 @@ func DeleteKnowledgeSourceSynchronizationUpload(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetKnowledgeConnectionOptions struct {
+	Expand []string
+}
+
 // GetKnowledgeConnection: Get connection
 func GetKnowledgeConnection(
 	ctx context.Context,
 	c *client.Client,
 	connectionId string,
-	expand []string,
+	opts *GetKnowledgeConnectionOptions,
 ) (*ConnectionResponse, error) {
 	path := "/api/v2/knowledge/connections/{connectionId}"
 	path = strings.ReplaceAll(path, "{"+"connectionId"+"}", url.PathEscape(fmt.Sprint(connectionId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ConnectionResponse
@@ -271,27 +277,33 @@ func GetKnowledgeConnection(
 	return out, nil
 }
 
-// GetKnowledgeConnectionOptions: Get connection options
-func GetKnowledgeConnectionOptions(
+type GetKnowledgeConnectionOptionsOpOptions struct {
+	After    *string
+	PageSize *string
+	ParentId *string
+}
+
+// GetKnowledgeConnectionOptionsOp: Get connection options
+func GetKnowledgeConnectionOptionsOp(
 	ctx context.Context,
 	c *client.Client,
 	connectionId string,
-	after string,
-	pageSize string,
-	parentId string,
+	opts *GetKnowledgeConnectionOptionsOpOptions,
 ) (*ConnectionOptionListing, error) {
 	path := "/api/v2/knowledge/connections/{connectionId}/options"
 	path = strings.ReplaceAll(path, "{"+"connectionId"+"}", url.PathEscape(fmt.Sprint(connectionId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if parentId != "" {
-		query.Set("parentId", parentId)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.ParentId != nil {
+			query.Set("parentId", *opts.ParentId)
+		}
 	}
 	var out *ConnectionOptionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -315,48 +327,58 @@ func GetKnowledgeConnections(
 	return out, nil
 }
 
+type GetKnowledgeGuestSessionCategoriesOptions struct {
+	Before               *string
+	After                *string
+	PageSize             *string
+	ParentId             *string
+	IsRoot               *bool
+	Name                 *string
+	SortBy               *string
+	Expand               *string
+	IncludeDocumentCount *bool
+}
+
 // GetKnowledgeGuestSessionCategories: Get categories
 func GetKnowledgeGuestSessionCategories(
 	ctx context.Context,
 	c *client.Client,
 	sessionId string,
-	before string,
-	after string,
-	pageSize string,
-	parentId string,
-	isRoot bool,
-	name string,
-	sortBy string,
-	expand string,
-	includeDocumentCount bool,
+	opts *GetKnowledgeGuestSessionCategoriesOptions,
 ) (*GuestCategoryResponseListing, error) {
 	path := "/api/v2/knowledge/guest/sessions/{sessionId}/categories"
 	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.ParentId != nil {
+			query.Set("parentId", *opts.ParentId)
+		}
+		if opts.IsRoot != nil {
+			query.Set("isRoot", fmt.Sprint(*opts.IsRoot))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.IncludeDocumentCount != nil {
+			query.Set("includeDocumentCount", fmt.Sprint(*opts.IncludeDocumentCount))
+		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if parentId != "" {
-		query.Set("parentId", parentId)
-	}
-	query.Set("isRoot", fmt.Sprint(isRoot))
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	query.Set("includeDocumentCount", fmt.Sprint(includeDocumentCount))
 	var out *GuestCategoryResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -383,24 +405,32 @@ func GetKnowledgeGuestSessionDocument(
 	return out, nil
 }
 
+type GetKnowledgeGuestSessionDocumentsOptions struct {
+	CategoryId []string
+	PageSize   *int
+}
+
 // GetKnowledgeGuestSessionDocuments: Get documents.
 func GetKnowledgeGuestSessionDocuments(
 	ctx context.Context,
 	c *client.Client,
 	sessionId string,
-	categoryId []string,
-	pageSize int,
+	opts *GetKnowledgeGuestSessionDocumentsOptions,
 ) (*KnowledgeGuestDocumentResponseListing, error) {
 	path := "/api/v2/knowledge/guest/sessions/{sessionId}/documents"
 	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
 
 	query := url.Values{}
-	for _, v := range categoryId {
-		if v != "" {
-			query.Add("categoryId", v)
+	if opts != nil {
+		for _, v := range opts.CategoryId {
+			if v != "" {
+				query.Add("categoryId", v)
+			}
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *KnowledgeGuestDocumentResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -408,20 +438,26 @@ func GetKnowledgeGuestSessionDocuments(
 	return out, nil
 }
 
+type GetKnowledgeIntegrationOptionsOptions struct {
+	KnowledgeBaseIds []string
+}
+
 // GetKnowledgeIntegrationOptions: Get sync options available for a knowledge-connect integration
 func GetKnowledgeIntegrationOptions(
 	ctx context.Context,
 	c *client.Client,
 	integrationId string,
-	knowledgeBaseIds []string,
+	opts *GetKnowledgeIntegrationOptionsOptions,
 ) (*KnowledgeIntegrationOptionsResponse, error) {
 	path := "/api/v2/knowledge/integrations/{integrationId}/options"
 	path = strings.ReplaceAll(path, "{"+"integrationId"+"}", url.PathEscape(fmt.Sprint(integrationId)))
 
 	query := url.Values{}
-	for _, v := range knowledgeBaseIds {
-		if v != "" {
-			query.Add("knowledgeBaseIds", v)
+	if opts != nil {
+		for _, v := range opts.KnowledgeBaseIds {
+			if v != "" {
+				query.Add("knowledgeBaseIds", v)
+			}
 		}
 	}
 	var out *KnowledgeIntegrationOptionsResponse
@@ -448,48 +484,58 @@ func GetKnowledgeKnowledgebase(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseCategoriesOptions struct {
+	Before               *string
+	After                *string
+	PageSize             *string
+	ParentId             *string
+	IsRoot               *bool
+	Name                 *string
+	SortBy               *string
+	Expand               *string
+	IncludeDocumentCount *bool
+}
+
 // GetKnowledgeKnowledgebaseCategories: Get categories
 func GetKnowledgeKnowledgebaseCategories(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	before string,
-	after string,
-	pageSize string,
-	parentId string,
-	isRoot bool,
-	name string,
-	sortBy string,
-	expand string,
-	includeDocumentCount bool,
+	opts *GetKnowledgeKnowledgebaseCategoriesOptions,
 ) (*CategoryResponseListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/categories"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.ParentId != nil {
+			query.Set("parentId", *opts.ParentId)
+		}
+		if opts.IsRoot != nil {
+			query.Set("isRoot", fmt.Sprint(*opts.IsRoot))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.IncludeDocumentCount != nil {
+			query.Set("includeDocumentCount", fmt.Sprint(*opts.IncludeDocumentCount))
+		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if parentId != "" {
-		query.Set("parentId", parentId)
-	}
-	query.Set("isRoot", fmt.Sprint(isRoot))
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	query.Set("includeDocumentCount", fmt.Sprint(includeDocumentCount))
 	var out *CategoryResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -516,27 +562,33 @@ func GetKnowledgeKnowledgebaseCategory(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentOptions struct {
+	Expand []string
+	State  *string
+}
+
 // GetKnowledgeKnowledgebaseDocument: Get document.
 func GetKnowledgeKnowledgebaseDocument(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	documentId string,
-	expand []string,
-	state string,
+	opts *GetKnowledgeKnowledgebaseDocumentOptions,
 ) (*KnowledgeDocumentResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if state != "" {
-		query.Set("state", state)
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
 	}
 	var out *KnowledgeDocumentResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -545,59 +597,67 @@ func GetKnowledgeKnowledgebaseDocument(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentFeedbackOptions struct {
+	Before              *string
+	After               *string
+	PageSize            *string
+	OnlyCommented       *bool
+	DocumentVersionId   *string
+	DocumentVariationId *string
+	AppType             *string
+	QueryType           *string
+	UserId              *string
+	QueueId             *string
+	State               *string
+}
+
 // GetKnowledgeKnowledgebaseDocumentFeedback: Get a list of feedback records given on a document
 func GetKnowledgeKnowledgebaseDocumentFeedback(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	documentId string,
-	before string,
-	after string,
-	pageSize string,
-	onlyCommented bool,
-	documentVersionId string,
-	documentVariationId string,
-	appType string,
-	queryType string,
-	userId string,
-	queueId string,
-	state string,
+	opts *GetKnowledgeKnowledgebaseDocumentFeedbackOptions,
 ) (*KnowledgeDocumentFeedbackResponseListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/feedback"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	query.Set("onlyCommented", fmt.Sprint(onlyCommented))
-	if documentVersionId != "" {
-		query.Set("documentVersionId", documentVersionId)
-	}
-	if documentVariationId != "" {
-		query.Set("documentVariationId", documentVariationId)
-	}
-	if appType != "" {
-		query.Set("appType", appType)
-	}
-	if queryType != "" {
-		query.Set("queryType", queryType)
-	}
-	if userId != "" {
-		query.Set("userId", userId)
-	}
-	if queueId != "" {
-		query.Set("queueId", queueId)
-	}
-	if state != "" {
-		query.Set("state", state)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.OnlyCommented != nil {
+			query.Set("onlyCommented", fmt.Sprint(*opts.OnlyCommented))
+		}
+		if opts.DocumentVersionId != nil {
+			query.Set("documentVersionId", *opts.DocumentVersionId)
+		}
+		if opts.DocumentVariationId != nil {
+			query.Set("documentVariationId", *opts.DocumentVariationId)
+		}
+		if opts.AppType != nil {
+			query.Set("appType", *opts.AppType)
+		}
+		if opts.QueryType != nil {
+			query.Set("queryType", *opts.QueryType)
+		}
+		if opts.UserId != nil {
+			query.Set("userId", *opts.UserId)
+		}
+		if opts.QueueId != nil {
+			query.Set("queueId", *opts.QueueId)
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
 	}
 	var out *KnowledgeDocumentFeedbackResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -627,6 +687,11 @@ func GetKnowledgeKnowledgebaseDocumentFeedbackFeedbackId(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentVariationOptions struct {
+	DocumentState *string
+	Expand        []string
+}
+
 // GetKnowledgeKnowledgebaseDocumentVariation: Get a variation for a document.
 func GetKnowledgeKnowledgebaseDocumentVariation(
 	ctx context.Context,
@@ -634,8 +699,7 @@ func GetKnowledgeKnowledgebaseDocumentVariation(
 	documentVariationId string,
 	documentId string,
 	knowledgeBaseId string,
-	documentState string,
-	expand []string,
+	opts *GetKnowledgeKnowledgebaseDocumentVariationOptions,
 ) (*DocumentVariationResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/variations/{documentVariationId}"
 	path = strings.ReplaceAll(path, "{"+"documentVariationId"+"}", url.PathEscape(fmt.Sprint(documentVariationId)))
@@ -643,12 +707,14 @@ func GetKnowledgeKnowledgebaseDocumentVariation(
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	if documentState != "" {
-		query.Set("documentState", documentState)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.DocumentState != nil {
+			query.Set("documentState", *opts.DocumentState)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *DocumentVariationResponse
@@ -658,38 +724,44 @@ func GetKnowledgeKnowledgebaseDocumentVariation(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentVariationsOptions struct {
+	Before        *string
+	After         *string
+	PageSize      *string
+	DocumentState *string
+	Expand        []string
+}
+
 // GetKnowledgeKnowledgebaseDocumentVariations: Get variations for a document.
 func GetKnowledgeKnowledgebaseDocumentVariations(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	documentId string,
-	before string,
-	after string,
-	pageSize string,
-	documentState string,
-	expand []string,
+	opts *GetKnowledgeKnowledgebaseDocumentVariationsOptions,
 ) (*DocumentVariationResponseListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/variations"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if documentState != "" {
-		query.Set("documentState", documentState)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.DocumentState != nil {
+			query.Set("documentState", *opts.DocumentState)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *DocumentVariationResponseListing
@@ -699,6 +771,10 @@ func GetKnowledgeKnowledgebaseDocumentVariations(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentVersionOptions struct {
+	Expand []string
+}
+
 // GetKnowledgeKnowledgebaseDocumentVersion: Get document version.
 func GetKnowledgeKnowledgebaseDocumentVersion(
 	ctx context.Context,
@@ -706,7 +782,7 @@ func GetKnowledgeKnowledgebaseDocumentVersion(
 	knowledgeBaseId string,
 	documentId string,
 	versionId string,
-	expand []string,
+	opts *GetKnowledgeKnowledgebaseDocumentVersionOptions,
 ) (*KnowledgeDocumentVersion, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/versions/{versionId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
@@ -714,9 +790,11 @@ func GetKnowledgeKnowledgebaseDocumentVersion(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *KnowledgeDocumentVersion
@@ -749,6 +827,12 @@ func GetKnowledgeKnowledgebaseDocumentVersionVariation(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentVersionVariationsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // GetKnowledgeKnowledgebaseDocumentVersionVariations: Get variations for the given document version.
 func GetKnowledgeKnowledgebaseDocumentVersionVariations(
 	ctx context.Context,
@@ -756,9 +840,7 @@ func GetKnowledgeKnowledgebaseDocumentVersionVariations(
 	knowledgeBaseId string,
 	documentId string,
 	versionId string,
-	before string,
-	after string,
-	pageSize string,
+	opts *GetKnowledgeKnowledgebaseDocumentVersionVariationsOptions,
 ) (*KnowledgeDocumentVersionVariationListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/versions/{versionId}/variations"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
@@ -766,14 +848,16 @@ func GetKnowledgeKnowledgebaseDocumentVersionVariations(
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *KnowledgeDocumentVersionVariationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -782,34 +866,40 @@ func GetKnowledgeKnowledgebaseDocumentVersionVariations(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentVersionsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+	Expand   []string
+}
+
 // GetKnowledgeKnowledgebaseDocumentVersions: Get document versions.
 func GetKnowledgeKnowledgebaseDocumentVersions(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	documentId string,
-	before string,
-	after string,
-	pageSize string,
-	expand []string,
+	opts *GetKnowledgeKnowledgebaseDocumentVersionsOptions,
 ) (*KnowledgeDocumentVersionListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/versions"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"documentId"+"}", url.PathEscape(fmt.Sprint(documentId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *KnowledgeDocumentVersionListing
@@ -819,64 +909,74 @@ func GetKnowledgeKnowledgebaseDocumentVersions(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentsOptions struct {
+	Before               *string
+	After                *string
+	PageSize             *string
+	Interval             *string
+	DocumentId           []string
+	CategoryId           []string
+	IncludeSubcategories *bool
+	IncludeDrafts        *bool
+	LabelIds             []string
+	Expand               []string
+	ExternalIds          []string
+}
+
 // GetKnowledgeKnowledgebaseDocuments: Get documents.
 func GetKnowledgeKnowledgebaseDocuments(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	before string,
-	after string,
-	pageSize string,
-	interval string,
-	documentId []string,
-	categoryId []string,
-	includeSubcategories bool,
-	includeDrafts bool,
-	labelIds []string,
-	expand []string,
-	externalIds []string,
+	opts *GetKnowledgeKnowledgebaseDocumentsOptions,
 ) (*KnowledgeDocumentResponseListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	for _, v := range documentId {
-		if v != "" {
-			query.Add("documentId", v)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
 		}
-	}
-	for _, v := range categoryId {
-		if v != "" {
-			query.Add("categoryId", v)
+		if opts.After != nil {
+			query.Set("after", *opts.After)
 		}
-	}
-	query.Set("includeSubcategories", fmt.Sprint(includeSubcategories))
-	query.Set("includeDrafts", fmt.Sprint(includeDrafts))
-	for _, v := range labelIds {
-		if v != "" {
-			query.Add("labelIds", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
 		}
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
 		}
-	}
-	for _, v := range externalIds {
-		if v != "" {
-			query.Add("externalIds", v)
+		for _, v := range opts.DocumentId {
+			if v != "" {
+				query.Add("documentId", v)
+			}
+		}
+		for _, v := range opts.CategoryId {
+			if v != "" {
+				query.Add("categoryId", v)
+			}
+		}
+		if opts.IncludeSubcategories != nil {
+			query.Set("includeSubcategories", fmt.Sprint(*opts.IncludeSubcategories))
+		}
+		if opts.IncludeDrafts != nil {
+			query.Set("includeDrafts", fmt.Sprint(*opts.IncludeDrafts))
+		}
+		for _, v := range opts.LabelIds {
+			if v != "" {
+				query.Add("labelIds", v)
+			}
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		for _, v := range opts.ExternalIds {
+			if v != "" {
+				query.Add("externalIds", v)
+			}
 		}
 	}
 	var out *KnowledgeDocumentResponseListing
@@ -886,57 +986,65 @@ func GetKnowledgeKnowledgebaseDocuments(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseDocumentsFeedbackOptions struct {
+	Before              *string
+	After               *string
+	PageSize            *string
+	OnlyCommented       *bool
+	DocumentVersionId   *string
+	DocumentVariationId *string
+	AppType             *string
+	QueryType           *string
+	UserId              *string
+	QueueId             *string
+	State               *string
+}
+
 // GetKnowledgeKnowledgebaseDocumentsFeedback: Get a list of feedback records given on documents in a knowledge base
 func GetKnowledgeKnowledgebaseDocumentsFeedback(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	before string,
-	after string,
-	pageSize string,
-	onlyCommented bool,
-	documentVersionId string,
-	documentVariationId string,
-	appType string,
-	queryType string,
-	userId string,
-	queueId string,
-	state string,
+	opts *GetKnowledgeKnowledgebaseDocumentsFeedbackOptions,
 ) (*KnowledgeDocumentFeedbackResponseListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/feedback"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	query.Set("onlyCommented", fmt.Sprint(onlyCommented))
-	if documentVersionId != "" {
-		query.Set("documentVersionId", documentVersionId)
-	}
-	if documentVariationId != "" {
-		query.Set("documentVariationId", documentVariationId)
-	}
-	if appType != "" {
-		query.Set("appType", appType)
-	}
-	if queryType != "" {
-		query.Set("queryType", queryType)
-	}
-	if userId != "" {
-		query.Set("userId", userId)
-	}
-	if queueId != "" {
-		query.Set("queueId", queueId)
-	}
-	if state != "" {
-		query.Set("state", state)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.OnlyCommented != nil {
+			query.Set("onlyCommented", fmt.Sprint(*opts.OnlyCommented))
+		}
+		if opts.DocumentVersionId != nil {
+			query.Set("documentVersionId", *opts.DocumentVersionId)
+		}
+		if opts.DocumentVariationId != nil {
+			query.Set("documentVariationId", *opts.DocumentVariationId)
+		}
+		if opts.AppType != nil {
+			query.Set("appType", *opts.AppType)
+		}
+		if opts.QueryType != nil {
+			query.Set("queryType", *opts.QueryType)
+		}
+		if opts.UserId != nil {
+			query.Set("userId", *opts.UserId)
+		}
+		if opts.QueueId != nil {
+			query.Set("queueId", *opts.QueueId)
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
 	}
 	var out *KnowledgeDocumentFeedbackResponseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -964,22 +1072,28 @@ func GetKnowledgeKnowledgebaseExportJob(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseImportJobOptions struct {
+	Expand []string
+}
+
 // GetKnowledgeKnowledgebaseImportJob: Get import job report
 func GetKnowledgeKnowledgebaseImportJob(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	importJobId string,
-	expand []string,
+	opts *GetKnowledgeKnowledgebaseImportJobOptions,
 ) (*KnowledgeImportJobResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/import/jobs/{importJobId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"importJobId"+"}", url.PathEscape(fmt.Sprint(importJobId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *KnowledgeImportJobResponse
@@ -1008,34 +1122,42 @@ func GetKnowledgeKnowledgebaseLabel(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseLabelsOptions struct {
+	Before               *string
+	After                *string
+	PageSize             *string
+	Name                 *string
+	IncludeDocumentCount *bool
+}
+
 // GetKnowledgeKnowledgebaseLabels: Get labels
 func GetKnowledgeKnowledgebaseLabels(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	before string,
-	after string,
-	pageSize string,
-	name string,
-	includeDocumentCount bool,
+	opts *GetKnowledgeKnowledgebaseLabelsOptions,
 ) (*LabelListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/labels"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.IncludeDocumentCount != nil {
+			query.Set("includeDocumentCount", fmt.Sprint(*opts.IncludeDocumentCount))
+		}
 	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	query.Set("includeDocumentCount", fmt.Sprint(includeDocumentCount))
 	var out *LabelListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1043,54 +1165,60 @@ func GetKnowledgeKnowledgebaseLabels(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseOperationsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+	UserId   []string
+	Type     []string
+	Status   []string
+	Interval *string
+	SourceId []string
+}
+
 // GetKnowledgeKnowledgebaseOperations: Get operations
 func GetKnowledgeKnowledgebaseOperations(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	before string,
-	after string,
-	pageSize string,
-	userId []string,
-	pType []string,
-	status []string,
-	interval string,
-	sourceId []string,
+	opts *GetKnowledgeKnowledgebaseOperationsOptions,
 ) (*OperationListing, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/operations"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	for _, v := range userId {
-		if v != "" {
-			query.Add("userId", v)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
 		}
-	}
-	for _, v := range pType {
-		if v != "" {
-			query.Add("type", v)
+		if opts.After != nil {
+			query.Set("after", *opts.After)
 		}
-	}
-	for _, v := range status {
-		if v != "" {
-			query.Add("status", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
 		}
-	}
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	for _, v := range sourceId {
-		if v != "" {
-			query.Add("sourceId", v)
+		for _, v := range opts.UserId {
+			if v != "" {
+				query.Add("userId", v)
+			}
+		}
+		for _, v := range opts.Type {
+			if v != "" {
+				query.Add("type", v)
+			}
+		}
+		for _, v := range opts.Status {
+			if v != "" {
+				query.Add("status", v)
+			}
+		}
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
+		}
+		for _, v := range opts.SourceId {
+			if v != "" {
+				query.Add("sourceId", v)
+			}
 		}
 	}
 	var out *OperationListing
@@ -1117,22 +1245,28 @@ func GetKnowledgeKnowledgebaseOperationsUsersQuery(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseParseJobOptions struct {
+	Expand []string
+}
+
 // GetKnowledgeKnowledgebaseParseJob: Get parse job report
 func GetKnowledgeKnowledgebaseParseJob(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	parseJobId string,
-	expand []string,
+	opts *GetKnowledgeKnowledgebaseParseJobOptions,
 ) (*KnowledgeParseJobResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/parse/jobs/{parseJobId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"parseJobId"+"}", url.PathEscape(fmt.Sprint(parseJobId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *KnowledgeParseJobResponse
@@ -1142,30 +1276,36 @@ func GetKnowledgeKnowledgebaseParseJob(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseSourcesOptions struct {
+	Type   *string
+	Expand []string
+	Ids    []string
+}
+
 // GetKnowledgeKnowledgebaseSources: Get Knowledge integration sources
 func GetKnowledgeKnowledgebaseSources(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	pType string,
-	expand []string,
-	ids []string,
+	opts *GetKnowledgeKnowledgebaseSourcesOptions,
 ) ([]*SourceBaseResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	if pType != "" {
-		query.Set("type", pType)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Type != nil {
+			query.Set("type", *opts.Type)
 		}
-	}
-	for _, v := range ids {
-		if v != "" {
-			query.Add("ids", v)
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		for _, v := range opts.Ids {
+			if v != "" {
+				query.Add("ids", v)
+			}
 		}
 	}
 	var out []*SourceBaseResponse
@@ -1175,22 +1315,28 @@ func GetKnowledgeKnowledgebaseSources(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseSourcesSalesforceSourceIdOptions struct {
+	Expand []string
+}
+
 // GetKnowledgeKnowledgebaseSourcesSalesforceSourceId: Get Salesforce Knowledge integration source
 func GetKnowledgeKnowledgebaseSourcesSalesforceSourceId(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	sourceId string,
-	expand []string,
+	opts *GetKnowledgeKnowledgebaseSourcesSalesforceSourceIdOptions,
 ) (*SalesforceSourceResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/salesforce/{sourceId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *SalesforceSourceResponse
@@ -1200,22 +1346,28 @@ func GetKnowledgeKnowledgebaseSourcesSalesforceSourceId(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseSourcesServicenowSourceIdOptions struct {
+	Expand []string
+}
+
 // GetKnowledgeKnowledgebaseSourcesServicenowSourceId: Get ServiceNow Knowledge integration source
 func GetKnowledgeKnowledgebaseSourcesServicenowSourceId(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	sourceId string,
-	expand []string,
+	opts *GetKnowledgeKnowledgebaseSourcesServicenowSourceIdOptions,
 ) (*ServiceNowSourceResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/servicenow/{sourceId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ServiceNowSourceResponse
@@ -1244,35 +1396,47 @@ func GetKnowledgeKnowledgebaseSynchronizeJob(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseUnansweredGroupOptions struct {
+	App       *string
+	DateStart *string
+	DateEnd   *string
+}
+
 // GetKnowledgeKnowledgebaseUnansweredGroup: Get knowledge base unanswered group for a particular groupId
 func GetKnowledgeKnowledgebaseUnansweredGroup(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
 	groupId string,
-	app string,
-	dateStart string,
-	dateEnd string,
+	opts *GetKnowledgeKnowledgebaseUnansweredGroupOptions,
 ) (*UnansweredGroup, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/unanswered/groups/{groupId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	if app != "" {
-		query.Set("app", app)
-	}
-	if dateStart != "" {
-		query.Set("dateStart", dateStart)
-	}
-	if dateEnd != "" {
-		query.Set("dateEnd", dateEnd)
+	if opts != nil {
+		if opts.App != nil {
+			query.Set("app", *opts.App)
+		}
+		if opts.DateStart != nil {
+			query.Set("dateStart", *opts.DateStart)
+		}
+		if opts.DateEnd != nil {
+			query.Set("dateEnd", *opts.DateEnd)
+		}
 	}
 	var out *UnansweredGroup
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroupOptions struct {
+	App       *string
+	DateStart *string
+	DateEnd   *string
 }
 
 // GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroup: Get knowledge base unanswered phrase group for a particular phraseGroupId
@@ -1282,9 +1446,7 @@ func GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroup(
 	knowledgeBaseId string,
 	groupId string,
 	phraseGroupId string,
-	app string,
-	dateStart string,
-	dateEnd string,
+	opts *GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroupOptions,
 ) (*UnansweredPhraseGroup, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/unanswered/groups/{groupId}/phrasegroups/{phraseGroupId}"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
@@ -1292,14 +1454,16 @@ func GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroup(
 	path = strings.ReplaceAll(path, "{"+"phraseGroupId"+"}", url.PathEscape(fmt.Sprint(phraseGroupId)))
 
 	query := url.Values{}
-	if app != "" {
-		query.Set("app", app)
-	}
-	if dateStart != "" {
-		query.Set("dateStart", dateStart)
-	}
-	if dateEnd != "" {
-		query.Set("dateEnd", dateEnd)
+	if opts != nil {
+		if opts.App != nil {
+			query.Set("app", *opts.App)
+		}
+		if opts.DateStart != nil {
+			query.Set("dateStart", *opts.DateStart)
+		}
+		if opts.DateEnd != nil {
+			query.Set("dateEnd", *opts.DateEnd)
+		}
 	}
 	var out *UnansweredPhraseGroup
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1308,27 +1472,33 @@ func GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroup(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebaseUnansweredGroupsOptions struct {
+	App       *string
+	DateStart *string
+	DateEnd   *string
+}
+
 // GetKnowledgeKnowledgebaseUnansweredGroups: Get knowledge base unanswered groups
 func GetKnowledgeKnowledgebaseUnansweredGroups(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	app string,
-	dateStart string,
-	dateEnd string,
+	opts *GetKnowledgeKnowledgebaseUnansweredGroupsOptions,
 ) (*UnansweredGroups, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/unanswered/groups"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	if app != "" {
-		query.Set("app", app)
-	}
-	if dateStart != "" {
-		query.Set("dateStart", dateStart)
-	}
-	if dateEnd != "" {
-		query.Set("dateEnd", dateEnd)
+	if opts != nil {
+		if opts.App != nil {
+			query.Set("app", *opts.App)
+		}
+		if opts.DateStart != nil {
+			query.Set("dateStart", *opts.DateStart)
+		}
+		if opts.DateEnd != nil {
+			query.Set("dateEnd", *opts.DateEnd)
+		}
 	}
 	var out *UnansweredGroups
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1356,47 +1526,55 @@ func GetKnowledgeKnowledgebaseUploadsUrlsJob(
 	return out, nil
 }
 
+type GetKnowledgeKnowledgebasesOptions struct {
+	Before       *string
+	After        *string
+	Limit        *string
+	PageSize     *string
+	Name         *string
+	CoreLanguage *string
+	Published    *bool
+	SortBy       *string
+	SortOrder    *string
+}
+
 // GetKnowledgeKnowledgebases: Get knowledge bases
 func GetKnowledgeKnowledgebases(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	limit string,
-	pageSize string,
-	name string,
-	coreLanguage string,
-	published bool,
-	sortBy string,
-	sortOrder string,
+	opts *GetKnowledgeKnowledgebasesOptions,
 ) (*KnowledgeBaseListing, error) {
 	path := "/api/v2/knowledge/knowledgebases"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if limit != "" {
-		query.Set("limit", limit)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if coreLanguage != "" {
-		query.Set("coreLanguage", coreLanguage)
-	}
-	query.Set("published", fmt.Sprint(published))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.Limit != nil {
+			query.Set("limit", *opts.Limit)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.CoreLanguage != nil {
+			query.Set("coreLanguage", *opts.CoreLanguage)
+		}
+		if opts.Published != nil {
+			query.Set("published", fmt.Sprint(*opts.Published))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *KnowledgeBaseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1422,41 +1600,47 @@ func GetKnowledgeSetting(
 	return out, nil
 }
 
+type GetKnowledgeSettingsOptions struct {
+	Before    *string
+	After     *string
+	PageSize  *string
+	Name      *string
+	SourceId  *string
+	SortBy    *string
+	SortOrder *string
+}
+
 // GetKnowledgeSettings: Get Knowledge settings.
 func GetKnowledgeSettings(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
-	name string,
-	sourceId string,
-	sortBy string,
-	sortOrder string,
+	opts *GetKnowledgeSettingsOptions,
 ) (*KnowledgeSettingListing, error) {
 	path := "/api/v2/knowledge/settings"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sourceId != "" {
-		query.Set("sourceId", sourceId)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SourceId != nil {
+			query.Set("sourceId", *opts.SourceId)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *KnowledgeSettingListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1465,20 +1649,26 @@ func GetKnowledgeSettings(
 	return out, nil
 }
 
+type GetKnowledgeSourceOptions struct {
+	Expand []string
+}
+
 // GetKnowledgeSource: Get source
 func GetKnowledgeSource(
 	ctx context.Context,
 	c *client.Client,
 	sourceId string,
-	expand []string,
+	opts *GetKnowledgeSourceOptions,
 ) (*V3SourceExpandableResponse, error) {
 	path := "/api/v2/knowledge/sources/{sourceId}"
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *V3SourceExpandableResponse
@@ -1528,29 +1718,35 @@ func GetKnowledgeSourceSynchronizationDeletion(
 	return out, nil
 }
 
+type GetKnowledgeSourceSynchronizationDeletionsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // GetKnowledgeSourceSynchronizationDeletions: Get deletion entries associated with the synchronization.
 func GetKnowledgeSourceSynchronizationDeletions(
 	ctx context.Context,
 	c *client.Client,
 	sourceId string,
 	synchronizationId string,
-	before string,
-	after string,
-	pageSize string,
+	opts *GetKnowledgeSourceSynchronizationDeletionsOptions,
 ) (*V3SynchronizationDeletionListing, error) {
 	path := "/api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/deletions"
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 	path = strings.ReplaceAll(path, "{"+"synchronizationId"+"}", url.PathEscape(fmt.Sprint(synchronizationId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *V3SynchronizationDeletionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1580,29 +1776,35 @@ func GetKnowledgeSourceSynchronizationUpload(
 	return out, nil
 }
 
+type GetKnowledgeSourceSynchronizationUploadsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // GetKnowledgeSourceSynchronizationUploads: Get file upload entries associated with the synchronization
 func GetKnowledgeSourceSynchronizationUploads(
 	ctx context.Context,
 	c *client.Client,
 	sourceId string,
 	synchronizationId string,
-	before string,
-	after string,
-	pageSize string,
+	opts *GetKnowledgeSourceSynchronizationUploadsOptions,
 ) (*V3SynchronizationUploadListing, error) {
 	path := "/api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/uploads"
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 	path = strings.ReplaceAll(path, "{"+"synchronizationId"+"}", url.PathEscape(fmt.Sprint(synchronizationId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *V3SynchronizationUploadListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1611,27 +1813,33 @@ func GetKnowledgeSourceSynchronizationUploads(
 	return out, nil
 }
 
+type GetKnowledgeSourceSynchronizationsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // GetKnowledgeSourceSynchronizations: Get synchronizations of a source.
 func GetKnowledgeSourceSynchronizations(
 	ctx context.Context,
 	c *client.Client,
 	sourceId string,
-	before string,
-	after string,
-	pageSize string,
+	opts *GetKnowledgeSourceSynchronizationsOptions,
 ) (*V3SynchronizationListing, error) {
 	path := "/api/v2/knowledge/sources/{sourceId}/synchronizations"
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *V3SynchronizationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1640,18 +1848,24 @@ func GetKnowledgeSourceSynchronizations(
 	return out, nil
 }
 
+type GetKnowledgeSourcesOptions struct {
+	Expand []string
+}
+
 // GetKnowledgeSources: List sources
 func GetKnowledgeSources(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
+	opts *GetKnowledgeSourcesOptions,
 ) (*V3SourceExpandableListing, error) {
 	path := "/api/v2/knowledge/sources"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *V3SourceExpandableListing
@@ -1661,25 +1875,31 @@ func GetKnowledgeSources(
 	return out, nil
 }
 
+type GetKnowledgeSourcesSynchronizationsOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // GetKnowledgeSourcesSynchronizations: Get synchronizations of all sources of the organization.
 func GetKnowledgeSourcesSynchronizations(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
+	opts *GetKnowledgeSourcesSynchronizationsOptions,
 ) (*V3SynchronizationListing, error) {
 	path := "/api/v2/knowledge/sources/synchronizations"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *V3SynchronizationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1688,25 +1908,35 @@ func GetKnowledgeSourcesSynchronizations(
 	return out, nil
 }
 
+type GetKnowledgeSourcesTagsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	TagName    *string
+	SourceIds  *string
+}
+
 // GetKnowledgeSourcesTags: Get tags across sources for the organization
 func GetKnowledgeSourcesTags(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	tagName string,
-	sourceIds string,
+	opts *GetKnowledgeSourcesTagsOptions,
 ) (*OrgV3SourcesTagsResponse, error) {
 	path := "/api/v2/knowledge/sources/tags"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if tagName != "" {
-		query.Set("tagName", tagName)
-	}
-	if sourceIds != "" {
-		query.Set("sourceIds", sourceIds)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.TagName != nil {
+			query.Set("tagName", *opts.TagName)
+		}
+		if opts.SourceIds != nil {
+			query.Set("sourceIds", *opts.SourceIds)
+		}
 	}
 	var out *OrgV3SourcesTagsResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1715,21 +1945,31 @@ func GetKnowledgeSourcesTags(
 	return out, nil
 }
 
+type GetKnowledgeSourcesTagsGroupedOptions struct {
+	PageNumber *int
+	PageSize   *int
+	TagName    *string
+}
+
 // GetKnowledgeSourcesTagsGrouped: Get tags grouped by source for the organization
 func GetKnowledgeSourcesTagsGrouped(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	tagName string,
+	opts *GetKnowledgeSourcesTagsGroupedOptions,
 ) (*V3SourceTagsGroupedResponse, error) {
 	path := "/api/v2/knowledge/sources/tags/grouped"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if tagName != "" {
-		query.Set("tagName", tagName)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.TagName != nil {
+			query.Set("tagName", *opts.TagName)
+		}
 	}
 	var out *V3SourceTagsGroupedResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2158,21 +2398,27 @@ func PostKnowledgeGuestSessionDocumentsPresentations(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
+type PostKnowledgeGuestSessionDocumentsSearchOptions struct {
+	Expand []string
+}
+
 // PostKnowledgeGuestSessionDocumentsSearch: Search the documents in a guest session.
 func PostKnowledgeGuestSessionDocumentsSearch(
 	ctx context.Context,
 	c *client.Client,
 	sessionId string,
-	expand []string,
 	body *KnowledgeDocumentGuestSearchRequest,
+	opts *PostKnowledgeGuestSessionDocumentsSearchOptions,
 ) (*KnowledgeDocumentGuestSearch, error) {
 	path := "/api/v2/knowledge/guest/sessions/{sessionId}/documents/search"
 	path = strings.ReplaceAll(path, "{"+"sessionId"+"}", url.PathEscape(fmt.Sprint(sessionId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *KnowledgeDocumentGuestSearch
@@ -2430,21 +2676,27 @@ func PostKnowledgeKnowledgebaseDocumentsPresentations(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
+type PostKnowledgeKnowledgebaseDocumentsQueryOptions struct {
+	Expand []string
+}
+
 // PostKnowledgeKnowledgebaseDocumentsQuery: Query for knowledge documents.
 func PostKnowledgeKnowledgebaseDocumentsQuery(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	expand []string,
 	body *KnowledgeDocumentQuery,
+	opts *PostKnowledgeKnowledgebaseDocumentsQueryOptions,
 ) (*KnowledgeDocumentQueryResponse, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/query"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *KnowledgeDocumentQueryResponse
@@ -2454,21 +2706,27 @@ func PostKnowledgeKnowledgebaseDocumentsQuery(
 	return out, nil
 }
 
+type PostKnowledgeKnowledgebaseDocumentsSearchOptions struct {
+	Expand []string
+}
+
 // PostKnowledgeKnowledgebaseDocumentsSearch: Search the documents in a knowledge base.
 func PostKnowledgeKnowledgebaseDocumentsSearch(
 	ctx context.Context,
 	c *client.Client,
 	knowledgeBaseId string,
-	expand []string,
 	body *KnowledgeDocumentSearchRequest,
+	opts *PostKnowledgeKnowledgebaseDocumentsSearchOptions,
 ) (*KnowledgeDocumentSearch, error) {
 	path := "/api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/search"
 	path = strings.ReplaceAll(path, "{"+"knowledgeBaseId"+"}", url.PathEscape(fmt.Sprint(knowledgeBaseId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *KnowledgeDocumentSearch

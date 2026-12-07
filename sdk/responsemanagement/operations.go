@@ -48,25 +48,35 @@ func DeleteResponsemanagementResponseasset(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetResponsemanagementLibrariesOptions struct {
+	PageNumber              *int
+	PageSize                *int
+	MessagingTemplateFilter *string
+	LibraryPrefix           *string
+}
+
 // GetResponsemanagementLibraries: Gets a list of existing response libraries.
 func GetResponsemanagementLibraries(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	messagingTemplateFilter string,
-	libraryPrefix string,
+	opts *GetResponsemanagementLibrariesOptions,
 ) (*LibraryEntityListing, error) {
 	path := "/api/v2/responsemanagement/libraries"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if messagingTemplateFilter != "" {
-		query.Set("messagingTemplateFilter", messagingTemplateFilter)
-	}
-	if libraryPrefix != "" {
-		query.Set("libraryPrefix", libraryPrefix)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.MessagingTemplateFilter != nil {
+			query.Set("messagingTemplateFilter", *opts.MessagingTemplateFilter)
+		}
+		if opts.LibraryPrefix != nil {
+			query.Set("libraryPrefix", *opts.LibraryPrefix)
+		}
 	}
 	var out *LibraryEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -92,25 +102,35 @@ func GetResponsemanagementLibrariesDivisionview(
 	return out, nil
 }
 
+type GetResponsemanagementLibrariesDivisionviewsOptions struct {
+	PageNumber              *int
+	PageSize                *int
+	MessagingTemplateFilter *string
+	LibraryPrefix           *string
+}
+
 // GetResponsemanagementLibrariesDivisionviews: Gets a list of existing response libraries.
 func GetResponsemanagementLibrariesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	messagingTemplateFilter string,
-	libraryPrefix string,
+	opts *GetResponsemanagementLibrariesDivisionviewsOptions,
 ) (*LibraryDivisionViewEntityListing, error) {
 	path := "/api/v2/responsemanagement/libraries/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if messagingTemplateFilter != "" {
-		query.Set("messagingTemplateFilter", messagingTemplateFilter)
-	}
-	if libraryPrefix != "" {
-		query.Set("libraryPrefix", libraryPrefix)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.MessagingTemplateFilter != nil {
+			query.Set("messagingTemplateFilter", *opts.MessagingTemplateFilter)
+		}
+		if opts.LibraryPrefix != nil {
+			query.Set("libraryPrefix", *opts.LibraryPrefix)
+		}
 	}
 	var out *LibraryDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -136,19 +156,25 @@ func GetResponsemanagementLibrary(
 	return out, nil
 }
 
+type GetResponsemanagementResponseOptions struct {
+	Expand *string
+}
+
 // GetResponsemanagementResponse: Get details about an existing response.
 func GetResponsemanagementResponse(
 	ctx context.Context,
 	c *client.Client,
 	responseId string,
-	expand string,
+	opts *GetResponsemanagementResponseOptions,
 ) (*Response, error) {
 	path := "/api/v2/responsemanagement/responses/{responseId}"
 	path = strings.ReplaceAll(path, "{"+"responseId"+"}", url.PathEscape(fmt.Sprint(responseId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *Response
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -191,14 +217,18 @@ func GetResponsemanagementResponseassetsStatusStatusId(
 	return out, nil
 }
 
+type GetResponsemanagementResponsesOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Expand     *string
+}
+
 // GetResponsemanagementResponses: Gets a list of existing responses.
 func GetResponsemanagementResponses(
 	ctx context.Context,
 	c *client.Client,
 	libraryId string,
-	pageNumber int,
-	pageSize int,
-	expand string,
+	opts *GetResponsemanagementResponsesOptions,
 ) (*ResponseEntityListing, error) {
 	path := "/api/v2/responsemanagement/responses"
 
@@ -206,10 +236,16 @@ func GetResponsemanagementResponses(
 	if libraryId != "" {
 		query.Set("libraryId", libraryId)
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *ResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -267,19 +303,29 @@ func PostResponsemanagementLibrariesBulk(
 	return out, nil
 }
 
+type PostResponsemanagementLibrariesQueryOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // PostResponsemanagementLibrariesQuery: Query libraries using criteria. Users can set DivisionId parameter as '*' to fetch libraries that aren't associated with any divisions.
 func PostResponsemanagementLibrariesQuery(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
 	body *QueryCriteriaQuery,
+	opts *PostResponsemanagementLibrariesQueryOptions,
 ) (*LibraryEntityListing, error) {
 	path := "/api/v2/responsemanagement/libraries/query"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *LibraryEntityListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -303,19 +349,25 @@ func PostResponsemanagementResponseassetsBulk(
 	return out, nil
 }
 
+type PostResponsemanagementResponseassetsSearchOptions struct {
+	Expand []string
+}
+
 // PostResponsemanagementResponseassetsSearch: Search response assets
 func PostResponsemanagementResponseassetsSearch(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
 	body *ResponseAssetSearchRequest,
+	opts *PostResponsemanagementResponseassetsSearchOptions,
 ) (*ResponseAssetSearchResults, error) {
 	path := "/api/v2/responsemanagement/responseassets/search"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ResponseAssetSearchResults
@@ -341,18 +393,24 @@ func PostResponsemanagementResponseassetsUploads(
 	return out, nil
 }
 
+type PostResponsemanagementResponsesOptions struct {
+	Expand *string
+}
+
 // PostResponsemanagementResponses: Create a response.
 func PostResponsemanagementResponses(
 	ctx context.Context,
 	c *client.Client,
-	expand string,
 	body *Response,
+	opts *PostResponsemanagementResponsesOptions,
 ) (*Response, error) {
 	path := "/api/v2/responsemanagement/responses"
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *Response
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -411,20 +469,26 @@ func PutResponsemanagementLibrary(
 	return out, nil
 }
 
+type PutResponsemanagementResponseOptions struct {
+	Expand *string
+}
+
 // PutResponsemanagementResponse: Update an existing response.
 func PutResponsemanagementResponse(
 	ctx context.Context,
 	c *client.Client,
 	responseId string,
-	expand string,
 	body *Response,
+	opts *PutResponsemanagementResponseOptions,
 ) (*Response, error) {
 	path := "/api/v2/responsemanagement/responses/{responseId}"
 	path = strings.ReplaceAll(path, "{"+"responseId"+"}", url.PathEscape(fmt.Sprint(responseId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *Response
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {

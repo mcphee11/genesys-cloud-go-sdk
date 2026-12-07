@@ -71,28 +71,40 @@ func GetOrganizationsLimitsChangerequest(
 	return out, nil
 }
 
+type GetOrganizationsLimitsChangerequestsOptions struct {
+	After    *int64
+	Before   *int64
+	Status   *string
+	PageSize *int
+	Expand   []string
+}
+
 // GetOrganizationsLimitsChangerequests: Get the available limit change requests
 func GetOrganizationsLimitsChangerequests(
 	ctx context.Context,
 	c *client.Client,
-	after int64,
-	before int64,
-	status string,
-	pageSize int,
-	expand []string,
+	opts *GetOrganizationsLimitsChangerequestsOptions,
 ) (*LimitChangeRequestsEntityListing, error) {
 	path := "/api/v2/organizations/limits/changerequests"
 
 	query := url.Values{}
-	query.Set("after", fmt.Sprint(after))
-	query.Set("before", fmt.Sprint(before))
-	if status != "" {
-		query.Set("status", status)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", fmt.Sprint(*opts.After))
+		}
+		if opts.Before != nil {
+			query.Set("before", fmt.Sprint(*opts.Before))
+		}
+		if opts.Status != nil {
+			query.Set("status", *opts.Status)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *LimitChangeRequestsEntityListing
@@ -166,18 +178,28 @@ func GetOrganizationsLimitsNamespaceDefaults(
 	return out, nil
 }
 
+type GetOrganizationsLimitsNamespacesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetOrganizationsLimitsNamespaces: Get the available limit namespaces
 func GetOrganizationsLimitsNamespaces(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetOrganizationsLimitsNamespacesOptions,
 ) (*PagedNamespaceListing, error) {
 	path := "/api/v2/organizations/limits/namespaces"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *PagedNamespaceListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

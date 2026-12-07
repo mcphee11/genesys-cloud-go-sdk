@@ -39,25 +39,35 @@ func GetGreeting(
 	return out, nil
 }
 
+type GetGreetingDownloadsOptions struct {
+	FormatId *string
+}
+
 // GetGreetingDownloads: Download a organization greeting recording
 func GetGreetingDownloads(
 	ctx context.Context,
 	c *client.Client,
 	greetingId string,
-	formatId string,
+	opts *GetGreetingDownloadsOptions,
 ) (*GreetingMediaInfo, error) {
 	path := "/api/v2/greetings/{greetingId}/downloads"
 	path = strings.ReplaceAll(path, "{"+"greetingId"+"}", url.PathEscape(fmt.Sprint(greetingId)))
 
 	query := url.Values{}
-	if formatId != "" {
-		query.Set("formatId", formatId)
+	if opts != nil {
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
 	}
 	var out *GreetingMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGreetingGroupsDownloadsOptions struct {
+	FormatId *string
 }
 
 // GetGreetingGroupsDownloads: Download a group greeting recording
@@ -65,20 +75,26 @@ func GetGreetingGroupsDownloads(
 	ctx context.Context,
 	c *client.Client,
 	greetingId string,
-	formatId string,
+	opts *GetGreetingGroupsDownloadsOptions,
 ) (*GreetingMediaInfo, error) {
 	path := "/api/v2/greetings/{greetingId}/groups/downloads"
 	path = strings.ReplaceAll(path, "{"+"greetingId"+"}", url.PathEscape(fmt.Sprint(greetingId)))
 
 	query := url.Values{}
-	if formatId != "" {
-		query.Set("formatId", formatId)
+	if opts != nil {
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
 	}
 	var out *GreetingMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGreetingMediaOptions struct {
+	FormatId *string
 }
 
 // GetGreetingMedia: Get media playback URI for this greeting
@@ -86,20 +102,26 @@ func GetGreetingMedia(
 	ctx context.Context,
 	c *client.Client,
 	greetingId string,
-	formatId string,
+	opts *GetGreetingMediaOptions,
 ) (*GreetingMediaInfo, error) {
 	path := "/api/v2/greetings/{greetingId}/media"
 	path = strings.ReplaceAll(path, "{"+"greetingId"+"}", url.PathEscape(fmt.Sprint(greetingId)))
 
 	query := url.Values{}
-	if formatId != "" {
-		query.Set("formatId", formatId)
+	if opts != nil {
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
 	}
 	var out *GreetingMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetGreetingUsersDownloadsOptions struct {
+	FormatId *string
 }
 
 // GetGreetingUsersDownloads: Download a user greeting recording
@@ -107,14 +129,16 @@ func GetGreetingUsersDownloads(
 	ctx context.Context,
 	c *client.Client,
 	greetingId string,
-	formatId string,
+	opts *GetGreetingUsersDownloadsOptions,
 ) (*GreetingMediaInfo, error) {
 	path := "/api/v2/greetings/{greetingId}/users/downloads"
 	path = strings.ReplaceAll(path, "{"+"greetingId"+"}", url.PathEscape(fmt.Sprint(greetingId)))
 
 	query := url.Values{}
-	if formatId != "" {
-		query.Set("formatId", formatId)
+	if opts != nil {
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
 	}
 	var out *GreetingMediaInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -123,18 +147,28 @@ func GetGreetingUsersDownloads(
 	return out, nil
 }
 
+type GetGreetingsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetGreetings: Gets an Organization's Greetings
 func GetGreetings(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetGreetingsOptions,
 ) (*DomainEntityListing, error) {
 	path := "/api/v2/greetings"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *DomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -157,20 +191,30 @@ func GetGreetingsDefaults(
 	return out, nil
 }
 
+type GetGroupGreetingsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetGroupGreetings: Get a list of the Group's Greetings
 func GetGroupGreetings(
 	ctx context.Context,
 	c *client.Client,
 	groupId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetGroupGreetingsOptions,
 ) (*GreetingListing, error) {
 	path := "/api/v2/groups/{groupId}/greetings"
 	path = strings.ReplaceAll(path, "{"+"groupId"+"}", url.PathEscape(fmt.Sprint(groupId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *GreetingListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -195,20 +239,30 @@ func GetGroupGreetingsDefaults(
 	return out, nil
 }
 
+type GetUserGreetingsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetUserGreetings: Get a list of the User's Greetings
 func GetUserGreetings(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetUserGreetingsOptions,
 ) (*DomainEntityListing, error) {
 	path := "/api/v2/users/{userId}/greetings"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *DomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

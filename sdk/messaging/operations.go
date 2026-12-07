@@ -63,18 +63,28 @@ func GetMessagingSetting(
 	return out, nil
 }
 
+type GetMessagingSettingsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetMessagingSettings: Get a list of messaging settings
 func GetMessagingSettings(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetMessagingSettingsOptions,
 ) (*MessagingConfigListing, error) {
 	path := "/api/v2/messaging/settings"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *MessagingConfigListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -97,18 +107,28 @@ func GetMessagingSettingsDefault(
 	return out, nil
 }
 
+type GetMessagingSupportedcontentOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetMessagingSupportedcontent: Get a list of Supported Content profiles
 func GetMessagingSupportedcontent(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetMessagingSupportedcontentOptions,
 ) (*SupportedContentListing, error) {
 	path := "/api/v2/messaging/supportedcontent"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *SupportedContentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

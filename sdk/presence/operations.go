@@ -48,19 +48,25 @@ func DeletePresencedefinition(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetPresenceDefinitionOptions struct {
+	LocaleCode *string
+}
+
 // GetPresenceDefinition: Get a Presence Definition
 func GetPresenceDefinition(
 	ctx context.Context,
 	c *client.Client,
 	definitionId string,
-	localeCode string,
+	opts *GetPresenceDefinitionOptions,
 ) (*OrganizationPresenceDefinition, error) {
 	path := "/api/v2/presence/definitions/{definitionId}"
 	path = strings.ReplaceAll(path, "{"+"definitionId"+"}", url.PathEscape(fmt.Sprint(definitionId)))
 
 	query := url.Values{}
-	if localeCode != "" {
-		query.Set("localeCode", localeCode)
+	if opts != nil {
+		if opts.LocaleCode != nil {
+			query.Set("localeCode", *opts.LocaleCode)
+		}
 	}
 	var out *OrganizationPresenceDefinition
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -69,27 +75,33 @@ func GetPresenceDefinition(
 	return out, nil
 }
 
+type GetPresenceDefinitionsOptions struct {
+	Deactivated *string
+	DivisionId  []string
+	LocaleCode  *string
+}
+
 // GetPresenceDefinitions: Get a list of Presence Definitions. View permission enforcement only applies to presence definitions assigned to a division
 func GetPresenceDefinitions(
 	ctx context.Context,
 	c *client.Client,
-	deactivated string,
-	divisionId []string,
-	localeCode string,
+	opts *GetPresenceDefinitionsOptions,
 ) (*OrganizationPresenceDefinitionEntityListing, error) {
 	path := "/api/v2/presence/definitions"
 
 	query := url.Values{}
-	if deactivated != "" {
-		query.Set("deactivated", deactivated)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+	if opts != nil {
+		if opts.Deactivated != nil {
+			query.Set("deactivated", *opts.Deactivated)
 		}
-	}
-	if localeCode != "" {
-		query.Set("localeCode", localeCode)
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		if opts.LocaleCode != nil {
+			query.Set("localeCode", *opts.LocaleCode)
+		}
 	}
 	var out *OrganizationPresenceDefinitionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -130,17 +142,23 @@ func GetPresenceSource(
 	return out, nil
 }
 
+type GetPresenceSourcesOptions struct {
+	Deactivated *string
+}
+
 // GetPresenceSources: Get a list of Presence Sources
 func GetPresenceSources(
 	ctx context.Context,
 	c *client.Client,
-	deactivated string,
+	opts *GetPresenceSourcesOptions,
 ) (*SourceEntityListing, error) {
 	path := "/api/v2/presence/sources"
 
 	query := url.Values{}
-	if deactivated != "" {
-		query.Set("deactivated", deactivated)
+	if opts != nil {
+		if opts.Deactivated != nil {
+			query.Set("deactivated", *opts.Deactivated)
+		}
 	}
 	var out *SourceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -166,19 +184,25 @@ func GetPresenceUserPrimarysource(
 	return out, nil
 }
 
+type GetPresencedefinitionOptions struct {
+	LocaleCode *string
+}
+
 // GetPresencedefinition: Get a Presence Definition. Apps should migrate to use GET /api/v2/presence/definitions/{definitionId} instead
 func GetPresencedefinition(
 	ctx context.Context,
 	c *client.Client,
 	presenceId string,
-	localeCode string,
+	opts *GetPresencedefinitionOptions,
 ) (*OrganizationPresence, error) {
 	path := "/api/v2/presencedefinitions/{presenceId}"
 	path = strings.ReplaceAll(path, "{"+"presenceId"+"}", url.PathEscape(fmt.Sprint(presenceId)))
 
 	query := url.Values{}
-	if localeCode != "" {
-		query.Set("localeCode", localeCode)
+	if opts != nil {
+		if opts.LocaleCode != nil {
+			query.Set("localeCode", *opts.LocaleCode)
+		}
 	}
 	var out *OrganizationPresence
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -187,25 +211,35 @@ func GetPresencedefinition(
 	return out, nil
 }
 
+type GetPresencedefinitionsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Deleted    *string
+	LocaleCode *string
+}
+
 // GetPresencedefinitions: Get an Organization's list of Presence Definitions. Apps should migrate to use GET /api/v2/presence/definitions instead
 func GetPresencedefinitions(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	deleted string,
-	localeCode string,
+	opts *GetPresencedefinitionsOptions,
 ) (*OrganizationPresenceEntityListing, error) {
 	path := "/api/v2/presencedefinitions"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if deleted != "" {
-		query.Set("deleted", deleted)
-	}
-	if localeCode != "" {
-		query.Set("localeCode", localeCode)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Deleted != nil {
+			query.Set("deleted", *opts.Deleted)
+		}
+		if opts.LocaleCode != nil {
+			query.Set("localeCode", *opts.LocaleCode)
+		}
 	}
 	var out *OrganizationPresenceEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -265,20 +299,26 @@ func GetUserPresencesPurecloud(
 	return out, nil
 }
 
+type GetUsersPresenceBulkOptions struct {
+	Id []string
+}
+
 // GetUsersPresenceBulk: Get bulk user presences for a single presence source
 func GetUsersPresenceBulk(
 	ctx context.Context,
 	c *client.Client,
 	sourceId string,
-	id []string,
+	opts *GetUsersPresenceBulkOptions,
 ) ([]*UcUserPresence, error) {
 	path := "/api/v2/users/presences/{sourceId}/bulk"
 	path = strings.ReplaceAll(path, "{"+"sourceId"+"}", url.PathEscape(fmt.Sprint(sourceId)))
 
 	query := url.Values{}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
 	}
 	var out []*UcUserPresence
@@ -288,18 +328,24 @@ func GetUsersPresenceBulk(
 	return out, nil
 }
 
+type GetUsersPresencesPurecloudBulkOptions struct {
+	Id []string
+}
+
 // GetUsersPresencesPurecloudBulk: Get bulk user presences for a Genesys Cloud (PURECLOUD) presence source
 func GetUsersPresencesPurecloudBulk(
 	ctx context.Context,
 	c *client.Client,
-	id []string,
+	opts *GetUsersPresencesPurecloudBulkOptions,
 ) ([]*UcUserPresence, error) {
 	path := "/api/v2/users/presences/purecloud/bulk"
 
 	query := url.Values{}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
 	}
 	var out []*UcUserPresence

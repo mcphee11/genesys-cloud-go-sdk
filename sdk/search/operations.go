@@ -46,13 +46,17 @@ func GetDocumentationSearch(
 	return out, nil
 }
 
+type GetSearchOptions struct {
+	Expand  []string
+	Profile *bool
+}
+
 // GetSearch: Search using the q64 value returned from a previous search.
 func GetSearch(
 	ctx context.Context,
 	c *client.Client,
 	q64 string,
-	expand []string,
-	profile bool,
+	opts *GetSearchOptions,
 ) (*JsonNodeSearchResponse, error) {
 	path := "/api/v2/search"
 
@@ -60,12 +64,16 @@ func GetSearch(
 	if q64 != "" {
 		query.Set("q64", q64)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.Profile != nil {
+			query.Set("profile", fmt.Sprint(*opts.Profile))
 		}
 	}
-	query.Set("profile", fmt.Sprint(profile))
 	var out *JsonNodeSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -73,13 +81,17 @@ func GetSearch(
 	return out, nil
 }
 
+type GetSearchSuggestOptions struct {
+	Expand  []string
+	Profile *bool
+}
+
 // GetSearchSuggest: Suggest resources using the q64 value returned from a previous suggest query.
 func GetSearchSuggest(
 	ctx context.Context,
 	c *client.Client,
 	q64 string,
-	expand []string,
-	profile bool,
+	opts *GetSearchSuggestOptions,
 ) (*JsonNodeSearchResponse, error) {
 	path := "/api/v2/search/suggest"
 
@@ -87,12 +99,16 @@ func GetSearchSuggest(
 	if q64 != "" {
 		query.Set("q64", q64)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.Profile != nil {
+			query.Set("profile", fmt.Sprint(*opts.Profile))
 		}
 	}
-	query.Set("profile", fmt.Sprint(profile))
 	var out *JsonNodeSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -132,17 +148,25 @@ func PostDocumentationSearch(
 	return out, nil
 }
 
+type PostSearchOptions struct {
+	Profile *bool
+}
+
 // PostSearch: Search resources.
 func PostSearch(
 	ctx context.Context,
 	c *client.Client,
-	profile bool,
 	body *SearchRequest,
+	opts *PostSearchOptions,
 ) (*JsonNodeSearchResponse, error) {
 	path := "/api/v2/search"
 
 	query := url.Values{}
-	query.Set("profile", fmt.Sprint(profile))
+	if opts != nil {
+		if opts.Profile != nil {
+			query.Set("profile", fmt.Sprint(*opts.Profile))
+		}
+	}
 	var out *JsonNodeSearchResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -150,17 +174,25 @@ func PostSearch(
 	return out, nil
 }
 
+type PostSearchSuggestOptions struct {
+	Profile *bool
+}
+
 // PostSearchSuggest: Suggest resources.
 func PostSearchSuggest(
 	ctx context.Context,
 	c *client.Client,
-	profile bool,
 	body *SuggestSearchRequest,
+	opts *PostSearchSuggestOptions,
 ) (*JsonNodeSearchResponse, error) {
 	path := "/api/v2/search/suggest"
 
 	query := url.Values{}
-	query.Set("profile", fmt.Sprint(profile))
+	if opts != nil {
+		if opts.Profile != nil {
+			query.Set("profile", fmt.Sprint(*opts.Profile))
+		}
+	}
 	var out *JsonNodeSearchResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

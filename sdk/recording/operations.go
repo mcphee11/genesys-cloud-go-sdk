@@ -112,48 +112,56 @@ func DeleteRecordingMediaretentionpolicy(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetConversationRecordingOptions struct {
+	FormatId        *string
+	EmailFormatId   *string
+	ChatFormatId    *string
+	MessageFormatId *string
+	Download        *bool
+	FileName        *string
+	Locale          *string
+	MediaFormats    []string
+}
+
 // GetConversationRecording: Gets a specific recording.
 func GetConversationRecording(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
 	recordingId string,
-	formatId string,
-	emailFormatId string,
-	chatFormatId string,
-	messageFormatId string,
-	download bool,
-	fileName string,
-	locale string,
-	mediaFormats []string,
+	opts *GetConversationRecordingOptions,
 ) (*Recording, error) {
 	path := "/api/v2/conversations/{conversationId}/recordings/{recordingId}"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	if formatId != "" {
-		query.Set("formatId", formatId)
-	}
-	if emailFormatId != "" {
-		query.Set("emailFormatId", emailFormatId)
-	}
-	if chatFormatId != "" {
-		query.Set("chatFormatId", chatFormatId)
-	}
-	if messageFormatId != "" {
-		query.Set("messageFormatId", messageFormatId)
-	}
-	query.Set("download", fmt.Sprint(download))
-	if fileName != "" {
-		query.Set("fileName", fileName)
-	}
-	if locale != "" {
-		query.Set("locale", locale)
-	}
-	for _, v := range mediaFormats {
-		if v != "" {
-			query.Add("mediaFormats", v)
+	if opts != nil {
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
+		if opts.EmailFormatId != nil {
+			query.Set("emailFormatId", *opts.EmailFormatId)
+		}
+		if opts.ChatFormatId != nil {
+			query.Set("chatFormatId", *opts.ChatFormatId)
+		}
+		if opts.MessageFormatId != nil {
+			query.Set("messageFormatId", *opts.MessageFormatId)
+		}
+		if opts.Download != nil {
+			query.Set("download", fmt.Sprint(*opts.Download))
+		}
+		if opts.FileName != nil {
+			query.Set("fileName", *opts.FileName)
+		}
+		if opts.Locale != nil {
+			query.Set("locale", *opts.Locale)
+		}
+		for _, v := range opts.MediaFormats {
+			if v != "" {
+				query.Add("mediaFormats", v)
+			}
 		}
 	}
 	var out *Recording
@@ -239,34 +247,44 @@ func GetConversationRecordingmetadataRecordingId(
 	return out, nil
 }
 
+type GetConversationRecordingsOptions struct {
+	MaxWaitMs                                  *int
+	FormatId                                   *string
+	MediaFormats                               []string
+	Locale                                     *string
+	IncludePauseAnnotationsForScreenRecordings *bool
+}
+
 // GetConversationRecordings: Get all of a Conversation's Recordings.
 func GetConversationRecordings(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
-	maxWaitMs int,
-	formatId string,
-	mediaFormats []string,
-	locale string,
-	includePauseAnnotationsForScreenRecordings bool,
+	opts *GetConversationRecordingsOptions,
 ) ([]*Recording, error) {
 	path := "/api/v2/conversations/{conversationId}/recordings"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	query.Set("maxWaitMs", fmt.Sprint(maxWaitMs))
-	if formatId != "" {
-		query.Set("formatId", formatId)
-	}
-	for _, v := range mediaFormats {
-		if v != "" {
-			query.Add("mediaFormats", v)
+	if opts != nil {
+		if opts.MaxWaitMs != nil {
+			query.Set("maxWaitMs", fmt.Sprint(*opts.MaxWaitMs))
+		}
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
+		for _, v := range opts.MediaFormats {
+			if v != "" {
+				query.Add("mediaFormats", v)
+			}
+		}
+		if opts.Locale != nil {
+			query.Set("locale", *opts.Locale)
+		}
+		if opts.IncludePauseAnnotationsForScreenRecordings != nil {
+			query.Set("includePauseAnnotationsForScreenRecordings", fmt.Sprint(*opts.IncludePauseAnnotationsForScreenRecordings))
 		}
 	}
-	if locale != "" {
-		query.Set("locale", locale)
-	}
-	query.Set("includePauseAnnotationsForScreenRecordings", fmt.Sprint(includePauseAnnotationsForScreenRecordings))
 	var out []*Recording
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -291,46 +309,54 @@ func GetOrphanrecording(
 	return out, nil
 }
 
+type GetOrphanrecordingMediaOptions struct {
+	FormatId        *string
+	EmailFormatId   *string
+	ChatFormatId    *string
+	MessageFormatId *string
+	Download        *bool
+	FileName        *string
+	Locale          *string
+	MediaFormats    []string
+}
+
 // GetOrphanrecordingMedia: Gets the media of a single orphan recording
 func GetOrphanrecordingMedia(
 	ctx context.Context,
 	c *client.Client,
 	orphanId string,
-	formatId string,
-	emailFormatId string,
-	chatFormatId string,
-	messageFormatId string,
-	download bool,
-	fileName string,
-	locale string,
-	mediaFormats []string,
+	opts *GetOrphanrecordingMediaOptions,
 ) (*Recording, error) {
 	path := "/api/v2/orphanrecordings/{orphanId}/media"
 	path = strings.ReplaceAll(path, "{"+"orphanId"+"}", url.PathEscape(fmt.Sprint(orphanId)))
 
 	query := url.Values{}
-	if formatId != "" {
-		query.Set("formatId", formatId)
-	}
-	if emailFormatId != "" {
-		query.Set("emailFormatId", emailFormatId)
-	}
-	if chatFormatId != "" {
-		query.Set("chatFormatId", chatFormatId)
-	}
-	if messageFormatId != "" {
-		query.Set("messageFormatId", messageFormatId)
-	}
-	query.Set("download", fmt.Sprint(download))
-	if fileName != "" {
-		query.Set("fileName", fileName)
-	}
-	if locale != "" {
-		query.Set("locale", locale)
-	}
-	for _, v := range mediaFormats {
-		if v != "" {
-			query.Add("mediaFormats", v)
+	if opts != nil {
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
+		if opts.EmailFormatId != nil {
+			query.Set("emailFormatId", *opts.EmailFormatId)
+		}
+		if opts.ChatFormatId != nil {
+			query.Set("chatFormatId", *opts.ChatFormatId)
+		}
+		if opts.MessageFormatId != nil {
+			query.Set("messageFormatId", *opts.MessageFormatId)
+		}
+		if opts.Download != nil {
+			query.Set("download", fmt.Sprint(*opts.Download))
+		}
+		if opts.FileName != nil {
+			query.Set("fileName", *opts.FileName)
+		}
+		if opts.Locale != nil {
+			query.Set("locale", *opts.Locale)
+		}
+		for _, v := range opts.MediaFormats {
+			if v != "" {
+				query.Add("mediaFormats", v)
+			}
 		}
 	}
 	var out *Recording
@@ -340,41 +366,53 @@ func GetOrphanrecordingMedia(
 	return out, nil
 }
 
+type GetOrphanrecordingsOptions struct {
+	PageSize        *int
+	PageNumber      *int
+	SortBy          *string
+	Expand          []string
+	NextPage        *string
+	PreviousPage    *string
+	HasConversation *bool
+	Media           *string
+}
+
 // GetOrphanrecordings: Gets all orphan recordings. When querying without 'hasConversation = true', the results are capped at 500 orphan recordings
 func GetOrphanrecordings(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	hasConversation bool,
-	media string,
+	opts *GetOrphanrecordingsOptions,
 ) (*OrphanRecordingListing, error) {
 	path := "/api/v2/orphanrecordings"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	query.Set("hasConversation", fmt.Sprint(hasConversation))
-	if media != "" {
-		query.Set("media", media)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.HasConversation != nil {
+			query.Set("hasConversation", fmt.Sprint(*opts.HasConversation))
+		}
+		if opts.Media != nil {
+			query.Set("media", *opts.Media)
+		}
 	}
 	var out *OrphanRecordingListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -400,48 +438,66 @@ func GetRecordingBatchrequest(
 	return out, nil
 }
 
+type GetRecordingCrossplatformMediaretentionpoliciesOptions struct {
+	PageSize            *int
+	PageNumber          *int
+	SortBy              *string
+	Expand              []string
+	NextPage            *string
+	PreviousPage        *string
+	Name                *string
+	Enabled             *bool
+	Summary             *bool
+	HasErrors           *bool
+	DeleteDaysThreshold *int
+}
+
 // GetRecordingCrossplatformMediaretentionpolicies: Gets media retention policy list with query options to filter on name and enabled.
 func GetRecordingCrossplatformMediaretentionpolicies(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	name string,
-	enabled bool,
-	summary bool,
-	hasErrors bool,
-	deleteDaysThreshold int,
+	opts *GetRecordingCrossplatformMediaretentionpoliciesOptions,
 ) (*PolicyEntityListing, error) {
 	path := "/api/v2/recording/crossplatform/mediaretentionpolicies"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Enabled != nil {
+			query.Set("enabled", fmt.Sprint(*opts.Enabled))
+		}
+		if opts.Summary != nil {
+			query.Set("summary", fmt.Sprint(*opts.Summary))
+		}
+		if opts.HasErrors != nil {
+			query.Set("hasErrors", fmt.Sprint(*opts.HasErrors))
+		}
+		if opts.DeleteDaysThreshold != nil {
+			query.Set("deleteDaysThreshold", fmt.Sprint(*opts.DeleteDaysThreshold))
 		}
 	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	query.Set("enabled", fmt.Sprint(enabled))
-	query.Set("summary", fmt.Sprint(summary))
-	query.Set("hasErrors", fmt.Sprint(hasErrors))
-	query.Set("deleteDaysThreshold", fmt.Sprint(deleteDaysThreshold))
 	var out *PolicyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -483,25 +539,37 @@ func GetRecordingJob(
 	return out, nil
 }
 
+type GetRecordingJobFailedrecordingsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	IncludeTotal *bool
+	Cursor       *string
+}
+
 // GetRecordingJobFailedrecordings: Get IDs of recordings that the bulk job failed for
 func GetRecordingJobFailedrecordings(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	pageSize int,
-	pageNumber int,
-	includeTotal bool,
-	cursor string,
+	opts *GetRecordingJobFailedrecordingsOptions,
 ) (*FailedRecordingEntityListing, error) {
 	path := "/api/v2/recording/jobs/{jobId}/failedrecordings"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("includeTotal", fmt.Sprint(includeTotal))
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.IncludeTotal != nil {
+			query.Set("includeTotal", fmt.Sprint(*opts.IncludeTotal))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *FailedRecordingEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -510,37 +578,51 @@ func GetRecordingJobFailedrecordings(
 	return out, nil
 }
 
+type GetRecordingJobsOptions struct {
+	PageSize       *int
+	PageNumber     *int
+	SortBy         *string
+	State          *string
+	ShowOnlyMyJobs *bool
+	JobType        *string
+	IncludeTotal   *bool
+	Cursor         *string
+}
+
 // GetRecordingJobs: Get the status of all jobs within the user's organization
 func GetRecordingJobs(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	state string,
-	showOnlyMyJobs bool,
-	jobType string,
-	includeTotal bool,
-	cursor string,
+	opts *GetRecordingJobsOptions,
 ) (*RecordingJobEntityListing, error) {
 	path := "/api/v2/recording/jobs"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if state != "" {
-		query.Set("state", state)
-	}
-	query.Set("showOnlyMyJobs", fmt.Sprint(showOnlyMyJobs))
-	if jobType != "" {
-		query.Set("jobType", jobType)
-	}
-	query.Set("includeTotal", fmt.Sprint(includeTotal))
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
+		if opts.ShowOnlyMyJobs != nil {
+			query.Set("showOnlyMyJobs", fmt.Sprint(*opts.ShowOnlyMyJobs))
+		}
+		if opts.JobType != nil {
+			query.Set("jobType", *opts.JobType)
+		}
+		if opts.IncludeTotal != nil {
+			query.Set("includeTotal", fmt.Sprint(*opts.IncludeTotal))
+		}
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
 	}
 	var out *RecordingJobEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -581,48 +663,66 @@ func GetRecordingKeyconfigurations(
 	return out, nil
 }
 
+type GetRecordingMediaretentionpoliciesOptions struct {
+	PageSize            *int
+	PageNumber          *int
+	SortBy              *string
+	Expand              []string
+	NextPage            *string
+	PreviousPage        *string
+	Name                *string
+	Enabled             *bool
+	Summary             *bool
+	HasErrors           *bool
+	DeleteDaysThreshold *int
+}
+
 // GetRecordingMediaretentionpolicies: Gets media retention policy list with query options to filter on name and enabled.
 func GetRecordingMediaretentionpolicies(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	name string,
-	enabled bool,
-	summary bool,
-	hasErrors bool,
-	deleteDaysThreshold int,
+	opts *GetRecordingMediaretentionpoliciesOptions,
 ) (*PolicyEntityListing, error) {
 	path := "/api/v2/recording/mediaretentionpolicies"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Enabled != nil {
+			query.Set("enabled", fmt.Sprint(*opts.Enabled))
+		}
+		if opts.Summary != nil {
+			query.Set("summary", fmt.Sprint(*opts.Summary))
+		}
+		if opts.HasErrors != nil {
+			query.Set("hasErrors", fmt.Sprint(*opts.HasErrors))
+		}
+		if opts.DeleteDaysThreshold != nil {
+			query.Set("deleteDaysThreshold", fmt.Sprint(*opts.DeleteDaysThreshold))
 		}
 	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	query.Set("enabled", fmt.Sprint(enabled))
-	query.Set("summary", fmt.Sprint(summary))
-	query.Set("hasErrors", fmt.Sprint(hasErrors))
-	query.Set("deleteDaysThreshold", fmt.Sprint(deleteDaysThreshold))
 	var out *PolicyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -647,18 +747,28 @@ func GetRecordingMediaretentionpolicy(
 	return out, nil
 }
 
+type GetRecordingRecordingkeysOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetRecordingRecordingkeys: Get encryption key list
 func GetRecordingRecordingkeys(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetRecordingRecordingkeysOptions,
 ) (*EncryptionKeyEntityListing, error) {
 	path := "/api/v2/recording/recordingkeys"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *EncryptionKeyEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -681,16 +791,24 @@ func GetRecordingRecordingkeysRotationschedule(
 	return out, nil
 }
 
+type GetRecordingSettingsOptions struct {
+	CreateDefault *bool
+}
+
 // GetRecordingSettings: Get the Recording Settings for the Organization
 func GetRecordingSettings(
 	ctx context.Context,
 	c *client.Client,
-	createDefault bool,
+	opts *GetRecordingSettingsOptions,
 ) (*RecordingSettings, error) {
 	path := "/api/v2/recording/settings"
 
 	query := url.Values{}
-	query.Set("createDefault", fmt.Sprint(createDefault))
+	if opts != nil {
+		if opts.CreateDefault != nil {
+			query.Set("createDefault", fmt.Sprint(*opts.CreateDefault))
+		}
+	}
 	var out *RecordingSettings
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -730,22 +848,30 @@ func GetRecordingUploadsReport(
 	return out, nil
 }
 
+type GetRecordingsRetentionQueryOptions struct {
+	Cursor   *string
+	PageSize *int
+}
+
 // GetRecordingsRetentionQuery: Query for recording retention data
 func GetRecordingsRetentionQuery(
 	ctx context.Context,
 	c *client.Client,
 	retentionThresholdDays int,
-	cursor string,
-	pageSize int,
+	opts *GetRecordingsRetentionQueryOptions,
 ) (*RecordingRetentionCursorEntityListing, error) {
 	path := "/api/v2/recordings/retention/query"
 
 	query := url.Values{}
 	query.Set("retentionThresholdDays", fmt.Sprint(retentionThresholdDays))
-	if cursor != "" {
-		query.Set("cursor", cursor)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *RecordingRetentionCursorEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1007,21 +1133,29 @@ func PostRecordingsScreensessionsMetadata(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
+type PutConversationRecordingOptions struct {
+	ClearExport *bool
+}
+
 // PutConversationRecording: Updates the retention records on a recording.
 func PutConversationRecording(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
 	recordingId string,
-	clearExport bool,
 	body *Recording,
+	opts *PutConversationRecordingOptions,
 ) (*Recording, error) {
 	path := "/api/v2/conversations/{conversationId}/recordings/{recordingId}"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	query.Set("clearExport", fmt.Sprint(clearExport))
+	if opts != nil {
+		if opts.ClearExport != nil {
+			query.Set("clearExport", fmt.Sprint(*opts.ClearExport))
+		}
+	}
 	var out *Recording
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err
@@ -1189,17 +1323,25 @@ func PutRecordingSnippetsSettings(
 	return out, nil
 }
 
+type PutRecordingsDeletionprotectionOptions struct {
+	Protect *bool
+}
+
 // PutRecordingsDeletionprotection: Apply or revoke recording protection for conversations
 func PutRecordingsDeletionprotection(
 	ctx context.Context,
 	c *client.Client,
-	protect bool,
 	body *ConversationDeletionProtectionQuery,
+	opts *PutRecordingsDeletionprotectionOptions,
 ) (*ManageDeleteProtectionResult, error) {
 	path := "/api/v2/recordings/deletionprotection"
 
 	query := url.Values{}
-	query.Set("protect", fmt.Sprint(protect))
+	if opts != nil {
+		if opts.Protect != nil {
+			query.Set("protect", fmt.Sprint(*opts.Protect))
+		}
+	}
 	var out *ManageDeleteProtectionResult
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err

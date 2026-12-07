@@ -60,23 +60,33 @@ func GetUsersRuleDependentTypeId(
 	return out, nil
 }
 
+type GetUsersRuleDependentsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+}
+
 // GetUsersRuleDependents: Get dependents for a users rule
 func GetUsersRuleDependents(
 	ctx context.Context,
 	c *client.Client,
 	ruleId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
+	opts *GetUsersRuleDependentsOptions,
 ) (*UsersRulesDependentList, error) {
 	path := "/api/v2/users/rules/{ruleId}/dependents"
 	path = strings.ReplaceAll(path, "{"+"ruleId"+"}", url.PathEscape(fmt.Sprint(ruleId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *UsersRulesDependentList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -85,39 +95,51 @@ func GetUsersRuleDependents(
 	return out, nil
 }
 
+type GetUsersRulesOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Expand     []string
+	Enabled    *bool
+	SearchTerm *string
+	SortOrder  *string
+}
+
 // GetUsersRules: Get the list of users rules
 func GetUsersRules(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
 	types []string,
-	expand []string,
-	enabled bool,
-	searchTerm string,
-	sortOrder string,
+	opts *GetUsersRulesOptions,
 ) (*UsersRulesRuleList, error) {
 	path := "/api/v2/users/rules"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	for _, v := range types {
 		if v != "" {
 			query.Add("types", v)
 		}
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	query.Set("enabled", fmt.Sprint(enabled))
-	if searchTerm != "" {
-		query.Set("searchTerm", searchTerm)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.Enabled != nil {
+			query.Set("enabled", fmt.Sprint(*opts.Enabled))
+		}
+		if opts.SearchTerm != nil {
+			query.Set("searchTerm", *opts.SearchTerm)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *UsersRulesRuleList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -177,19 +199,29 @@ func PostUsersRules(
 	return out, nil
 }
 
+type PostUsersRulesQueryOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // PostUsersRulesQuery: Query the result of a users rule
 func PostUsersRulesQuery(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
 	body *UsersRulesQueryRuleRequest,
+	opts *PostUsersRulesQueryOptions,
 ) (*UsersRulesQueryResponse, error) {
 	path := "/api/v2/users/rules/query"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *UsersRulesQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

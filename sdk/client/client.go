@@ -31,12 +31,27 @@ type Config struct {
 }
 
 type Client struct {
-	cfg    Config
-	http   *http.Client
-	mu     sync.RWMutex
-	token  string
-	expiry time.Time
-	sem    chan struct{}
+	cfg      Config
+	http     *http.Client
+	authHTTP *http.Client
+	mu       sync.RWMutex
+	token    string
+	expiry   time.Time
+	sem      chan struct{}
+}
+
+// Ptr returns a pointer to v, useful for setting optional fields.
+func Ptr[T any](v T) *T {
+	return &v
+}
+
+// Deref returns *p when p is non-nil, or the zero value of T otherwise.
+func Deref[T any](p *T) T {
+	if p == nil {
+		var zero T
+		return zero
+	}
+	return *p
 }
 
 type APIError struct {
@@ -71,6 +86,7 @@ func New(cfg Config) *Client {
 	if cfg.BaseURL == "" {
 		cfg.BaseURL = derivedBase
 	}
+	cfg.BaseURL = strings.TrimRight(cfg.BaseURL, "/")
 	if cfg.AuthURL == "" {
 		cfg.AuthURL = derivedAuth
 	}
@@ -87,13 +103,31 @@ func New(cfg Config) *Client {
 	}
 
 	baseTransport := http.DefaultTransport
-	if cfg.HTTPClient != nil && cfg.HTTPClient.Transport != nil {
-		baseTransport = cfg.HTTPClient.Transport
+	timeout := 30 * time.Second
+	var jar http.CookieJar
+	var checkRedirect func(*http.Request, []*http.Request) error
+	if cfg.HTTPClient != nil {
+		if cfg.HTTPClient.Transport != nil {
+			baseTransport = cfg.HTTPClient.Transport
+		}
+		if cfg.HTTPClient.Timeout > 0 {
+			timeout = cfg.HTTPClient.Timeout
+		}
+		jar = cfg.HTTPClient.Jar
+		checkRedirect = cfg.HTTPClient.CheckRedirect
 	}
 
+	c.authHTTP = &http.Client{
+		Timeout:       timeout,
+		Transport:     baseTransport,
+		Jar:           jar,
+		CheckRedirect: checkRedirect,
+	}
 	c.http = &http.Client{
-		Timeout:   30 * time.Second,
-		Transport: &resilientTransport{client: c, base: baseTransport},
+		Timeout:       timeout,
+		Transport:     &resilientTransport{client: c, base: baseTransport},
+		Jar:           jar,
+		CheckRedirect: checkRedirect,
 	}
 	return c
 }
@@ -128,7 +162,7 @@ func (c *Client) getToken(ctx context.Context, forceRefresh bool, staleToken str
 	req.Header.Set("Authorization", "Basic "+basic)
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 
-	resp, err := http.DefaultClient.Do(req)
+	resp, err := c.authHTTP.Do(req)
 	if err != nil {
 		return "", err
 	}
@@ -148,7 +182,11 @@ func (c *Client) getToken(ctx context.Context, forceRefresh bool, staleToken str
 	}
 
 	c.token = tokenResp.AccessToken
-	c.expiry = time.Now().Add(time.Duration(tokenResp.ExpiresIn) * time.Second)
+	if tokenResp.ExpiresIn > 0 {
+		c.expiry = time.Now().Add(time.Duration(tokenResp.ExpiresIn) * time.Second)
+	} else {
+		c.expiry = time.Time{}
+	}
 	return c.token, nil
 }
 
@@ -166,6 +204,7 @@ func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error
 	}
 
 	forceRefresh := false
+	refreshedOn401 := false
 	var lastToken string
 	var lastResp *http.Response
 	for attempt := 0; attempt <= t.client.cfg.MaxRetries; attempt++ {
@@ -198,10 +237,11 @@ func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error
 			continue
 		}
 
-		if resp.StatusCode == http.StatusUnauthorized && attempt < t.client.cfg.MaxRetries {
+		if resp.StatusCode == http.StatusUnauthorized && !refreshedOn401 && attempt < t.client.cfg.MaxRetries {
 			_ = resp.Body.Close()
 			lastResp = resp
 			forceRefresh = true
+			refreshedOn401 = true
 			continue
 		}
 
@@ -225,11 +265,17 @@ func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error
 }
 
 func parseRetryAfter(val string) time.Duration {
+	val = strings.TrimSpace(val)
 	if val == "" {
 		return 0
 	}
 	if secs, err := strconv.Atoi(val); err == nil && secs > 0 {
 		return time.Duration(secs) * time.Second
+	}
+	if t, err := http.ParseTime(val); err == nil {
+		if d := time.Until(t); d > 0 {
+			return d
+		}
 	}
 	return 0
 }
@@ -237,7 +283,9 @@ func parseRetryAfter(val string) time.Duration {
 func sleepBackoff(ctx context.Context, attempt int, retryAfter time.Duration) error {
 	delay := retryAfter
 	if delay <= 0 {
-		base := time.Duration(200*(1<<attempt)) * time.Millisecond
+		const maxBackoff = 30 * time.Second
+		shift := min(max(attempt, 0), 10)
+		base := min(time.Duration(200*(1<<shift))*time.Millisecond, maxBackoff)
 		jitter := time.Duration(rand.IntN(150)) * time.Millisecond
 		delay = base + jitter
 	}
@@ -253,6 +301,10 @@ func sleepBackoff(ctx context.Context, attempt int, retryAfter time.Duration) er
 }
 
 func (c *Client) DoJSON(ctx context.Context, method, path string, query url.Values, payload any, out any) error {
+	return c.DoJSONWithHeaders(ctx, method, path, query, nil, payload, out)
+}
+
+func (c *Client) DoJSONWithHeaders(ctx context.Context, method, path string, query url.Values, headers http.Header, payload any, out any) error {
 	fullURL := c.cfg.BaseURL + path
 	if len(query) > 0 {
 		fullURL += "?" + query.Encode()
@@ -270,6 +322,11 @@ func (c *Client) DoJSON(ctx context.Context, method, path string, query url.Valu
 	req, err := http.NewRequestWithContext(ctx, method, fullURL, bodyReader)
 	if err != nil {
 		return err
+	}
+	for k, vals := range headers {
+		for _, v := range vals {
+			req.Header.Add(k, v)
+		}
 	}
 	if payload != nil {
 		req.Header.Set("Content-Type", "application/json")

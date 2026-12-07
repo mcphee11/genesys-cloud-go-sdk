@@ -37,19 +37,25 @@ func DeleteAssistantQueue(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type DeleteAssistantQueuesOptions struct {
+	QueueIds *string
+}
+
 // DeleteAssistantQueues: Disassociate the queues from an assistant for the given assistant ID and queue IDs.
 func DeleteAssistantQueues(
 	ctx context.Context,
 	c *client.Client,
 	assistantId string,
-	queueIds string,
+	opts *DeleteAssistantQueuesOptions,
 ) error {
 	path := "/api/v2/assistants/{assistantId}/queues"
 	path = strings.ReplaceAll(path, "{"+"assistantId"+"}", url.PathEscape(fmt.Sprint(assistantId)))
 
 	query := url.Values{}
-	if queueIds != "" {
-		query.Set("queueIds", queueIds)
+	if opts != nil {
+		if opts.QueueIds != nil {
+			query.Set("queueIds", *opts.QueueIds)
+		}
 	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
@@ -67,31 +73,43 @@ func DeleteAssistantsAgentchecklist(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetAssistantOptions struct {
+	Expand                     *string
+	LanguageVariation          *string
+	FallbackToPrimaryAssistant *bool
+}
+
 // GetAssistant: Get an assistant.
 func GetAssistant(
 	ctx context.Context,
 	c *client.Client,
 	assistantId string,
-	expand string,
-	languageVariation string,
-	fallbackToPrimaryAssistant bool,
+	opts *GetAssistantOptions,
 ) (*Assistant, error) {
 	path := "/api/v2/assistants/{assistantId}"
 	path = strings.ReplaceAll(path, "{"+"assistantId"+"}", url.PathEscape(fmt.Sprint(assistantId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.LanguageVariation != nil {
+			query.Set("languageVariation", *opts.LanguageVariation)
+		}
+		if opts.FallbackToPrimaryAssistant != nil {
+			query.Set("fallbackToPrimaryAssistant", fmt.Sprint(*opts.FallbackToPrimaryAssistant))
+		}
 	}
-	if languageVariation != "" {
-		query.Set("languageVariation", languageVariation)
-	}
-	query.Set("fallbackToPrimaryAssistant", fmt.Sprint(fallbackToPrimaryAssistant))
 	var out *Assistant
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetAssistantQueueOptions struct {
+	Expand *string
 }
 
 // GetAssistantQueue: Get queue Information for an assistant.
@@ -100,15 +118,17 @@ func GetAssistantQueue(
 	c *client.Client,
 	assistantId string,
 	queueId string,
-	expand string,
+	opts *GetAssistantQueueOptions,
 ) (*AssistantQueue, error) {
 	path := "/api/v2/assistants/{assistantId}/queues/{queueId}"
 	path = strings.ReplaceAll(path, "{"+"assistantId"+"}", url.PathEscape(fmt.Sprint(assistantId)))
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *AssistantQueue
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -138,31 +158,37 @@ func GetAssistantQueueUsersJob(
 	return out, nil
 }
 
+type GetAssistantQueuesOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+	Expand   *string
+}
+
 // GetAssistantQueues: Get all the queues associated with an assistant.
 func GetAssistantQueues(
 	ctx context.Context,
 	c *client.Client,
 	assistantId string,
-	before string,
-	after string,
-	pageSize string,
-	expand string,
+	opts *GetAssistantQueuesOptions,
 ) (*AssistantQueueListing, error) {
 	path := "/api/v2/assistants/{assistantId}/queues"
 	path = strings.ReplaceAll(path, "{"+"assistantId"+"}", url.PathEscape(fmt.Sprint(assistantId)))
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *AssistantQueueListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -171,37 +197,43 @@ func GetAssistantQueues(
 	return out, nil
 }
 
+type GetAssistantsOptions struct {
+	Before   *string
+	After    *string
+	Limit    *string
+	PageSize *string
+	Name     *string
+	Expand   *string
+}
+
 // GetAssistants: Get all assistants.
 func GetAssistants(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	limit string,
-	pageSize string,
-	name string,
-	expand string,
+	opts *GetAssistantsOptions,
 ) (*AssistantListing, error) {
 	path := "/api/v2/assistants"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if limit != "" {
-		query.Set("limit", limit)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.Limit != nil {
+			query.Set("limit", *opts.Limit)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *AssistantListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -227,46 +259,52 @@ func GetAssistantsAgentchecklist(
 	return out, nil
 }
 
+type GetAssistantsAgentchecklistsOptions struct {
+	Before            *string
+	After             *string
+	PageSize          *string
+	NamePrefix        *string
+	Language          *string
+	SortOrder         *string
+	SortBy            *string
+	AgentChecklistIds []string
+}
+
 // GetAssistantsAgentchecklists: Get the list of agent checklists
 func GetAssistantsAgentchecklists(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
-	namePrefix string,
-	language string,
-	sortOrder string,
-	sortBy string,
-	agentChecklistIds []string,
+	opts *GetAssistantsAgentchecklistsOptions,
 ) (*AgentChecklistListing, error) {
 	path := "/api/v2/assistants/agentchecklists"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if namePrefix != "" {
-		query.Set("namePrefix", namePrefix)
-	}
-	if language != "" {
-		query.Set("language", language)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range agentChecklistIds {
-		if v != "" {
-			query.Add("agentChecklistIds", v)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.NamePrefix != nil {
+			query.Set("namePrefix", *opts.NamePrefix)
+		}
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.AgentChecklistIds {
+			if v != "" {
+				query.Add("agentChecklistIds", v)
+			}
 		}
 	}
 	var out *AgentChecklistListing
@@ -291,33 +329,39 @@ func GetAssistantsAgentchecklistsLanguages(
 	return out, nil
 }
 
+type GetAssistantsQueuesOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+	QueueIds *string
+	Expand   *string
+}
+
 // GetAssistantsQueues: Get all queues assigned to any assistant.
 func GetAssistantsQueues(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
-	queueIds string,
-	expand string,
+	opts *GetAssistantsQueuesOptions,
 ) (*AssistantQueueListing, error) {
 	path := "/api/v2/assistants/queues"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if queueIds != "" {
-		query.Set("queueIds", queueIds)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.QueueIds != nil {
+			query.Set("queueIds", *opts.QueueIds)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *AssistantQueueListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -422,23 +466,29 @@ func PostAssistantQueueUsersJobs(
 	return out, nil
 }
 
+type PostAssistantQueueUsersQueryOptions struct {
+	Expand []string
+}
+
 // PostAssistantQueueUsersQuery: Query for users in the assistant-queue (requires manual assignment mode).
 func PostAssistantQueueUsersQuery(
 	ctx context.Context,
 	c *client.Client,
 	assistantId string,
 	queueId string,
-	expand []string,
 	body *AssistantQueueUsersQueryRequest,
+	opts *PostAssistantQueueUsersQueryOptions,
 ) (*AssistantQueueUsersQueryResponse, error) {
 	path := "/api/v2/assistants/{assistantId}/queues/{queueId}/users/query"
 	path = strings.ReplaceAll(path, "{"+"assistantId"+"}", url.PathEscape(fmt.Sprint(assistantId)))
 	path = strings.ReplaceAll(path, "{"+"queueId"+"}", url.PathEscape(fmt.Sprint(queueId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *AssistantQueueUsersQueryResponse

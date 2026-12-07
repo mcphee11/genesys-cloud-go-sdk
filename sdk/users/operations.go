@@ -142,19 +142,25 @@ func DeleteUsersCustomattributesSchema(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type DeleteUsersMeVerifierOptions struct {
+	ReplacementDefaultVerifierId *string
+}
+
 // DeleteUsersMeVerifier: Delete a verifier
 func DeleteUsersMeVerifier(
 	ctx context.Context,
 	c *client.Client,
 	verifierId string,
-	replacementDefaultVerifierId string,
+	opts *DeleteUsersMeVerifierOptions,
 ) (*DeleteVerifierResponse, error) {
 	path := "/api/v2/users/me/verifiers/{verifierId}"
 	path = strings.ReplaceAll(path, "{"+"verifierId"+"}", url.PathEscape(fmt.Sprint(verifierId)))
 
 	query := url.Values{}
-	if replacementDefaultVerifierId != "" {
-		query.Set("replacementDefaultVerifierId", replacementDefaultVerifierId)
+	if opts != nil {
+		if opts.ReplacementDefaultVerifierId != nil {
+			query.Set("replacementDefaultVerifierId", *opts.ReplacementDefaultVerifierId)
+		}
 	}
 	var out *DeleteVerifierResponse
 	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
@@ -193,43 +199,53 @@ func GetFieldconfig(
 	return out, nil
 }
 
+type GetProfilesUsersOptions struct {
+	PageSize                  *int
+	PageNumber                *int
+	Id                        []string
+	Jid                       []string
+	SortOrder                 *string
+	Expand                    []string
+	IntegrationPresenceSource *string
+}
+
 // GetProfilesUsers: Get a user profile listing
 func GetProfilesUsers(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	id []string,
-	jid []string,
-	sortOrder string,
-	expand []string,
-	integrationPresenceSource string,
+	opts *GetProfilesUsersOptions,
 ) (*UserProfileEntityListing, error) {
 	path := "/api/v2/profiles/users"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	for _, v := range jid {
-		if v != "" {
-			query.Add("jid", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
-	}
-	if integrationPresenceSource != "" {
-		query.Set("integrationPresenceSource", integrationPresenceSource)
+		for _, v := range opts.Jid {
+			if v != "" {
+				query.Add("jid", v)
+			}
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.IntegrationPresenceSource != nil {
+			query.Set("integrationPresenceSource", *opts.IntegrationPresenceSource)
+		}
 	}
 	var out *UserProfileEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -238,35 +254,41 @@ func GetProfilesUsers(
 	return out, nil
 }
 
+type GetUserOptions struct {
+	Expand                       []string
+	IntegrationPresenceSource    *string
+	UserCustomAttributeSchemaIds []string
+	State                        *string
+}
+
 // GetUser: Get user.
 func GetUser(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	expand []string,
-	integrationPresenceSource string,
-	userCustomAttributeSchemaIds []string,
-	state string,
+	opts *GetUserOptions,
 ) (*User, error) {
 	path := "/api/v2/users/{userId}"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if integrationPresenceSource != "" {
-		query.Set("integrationPresenceSource", integrationPresenceSource)
-	}
-	for _, v := range userCustomAttributeSchemaIds {
-		if v != "" {
-			query.Add("userCustomAttributeSchemaIds", v)
+		if opts.IntegrationPresenceSource != nil {
+			query.Set("integrationPresenceSource", *opts.IntegrationPresenceSource)
 		}
-	}
-	if state != "" {
-		query.Set("state", state)
+		for _, v := range opts.UserCustomAttributeSchemaIds {
+			if v != "" {
+				query.Add("userCustomAttributeSchemaIds", v)
+			}
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
 	}
 	var out *User
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -275,20 +297,26 @@ func GetUser(
 	return out, nil
 }
 
+type GetUserAdjacentsOptions struct {
+	Expand []string
+}
+
 // GetUserAdjacents: Get adjacents
 func GetUserAdjacents(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	expand []string,
+	opts *GetUserAdjacentsOptions,
 ) (*Adjacents, error) {
 	path := "/api/v2/users/{userId}/adjacents"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *Adjacents
@@ -357,20 +385,26 @@ func GetUserCustomattributesBulk(
 	return out, nil
 }
 
+type GetUserDirectreportsOptions struct {
+	Expand []string
+}
+
 // GetUserDirectreports: Get direct reports
 func GetUserDirectreports(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	expand []string,
+	opts *GetUserDirectreportsOptions,
 ) ([]*User, error) {
 	path := "/api/v2/users/{userId}/directreports"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out []*User
@@ -416,28 +450,38 @@ func GetUserExternalidAuthorityName(
 	return out, nil
 }
 
+type GetUserFavoritesOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+	Expand     []string
+}
+
 // GetUserFavorites: Deprecated; will be revived with new contract
 func GetUserFavorites(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
-	expand []string,
+	opts *GetUserFavoritesOptions,
 ) (*UserEntityListing, error) {
 	path := "/api/v2/users/{userId}/favorites"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *UserEntityListing
@@ -464,25 +508,31 @@ func GetUserOutofoffice(
 	return out, nil
 }
 
+type GetUserProfileOptions struct {
+	Expand                    []string
+	IntegrationPresenceSource *string
+}
+
 // GetUserProfile: Get user profile
 func GetUserProfile(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	expand []string,
-	integrationPresenceSource string,
+	opts *GetUserProfileOptions,
 ) (*UserProfile, error) {
 	path := "/api/v2/users/{userId}/profile"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if integrationPresenceSource != "" {
-		query.Set("integrationPresenceSource", integrationPresenceSource)
+		if opts.IntegrationPresenceSource != nil {
+			query.Set("integrationPresenceSource", *opts.IntegrationPresenceSource)
+		}
 	}
 	var out *UserProfile
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -508,23 +558,33 @@ func GetUserProfileskills(
 	return out, nil
 }
 
+type GetUserRoutinglanguagesOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+}
+
 // GetUserRoutinglanguages: List routing languages assigned to a user
 func GetUserRoutinglanguages(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
+	opts *GetUserRoutinglanguagesOptions,
 ) (*UserLanguageEntityListing, error) {
 	path := "/api/v2/users/{userId}/routinglanguages"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *UserLanguageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -533,23 +593,33 @@ func GetUserRoutinglanguages(
 	return out, nil
 }
 
+type GetUserRoutingskillsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+}
+
 // GetUserRoutingskills: List routing skills assigned to a user
 func GetUserRoutingskills(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
+	opts *GetUserRoutingskillsOptions,
 ) (*UserSkillEntityListing, error) {
 	path := "/api/v2/users/{userId}/routingskills"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *UserSkillEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -609,20 +679,26 @@ func GetUserStation(
 	return out, nil
 }
 
+type GetUserSuperiorsOptions struct {
+	Expand []string
+}
+
 // GetUserSuperiors: Get superiors
 func GetUserSuperiors(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	expand []string,
+	opts *GetUserSuperiorsOptions,
 ) ([]*User, error) {
 	path := "/api/v2/users/{userId}/superiors"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out []*User
@@ -632,20 +708,30 @@ func GetUserSuperiors(
 	return out, nil
 }
 
+type GetUserTrustorsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetUserTrustors: List the organizations that have authorized/trusted the user.
 func GetUserTrustors(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetUserTrustorsOptions,
 ) (*TrustorEntityListing, error) {
 	path := "/api/v2/users/{userId}/trustors"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TrustorEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -689,53 +775,63 @@ func GetUserVerifiers(
 	return out, nil
 }
 
+type GetUsersOptions struct {
+	PageSize                     *int
+	PageNumber                   *int
+	Id                           []string
+	JabberId                     []string
+	SortOrder                    *string
+	Expand                       []string
+	IntegrationPresenceSource    *string
+	UserCustomAttributeSchemaIds []string
+	State                        *string
+}
+
 // GetUsers: Get the list of available users.
 func GetUsers(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	id []string,
-	jabberId []string,
-	sortOrder string,
-	expand []string,
-	integrationPresenceSource string,
-	userCustomAttributeSchemaIds []string,
-	state string,
+	opts *GetUsersOptions,
 ) (*UserEntityListing, error) {
 	path := "/api/v2/users"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	for _, v := range jabberId {
-		if v != "" {
-			query.Add("jabberId", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
 		}
-	}
-	if integrationPresenceSource != "" {
-		query.Set("integrationPresenceSource", integrationPresenceSource)
-	}
-	for _, v := range userCustomAttributeSchemaIds {
-		if v != "" {
-			query.Add("userCustomAttributeSchemaIds", v)
+		for _, v := range opts.JabberId {
+			if v != "" {
+				query.Add("jabberId", v)
+			}
 		}
-	}
-	if state != "" {
-		query.Set("state", state)
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.IntegrationPresenceSource != nil {
+			query.Set("integrationPresenceSource", *opts.IntegrationPresenceSource)
+		}
+		for _, v := range opts.UserCustomAttributeSchemaIds {
+			if v != "" {
+				query.Add("userCustomAttributeSchemaIds", v)
+			}
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
 	}
 	var out *UserEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -744,23 +840,35 @@ func GetUsers(
 	return out, nil
 }
 
+type GetUsersChatsMeOptions struct {
+	ExcludeClosed     *bool
+	IncludePresence   *bool
+	IncludeRoomOwners *bool
+	After             *string
+}
+
 // GetUsersChatsMe: Get chats for a user
 func GetUsersChatsMe(
 	ctx context.Context,
 	c *client.Client,
-	excludeClosed bool,
-	includePresence bool,
-	includeRoomOwners bool,
-	after string,
+	opts *GetUsersChatsMeOptions,
 ) (*ChatItemCursorListing, error) {
 	path := "/api/v2/users/chats/me"
 
 	query := url.Values{}
-	query.Set("excludeClosed", fmt.Sprint(excludeClosed))
-	query.Set("includePresence", fmt.Sprint(includePresence))
-	query.Set("includeRoomOwners", fmt.Sprint(includeRoomOwners))
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.ExcludeClosed != nil {
+			query.Set("excludeClosed", fmt.Sprint(*opts.ExcludeClosed))
+		}
+		if opts.IncludePresence != nil {
+			query.Set("includePresence", fmt.Sprint(*opts.IncludePresence))
+		}
+		if opts.IncludeRoomOwners != nil {
+			query.Set("includeRoomOwners", fmt.Sprint(*opts.IncludeRoomOwners))
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
 	}
 	var out *ChatItemCursorListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -884,64 +992,74 @@ func GetUsersCustomattributesSchemasLimits(
 	return out, nil
 }
 
+type GetUsersDevelopmentActivitiesOptions struct {
+	UserId             []string
+	ModuleId           *string
+	Interval           *string
+	CompletionInterval *string
+	Overdue            *string
+	Pass               *string
+	PageSize           *int
+	PageNumber         *int
+	SortOrder          *string
+	Types              []string
+	Statuses           []string
+	Relationship       []string
+}
+
 // GetUsersDevelopmentActivities: Get list of Development Activities
 func GetUsersDevelopmentActivities(
 	ctx context.Context,
 	c *client.Client,
-	userId []string,
-	moduleId string,
-	interval string,
-	completionInterval string,
-	overdue string,
-	pass string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
-	types []string,
-	statuses []string,
-	relationship []string,
+	opts *GetUsersDevelopmentActivitiesOptions,
 ) (*DevelopmentActivityListing, error) {
 	path := "/api/v2/users/development/activities"
 
 	query := url.Values{}
-	for _, v := range userId {
-		if v != "" {
-			query.Add("userId", v)
+	if opts != nil {
+		for _, v := range opts.UserId {
+			if v != "" {
+				query.Add("userId", v)
+			}
 		}
-	}
-	if moduleId != "" {
-		query.Set("moduleId", moduleId)
-	}
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	if completionInterval != "" {
-		query.Set("completionInterval", completionInterval)
-	}
-	if overdue != "" {
-		query.Set("overdue", overdue)
-	}
-	if pass != "" {
-		query.Set("pass", pass)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range types {
-		if v != "" {
-			query.Add("types", v)
+		if opts.ModuleId != nil {
+			query.Set("moduleId", *opts.ModuleId)
 		}
-	}
-	for _, v := range statuses {
-		if v != "" {
-			query.Add("statuses", v)
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
 		}
-	}
-	for _, v := range relationship {
-		if v != "" {
-			query.Add("relationship", v)
+		if opts.CompletionInterval != nil {
+			query.Set("completionInterval", *opts.CompletionInterval)
+		}
+		if opts.Overdue != nil {
+			query.Set("overdue", *opts.Overdue)
+		}
+		if opts.Pass != nil {
+			query.Set("pass", *opts.Pass)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Types {
+			if v != "" {
+				query.Add("types", v)
+			}
+		}
+		for _, v := range opts.Statuses {
+			if v != "" {
+				query.Add("statuses", v)
+			}
+		}
+		for _, v := range opts.Relationship {
+			if v != "" {
+				query.Add("relationship", v)
+			}
 		}
 	}
 	var out *DevelopmentActivityListing
@@ -951,58 +1069,68 @@ func GetUsersDevelopmentActivities(
 	return out, nil
 }
 
+type GetUsersDevelopmentActivitiesMeOptions struct {
+	ModuleId           *string
+	Interval           *string
+	CompletionInterval *string
+	Overdue            *string
+	Pass               *string
+	PageSize           *int
+	PageNumber         *int
+	SortOrder          *string
+	Types              []string
+	Statuses           []string
+	Relationship       []string
+}
+
 // GetUsersDevelopmentActivitiesMe: Get list of Development Activities for current user
 func GetUsersDevelopmentActivitiesMe(
 	ctx context.Context,
 	c *client.Client,
-	moduleId string,
-	interval string,
-	completionInterval string,
-	overdue string,
-	pass string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
-	types []string,
-	statuses []string,
-	relationship []string,
+	opts *GetUsersDevelopmentActivitiesMeOptions,
 ) (*DevelopmentActivityListing, error) {
 	path := "/api/v2/users/development/activities/me"
 
 	query := url.Values{}
-	if moduleId != "" {
-		query.Set("moduleId", moduleId)
-	}
-	if interval != "" {
-		query.Set("interval", interval)
-	}
-	if completionInterval != "" {
-		query.Set("completionInterval", completionInterval)
-	}
-	if overdue != "" {
-		query.Set("overdue", overdue)
-	}
-	if pass != "" {
-		query.Set("pass", pass)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range types {
-		if v != "" {
-			query.Add("types", v)
+	if opts != nil {
+		if opts.ModuleId != nil {
+			query.Set("moduleId", *opts.ModuleId)
 		}
-	}
-	for _, v := range statuses {
-		if v != "" {
-			query.Add("statuses", v)
+		if opts.Interval != nil {
+			query.Set("interval", *opts.Interval)
 		}
-	}
-	for _, v := range relationship {
-		if v != "" {
-			query.Add("relationship", v)
+		if opts.CompletionInterval != nil {
+			query.Set("completionInterval", *opts.CompletionInterval)
+		}
+		if opts.Overdue != nil {
+			query.Set("overdue", *opts.Overdue)
+		}
+		if opts.Pass != nil {
+			query.Set("pass", *opts.Pass)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Types {
+			if v != "" {
+				query.Add("types", v)
+			}
+		}
+		for _, v := range opts.Statuses {
+			if v != "" {
+				query.Add("statuses", v)
+			}
+		}
+		for _, v := range opts.Relationship {
+			if v != "" {
+				query.Add("relationship", v)
+			}
 		}
 	}
 	var out *DevelopmentActivityListing
@@ -1033,22 +1161,28 @@ func GetUsersDevelopmentActivity(
 	return out, nil
 }
 
+type GetUsersExternalidAuthorityNameExternalKeyOptions struct {
+	Expand []string
+}
+
 // GetUsersExternalidAuthorityNameExternalKey: Get the user associated with external identifier.
 func GetUsersExternalidAuthorityNameExternalKey(
 	ctx context.Context,
 	c *client.Client,
 	authorityName string,
 	externalKey string,
-	expand []string,
+	opts *GetUsersExternalidAuthorityNameExternalKeyOptions,
 ) (*User, error) {
 	path := "/api/v2/users/externalid/{authorityName}/{externalKey}"
 	path = strings.ReplaceAll(path, "{"+"authorityName"+"}", url.PathEscape(fmt.Sprint(authorityName)))
 	path = strings.ReplaceAll(path, "{"+"externalKey"+"}", url.PathEscape(fmt.Sprint(externalKey)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *User
@@ -1058,28 +1192,34 @@ func GetUsersExternalidAuthorityNameExternalKey(
 	return out, nil
 }
 
+type GetUsersMeOptions struct {
+	Expand                       []string
+	IntegrationPresenceSource    *string
+	UserCustomAttributeSchemaIds []string
+}
+
 // GetUsersMe: Get current user details.
 func GetUsersMe(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
-	integrationPresenceSource string,
-	userCustomAttributeSchemaIds []string,
+	opts *GetUsersMeOptions,
 ) (*UserMe, error) {
 	path := "/api/v2/users/me"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if integrationPresenceSource != "" {
-		query.Set("integrationPresenceSource", integrationPresenceSource)
-	}
-	for _, v := range userCustomAttributeSchemaIds {
-		if v != "" {
-			query.Add("userCustomAttributeSchemaIds", v)
+		if opts.IntegrationPresenceSource != nil {
+			query.Set("integrationPresenceSource", *opts.IntegrationPresenceSource)
+		}
+		for _, v := range opts.UserCustomAttributeSchemaIds {
+			if v != "" {
+				query.Add("userCustomAttributeSchemaIds", v)
+			}
 		}
 	}
 	var out *UserMe
@@ -1104,43 +1244,51 @@ func GetUsersMeVerifiers(
 	return out, nil
 }
 
+type GetUsersQueryOptions struct {
+	Cursor                       *string
+	PageSize                     *int
+	SortOrder                    *string
+	Expand                       []string
+	IntegrationPresenceSource    *string
+	UserCustomAttributeSchemaIds []string
+	State                        *string
+}
+
 // GetUsersQuery: Get list of available users, paged by cursor token, No division filtering available so directory:user:view permission for all divisions is required
 func GetUsersQuery(
 	ctx context.Context,
 	c *client.Client,
-	cursor string,
-	pageSize int,
-	sortOrder string,
-	expand []string,
-	integrationPresenceSource string,
-	userCustomAttributeSchemaIds []string,
-	state string,
+	opts *GetUsersQueryOptions,
 ) (*UserCursorEntityListing, error) {
 	path := "/api/v2/users/query"
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
 		}
-	}
-	if integrationPresenceSource != "" {
-		query.Set("integrationPresenceSource", integrationPresenceSource)
-	}
-	for _, v := range userCustomAttributeSchemaIds {
-		if v != "" {
-			query.Add("userCustomAttributeSchemaIds", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if state != "" {
-		query.Set("state", state)
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.IntegrationPresenceSource != nil {
+			query.Set("integrationPresenceSource", *opts.IntegrationPresenceSource)
+		}
+		for _, v := range opts.UserCustomAttributeSchemaIds {
+			if v != "" {
+				query.Add("userCustomAttributeSchemaIds", v)
+			}
+		}
+		if opts.State != nil {
+			query.Set("state", *opts.State)
+		}
 	}
 	var out *UserCursorEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1149,13 +1297,17 @@ func GetUsersQuery(
 	return out, nil
 }
 
+type GetUsersSearchOptions struct {
+	Expand                    []string
+	IntegrationPresenceSource *string
+}
+
 // GetUsersSearch: Search users using the q64 value returned from a previous search
 func GetUsersSearch(
 	ctx context.Context,
 	c *client.Client,
 	q64 string,
-	expand []string,
-	integrationPresenceSource string,
+	opts *GetUsersSearchOptions,
 ) (*UsersSearchResponse, error) {
 	path := "/api/v2/users/search"
 
@@ -1163,13 +1315,15 @@ func GetUsersSearch(
 	if q64 != "" {
 		query.Set("q64", q64)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	if integrationPresenceSource != "" {
-		query.Set("integrationPresenceSource", integrationPresenceSource)
+		if opts.IntegrationPresenceSource != nil {
+			query.Set("integrationPresenceSource", *opts.IntegrationPresenceSource)
+		}
 	}
 	var out *UsersSearchResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1355,18 +1509,26 @@ func PostUserExternalid(
 	return out, nil
 }
 
+type PostUserInviteOptions struct {
+	Force *bool
+}
+
 // PostUserInvite: Send an activation email to the user
 func PostUserInvite(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-	force bool,
+	opts *PostUserInviteOptions,
 ) error {
 	path := "/api/v2/users/{userId}/invite"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	query.Set("force", fmt.Sprint(force))
+	if opts != nil {
+		if opts.Force != nil {
+			query.Set("force", fmt.Sprint(*opts.Force))
+		}
+	}
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 

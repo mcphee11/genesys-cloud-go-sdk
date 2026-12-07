@@ -26,17 +26,23 @@ func GetAssistantCopilot(
 	return out, nil
 }
 
+type GetAssistantsCopilotFeaturesupportOptions struct {
+	Language *string
+}
+
 // GetAssistantsCopilotFeaturesupport: Get information about the support of features for all the languages or only for a certain language.
 func GetAssistantsCopilotFeaturesupport(
 	ctx context.Context,
 	c *client.Client,
-	language string,
+	opts *GetAssistantsCopilotFeaturesupportOptions,
 ) (*LanguageSupportResponse, error) {
 	path := "/api/v2/assistants/copilot/featuresupport"
 
 	query := url.Values{}
-	if language != "" {
-		query.Set("language", language)
+	if opts != nil {
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
 	}
 	var out *LanguageSupportResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

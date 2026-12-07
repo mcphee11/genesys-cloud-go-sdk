@@ -1,17 +1,17 @@
 package textbots
 
 type AmazonLexRequest struct {
-	RequestAttributes map[string]any `json:"requestAttributes,omitempty"`
-	SessionAttributes map[string]any `json:"sessionAttributes,omitempty"`
+	RequestAttributes map[string]string `json:"requestAttributes,omitempty"`
+	SessionAttributes map[string]string `json:"sessionAttributes,omitempty"`
 }
 
 type BotSearchResponse struct {
-	BotType             string `json:"botType,omitempty"`
-	Description         string `json:"description,omitempty"`
-	Id                  string `json:"id,omitempty"`
-	Name                string `json:"name,omitempty"`
-	SelfUri             string `json:"selfUri,omitempty"`
-	VirtualAgentEnabled bool   `json:"virtualAgentEnabled,omitempty"`
+	BotType             string  `json:"botType"`
+	Description         *string `json:"description,omitempty"`
+	Id                  string  `json:"id"`
+	Name                string  `json:"name"`
+	SelfUri             *string `json:"selfUri,omitempty"`
+	VirtualAgentEnabled *bool   `json:"virtualAgentEnabled,omitempty"`
 }
 
 type BotSearchResponseEntityListing struct {
@@ -19,153 +19,153 @@ type BotSearchResponseEntityListing struct {
 }
 
 type ConversationContentAttachment struct {
-	ContentSizeBytes int64  `json:"contentSizeBytes,omitempty"`
-	Filename         string `json:"filename,omitempty"`
-	Id               string `json:"id,omitempty"`
-	MediaType        string `json:"mediaType,omitempty"`
-	Mime             string `json:"mime,omitempty"`
-	Sha256           string `json:"sha256,omitempty"`
-	Text             string `json:"text,omitempty"`
-	Url              string `json:"url,omitempty"`
+	ContentSizeBytes *int64  `json:"contentSizeBytes,omitempty"`
+	Filename         *string `json:"filename,omitempty"`
+	Id               *string `json:"id,omitempty"`
+	MediaType        string  `json:"mediaType"`
+	Mime             *string `json:"mime,omitempty"`
+	Sha256           *string `json:"sha256,omitempty"`
+	Text             *string `json:"text,omitempty"`
+	Url              *string `json:"url,omitempty"`
 }
 
 type ConversationContentButtonResponse struct {
-	OriginatingMessageId string `json:"originatingMessageId,omitempty"`
-	Payload              string `json:"payload,omitempty"`
-	Text                 string `json:"text,omitempty"`
-	Type                 string `json:"type,omitempty"`
+	OriginatingMessageId *string `json:"originatingMessageId,omitempty"`
+	Payload              string  `json:"payload"`
+	Text                 string  `json:"text"`
+	Type                 *string `json:"type,omitempty"`
 }
 
 type ConversationContentCard struct {
-	Actions       []*ConversationContentCardAction `json:"actions,omitempty"`
+	Actions       []*ConversationContentCardAction `json:"actions"`
 	DefaultAction *ConversationContentCardAction   `json:"defaultAction,omitempty"`
-	Description   string                           `json:"description,omitempty"`
-	Image         string                           `json:"image,omitempty"`
-	Title         string                           `json:"title,omitempty"`
-	Video         string                           `json:"video,omitempty"`
+	Description   *string                          `json:"description,omitempty"`
+	Image         *string                          `json:"image,omitempty"`
+	Title         string                           `json:"title"`
+	Video         *string                          `json:"video,omitempty"`
 }
 
 type ConversationContentCardAction struct {
-	Payload string `json:"payload,omitempty"`
-	Text    string `json:"text,omitempty"`
-	Type    string `json:"type,omitempty"`
-	Url     string `json:"url,omitempty"`
+	Payload *string `json:"payload,omitempty"`
+	Text    *string `json:"text,omitempty"`
+	Type    *string `json:"type,omitempty"`
+	Url     *string `json:"url,omitempty"`
 }
 
 type ConversationContentCarousel struct {
-	Cards []*ConversationContentCard `json:"cards,omitempty"`
+	Cards []*ConversationContentCard `json:"cards"`
 }
 
 type ConversationContentDatePicker struct {
 	AvailableTimes    []*ConversationContentDatePickerAvailableTime `json:"availableTimes,omitempty"`
-	DateDisplayFormat string                                        `json:"dateDisplayFormat,omitempty"`
-	DateMaximum       string                                        `json:"dateMaximum,omitempty"`
-	DateMinimum       string                                        `json:"dateMinimum,omitempty"`
-	Id                string                                        `json:"id,omitempty"`
-	ImageUrl          string                                        `json:"imageUrl,omitempty"`
+	DateDisplayFormat *string                                       `json:"dateDisplayFormat,omitempty"`
+	DateMaximum       *string                                       `json:"dateMaximum,omitempty"`
+	DateMinimum       *string                                       `json:"dateMinimum,omitempty"`
+	Id                *string                                       `json:"id,omitempty"`
+	ImageUrl          *string                                       `json:"imageUrl,omitempty"`
 	Location          *ConversationContentLocation                  `json:"location,omitempty"`
-	Subtitle          string                                        `json:"subtitle,omitempty"`
-	Title             string                                        `json:"title,omitempty"`
+	Subtitle          *string                                       `json:"subtitle,omitempty"`
+	Title             *string                                       `json:"title,omitempty"`
 }
 
 type ConversationContentDatePickerAvailableTime struct {
-	DateTime string `json:"dateTime,omitempty"`
-	Duration int64  `json:"duration,omitempty"`
+	DateTime *string `json:"dateTime,omitempty"`
+	Duration *int64  `json:"duration,omitempty"`
 }
 
 type ConversationContentForm struct {
-	CannedResponseId     string                                   `json:"cannedResponseId,omitempty"`
+	CannedResponseId     string                                   `json:"cannedResponseId"`
 	FormPages            []*ConversationFormPage                  `json:"formPages,omitempty"`
 	Introduction         *ConversationContentIntroduction         `json:"introduction,omitempty"`
-	OriginatingMessageId string                                   `json:"originatingMessageId,omitempty"`
+	OriginatingMessageId *string                                  `json:"originatingMessageId,omitempty"`
 	ReceivedMessage      *ConversationContentReceivedReplyMessage `json:"receivedMessage,omitempty"`
 	ReplyMessage         *ConversationContentReceivedReplyMessage `json:"replyMessage,omitempty"`
 	Response             []*ConversationFormResponseComponent     `json:"response,omitempty"`
-	ShowSummary          bool                                     `json:"showSummary,omitempty"`
+	ShowSummary          *bool                                    `json:"showSummary,omitempty"`
 }
 
 type ConversationContentInput struct {
-	AutoCompleteType string `json:"autoCompleteType,omitempty"`
-	Id               string `json:"id,omitempty"`
-	IsMultipleLine   bool   `json:"isMultipleLine,omitempty"`
-	IsRequired       bool   `json:"isRequired,omitempty"`
-	KeyboardType     string `json:"keyboardType,omitempty"`
-	PlaceholderText  string `json:"placeholderText,omitempty"`
-	Subtitle         string `json:"subtitle,omitempty"`
-	Title            string `json:"title,omitempty"`
+	AutoCompleteType *string `json:"autoCompleteType,omitempty"`
+	Id               *string `json:"id,omitempty"`
+	IsMultipleLine   bool    `json:"isMultipleLine"`
+	IsRequired       bool    `json:"isRequired"`
+	KeyboardType     *string `json:"keyboardType,omitempty"`
+	PlaceholderText  *string `json:"placeholderText,omitempty"`
+	Subtitle         *string `json:"subtitle,omitempty"`
+	Title            *string `json:"title,omitempty"`
 }
 
 type ConversationContentInteractiveApplication struct {
-	Name            string                                   `json:"name,omitempty"`
+	Name            *string                                  `json:"name,omitempty"`
 	ReceivedMessage *ConversationContentReceivedReplyMessage `json:"receivedMessage,omitempty"`
 	ReplyMessage    *ConversationContentReceivedReplyMessage `json:"replyMessage,omitempty"`
-	Url             string                                   `json:"url,omitempty"`
+	Url             *string                                  `json:"url,omitempty"`
 }
 
 type ConversationContentIntroduction struct {
-	ButtonText string `json:"buttonText,omitempty"`
-	ImageUrl   string `json:"imageUrl,omitempty"`
-	Subtitle   string `json:"subtitle,omitempty"`
-	Title      string `json:"title,omitempty"`
+	ButtonText string  `json:"buttonText"`
+	ImageUrl   *string `json:"imageUrl,omitempty"`
+	Subtitle   *string `json:"subtitle,omitempty"`
+	Title      string  `json:"title"`
 }
 
 type ConversationContentLineItem struct {
-	Description string  `json:"description,omitempty"`
-	Identifier  string  `json:"identifier,omitempty"`
-	Name        string  `json:"name,omitempty"`
-	Price       float64 `json:"price,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Identifier  *string `json:"identifier,omitempty"`
+	Name        string  `json:"name"`
+	Price       float64 `json:"price"`
 }
 
 type ConversationContentListPicker struct {
-	Id              string                                   `json:"id,omitempty"`
+	Id              *string                                  `json:"id,omitempty"`
 	ReceivedMessage *ConversationContentReceivedReplyMessage `json:"receivedMessage,omitempty"`
 	ReplyMessage    *ConversationContentReceivedReplyMessage `json:"replyMessage,omitempty"`
 	Sections        []*ConversationContentListPickerSection  `json:"sections,omitempty"`
 }
 
 type ConversationContentListPickerItem struct {
-	Id       string `json:"id,omitempty"`
-	ImageUrl string `json:"imageUrl,omitempty"`
-	Subtitle string `json:"subtitle,omitempty"`
-	Title    string `json:"title,omitempty"`
+	Id       *string `json:"id,omitempty"`
+	ImageUrl *string `json:"imageUrl,omitempty"`
+	Subtitle *string `json:"subtitle,omitempty"`
+	Title    *string `json:"title,omitempty"`
 }
 
 type ConversationContentListPickerSection struct {
 	Items             []*ConversationContentListPickerItem `json:"items,omitempty"`
-	MultipleSelection bool                                 `json:"multipleSelection,omitempty"`
-	Title             string                               `json:"title,omitempty"`
+	MultipleSelection *bool                                `json:"multipleSelection,omitempty"`
+	Title             *string                              `json:"title,omitempty"`
 }
 
 type ConversationContentLocation struct {
-	Address   string  `json:"address,omitempty"`
-	Latitude  float64 `json:"latitude,omitempty"`
-	Longitude float64 `json:"longitude,omitempty"`
-	Text      string  `json:"text,omitempty"`
-	Url       string  `json:"url,omitempty"`
+	Address   *string  `json:"address,omitempty"`
+	Latitude  *float64 `json:"latitude,omitempty"`
+	Longitude *float64 `json:"longitude,omitempty"`
+	Text      *string  `json:"text,omitempty"`
+	Url       *string  `json:"url,omitempty"`
 }
 
 type ConversationContentNotificationResponse struct {
-	NotificationStatus   string `json:"notificationStatus,omitempty"`
-	NotificationText     string `json:"notificationText,omitempty"`
-	OriginatingMessageId string `json:"originatingMessageId,omitempty"`
-	ReferenceId          string `json:"referenceId,omitempty"`
+	NotificationStatus   string  `json:"notificationStatus"`
+	NotificationText     *string `json:"notificationText,omitempty"`
+	OriginatingMessageId string  `json:"originatingMessageId"`
+	ReferenceId          *string `json:"referenceId,omitempty"`
 }
 
 type ConversationContentNotificationTemplate struct {
-	Body     *ConversationNotificationTemplateBody     `json:"body,omitempty"`
+	Body     *ConversationNotificationTemplateBody     `json:"body"`
 	Buttons  []*ConversationNotificationTemplateButton `json:"buttons,omitempty"`
 	Footer   *ConversationNotificationTemplateFooter   `json:"footer,omitempty"`
 	Header   *ConversationNotificationTemplateHeader   `json:"header,omitempty"`
-	Id       string                                    `json:"id,omitempty"`
-	Language string                                    `json:"language,omitempty"`
+	Id       *string                                   `json:"id,omitempty"`
+	Language *string                                   `json:"language,omitempty"`
 }
 
 type ConversationContentPaymentRequest struct {
-	CountryCode           string                                     `json:"countryCode,omitempty"`
-	CurrencyCode          string                                     `json:"currencyCode,omitempty"`
+	CountryCode           string                                     `json:"countryCode"`
+	CurrencyCode          string                                     `json:"currencyCode"`
 	LineItems             []*ConversationContentLineItem             `json:"lineItems,omitempty"`
-	OrderTotal            float64                                    `json:"orderTotal,omitempty"`
-	PaymentPlatform       string                                     `json:"paymentPlatform,omitempty"`
+	OrderTotal            float64                                    `json:"orderTotal"`
+	PaymentPlatform       string                                     `json:"paymentPlatform"`
 	ReceivedMessage       *ConversationContentReceivedReplyMessage   `json:"receivedMessage,omitempty"`
 	ReplyMessage          *ConversationContentReceivedReplyMessage   `json:"replyMessage,omitempty"`
 	RequiredContactFields []*ConversationContentRequiredContactField `json:"requiredContactFields,omitempty"`
@@ -173,118 +173,118 @@ type ConversationContentPaymentRequest struct {
 }
 
 type ConversationContentPaymentResponse struct {
-	FailureReason        string `json:"failureReason,omitempty"`
-	OriginatingMessageId string `json:"originatingMessageId,omitempty"`
-	PaymentStatus        string `json:"paymentStatus,omitempty"`
+	FailureReason        *string `json:"failureReason,omitempty"`
+	OriginatingMessageId string  `json:"originatingMessageId"`
+	PaymentStatus        string  `json:"paymentStatus"`
 }
 
 type ConversationContentPush struct {
-	DeviceToken             string                                     `json:"deviceToken,omitempty"`
-	DeviceTokenId           string                                     `json:"deviceTokenId,omitempty"`
-	DeviceType              string                                     `json:"deviceType,omitempty"`
-	Expiration              int64                                      `json:"expiration,omitempty"`
-	FailedMessages          []*ConversationPushFailedMessageReferences `json:"failedMessages,omitempty"`
-	NotificationMessage     *ConversationPushNotificationMessageLabel  `json:"notificationMessage,omitempty"`
-	PushProviderIntegration *ConversationPushProviderIntegration       `json:"pushProviderIntegration,omitempty"`
+	DeviceToken             string                                     `json:"deviceToken"`
+	DeviceTokenId           string                                     `json:"deviceTokenId"`
+	DeviceType              string                                     `json:"deviceType"`
+	Expiration              int64                                      `json:"expiration"`
+	FailedMessages          []*ConversationPushFailedMessageReferences `json:"failedMessages"`
+	NotificationMessage     *ConversationPushNotificationMessageLabel  `json:"notificationMessage"`
+	PushProviderIntegration *ConversationPushProviderIntegration       `json:"pushProviderIntegration"`
 }
 
 type ConversationContentQuickReply struct {
-	Action      string `json:"action,omitempty"`
-	Image       string `json:"image,omitempty"`
-	Payload     string `json:"payload,omitempty"`
-	SummaryText string `json:"summaryText,omitempty"`
-	Text        string `json:"text,omitempty"`
+	Action      *string `json:"action,omitempty"`
+	Image       *string `json:"image,omitempty"`
+	Payload     string  `json:"payload"`
+	SummaryText *string `json:"summaryText,omitempty"`
+	Text        string  `json:"text"`
 }
 
 type ConversationContentQuickReplyV2 struct {
-	Actions []*ConversationContentQuickReply `json:"actions,omitempty"`
-	Title   string                           `json:"title,omitempty"`
+	Actions []*ConversationContentQuickReply `json:"actions"`
+	Title   string                           `json:"title"`
 }
 
 type ConversationContentReaction struct {
-	Count        int    `json:"count,omitempty"`
-	ReactionType string `json:"reactionType,omitempty"`
+	Count        int     `json:"count"`
+	ReactionType *string `json:"reactionType,omitempty"`
 }
 
 type ConversationContentReceivedReplyMessage struct {
-	ButtonLabel string `json:"buttonLabel,omitempty"`
-	Header      string `json:"header,omitempty"`
-	ImageUrl    string `json:"imageUrl,omitempty"`
-	Subtitle    string `json:"subtitle,omitempty"`
-	Title       string `json:"title,omitempty"`
+	ButtonLabel *string `json:"buttonLabel,omitempty"`
+	Header      *string `json:"header,omitempty"`
+	ImageUrl    *string `json:"imageUrl,omitempty"`
+	Subtitle    *string `json:"subtitle,omitempty"`
+	Title       *string `json:"title,omitempty"`
 }
 
 type ConversationContentRequiredContactField struct {
-	ContactField string `json:"contactField,omitempty"`
+	ContactField string `json:"contactField"`
 }
 
 type ConversationContentStory struct {
-	ReplyToId string `json:"replyToId,omitempty"`
-	Type      string `json:"type,omitempty"`
-	Url       string `json:"url,omitempty"`
+	ReplyToId *string `json:"replyToId,omitempty"`
+	Type      *string `json:"type,omitempty"`
+	Url       *string `json:"url,omitempty"`
 }
 
 type ConversationContentText struct {
-	Body string `json:"body,omitempty"`
-	Type string `json:"type,omitempty"`
+	Body string  `json:"body"`
+	Type *string `json:"type,omitempty"`
 }
 
 type ConversationContentWheelPicker struct {
-	Id    string                                `json:"id,omitempty"`
-	Items []*ConversationContentWheelPickerItem `json:"items,omitempty"`
+	Id    *string                               `json:"id,omitempty"`
+	Items []*ConversationContentWheelPickerItem `json:"items"`
 }
 
 type ConversationContentWheelPickerItem struct {
-	Id    string `json:"id,omitempty"`
-	Title string `json:"title,omitempty"`
-	Value string `json:"value,omitempty"`
+	Id    string  `json:"id"`
+	Title string  `json:"title"`
+	Value *string `json:"value,omitempty"`
 }
 
 type ConversationEventCoBrowse struct {
-	SessionId        string `json:"sessionId,omitempty"`
-	SessionJoinToken string `json:"sessionJoinToken,omitempty"`
-	Type             string `json:"type,omitempty"`
+	SessionId        *string `json:"sessionId,omitempty"`
+	SessionJoinToken *string `json:"sessionJoinToken,omitempty"`
+	Type             string  `json:"type"`
 }
 
 type ConversationEventPresence struct {
 	ReceivedMessage *ConversationContentReceivedReplyMessage `json:"receivedMessage,omitempty"`
 	ReplyMessage    *ConversationContentReceivedReplyMessage `json:"replyMessage,omitempty"`
-	Type            string                                   `json:"type,omitempty"`
+	Type            string                                   `json:"type"`
 }
 
 type ConversationEventTyping struct {
-	Duration int64  `json:"duration,omitempty"`
-	Type     string `json:"type,omitempty"`
+	Duration *int64 `json:"duration,omitempty"`
+	Type     string `json:"type"`
 }
 
 type ConversationEventVideo struct {
-	Jwt        string `json:"jwt,omitempty"`
-	OfferingId string `json:"offeringId,omitempty"`
-	Type       string `json:"type,omitempty"`
+	Jwt        *string `json:"jwt,omitempty"`
+	OfferingId *string `json:"offeringId,omitempty"`
+	Type       string  `json:"type"`
 }
 
 type ConversationFormPage struct {
 	PageComponents []*ConversationFormPageComponent `json:"pageComponents,omitempty"`
-	Subtitle       string                           `json:"subtitle,omitempty"`
-	Title          string                           `json:"title,omitempty"`
+	Subtitle       string                           `json:"subtitle"`
+	Title          string                           `json:"title"`
 }
 
 type ConversationFormPageComponent struct {
 	DatePicker        *ConversationContentDatePicker  `json:"datePicker,omitempty"`
-	FormComponentType string                          `json:"formComponentType,omitempty"`
+	FormComponentType *string                         `json:"formComponentType,omitempty"`
 	Input             *ConversationContentInput       `json:"input,omitempty"`
 	ListPicker        *ConversationContentListPicker  `json:"listPicker,omitempty"`
 	WheelPicker       *ConversationContentWheelPicker `json:"wheelPicker,omitempty"`
 }
 
 type ConversationFormResponseComponent struct {
-	Component *ConversationFormResponseContent `json:"component,omitempty"`
-	Id        string                           `json:"id,omitempty"`
+	Component *ConversationFormResponseContent `json:"component"`
+	Id        string                           `json:"id"`
 }
 
 type ConversationFormResponseContent struct {
 	ButtonResponse *ConversationContentButtonResponse `json:"buttonResponse,omitempty"`
-	ContentType    string                             `json:"contentType,omitempty"`
+	ContentType    *string                            `json:"contentType,omitempty"`
 }
 
 type ConversationMessageContent struct {
@@ -292,7 +292,7 @@ type ConversationMessageContent struct {
 	ButtonResponse         *ConversationContentButtonResponse         `json:"buttonResponse,omitempty"`
 	Card                   *ConversationContentCard                   `json:"card,omitempty"`
 	Carousel               *ConversationContentCarousel               `json:"carousel,omitempty"`
-	ContentType            string                                     `json:"contentType,omitempty"`
+	ContentType            string                                     `json:"contentType"`
 	DatePicker             *ConversationContentDatePicker             `json:"datePicker,omitempty"`
 	Form                   *ConversationContentForm                   `json:"form,omitempty"`
 	InteractiveApplication *ConversationContentInteractiveApplication `json:"interactiveApplication,omitempty"`
@@ -312,55 +312,55 @@ type ConversationMessageContent struct {
 
 type ConversationMessageEvent struct {
 	CoBrowse  *ConversationEventCoBrowse `json:"coBrowse,omitempty"`
-	EventType string                     `json:"eventType,omitempty"`
+	EventType string                     `json:"eventType"`
 	Presence  *ConversationEventPresence `json:"presence,omitempty"`
 	Typing    *ConversationEventTyping   `json:"typing,omitempty"`
 	Video     *ConversationEventVideo    `json:"video,omitempty"`
 }
 
 type ConversationNotificationTemplateBody struct {
-	Parameters []*ConversationNotificationTemplateParameter `json:"parameters,omitempty"`
-	Text       string                                       `json:"text,omitempty"`
+	Parameters []*ConversationNotificationTemplateParameter `json:"parameters"`
+	Text       *string                                      `json:"text,omitempty"`
 }
 
 type ConversationNotificationTemplateButton struct {
-	Index       int64                                        `json:"index,omitempty"`
+	Index       int64                                        `json:"index"`
 	Parameters  []*ConversationNotificationTemplateParameter `json:"parameters,omitempty"`
-	Payload     string                                       `json:"payload,omitempty"`
-	PhoneNumber string                                       `json:"phoneNumber,omitempty"`
-	Text        string                                       `json:"text,omitempty"`
-	Type        string                                       `json:"type,omitempty"`
-	Url         string                                       `json:"url,omitempty"`
+	Payload     *string                                      `json:"payload,omitempty"`
+	PhoneNumber *string                                      `json:"phoneNumber,omitempty"`
+	Text        *string                                      `json:"text,omitempty"`
+	Type        string                                       `json:"type"`
+	Url         *string                                      `json:"url,omitempty"`
 }
 
 type ConversationNotificationTemplateFooter struct {
-	Text string `json:"text,omitempty"`
+	Text *string `json:"text,omitempty"`
 }
 
 type ConversationNotificationTemplateHeader struct {
 	Media      *ConversationContentAttachment               `json:"media,omitempty"`
 	Parameters []*ConversationNotificationTemplateParameter `json:"parameters,omitempty"`
-	Text       string                                       `json:"text,omitempty"`
-	Type       string                                       `json:"type,omitempty"`
+	Text       *string                                      `json:"text,omitempty"`
+	Type       string                                       `json:"type"`
 }
 
 type ConversationNotificationTemplateParameter struct {
-	Name string `json:"name,omitempty"`
-	Text string `json:"text,omitempty"`
+	Name *string `json:"name,omitempty"`
+	Text string  `json:"text"`
 }
 
 type ConversationPushFailedMessageReferences struct {
-	Id string `json:"id,omitempty"`
+	Id string `json:"id"`
 }
 
 type ConversationPushNotificationMessageLabel struct {
-	Body  string `json:"body,omitempty"`
-	Title string `json:"title,omitempty"`
+	Body  string `json:"body"`
+	Title string `json:"title"`
 }
 
 type ConversationPushProviderIntegration struct {
-	Id       string `json:"id,omitempty"`
-	Provider string `json:"provider,omitempty"`
+	Id       string `json:"id"`
+	Provider string `json:"provider"`
 }
 
 type Format struct {
@@ -368,142 +368,142 @@ type Format struct {
 }
 
 type GenesysBotConnector struct {
-	QueryParameters map[string]any `json:"queryParameters,omitempty"`
+	QueryParameters map[string]string `json:"queryParameters,omitempty"`
 }
 
 type GoogleDialogflowCustomSettings struct {
-	Environment            string         `json:"environment,omitempty"`
-	EventInputParameters   map[string]any `json:"eventInputParameters,omitempty"`
-	EventName              string         `json:"eventName,omitempty"`
-	WebhookQueryParameters map[string]any `json:"webhookQueryParameters,omitempty"`
+	Environment            *string           `json:"environment,omitempty"`
+	EventInputParameters   map[string]string `json:"eventInputParameters,omitempty"`
+	EventName              *string           `json:"eventName,omitempty"`
+	WebhookQueryParameters map[string]string `json:"webhookQueryParameters,omitempty"`
 }
 
 type NuanceMixDlgSettings struct {
-	ChannelId       string         `json:"channelId,omitempty"`
-	InputParameters map[string]any `json:"inputParameters,omitempty"`
+	ChannelId       *string                   `json:"channelId,omitempty"`
+	InputParameters map[string]map[string]any `json:"inputParameters,omitempty"`
 }
 
 type PostTextMessage struct {
 	Content []*ConversationMessageContent `json:"content,omitempty"`
-	Text    string                        `json:"text,omitempty"`
-	Type    string                        `json:"type,omitempty"`
+	Text    *string                       `json:"text,omitempty"`
+	Type    string                        `json:"type"`
 }
 
 type PostTextRequest struct {
 	AmazonLexRequest         *AmazonLexRequest               `json:"amazonLexRequest,omitempty"`
-	BotAlias                 string                          `json:"botAlias,omitempty"`
+	BotAlias                 *string                         `json:"botAlias,omitempty"`
 	BotChannels              []string                        `json:"botChannels,omitempty"`
-	BotCorrelationId         string                          `json:"botCorrelationId,omitempty"`
-	BotId                    string                          `json:"botId,omitempty"`
-	BotSessionId             string                          `json:"botSessionId,omitempty"`
-	BotSessionTimeoutMinutes int                             `json:"botSessionTimeoutMinutes,omitempty"`
+	BotCorrelationId         *string                         `json:"botCorrelationId,omitempty"`
+	BotId                    string                          `json:"botId"`
+	BotSessionId             string                          `json:"botSessionId"`
+	BotSessionTimeoutMinutes *int                            `json:"botSessionTimeoutMinutes,omitempty"`
 	GenesysBotConnector      *GenesysBotConnector            `json:"genesysBotConnector,omitempty"`
 	GoogleDialogflow         *GoogleDialogflowCustomSettings `json:"googleDialogflow,omitempty"`
-	IntegrationId            string                          `json:"integrationId,omitempty"`
-	LanguageCode             string                          `json:"languageCode,omitempty"`
-	MessagingPlatformType    string                          `json:"messagingPlatformType,omitempty"`
+	IntegrationId            string                          `json:"integrationId"`
+	LanguageCode             *string                         `json:"languageCode,omitempty"`
+	MessagingPlatformType    *string                         `json:"messagingPlatformType,omitempty"`
 	NuanceMixDlg             *NuanceMixDlgSettings           `json:"nuanceMixDlg,omitempty"`
-	PostTextMessage          *PostTextMessage                `json:"postTextMessage,omitempty"`
+	PostTextMessage          *PostTextMessage                `json:"postTextMessage"`
 }
 
 type PostTextResponse struct {
-	AmazonLex           map[string]any     `json:"amazonLex,omitempty"`
-	BotCorrelationId    string             `json:"botCorrelationId,omitempty"`
-	BotState            string             `json:"botState,omitempty"`
-	GenesysBotConnector map[string]any     `json:"genesysBotConnector,omitempty"`
-	GenesysDialogEngine map[string]any     `json:"genesysDialogEngine,omitempty"`
-	GoogleDialogFlow    map[string]any     `json:"googleDialogFlow,omitempty"`
-	IntentName          string             `json:"intentName,omitempty"`
-	NuanceMixDlg        map[string]any     `json:"nuanceMixDlg,omitempty"`
-	ReplyMessages       []*PostTextMessage `json:"replyMessages,omitempty"`
-	Slots               map[string]any     `json:"slots,omitempty"`
+	AmazonLex           map[string]map[string]any `json:"amazonLex,omitempty"`
+	BotCorrelationId    *string                   `json:"botCorrelationId,omitempty"`
+	BotState            string                    `json:"botState"`
+	GenesysBotConnector map[string]map[string]any `json:"genesysBotConnector,omitempty"`
+	GenesysDialogEngine map[string]map[string]any `json:"genesysDialogEngine,omitempty"`
+	GoogleDialogFlow    map[string]map[string]any `json:"googleDialogFlow,omitempty"`
+	IntentName          *string                   `json:"intentName,omitempty"`
+	NuanceMixDlg        map[string]map[string]any `json:"nuanceMixDlg,omitempty"`
+	ReplyMessages       []*PostTextMessage        `json:"replyMessages,omitempty"`
+	Slots               map[string]string         `json:"slots,omitempty"`
 }
 
 type TextBotChannel struct {
-	InputModes  []string          `json:"inputModes,omitempty"`
-	Name        string            `json:"name,omitempty"`
-	OutputModes []string          `json:"outputModes,omitempty"`
-	UserAgent   *TextBotUserAgent `json:"userAgent,omitempty"`
+	InputModes  []string          `json:"inputModes"`
+	Name        string            `json:"name"`
+	OutputModes []string          `json:"outputModes"`
+	UserAgent   *TextBotUserAgent `json:"userAgent"`
 }
 
 type TextBotDisconnectAction struct {
 	FlowLocation       *TextBotFlowLocation  `json:"flowLocation,omitempty"`
 	FlowOutcomes       []*TextBotFlowOutcome `json:"flowOutcomes,omitempty"`
-	Reason             string                `json:"reason,omitempty"`
-	ReasonExtendedInfo string                `json:"reasonExtendedInfo,omitempty"`
+	Reason             string                `json:"reason"`
+	ReasonExtendedInfo *string               `json:"reasonExtendedInfo,omitempty"`
 }
 
 type TextBotErrorInputEvent struct {
-	Code    string `json:"code,omitempty"`
-	Message string `json:"message,omitempty"`
+	Code    string `json:"code"`
+	Message string `json:"message"`
 }
 
 type TextBotExitAction struct {
-	ActiveIntent       string                  `json:"activeIntent,omitempty"`
+	ActiveIntent       *string                 `json:"activeIntent,omitempty"`
 	FlowLocation       *TextBotFlowLocation    `json:"flowLocation,omitempty"`
 	FlowOutcomes       []*TextBotFlowOutcome   `json:"flowOutcomes,omitempty"`
 	OutputData         *TextBotInputOutputData `json:"outputData,omitempty"`
-	Reason             string                  `json:"reason,omitempty"`
-	ReasonExtendedInfo string                  `json:"reasonExtendedInfo,omitempty"`
+	Reason             string                  `json:"reason"`
+	ReasonExtendedInfo *string                 `json:"reasonExtendedInfo,omitempty"`
 }
 
 type TextBotFlow struct {
-	Id string `json:"id,omitempty"`
+	Id string `json:"id"`
 }
 
 type TextBotFlowLaunchRequest struct {
-	Channel           *TextBotChannel         `json:"channel,omitempty"`
-	ConversationId    string                  `json:"conversationId,omitempty"`
-	ExternalSessionId string                  `json:"externalSessionId,omitempty"`
-	Flow              *TextBotFlow            `json:"flow,omitempty"`
+	Channel           *TextBotChannel         `json:"channel"`
+	ConversationId    *string                 `json:"conversationId,omitempty"`
+	ExternalSessionId string                  `json:"externalSessionId"`
+	Flow              *TextBotFlow            `json:"flow"`
 	InputData         *TextBotInputOutputData `json:"inputData,omitempty"`
-	Language          string                  `json:"language,omitempty"`
+	Language          *string                 `json:"language,omitempty"`
 }
 
 type TextBotFlowLaunchResponse struct {
-	Id string `json:"id,omitempty"`
+	Id string `json:"id"`
 }
 
 type TextBotFlowLocation struct {
-	ActionName   string `json:"actionName,omitempty"`
-	ActionNumber int    `json:"actionNumber,omitempty"`
-	SequenceName string `json:"sequenceName,omitempty"`
+	ActionName   string `json:"actionName"`
+	ActionNumber int    `json:"actionNumber"`
+	SequenceName string `json:"sequenceName"`
 }
 
 type TextBotFlowMilestone struct {
-	DateReached string `json:"dateReached,omitempty"`
-	Id          string `json:"id,omitempty"`
-	Sequence    int64  `json:"sequence,omitempty"`
+	DateReached string `json:"dateReached"`
+	Id          string `json:"id"`
+	Sequence    int64  `json:"sequence"`
 }
 
 type TextBotFlowOutcome struct {
-	DateEnd      string                  `json:"dateEnd,omitempty"`
-	DateStart    string                  `json:"dateStart,omitempty"`
+	DateEnd      *string                 `json:"dateEnd,omitempty"`
+	DateStart    *string                 `json:"dateStart,omitempty"`
 	Milestones   []*TextBotFlowMilestone `json:"milestones,omitempty"`
-	OutcomeId    string                  `json:"outcomeId,omitempty"`
-	OutcomeValue string                  `json:"outcomeValue,omitempty"`
+	OutcomeId    *string                 `json:"outcomeId,omitempty"`
+	OutcomeValue *string                 `json:"outcomeValue,omitempty"`
 }
 
 type TextBotFlowTurnRequest struct {
 	InputEventError     *TextBotErrorInputEvent      `json:"inputEventError,omitempty"`
 	InputEventRichMedia *TextBotsRichMediaInputEvent `json:"inputEventRichMedia,omitempty"`
-	InputEventType      string                       `json:"inputEventType,omitempty"`
+	InputEventType      string                       `json:"inputEventType"`
 	InputEventUserInput *TextBotUserInputEvent       `json:"inputEventUserInput,omitempty"`
 	PreviousTurn        *TextBotTurnReference        `json:"previousTurn,omitempty"`
 }
 
 type TextBotFlowTurnResponse struct {
-	Id                     string                     `json:"id,omitempty"`
+	Id                     string                     `json:"id"`
 	NextActionDisconnect   *TextBotDisconnectAction   `json:"nextActionDisconnect,omitempty"`
 	NextActionExit         *TextBotExitAction         `json:"nextActionExit,omitempty"`
-	NextActionType         string                     `json:"nextActionType,omitempty"`
+	NextActionType         string                     `json:"nextActionType"`
 	NextActionWaitForInput *TextBotWaitForInputAction `json:"nextActionWaitForInput,omitempty"`
 	PreviousTurn           *TextBotTurnReference      `json:"previousTurn,omitempty"`
 	Prompts                *TextBotOutputPrompts      `json:"prompts,omitempty"`
 }
 
 type TextBotInputOutputData struct {
-	Variables map[string]any `json:"variables,omitempty"`
+	Variables map[string]map[string]any `json:"variables"`
 }
 
 type TextBotModeConstraints struct {
@@ -511,50 +511,50 @@ type TextBotModeConstraints struct {
 }
 
 type TextBotModeOutputPrompts struct {
-	Segments []*TextBotPromptSegment `json:"segments,omitempty"`
+	Segments []*TextBotPromptSegment `json:"segments"`
 }
 
 type TextBotOutputPrompts struct {
-	OutputLanguage string                    `json:"outputLanguage,omitempty"`
+	OutputLanguage string                    `json:"outputLanguage"`
 	TextPrompts    *TextBotModeOutputPrompts `json:"textPrompts,omitempty"`
 }
 
 type TextBotPromptSegment struct {
 	Content []*ConversationMessageContent `json:"content,omitempty"`
 	Format  *Format                       `json:"format,omitempty"`
-	Text    string                        `json:"text,omitempty"`
-	Type    string                        `json:"type,omitempty"`
+	Text    string                        `json:"text"`
+	Type    string                        `json:"type"`
 }
 
 type TextBotTextModeConstraints struct {
-	LanguagePreferences        []string `json:"languagePreferences,omitempty"`
-	NoInputTimeoutMilliseconds int      `json:"noInputTimeoutMilliseconds,omitempty"`
+	LanguagePreferences        []string `json:"languagePreferences"`
+	NoInputTimeoutMilliseconds *int     `json:"noInputTimeoutMilliseconds,omitempty"`
 }
 
 type TextBotTranscript struct {
-	Confidence float32 `json:"confidence,omitempty"`
-	Text       string  `json:"text,omitempty"`
+	Confidence *float32 `json:"confidence,omitempty"`
+	Text       string   `json:"text"`
 }
 
 type TextBotTurnReference struct {
-	Id string `json:"id,omitempty"`
+	Id string `json:"id"`
 }
 
 type TextBotUserAgent struct {
-	Name string `json:"name,omitempty"`
+	Name string `json:"name"`
 }
 
 type TextBotUserInputAlternative struct {
-	Transcript *TextBotTranscript `json:"transcript,omitempty"`
+	Transcript *TextBotTranscript `json:"transcript"`
 }
 
 type TextBotUserInputEvent struct {
-	Alternatives []*TextBotUserInputAlternative `json:"alternatives,omitempty"`
-	Mode         string                         `json:"mode,omitempty"`
+	Alternatives []*TextBotUserInputAlternative `json:"alternatives"`
+	Mode         string                         `json:"mode"`
 }
 
 type TextBotWaitForInputAction struct {
-	ModeConstraints *TextBotModeConstraints `json:"modeConstraints,omitempty"`
+	ModeConstraints *TextBotModeConstraints `json:"modeConstraints"`
 }
 
 type TextBotsRichMediaInputEvent struct {

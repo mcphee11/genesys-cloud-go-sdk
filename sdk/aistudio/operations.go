@@ -132,38 +132,48 @@ func GetAgenticVirtualagentVersionJob(
 	return out, nil
 }
 
+type GetAgenticVirtualagentsOptions struct {
+	Name         *string
+	NameContains *string
+	Status       *string
+	SortBy       *string
+	SortOrder    *string
+	PageNumber   *int
+	PageSize     *int
+}
+
 // GetAgenticVirtualagents: Get all virtual agents.
 func GetAgenticVirtualagents(
 	ctx context.Context,
 	c *client.Client,
-	name string,
-	nameContains string,
-	status string,
-	sortBy string,
-	sortOrder string,
-	pageNumber int,
-	pageSize int,
+	opts *GetAgenticVirtualagentsOptions,
 ) (*AgenticVirtualAgentEntityListing, error) {
 	path := "/api/v2/agentic/virtualagents"
 
 	query := url.Values{}
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.NameContains != nil {
+			query.Set("nameContains", *opts.NameContains)
+		}
+		if opts.Status != nil {
+			query.Set("status", *opts.Status)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	if nameContains != "" {
-		query.Set("nameContains", nameContains)
-	}
-	if status != "" {
-		query.Set("status", status)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *AgenticVirtualAgentEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -188,33 +198,43 @@ func GetConversationsSummariesSetting(
 	return out, nil
 }
 
+type GetConversationsSummariesSettingsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Name       *string
+	SortOrder  *string
+	Language   *string
+	SortBy     *string
+}
+
 // GetConversationsSummariesSettings: Get all summary settings.
 func GetConversationsSummariesSettings(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	name string,
-	sortOrder string,
-	language string,
-	sortBy string,
+	opts *GetConversationsSummariesSettingsOptions,
 ) (*SummarySettingEntityListing, error) {
 	path := "/api/v2/conversations/summaries/settings"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if language != "" {
-		query.Set("language", language)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
 	}
 	var out *SummarySettingEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -299,38 +319,48 @@ func GetGuideVersionJob(
 	return out, nil
 }
 
+type GetGuidesOptions struct {
+	Name         *string
+	NameContains *string
+	Status       *string
+	SortBy       *string
+	SortOrder    *string
+	PageNumber   *int
+	PageSize     *int
+}
+
 // GetGuides: Get all guides.
 func GetGuides(
 	ctx context.Context,
 	c *client.Client,
-	name string,
-	nameContains string,
-	status string,
-	sortBy string,
-	sortOrder string,
-	pageNumber int,
-	pageSize int,
+	opts *GetGuidesOptions,
 ) (*GuideEntityListing, error) {
 	path := "/api/v2/guides"
 
 	query := url.Values{}
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.NameContains != nil {
+			query.Set("nameContains", *opts.NameContains)
+		}
+		if opts.Status != nil {
+			query.Set("status", *opts.Status)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	if nameContains != "" {
-		query.Set("nameContains", nameContains)
-	}
-	if status != "" {
-		query.Set("status", status)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *GuideEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -411,21 +441,29 @@ func PatchAgenticVirtualagent(
 	return out, nil
 }
 
+type PatchAgenticVirtualagentVersionOptions struct {
+	ValidateOnly *bool
+}
+
 // PatchAgenticVirtualagentVersion: Update a virtual agent version.
 func PatchAgenticVirtualagentVersion(
 	ctx context.Context,
 	c *client.Client,
 	virtualAgentId string,
 	versionId string,
-	validateOnly bool,
 	body *UpdateAgenticVirtualAgentVersion,
+	opts *PatchAgenticVirtualagentVersionOptions,
 ) (*AgenticVirtualAgentVersion, error) {
 	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}"
 	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	query.Set("validateOnly", fmt.Sprint(validateOnly))
+	if opts != nil {
+		if opts.ValidateOnly != nil {
+			query.Set("validateOnly", fmt.Sprint(*opts.ValidateOnly))
+		}
+	}
 	var out *AgenticVirtualAgentVersion
 	if err := c.DoJSON(ctx, "PATCH", path, query, body, &out); err != nil {
 		return out, err
@@ -491,19 +529,27 @@ func PostAgenticVirtualagentVersionJobs(
 	return out, nil
 }
 
+type PostAgenticVirtualagentVersionsOptions struct {
+	ValidateOnly *bool
+}
+
 // PostAgenticVirtualagentVersions: Create a virtual agent version.
 func PostAgenticVirtualagentVersions(
 	ctx context.Context,
 	c *client.Client,
 	virtualAgentId string,
-	validateOnly bool,
 	body *CreateAgenticVirtualAgentVersion,
+	opts *PostAgenticVirtualagentVersionsOptions,
 ) (*AgenticVirtualAgentVersion, error) {
 	path := "/api/v2/agentic/virtualagents/{virtualAgentId}/versions"
 	path = strings.ReplaceAll(path, "{"+"virtualAgentId"+"}", url.PathEscape(fmt.Sprint(virtualAgentId)))
 
 	query := url.Values{}
-	query.Set("validateOnly", fmt.Sprint(validateOnly))
+	if opts != nil {
+		if opts.ValidateOnly != nil {
+			query.Set("validateOnly", fmt.Sprint(*opts.ValidateOnly))
+		}
+	}
 	var out *AgenticVirtualAgentVersion
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

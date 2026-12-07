@@ -3,6 +3,7 @@ package quality
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"net/url"
 	"strings"
 
@@ -30,21 +31,27 @@ func DeleteQualityCalibration(
 	return out, nil
 }
 
+type DeleteQualityConversationEvaluationOptions struct {
+	Expand *string
+}
+
 // DeleteQualityConversationEvaluation: Delete an evaluation
 func DeleteQualityConversationEvaluation(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
 	evaluationId string,
-	expand string,
+	opts *DeleteQualityConversationEvaluationOptions,
 ) (*EvaluationResponse, error) {
 	path := "/api/v2/quality/conversations/{conversationId}/evaluations/{evaluationId}"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"evaluationId"+"}", url.PathEscape(fmt.Sprint(evaluationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *EvaluationResponse
 	if err := c.DoJSON(ctx, "DELETE", path, query, nil, &out); err != nil {
@@ -107,73 +114,83 @@ func DeleteQualityProgramAgentscoringrule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetQualityAgentsActivityOptions struct {
+	PageSize        *int
+	PageNumber      *int
+	SortBy          *string
+	Expand          []string
+	NextPage        *string
+	PreviousPage    *string
+	StartTime       *string
+	EndTime         *string
+	AgentUserId     []string
+	EvaluatorUserId *string
+	Name            *string
+	Group           *string
+	AgentTeamId     *string
+	FormContextId   *string
+	UserState       *string
+}
+
 // GetQualityAgentsActivity: Gets a list of Agent Activities
 func GetQualityAgentsActivity(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	startTime string,
-	endTime string,
-	agentUserId []string,
-	evaluatorUserId string,
-	name string,
-	group string,
-	agentTeamId string,
-	formContextId string,
-	userState string,
+	opts *GetQualityAgentsActivityOptions,
 ) (*AgentActivityEntityListing, error) {
 	path := "/api/v2/quality/agents/activity"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if startTime != "" {
-		query.Set("startTime", startTime)
-	}
-	if endTime != "" {
-		query.Set("endTime", endTime)
-	}
-	for _, v := range agentUserId {
-		if v != "" {
-			query.Add("agentUserId", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if evaluatorUserId != "" {
-		query.Set("evaluatorUserId", evaluatorUserId)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if group != "" {
-		query.Set("group", group)
-	}
-	if agentTeamId != "" {
-		query.Set("agentTeamId", agentTeamId)
-	}
-	if formContextId != "" {
-		query.Set("formContextId", formContextId)
-	}
-	if userState != "" {
-		query.Set("userState", userState)
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.StartTime != nil {
+			query.Set("startTime", *opts.StartTime)
+		}
+		if opts.EndTime != nil {
+			query.Set("endTime", *opts.EndTime)
+		}
+		for _, v := range opts.AgentUserId {
+			if v != "" {
+				query.Add("agentUserId", v)
+			}
+		}
+		if opts.EvaluatorUserId != nil {
+			query.Set("evaluatorUserId", *opts.EvaluatorUserId)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Group != nil {
+			query.Set("group", *opts.Group)
+		}
+		if opts.AgentTeamId != nil {
+			query.Set("agentTeamId", *opts.AgentTeamId)
+		}
+		if opts.FormContextId != nil {
+			query.Set("formContextId", *opts.FormContextId)
+		}
+		if opts.UserState != nil {
+			query.Set("userState", *opts.UserState)
+		}
 	}
 	var out *AgentActivityEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -182,23 +199,29 @@ func GetQualityAgentsActivity(
 	return out, nil
 }
 
+type GetQualityCalibrationOptions struct {
+	CalibratorId   *string
+	ConversationId *string
+}
+
 // GetQualityCalibration: Get a calibration by id.  Requires either calibrator id or conversation id
 func GetQualityCalibration(
 	ctx context.Context,
 	c *client.Client,
 	calibrationId string,
-	calibratorId string,
-	conversationId string,
+	opts *GetQualityCalibrationOptions,
 ) (*Calibration, error) {
 	path := "/api/v2/quality/calibrations/{calibrationId}"
 	path = strings.ReplaceAll(path, "{"+"calibrationId"+"}", url.PathEscape(fmt.Sprint(calibrationId)))
 
 	query := url.Values{}
-	if calibratorId != "" {
-		query.Set("calibratorId", calibratorId)
-	}
-	if conversationId != "" {
-		query.Set("conversationId", conversationId)
+	if opts != nil {
+		if opts.CalibratorId != nil {
+			query.Set("calibratorId", *opts.CalibratorId)
+		}
+		if opts.ConversationId != nil {
+			query.Set("conversationId", *opts.ConversationId)
+		}
 	}
 	var out *Calibration
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -207,51 +230,61 @@ func GetQualityCalibration(
 	return out, nil
 }
 
+type GetQualityCalibrationsOptions struct {
+	PageSize       *int
+	PageNumber     *int
+	SortBy         *string
+	Expand         []string
+	NextPage       *string
+	PreviousPage   *string
+	ConversationId *string
+	StartTime      *string
+	EndTime        *string
+}
+
 // GetQualityCalibrations: Get the list of calibrations
 func GetQualityCalibrations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	conversationId string,
-	startTime string,
-	endTime string,
 	calibratorId string,
+	opts *GetQualityCalibrationsOptions,
 ) (*CalibrationEntityListing, error) {
 	path := "/api/v2/quality/calibrations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
-		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if conversationId != "" {
-		query.Set("conversationId", conversationId)
-	}
-	if startTime != "" {
-		query.Set("startTime", startTime)
-	}
-	if endTime != "" {
-		query.Set("endTime", endTime)
-	}
 	if calibratorId != "" {
 		query.Set("calibratorId", calibratorId)
+	}
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.ConversationId != nil {
+			query.Set("conversationId", *opts.ConversationId)
+		}
+		if opts.StartTime != nil {
+			query.Set("startTime", *opts.StartTime)
+		}
+		if opts.EndTime != nil {
+			query.Set("endTime", *opts.EndTime)
+		}
 	}
 	var out *CalibrationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -260,21 +293,27 @@ func GetQualityCalibrations(
 	return out, nil
 }
 
+type GetQualityConversationEvaluationOptions struct {
+	Expand *string
+}
+
 // GetQualityConversationEvaluation: Get an evaluation
 func GetQualityConversationEvaluation(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
 	evaluationId string,
-	expand string,
+	opts *GetQualityConversationEvaluationOptions,
 ) (*EvaluationResponse, error) {
 	path := "/api/v2/quality/conversations/{conversationId}/evaluations/{evaluationId}"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"evaluationId"+"}", url.PathEscape(fmt.Sprint(evaluationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *EvaluationResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -317,26 +356,34 @@ func GetQualityConversationsAuditsQueryTransactionId(
 	return out, nil
 }
 
+type GetQualityConversationsAuditsQueryTransactionIdResultsOptions struct {
+	Cursor   *string
+	PageSize *int
+	Expand   []string
+}
+
 // GetQualityConversationsAuditsQueryTransactionIdResults: Get results of audit query
 func GetQualityConversationsAuditsQueryTransactionIdResults(
 	ctx context.Context,
 	c *client.Client,
 	transactionId string,
-	cursor string,
-	pageSize int,
-	expand []string,
+	opts *GetQualityConversationsAuditsQueryTransactionIdResultsOptions,
 ) (*QualityAuditQueryExecutionResultsResponse, error) {
 	path := "/api/v2/quality/conversations/audits/query/{transactionId}/results"
 	path = strings.ReplaceAll(path, "{"+"transactionId"+"}", url.PathEscape(fmt.Sprint(transactionId)))
 
 	query := url.Values{}
-	if cursor != "" {
-		query.Set("cursor", cursor)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Cursor != nil {
+			query.Set("cursor", *opts.Cursor)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *QualityAuditQueryExecutionResultsResponse
@@ -346,84 +393,104 @@ func GetQualityConversationsAuditsQueryTransactionIdResults(
 	return out, nil
 }
 
+type GetQualityEvaluationsQueryOptions struct {
+	PageSize                *int
+	PageNumber              *int
+	Expand                  []string
+	PreviousPage            *string
+	ConversationId          *string
+	AgentUserId             *string
+	AgentTeamId             *string
+	EvaluatorUserId         *string
+	AssigneeUserId          *string
+	QueueId                 *string
+	StartTime               *string
+	EndTime                 *string
+	FormContextId           *string
+	EvaluationState         []string
+	IsReleased              *bool
+	AgentHasRead            *bool
+	ExpandAnswerTotalScores *bool
+	Maximum                 *int
+	SortOrder               *string
+	IncludeDeletedUsers     *bool
+}
+
 // GetQualityEvaluationsQuery: Queries Evaluations and returns a paged list
 func GetQualityEvaluationsQuery(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand []string,
-	previousPage string,
-	conversationId string,
-	agentUserId string,
-	agentTeamId string,
-	evaluatorUserId string,
-	assigneeUserId string,
-	queueId string,
-	startTime string,
-	endTime string,
-	formContextId string,
-	evaluationState []string,
-	isReleased bool,
-	agentHasRead bool,
-	expandAnswerTotalScores bool,
-	maximum int,
-	sortOrder string,
-	includeDeletedUsers bool,
+	opts *GetQualityEvaluationsQueryOptions,
 ) (*EvaluationEntityListing, error) {
 	path := "/api/v2/quality/evaluations/query"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.ConversationId != nil {
+			query.Set("conversationId", *opts.ConversationId)
+		}
+		if opts.AgentUserId != nil {
+			query.Set("agentUserId", *opts.AgentUserId)
+		}
+		if opts.AgentTeamId != nil {
+			query.Set("agentTeamId", *opts.AgentTeamId)
+		}
+		if opts.EvaluatorUserId != nil {
+			query.Set("evaluatorUserId", *opts.EvaluatorUserId)
+		}
+		if opts.AssigneeUserId != nil {
+			query.Set("assigneeUserId", *opts.AssigneeUserId)
+		}
+		if opts.QueueId != nil {
+			query.Set("queueId", *opts.QueueId)
+		}
+		if opts.StartTime != nil {
+			query.Set("startTime", *opts.StartTime)
+		}
+		if opts.EndTime != nil {
+			query.Set("endTime", *opts.EndTime)
+		}
+		if opts.FormContextId != nil {
+			query.Set("formContextId", *opts.FormContextId)
+		}
+		for _, v := range opts.EvaluationState {
+			if v != "" {
+				query.Add("evaluationState", v)
+			}
+		}
+		if opts.IsReleased != nil {
+			query.Set("isReleased", fmt.Sprint(*opts.IsReleased))
+		}
+		if opts.AgentHasRead != nil {
+			query.Set("agentHasRead", fmt.Sprint(*opts.AgentHasRead))
+		}
+		if opts.ExpandAnswerTotalScores != nil {
+			query.Set("expandAnswerTotalScores", fmt.Sprint(*opts.ExpandAnswerTotalScores))
+		}
+		if opts.Maximum != nil {
+			query.Set("maximum", fmt.Sprint(*opts.Maximum))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.IncludeDeletedUsers != nil {
+			query.Set("includeDeletedUsers", fmt.Sprint(*opts.IncludeDeletedUsers))
 		}
 	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if conversationId != "" {
-		query.Set("conversationId", conversationId)
-	}
-	if agentUserId != "" {
-		query.Set("agentUserId", agentUserId)
-	}
-	if agentTeamId != "" {
-		query.Set("agentTeamId", agentTeamId)
-	}
-	if evaluatorUserId != "" {
-		query.Set("evaluatorUserId", evaluatorUserId)
-	}
-	if assigneeUserId != "" {
-		query.Set("assigneeUserId", assigneeUserId)
-	}
-	if queueId != "" {
-		query.Set("queueId", queueId)
-	}
-	if startTime != "" {
-		query.Set("startTime", startTime)
-	}
-	if endTime != "" {
-		query.Set("endTime", endTime)
-	}
-	if formContextId != "" {
-		query.Set("formContextId", formContextId)
-	}
-	for _, v := range evaluationState {
-		if v != "" {
-			query.Add("evaluationState", v)
-		}
-	}
-	query.Set("isReleased", fmt.Sprint(isReleased))
-	query.Set("agentHasRead", fmt.Sprint(agentHasRead))
-	query.Set("expandAnswerTotalScores", fmt.Sprint(expandAnswerTotalScores))
-	query.Set("maximum", fmt.Sprint(maximum))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	query.Set("includeDeletedUsers", fmt.Sprint(includeDeletedUsers))
 	var out *EvaluationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -431,61 +498,71 @@ func GetQualityEvaluationsQuery(
 	return out, nil
 }
 
+type GetQualityEvaluatorsActivityOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	Expand       []string
+	NextPage     *string
+	PreviousPage *string
+	StartTime    *string
+	EndTime      *string
+	Name         *string
+	Permission   []string
+	Group        *string
+	AgentTeamId  *string
+}
+
 // GetQualityEvaluatorsActivity: Get an evaluator activity. To ensure optimal performance and prevent timeouts when processing large datasets, startTime and endTime fields are highly recommended for all requests.
 func GetQualityEvaluatorsActivity(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	expand []string,
-	nextPage string,
-	previousPage string,
-	startTime string,
-	endTime string,
-	name string,
-	permission []string,
-	group string,
-	agentTeamId string,
+	opts *GetQualityEvaluatorsActivityOptions,
 ) (*EvaluatorActivityEntityListing, error) {
 	path := "/api/v2/quality/evaluators/activity"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if startTime != "" {
-		query.Set("startTime", startTime)
-	}
-	if endTime != "" {
-		query.Set("endTime", endTime)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range permission {
-		if v != "" {
-			query.Add("permission", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if group != "" {
-		query.Set("group", group)
-	}
-	if agentTeamId != "" {
-		query.Set("agentTeamId", agentTeamId)
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.StartTime != nil {
+			query.Set("startTime", *opts.StartTime)
+		}
+		if opts.EndTime != nil {
+			query.Set("endTime", *opts.EndTime)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.Permission {
+			if v != "" {
+				query.Add("permission", v)
+			}
+		}
+		if opts.Group != nil {
+			query.Set("group", *opts.Group)
+		}
+		if opts.AgentTeamId != nil {
+			query.Set("agentTeamId", *opts.AgentTeamId)
+		}
 	}
 	var out *EvaluatorActivityEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -511,23 +588,33 @@ func GetQualityForm(
 	return out, nil
 }
 
+type GetQualityFormVersionsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+}
+
 // GetQualityFormVersions: Gets all the revisions for a specific evaluation.
 func GetQualityFormVersions(
 	ctx context.Context,
 	c *client.Client,
 	formId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
+	opts *GetQualityFormVersionsOptions,
 ) (*EvaluationFormResponseEntityListing, error) {
 	path := "/api/v2/quality/forms/{formId}/versions"
 	path = strings.ReplaceAll(path, "{"+"formId"+"}", url.PathEscape(fmt.Sprint(formId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -536,41 +623,51 @@ func GetQualityFormVersions(
 	return out, nil
 }
 
+type GetQualityFormsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	NextPage     *string
+	PreviousPage *string
+	Expand       *string
+	Name         *string
+	SortOrder    *string
+}
+
 // GetQualityForms: Get the list of evaluation forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding evaluation form.
 func GetQualityForms(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	nextPage string,
-	previousPage string,
-	expand string,
-	name string,
-	sortOrder string,
+	opts *GetQualityFormsOptions,
 ) (*EvaluationFormResponseEntityListing, error) {
 	path := "/api/v2/quality/forms"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -596,23 +693,33 @@ func GetQualityFormsEvaluation(
 	return out, nil
 }
 
+type GetQualityFormsEvaluationVersionsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+}
+
 // GetQualityFormsEvaluationVersions: Gets all the revisions for a specific evaluation.
 func GetQualityFormsEvaluationVersions(
 	ctx context.Context,
 	c *client.Client,
 	formId string,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
+	opts *GetQualityFormsEvaluationVersionsOptions,
 ) (*EvaluationFormResponseEntityListing, error) {
 	path := "/api/v2/quality/forms/evaluations/{formId}/versions"
 	path = strings.ReplaceAll(path, "{"+"formId"+"}", url.PathEscape(fmt.Sprint(formId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -621,47 +728,61 @@ func GetQualityFormsEvaluationVersions(
 	return out, nil
 }
 
+type GetQualityFormsEvaluationsOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	NextPage     *string
+	PreviousPage *string
+	Expand       *string
+	Name         *string
+	SortOrder    *string
+}
+
 // GetQualityFormsEvaluations: Get the list of evaluation forms
 func GetQualityFormsEvaluations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	nextPage string,
-	previousPage string,
-	expand string,
-	name string,
-	sortOrder string,
+	opts *GetQualityFormsEvaluationsOptions,
 ) (*EvaluationFormResponseEntityListing, error) {
 	path := "/api/v2/quality/forms/evaluations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetQualityFormsEvaluationsBulkOptions struct {
+	IncludeLatestVersionFormName *bool
 }
 
 // GetQualityFormsEvaluationsBulk: Retrieve a list of evaluation forms by their ids
@@ -669,7 +790,7 @@ func GetQualityFormsEvaluationsBulk(
 	ctx context.Context,
 	c *client.Client,
 	id []string,
-	includeLatestVersionFormName bool,
+	opts *GetQualityFormsEvaluationsBulkOptions,
 ) (*EvaluationFormResponseEntityListing, error) {
 	path := "/api/v2/quality/forms/evaluations/bulk"
 
@@ -679,7 +800,11 @@ func GetQualityFormsEvaluationsBulk(
 			query.Add("id", v)
 		}
 	}
-	query.Set("includeLatestVersionFormName", fmt.Sprint(includeLatestVersionFormName))
+	if opts != nil {
+		if opts.IncludeLatestVersionFormName != nil {
+			query.Set("includeLatestVersionFormName", fmt.Sprint(*opts.IncludeLatestVersionFormName))
+		}
+	}
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -725,20 +850,30 @@ func GetQualityFormsSurvey(
 	return out, nil
 }
 
+type GetQualityFormsSurveyVersionsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetQualityFormsSurveyVersions: Gets all the revisions for a specific survey.
 func GetQualityFormsSurveyVersions(
 	ctx context.Context,
 	c *client.Client,
 	formId string,
-	pageSize int,
-	pageNumber int,
+	opts *GetQualityFormsSurveyVersionsOptions,
 ) (*SurveyFormEntityListing, error) {
 	path := "/api/v2/quality/forms/surveys/{formId}/versions"
 	path = strings.ReplaceAll(path, "{"+"formId"+"}", url.PathEscape(fmt.Sprint(formId)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *SurveyFormEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -746,41 +881,51 @@ func GetQualityFormsSurveyVersions(
 	return out, nil
 }
 
+type GetQualityFormsSurveysOptions struct {
+	PageSize     *int
+	PageNumber   *int
+	SortBy       *string
+	NextPage     *string
+	PreviousPage *string
+	Expand       *string
+	Name         *string
+	SortOrder    *string
+}
+
 // GetQualityFormsSurveys: Get the list of survey forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding survey form.
 func GetQualityFormsSurveys(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortBy string,
-	nextPage string,
-	previousPage string,
-	expand string,
-	name string,
-	sortOrder string,
+	opts *GetQualityFormsSurveysOptions,
 ) (*SurveyFormEntityListing, error) {
 	path := "/api/v2/quality/forms/surveys"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if nextPage != "" {
-		query.Set("nextPage", nextPage)
-	}
-	if previousPage != "" {
-		query.Set("previousPage", previousPage)
-	}
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.NextPage != nil {
+			query.Set("nextPage", *opts.NextPage)
+		}
+		if opts.PreviousPage != nil {
+			query.Set("previousPage", *opts.PreviousPage)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *SurveyFormEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -810,12 +955,16 @@ func GetQualityFormsSurveysBulk(
 	return out, nil
 }
 
+type GetQualityFormsSurveysBulkContextsOptions struct {
+	Published *bool
+}
+
 // GetQualityFormsSurveysBulkContexts: Retrieve a list of the latest form versions by context ids
 func GetQualityFormsSurveysBulkContexts(
 	ctx context.Context,
 	c *client.Client,
 	contextId []string,
-	published bool,
+	opts *GetQualityFormsSurveysBulkContextsOptions,
 ) ([]*SurveyForm, error) {
 	path := "/api/v2/quality/forms/surveys/bulk/contexts"
 
@@ -825,7 +974,11 @@ func GetQualityFormsSurveysBulkContexts(
 			query.Add("contextId", v)
 		}
 	}
-	query.Set("published", fmt.Sprint(published))
+	if opts != nil {
+		if opts.Published != nil {
+			query.Set("published", fmt.Sprint(*opts.Published))
+		}
+	}
 	var out []*SurveyForm
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -886,24 +1039,36 @@ func GetQualityPublishedform(
 	return out, nil
 }
 
+type GetQualityPublishedformsOptions struct {
+	PageSize             *int
+	PageNumber           *int
+	Name                 *string
+	OnlyLatestPerContext *bool
+}
+
 // GetQualityPublishedforms: Get the published evaluation forms.
 func GetQualityPublishedforms(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	name string,
-	onlyLatestPerContext bool,
+	opts *GetQualityPublishedformsOptions,
 ) (*EvaluationFormResponseEntityListing, error) {
 	path := "/api/v2/quality/publishedforms"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.OnlyLatestPerContext != nil {
+			query.Set("onlyLatestPerContext", fmt.Sprint(*opts.OnlyLatestPerContext))
+		}
 	}
-	query.Set("onlyLatestPerContext", fmt.Sprint(onlyLatestPerContext))
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -928,24 +1093,36 @@ func GetQualityPublishedformsEvaluation(
 	return out, nil
 }
 
+type GetQualityPublishedformsEvaluationsOptions struct {
+	PageSize             *int
+	PageNumber           *int
+	Name                 *string
+	OnlyLatestPerContext *bool
+}
+
 // GetQualityPublishedformsEvaluations: Get the published evaluation forms.
 func GetQualityPublishedformsEvaluations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	name string,
-	onlyLatestPerContext bool,
+	opts *GetQualityPublishedformsEvaluationsOptions,
 ) (*EvaluationFormResponseEntityListing, error) {
 	path := "/api/v2/quality/publishedforms/evaluations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.OnlyLatestPerContext != nil {
+			query.Set("onlyLatestPerContext", fmt.Sprint(*opts.OnlyLatestPerContext))
+		}
 	}
-	query.Set("onlyLatestPerContext", fmt.Sprint(onlyLatestPerContext))
 	var out *EvaluationFormResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -970,30 +1147,40 @@ func GetQualityPublishedformsEvaluationsDivisionview(
 	return out, nil
 }
 
+type GetQualityPublishedformsEvaluationsDivisionviewsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Name       *string
+	DivisionId *string
+}
+
 // GetQualityPublishedformsEvaluationsDivisionviews: Get the published evaluation forms across any division.
 func GetQualityPublishedformsEvaluationsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	name string,
-	divisionId string,
 	id []string,
+	opts *GetQualityPublishedformsEvaluationsDivisionviewsOptions,
 ) (*EvaluationFormDivisionViewListing, error) {
 	path := "/api/v2/quality/publishedforms/evaluations/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if name != "" {
-		query.Set("name", name)
-	}
-	if divisionId != "" {
-		query.Set("divisionId", divisionId)
-	}
 	for _, v := range id {
 		if v != "" {
 			query.Add("id", v)
+		}
+	}
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.DivisionId != nil {
+			query.Set("divisionId", *opts.DivisionId)
 		}
 	}
 	var out *EvaluationFormDivisionViewListing
@@ -1020,24 +1207,36 @@ func GetQualityPublishedformsSurvey(
 	return out, nil
 }
 
+type GetQualityPublishedformsSurveysOptions struct {
+	PageSize                    *int
+	PageNumber                  *int
+	Name                        *string
+	OnlyLatestEnabledPerContext *bool
+}
+
 // GetQualityPublishedformsSurveys: Get the published survey forms.
 func GetQualityPublishedformsSurveys(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	name string,
-	onlyLatestEnabledPerContext bool,
+	opts *GetQualityPublishedformsSurveysOptions,
 ) (*SurveyFormEntityListing, error) {
 	path := "/api/v2/quality/publishedforms/surveys"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.OnlyLatestEnabledPerContext != nil {
+			query.Set("onlyLatestEnabledPerContext", fmt.Sprint(*opts.OnlyLatestEnabledPerContext))
+		}
 	}
-	query.Set("onlyLatestEnabledPerContext", fmt.Sprint(onlyLatestEnabledPerContext))
 	var out *SurveyFormEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1062,30 +1261,40 @@ func GetQualityPublishedformsSurveysDivisionview(
 	return out, nil
 }
 
+type GetQualityPublishedformsSurveysDivisionviewsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Name       *string
+	DivisionId *string
+}
+
 // GetQualityPublishedformsSurveysDivisionviews: Get the published and enabled survey forms across any division.
 func GetQualityPublishedformsSurveysDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	name string,
-	divisionId string,
 	id []string,
+	opts *GetQualityPublishedformsSurveysDivisionviewsOptions,
 ) (*SurveyFormDivisionViewListing, error) {
 	path := "/api/v2/quality/publishedforms/surveys/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if name != "" {
-		query.Set("name", name)
-	}
-	if divisionId != "" {
-		query.Set("divisionId", divisionId)
-	}
 	for _, v := range id {
 		if v != "" {
 			query.Add("id", v)
+		}
+	}
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.DivisionId != nil {
+			query.Set("divisionId", *opts.DivisionId)
 		}
 	}
 	var out *SurveyFormDivisionViewListing
@@ -1149,18 +1358,24 @@ func PatchQualityFormsSurvey(
 	return out, nil
 }
 
+type PostQualityCalibrationsOptions struct {
+	Expand *string
+}
+
 // PostQualityCalibrations: Create a calibration
 func PostQualityCalibrations(
 	ctx context.Context,
 	c *client.Client,
-	expand string,
 	body *CalibrationCreate,
+	opts *PostQualityCalibrationsOptions,
 ) (*Calibration, error) {
 	path := "/api/v2/quality/calibrations"
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *Calibration
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -1169,23 +1384,37 @@ func PostQualityCalibrations(
 	return out, nil
 }
 
+type PostQualityConversationEvaluationsOptions struct {
+	IdempotencyKey *string
+	Expand         *string
+}
+
 // PostQualityConversationEvaluations: Create an evaluation
 func PostQualityConversationEvaluations(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
-	expand string,
 	body *EvaluationCreateBody,
+	opts *PostQualityConversationEvaluationsOptions,
 ) (*Evaluation, error) {
 	path := "/api/v2/quality/conversations/{conversationId}/evaluations"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	var headers http.Header
+	if opts != nil {
+		if opts.IdempotencyKey != nil {
+			if headers == nil {
+				headers = make(http.Header)
+			}
+			headers.Set("Idempotency-Key", *opts.IdempotencyKey)
+		}
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *Evaluation
-	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+	if err := c.DoJSONWithHeaders(ctx, "POST", path, query, headers, body, &out); err != nil {
 		return out, err
 	}
 	return out, nil
@@ -1419,22 +1648,28 @@ func PutQualityCalibration(
 	return out, nil
 }
 
+type PutQualityConversationEvaluationOptions struct {
+	Expand *string
+}
+
 // PutQualityConversationEvaluation: Update an evaluation
 func PutQualityConversationEvaluation(
 	ctx context.Context,
 	c *client.Client,
 	conversationId string,
 	evaluationId string,
-	expand string,
 	body *Evaluation,
+	opts *PutQualityConversationEvaluationOptions,
 ) (*EvaluationResponse, error) {
 	path := "/api/v2/quality/conversations/{conversationId}/evaluations/{evaluationId}"
 	path = strings.ReplaceAll(path, "{"+"conversationId"+"}", url.PathEscape(fmt.Sprint(conversationId)))
 	path = strings.ReplaceAll(path, "{"+"evaluationId"+"}", url.PathEscape(fmt.Sprint(evaluationId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *EvaluationResponse
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {

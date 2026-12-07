@@ -24,18 +24,28 @@ func DeleteWebmessagingDeploymentPushdevice(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetWebmessagingMessagesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetWebmessagingMessages: Get the messages for a web messaging session.
 func GetWebmessagingMessages(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetWebmessagingMessagesOptions,
 ) (*WebMessagingMessageEntityList, error) {
 	path := "/api/v2/webmessaging/messages"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *WebMessagingMessageEntityList
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

@@ -33,16 +33,24 @@ func DeleteTokensMe(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetTokensMeOptions struct {
+	PreserveIdleTTL *bool
+}
+
 // GetTokensMe: Fetch information about the current token
 func GetTokensMe(
 	ctx context.Context,
 	c *client.Client,
-	preserveIdleTTL bool,
+	opts *GetTokensMeOptions,
 ) (*TokenInfo, error) {
 	path := "/api/v2/tokens/me"
 
 	query := url.Values{}
-	query.Set("preserveIdleTTL", fmt.Sprint(preserveIdleTTL))
+	if opts != nil {
+		if opts.PreserveIdleTTL != nil {
+			query.Set("preserveIdleTTL", fmt.Sprint(*opts.PreserveIdleTTL))
+		}
+	}
 	var out *TokenInfo
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

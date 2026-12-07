@@ -57,26 +57,32 @@ func PostUsageEventsAggregatesQuery(
 	return out, nil
 }
 
+type PostUsageEventsQueryOptions struct {
+	Before   *string
+	After    *string
+	PageSize *string
+}
+
 // PostUsageEventsQuery: Query operational events in a timeframe.
 func PostUsageEventsQuery(
 	ctx context.Context,
 	c *client.Client,
-	before string,
-	after string,
-	pageSize string,
 	body *EventQueryRequest,
+	opts *PostUsageEventsQueryOptions,
 ) (*EventQueryResponse, error) {
 	path := "/api/v2/usage/events/query"
 
 	query := url.Values{}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
 	}
 	var out *EventQueryResponse
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {

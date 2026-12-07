@@ -9,34 +9,44 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
+type GetTextbotsBotsSearchOptions struct {
+	BotType             []string
+	BotName             *string
+	BotId               []string
+	VirtualAgentEnabled *bool
+	PageSize            *int
+}
+
 // GetTextbotsBotsSearch: Find bots using the currently configured friendly name or ID.
 func GetTextbotsBotsSearch(
 	ctx context.Context,
 	c *client.Client,
-	botType []string,
-	botName string,
-	botId []string,
-	virtualAgentEnabled bool,
-	pageSize int,
+	opts *GetTextbotsBotsSearchOptions,
 ) (*BotSearchResponseEntityListing, error) {
 	path := "/api/v2/textbots/bots/search"
 
 	query := url.Values{}
-	for _, v := range botType {
-		if v != "" {
-			query.Add("botType", v)
+	if opts != nil {
+		for _, v := range opts.BotType {
+			if v != "" {
+				query.Add("botType", v)
+			}
+		}
+		if opts.BotName != nil {
+			query.Set("botName", *opts.BotName)
+		}
+		for _, v := range opts.BotId {
+			if v != "" {
+				query.Add("botId", v)
+			}
+		}
+		if opts.VirtualAgentEnabled != nil {
+			query.Set("virtualAgentEnabled", fmt.Sprint(*opts.VirtualAgentEnabled))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	if botName != "" {
-		query.Set("botName", botName)
-	}
-	for _, v := range botId {
-		if v != "" {
-			query.Add("botId", v)
-		}
-	}
-	query.Set("virtualAgentEnabled", fmt.Sprint(virtualAgentEnabled))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *BotSearchResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

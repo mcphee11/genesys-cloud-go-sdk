@@ -44,13 +44,34 @@ type Response struct {
 }
 
 type Schema struct {
-	Ref        string            `json:"$ref"`
-	Type       string            `json:"type"`
-	Format     string            `json:"format"`
-	Items      *Schema           `json:"items"`
-	Properties map[string]Schema `json:"properties"`
-	AllOf      []Schema          `json:"allOf"`
-	Enum       []any             `json:"enum"`
+	Ref                  string                `json:"$ref"`
+	Type                 string                `json:"type"`
+	Format               string                `json:"format"`
+	Items                *Schema               `json:"items"`
+	Properties           map[string]Schema     `json:"properties"`
+	Required             []string              `json:"required"`
+	AdditionalProperties *AdditionalProperties `json:"additionalProperties"`
+	AllOf                []Schema              `json:"allOf"`
+	Enum                 []any                 `json:"enum"`
+}
+
+// AdditionalProperties handles Swagger 2.0 additionalProperties which can be
+// either a boolean or a Schema object.
+type AdditionalProperties struct {
+	Schema *Schema
+}
+
+func (a *AdditionalProperties) UnmarshalJSON(data []byte) error {
+	var b bool
+	if err := json.Unmarshal(data, &b); err == nil {
+		return nil
+	}
+	var s Schema
+	if err := json.Unmarshal(data, &s); err != nil {
+		return err
+	}
+	a.Schema = &s
+	return nil
 }
 
 type Items struct {
@@ -62,27 +83,42 @@ type Items struct {
 // --- Intermediate Model for Templates ---
 
 type EndpointData struct {
-	FuncName    string
-	Method      string
-	Path        string
-	PathParams  []ParamData
-	QueryParams []ParamData
-	BodyType    string // empty if no body
-	ReturnType  string // empty if 204/no content
-	Summary     string
+	FuncName            string
+	Method              string
+	Path                string
+	PathParams          []ParamData
+	RequiredQueryParams []ParamData
+	OptionsType         string
+	OptionFields        []OptionFieldData
+	UsesHeaders         bool
+	BodyType            string // empty if no body
+	ReturnType          string // empty if 204/no content
+	Summary             string
 }
 
 type ParamData struct {
 	GoName   string
 	WireName string
 	GoType   string
+	ElemType string
+	IsSlice  bool
 	Required bool
 }
 
-type StructFieldData struct {
+type OptionFieldData struct {
+	Kind     string // "query" or "header"
 	GoName   string
-	JSONName string
+	WireName string
 	GoType   string
+	ElemType string
+	IsSlice  bool
+}
+
+type StructFieldData struct {
+	GoName    string
+	JSONName  string
+	GoType    string
+	OmitEmpty bool
 }
 
 type StructData struct {
@@ -94,6 +130,7 @@ type PackageData struct {
 	ModuleName  string
 	PkgName     string
 	UsesFmt     bool
+	UsesHTTP    bool
 	UsesStrings bool
 	Endpoints   []EndpointData
 	Structs     []StructData
@@ -129,8 +166,22 @@ func main() {
 	opsByTag := make(map[string][]EndpointData)
 	refsByTag := make(map[string]map[string]bool)
 
-	for path, methods := range spec.Paths {
-		for method, op := range methods {
+	paths := make([]string, 0, len(spec.Paths))
+	for path := range spec.Paths {
+		paths = append(paths, path)
+	}
+	sort.Strings(paths)
+
+	for _, path := range paths {
+		methods := spec.Paths[path]
+		methodNames := make([]string, 0, len(methods))
+		for method := range methods {
+			methodNames = append(methodNames, method)
+		}
+		sort.Strings(methodNames)
+
+		for _, method := range methodNames {
+			op := methods[method]
 			httpMethod := strings.ToUpper(method)
 			if !isHTTPMethod(httpMethod) {
 				continue
@@ -157,7 +208,14 @@ func main() {
 		}
 	}
 
-	for pkgName, endpoints := range opsByTag {
+	pkgNames := make([]string, 0, len(opsByTag))
+	for pkgName := range opsByTag {
+		pkgNames = append(pkgNames, pkgName)
+	}
+	sort.Strings(pkgNames)
+
+	for _, pkgName := range pkgNames {
+		endpoints := opsByTag[pkgName]
 		closure := expandDefinitionClosure(refsByTag[pkgName], spec.Definitions)
 		structs := buildStructs(closure, spec.Definitions)
 
@@ -174,16 +232,38 @@ func main() {
 			}
 			endpoints[i].FuncName = name
 			seenFuncs[name] = true
+
+			if len(endpoints[i].OptionFields) > 0 {
+				optsName := name + "Options"
+				for structNames[optsName] || seenFuncs[optsName] {
+					optsName += "Opts"
+				}
+				endpoints[i].OptionsType = optsName
+				seenFuncs[optsName] = true
+			}
 		}
 
-		var usesFmt, usesStrings bool
+		var usesFmt, usesHTTP, usesStrings bool
 		for _, ep := range endpoints {
 			if len(ep.PathParams) > 0 {
 				usesFmt = true
 				usesStrings = true
 			}
-			for _, qp := range ep.QueryParams {
-				if qp.GoType != "[]string" && qp.GoType != "string" {
+			for _, qp := range ep.RequiredQueryParams {
+				if qp.IsSlice && qp.ElemType != "string" {
+					usesFmt = true
+				} else if !qp.IsSlice && qp.GoType != "string" {
+					usesFmt = true
+				}
+			}
+			for _, opt := range ep.OptionFields {
+				if opt.Kind == "header" {
+					usesHTTP = true
+					continue
+				}
+				if opt.IsSlice && opt.ElemType != "string" {
+					usesFmt = true
+				} else if !opt.IsSlice && opt.GoType != "*string" && opt.GoType != "string" {
 					usesFmt = true
 				}
 			}
@@ -205,6 +285,7 @@ func main() {
 			ModuleName:  *moduleName,
 			PkgName:     pkgName,
 			UsesFmt:     usesFmt,
+			UsesHTTP:    usesHTTP,
 			UsesStrings: usesStrings,
 			Endpoints:   endpoints,
 			Structs:     structs,
@@ -224,6 +305,7 @@ func main() {
 func buildEndpoint(method, path string, op Operation, defs map[string]Schema) (EndpointData, map[string]bool) {
 	usedDefs := make(map[string]bool)
 	usedParams := make(map[string]bool)
+	usedOptFields := make(map[string]bool)
 
 	ep := EndpointData{
 		FuncName: sanitizeGoIdent(op.OperationID),
@@ -245,15 +327,47 @@ func buildEndpoint(method, path string, op Operation, defs map[string]Schema) (E
 				Required: true,
 			})
 		case "query":
+			isSlice := p.Type == "array" && p.Items != nil
+			elemType := ""
 			goType := swaggerPrimitiveToGo(p.Type, p.Format)
-			if p.Type == "array" && p.Items != nil {
-				goType = "[]" + swaggerPrimitiveToGo(p.Items.Type, p.Items.Format)
+			if isSlice {
+				elemType = swaggerPrimitiveToGo(p.Items.Type, p.Items.Format)
+				goType = "[]" + elemType
 			}
-			ep.QueryParams = append(ep.QueryParams, ParamData{
-				GoName:   safeParamName(p.Name, usedParams),
+			if p.Required {
+				ep.RequiredQueryParams = append(ep.RequiredQueryParams, ParamData{
+					GoName:   safeParamName(p.Name, usedParams),
+					WireName: p.Name,
+					GoType:   goType,
+					ElemType: elemType,
+					IsSlice:  isSlice,
+					Required: true,
+				})
+			} else {
+				optType := goType
+				if !isSlice && isScalarGoType(optType) {
+					optType = "*" + optType
+				}
+				ep.OptionFields = append(ep.OptionFields, OptionFieldData{
+					Kind:     "query",
+					GoName:   safeOptionFieldName(p.Name, usedOptFields),
+					WireName: p.Name,
+					GoType:   optType,
+					ElemType: elemType,
+					IsSlice:  isSlice,
+				})
+			}
+		case "header":
+			ep.UsesHeaders = true
+			goType := swaggerPrimitiveToGo(p.Type, p.Format)
+			if isScalarGoType(goType) {
+				goType = "*" + goType
+			}
+			ep.OptionFields = append(ep.OptionFields, OptionFieldData{
+				Kind:     "header",
+				GoName:   safeOptionFieldName(p.Name, usedOptFields),
 				WireName: p.Name,
 				GoType:   goType,
-				Required: p.Required,
 			})
 		case "body":
 			if p.Schema != nil {
@@ -303,6 +417,9 @@ func resolveSchemaGoType(s *Schema, defs map[string]Schema, usedDefs map[string]
 	if s.Type == "array" && s.Items != nil {
 		return "[]" + resolveSchemaGoType(s.Items, defs, usedDefs)
 	}
+	if s.AdditionalProperties != nil && s.AdditionalProperties.Schema != nil {
+		return "map[string]" + resolveSchemaGoType(s.AdditionalProperties.Schema, defs, usedDefs)
+	}
 	return swaggerPrimitiveToGo(s.Type, s.Format)
 }
 
@@ -343,6 +460,9 @@ func collectSchemaRefs(s Schema) []string {
 	if s.Items != nil {
 		refs = append(refs, collectSchemaRefs(*s.Items)...)
 	}
+	if s.AdditionalProperties != nil && s.AdditionalProperties.Schema != nil {
+		refs = append(refs, collectSchemaRefs(*s.AdditionalProperties.Schema)...)
+	}
 	for _, prop := range s.Properties {
 		refs = append(refs, collectSchemaRefs(prop)...)
 	}
@@ -353,15 +473,24 @@ func collectSchemaRefs(s Schema) []string {
 }
 
 func buildStructs(defNames map[string]bool, defs map[string]Schema) []StructData {
-	var out []StructData
+	sortedDefs := make([]string, 0, len(defNames))
 	for defName := range defNames {
+		sortedDefs = append(sortedDefs, defName)
+	}
+	sort.Strings(sortedDefs)
+
+	var out []StructData
+	for _, defName := range sortedDefs {
 		schema, ok := defs[defName]
 		if !ok {
 			continue
 		}
 
+		reqSet := make(map[string]bool)
+		collectRequiredSet(schema, defs, reqSet)
+
 		fieldsMap := make(map[string]StructFieldData)
-		collectProperties(schema, defs, fieldsMap)
+		collectProperties(schema, defs, reqSet, fieldsMap)
 
 		fields := make([]StructFieldData, 0, len(fieldsMap))
 		for _, f := range fieldsMap {
@@ -379,26 +508,52 @@ func buildStructs(defNames map[string]bool, defs map[string]Schema) []StructData
 	return out
 }
 
-func collectProperties(s Schema, defs map[string]Schema, fields map[string]StructFieldData) {
+func collectRequiredSet(s Schema, defs map[string]Schema, reqSet map[string]bool) {
 	for _, sub := range s.AllOf {
 		if sub.Ref != "" {
 			if parent, ok := defs[refToName(sub.Ref)]; ok {
-				collectProperties(parent, defs, fields)
+				collectRequiredSet(parent, defs, reqSet)
 			}
 		}
-		collectProperties(sub, defs, fields)
+		collectRequiredSet(sub, defs, reqSet)
+	}
+	for _, name := range s.Required {
+		reqSet[name] = true
+	}
+}
+
+func collectProperties(s Schema, defs map[string]Schema, reqSet map[string]bool, fields map[string]StructFieldData) {
+	for _, sub := range s.AllOf {
+		if sub.Ref != "" {
+			if parent, ok := defs[refToName(sub.Ref)]; ok {
+				collectProperties(parent, defs, reqSet, fields)
+			}
+		}
+		collectProperties(sub, defs, reqSet, fields)
 	}
 
-	for propName, propSchema := range s.Properties {
+	propNames := make([]string, 0, len(s.Properties))
+	for propName := range s.Properties {
+		propNames = append(propNames, propName)
+	}
+	sort.Strings(propNames)
+
+	for _, propName := range propNames {
+		propSchema := s.Properties[propName]
 		goName := sanitizeGoIdent(propName)
 		if goName == "" {
 			continue
 		}
 		goType := resolvePropertyType(propSchema, defs)
+		required := reqSet[propName]
+		if !required && isScalarGoType(goType) {
+			goType = "*" + goType
+		}
 		fields[goName] = StructFieldData{
-			GoName:   goName,
-			JSONName: propName,
-			GoType:   goType,
+			GoName:    goName,
+			JSONName:  propName,
+			GoType:    goType,
+			OmitEmpty: !required,
 		}
 	}
 }
@@ -410,10 +565,22 @@ func resolvePropertyType(s Schema, defs map[string]Schema) string {
 	if s.Type == "array" && s.Items != nil {
 		return "[]" + resolvePropertyType(*s.Items, defs)
 	}
+	if s.AdditionalProperties != nil && s.AdditionalProperties.Schema != nil {
+		return "map[string]" + resolvePropertyType(*s.AdditionalProperties.Schema, defs)
+	}
 	if s.Type == "object" {
 		return "map[string]any"
 	}
 	return swaggerPrimitiveToGo(s.Type, s.Format)
+}
+
+func isScalarGoType(goType string) bool {
+	switch goType {
+	case "bool", "int", "int64", "float32", "float64", "string":
+		return true
+	default:
+		return false
+	}
 }
 
 func swaggerPrimitiveToGo(swaggerType, format string) string {
@@ -518,9 +685,21 @@ func sanitizeGoParam(raw string) string {
 func safeParamName(raw string, used map[string]bool) string {
 	name := sanitizeGoParam(raw)
 	switch name {
-	case "ctx", "c", "path", "query", "url", "out", "body":
+	case "ctx", "c", "path", "query", "headers", "opts", "url", "out", "body":
 		name = "p" + strings.ToUpper(name[:1]) + name[1:]
 	}
+	base := name
+	i := 2
+	for used[name] {
+		name = fmt.Sprintf("%s%d", base, i)
+		i++
+	}
+	used[name] = true
+	return name
+}
+
+func safeOptionFieldName(raw string, used map[string]bool) string {
+	name := sanitizeGoIdent(raw)
 	base := name
 	i := 2
 	for used[name] {
@@ -609,12 +788,27 @@ type Config struct {
 }
 
 type Client struct {
-	cfg    Config
-	http   *http.Client
-	mu     sync.RWMutex
-	token  string
-	expiry time.Time
-	sem    chan struct{}
+	cfg      Config
+	http     *http.Client
+	authHTTP *http.Client
+	mu       sync.RWMutex
+	token    string
+	expiry   time.Time
+	sem      chan struct{}
+}
+
+// Ptr returns a pointer to v, useful for setting optional fields.
+func Ptr[T any](v T) *T {
+	return &v
+}
+
+// Deref returns *p when p is non-nil, or the zero value of T otherwise.
+func Deref[T any](p *T) T {
+	if p == nil {
+		var zero T
+		return zero
+	}
+	return *p
 }
 
 type APIError struct {
@@ -649,6 +843,7 @@ func New(cfg Config) *Client {
 	if cfg.BaseURL == "" {
 		cfg.BaseURL = derivedBase
 	}
+	cfg.BaseURL = strings.TrimRight(cfg.BaseURL, "/")
 	if cfg.AuthURL == "" {
 		cfg.AuthURL = derivedAuth
 	}
@@ -665,13 +860,31 @@ func New(cfg Config) *Client {
 	}
 
 	baseTransport := http.DefaultTransport
-	if cfg.HTTPClient != nil && cfg.HTTPClient.Transport != nil {
-		baseTransport = cfg.HTTPClient.Transport
+	timeout := 30 * time.Second
+	var jar http.CookieJar
+	var checkRedirect func(*http.Request, []*http.Request) error
+	if cfg.HTTPClient != nil {
+		if cfg.HTTPClient.Transport != nil {
+			baseTransport = cfg.HTTPClient.Transport
+		}
+		if cfg.HTTPClient.Timeout > 0 {
+			timeout = cfg.HTTPClient.Timeout
+		}
+		jar = cfg.HTTPClient.Jar
+		checkRedirect = cfg.HTTPClient.CheckRedirect
 	}
 
+	c.authHTTP = &http.Client{
+		Timeout:       timeout,
+		Transport:     baseTransport,
+		Jar:           jar,
+		CheckRedirect: checkRedirect,
+	}
 	c.http = &http.Client{
-		Timeout:   30 * time.Second,
-		Transport: &resilientTransport{client: c, base: baseTransport},
+		Timeout:       timeout,
+		Transport:     &resilientTransport{client: c, base: baseTransport},
+		Jar:           jar,
+		CheckRedirect: checkRedirect,
 	}
 	return c
 }
@@ -706,7 +919,7 @@ func (c *Client) getToken(ctx context.Context, forceRefresh bool, staleToken str
 	req.Header.Set("Authorization", "Basic "+basic)
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 
-	resp, err := http.DefaultClient.Do(req)
+	resp, err := c.authHTTP.Do(req)
 	if err != nil {
 		return "", err
 	}
@@ -726,7 +939,11 @@ func (c *Client) getToken(ctx context.Context, forceRefresh bool, staleToken str
 	}
 
 	c.token = tokenResp.AccessToken
-	c.expiry = time.Now().Add(time.Duration(tokenResp.ExpiresIn) * time.Second)
+	if tokenResp.ExpiresIn > 0 {
+		c.expiry = time.Now().Add(time.Duration(tokenResp.ExpiresIn) * time.Second)
+	} else {
+		c.expiry = time.Time{}
+	}
 	return c.token, nil
 }
 
@@ -744,6 +961,7 @@ func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error
 	}
 
 	forceRefresh := false
+	refreshedOn401 := false
 	var lastToken string
 	var lastResp *http.Response
 	for attempt := 0; attempt <= t.client.cfg.MaxRetries; attempt++ {
@@ -776,10 +994,11 @@ func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error
 			continue
 		}
 
-		if resp.StatusCode == http.StatusUnauthorized && attempt < t.client.cfg.MaxRetries {
+		if resp.StatusCode == http.StatusUnauthorized && !refreshedOn401 && attempt < t.client.cfg.MaxRetries {
 			_ = resp.Body.Close()
 			lastResp = resp
 			forceRefresh = true
+			refreshedOn401 = true
 			continue
 		}
 
@@ -803,11 +1022,17 @@ func (t *resilientTransport) RoundTrip(req *http.Request) (*http.Response, error
 }
 
 func parseRetryAfter(val string) time.Duration {
+	val = strings.TrimSpace(val)
 	if val == "" {
 		return 0
 	}
 	if secs, err := strconv.Atoi(val); err == nil && secs > 0 {
 		return time.Duration(secs) * time.Second
+	}
+	if t, err := http.ParseTime(val); err == nil {
+		if d := time.Until(t); d > 0 {
+			return d
+		}
 	}
 	return 0
 }
@@ -815,7 +1040,9 @@ func parseRetryAfter(val string) time.Duration {
 func sleepBackoff(ctx context.Context, attempt int, retryAfter time.Duration) error {
 	delay := retryAfter
 	if delay <= 0 {
-		base := time.Duration(200*(1<<attempt)) * time.Millisecond
+		const maxBackoff = 30 * time.Second
+		shift := min(max(attempt, 0), 10)
+		base := min(time.Duration(200*(1<<shift))*time.Millisecond, maxBackoff)
 		jitter := time.Duration(rand.IntN(150)) * time.Millisecond
 		delay = base + jitter
 	}
@@ -831,6 +1058,10 @@ func sleepBackoff(ctx context.Context, attempt int, retryAfter time.Duration) er
 }
 
 func (c *Client) DoJSON(ctx context.Context, method, path string, query url.Values, payload any, out any) error {
+	return c.DoJSONWithHeaders(ctx, method, path, query, nil, payload, out)
+}
+
+func (c *Client) DoJSONWithHeaders(ctx context.Context, method, path string, query url.Values, headers http.Header, payload any, out any) error {
 	fullURL := c.cfg.BaseURL + path
 	if len(query) > 0 {
 		fullURL += "?" + query.Encode()
@@ -848,6 +1079,11 @@ func (c *Client) DoJSON(ctx context.Context, method, path string, query url.Valu
 	req, err := http.NewRequestWithContext(ctx, method, fullURL, bodyReader)
 	if err != nil {
 		return err
+	}
+	for k, vals := range headers {
+		for _, v := range vals {
+			req.Header.Add(k, v)
+		}
 	}
 	if payload != nil {
 		req.Header.Set("Content-Type", "application/json")
@@ -884,7 +1120,7 @@ const modelsTmpl = `package {{ .PkgName }}
 {{ range .Structs }}
 type {{ .GoName }} struct {
 {{- range .Fields }}
-	{{ .GoName }} {{ .GoType }} ` + "`json:\"{{ .JSONName }},omitempty\"`" + `
+	{{ .GoName }} {{ .GoType }} ` + "`json:\"{{ .JSONName }}{{ if .OmitEmpty }},omitempty{{ end }}\"`" + `
 {{- end }}
 }
 {{ end }}
@@ -897,6 +1133,9 @@ import (
 {{- if .UsesFmt }}
 	"fmt"
 {{- end }}
+{{- if .UsesHTTP }}
+	"net/http"
+{{- end }}
 	"net/url"
 {{- if .UsesStrings }}
 	"strings"
@@ -906,6 +1145,13 @@ import (
 )
 
 {{ range .Endpoints }}
+{{- if .OptionsType }}
+type {{ .OptionsType }} struct {
+{{- range .OptionFields }}
+	{{ .GoName }} {{ .GoType }}
+{{- end }}
+}
+{{ end }}
 // {{ .FuncName }}: {{ .Summary }}
 func {{ .FuncName }}(
 	ctx context.Context,
@@ -913,11 +1159,14 @@ func {{ .FuncName }}(
 {{- range .PathParams }}
 	{{ .GoName }} {{ .GoType }},
 {{- end }}
-{{- range .QueryParams }}
+{{- range .RequiredQueryParams }}
 	{{ .GoName }} {{ .GoType }},
 {{- end }}
 {{- if .BodyType }}
 	body {{ .BodyType }},
+{{- end }}
+{{- if .OptionsType }}
+	opts *{{ .OptionsType }},
 {{- end }}
 ) ({{ if .ReturnType }}{{ .ReturnType }}, {{ end }}error) {
 	path := "{{ .Path }}"
@@ -926,12 +1175,16 @@ func {{ .FuncName }}(
 {{- end }}
 
 	query := url.Values{}
-{{- range .QueryParams }}
-{{- if eq .GoType "[]string" }}
+{{- range .RequiredQueryParams }}
+{{- if .IsSlice }}
 	for _, v := range {{ .GoName }} {
+	{{- if eq .ElemType "string" }}
 		if v != "" {
 			query.Add("{{ .WireName }}", v)
 		}
+	{{- else }}
+		query.Add("{{ .WireName }}", fmt.Sprint(v))
+	{{- end }}
 	}
 {{- else if eq .GoType "string" }}
 	if {{ .GoName }} != "" {
@@ -941,15 +1194,64 @@ func {{ .FuncName }}(
 	query.Set("{{ .WireName }}", fmt.Sprint({{ .GoName }}))
 {{- end }}
 {{- end }}
+{{- if .UsesHeaders }}
+	var headers http.Header
+{{- end }}
+{{- if .OptionsType }}
+	if opts != nil {
+	{{- range .OptionFields }}
+	{{- if eq .Kind "query" }}
+		{{- if .IsSlice }}
+		for _, v := range opts.{{ .GoName }} {
+		{{- if eq .ElemType "string" }}
+			if v != "" {
+				query.Add("{{ .WireName }}", v)
+			}
+		{{- else }}
+			query.Add("{{ .WireName }}", fmt.Sprint(v))
+		{{- end }}
+		}
+		{{- else }}
+		if opts.{{ .GoName }} != nil {
+		{{- if eq .GoType "*string" }}
+			query.Set("{{ .WireName }}", *opts.{{ .GoName }})
+		{{- else if eq .GoType "string" }}
+			if opts.{{ .GoName }} != "" {
+				query.Set("{{ .WireName }}", opts.{{ .GoName }})
+			}
+		{{- else }}
+			query.Set("{{ .WireName }}", fmt.Sprint(*opts.{{ .GoName }}))
+		{{- end }}
+		}
+		{{- end }}
+	{{- else if eq .Kind "header" }}
+		if opts.{{ .GoName }} != nil {
+			if headers == nil {
+				headers = make(http.Header)
+			}
+			headers.Set("{{ .WireName }}", *opts.{{ .GoName }})
+		}
+	{{- end }}
+	{{- end }}
+	}
+{{- end }}
 
 {{- if .ReturnType }}
 	var out {{ .ReturnType }}
+	{{- if .UsesHeaders }}
+	if err := c.DoJSONWithHeaders(ctx, "{{ .Method }}", path, query, headers, {{ if .BodyType }}body{{ else }}nil{{ end }}, &out); err != nil {
+	{{- else }}
 	if err := c.DoJSON(ctx, "{{ .Method }}", path, query, {{ if .BodyType }}body{{ else }}nil{{ end }}, &out); err != nil {
+	{{- end }}
 		return out, err
 	}
 	return out, nil
 {{- else }}
+	{{- if .UsesHeaders }}
+	return c.DoJSONWithHeaders(ctx, "{{ .Method }}", path, query, headers, {{ if .BodyType }}body{{ else }}nil{{ end }}, nil)
+	{{- else }}
 	return c.DoJSON(ctx, "{{ .Method }}", path, query, {{ if .BodyType }}body{{ else }}nil{{ end }}, nil)
+	{{- end }}
 {{- end }}
 }
 {{ end }}

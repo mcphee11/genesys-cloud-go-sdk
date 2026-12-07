@@ -100,20 +100,26 @@ func DeleteCasemanagementCaseplanStageplan(
 	return out, nil
 }
 
+type GetCasemanagementCaseOptions struct {
+	Expands []string
+}
+
 // GetCasemanagementCase: Get a Case.
 func GetCasemanagementCase(
 	ctx context.Context,
 	c *client.Client,
 	caseId string,
-	expands []string,
+	opts *GetCasemanagementCaseOptions,
 ) (*Case, error) {
 	path := "/api/v2/casemanagement/cases/{caseId}"
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 
 	query := url.Values{}
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *Case
@@ -142,22 +148,30 @@ func GetCasemanagementCaseAssociation(
 	return out, nil
 }
 
+type GetCasemanagementCaseAssociationsOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetCasemanagementCaseAssociations: Get a list of Case associations for the Case.
 func GetCasemanagementCaseAssociations(
 	ctx context.Context,
 	c *client.Client,
 	caseId string,
-	after string,
-	pageSize int,
+	opts *GetCasemanagementCaseAssociationsOptions,
 ) (*CaseAssociationListing, error) {
 	path := "/api/v2/casemanagement/cases/{caseId}/associations"
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *CaseAssociationListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -184,25 +198,33 @@ func GetCasemanagementCaseComment(
 	return out, nil
 }
 
+type GetCasemanagementCaseCommentsOptions struct {
+	After     *string
+	PageSize  *int
+	SortOrder *string
+}
+
 // GetCasemanagementCaseComments: Get comments for a Case.
 func GetCasemanagementCaseComments(
 	ctx context.Context,
 	c *client.Client,
 	caseId string,
-	after string,
-	pageSize int,
-	sortOrder string,
+	opts *GetCasemanagementCaseCommentsOptions,
 ) (*CommentListing, error) {
 	path := "/api/v2/casemanagement/cases/{caseId}/comments"
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *CommentListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -251,24 +273,32 @@ func GetCasemanagementCaseStageStep(
 	return out, nil
 }
 
+type GetCasemanagementCaseStageStepsOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetCasemanagementCaseStageSteps: Get a list of Steps.
 func GetCasemanagementCaseStageSteps(
 	ctx context.Context,
 	c *client.Client,
 	caseId string,
 	stageId string,
-	after string,
-	pageSize int,
+	opts *GetCasemanagementCaseStageStepsOptions,
 ) (*StepListing, error) {
 	path := "/api/v2/casemanagement/cases/{caseId}/stages/{stageId}/steps"
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 	path = strings.ReplaceAll(path, "{"+"stageId"+"}", url.PathEscape(fmt.Sprint(stageId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *StepListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -276,22 +306,30 @@ func GetCasemanagementCaseStageSteps(
 	return out, nil
 }
 
+type GetCasemanagementCaseStagesOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetCasemanagementCaseStages: Get a list of Stages.
 func GetCasemanagementCaseStages(
 	ctx context.Context,
 	c *client.Client,
 	caseId string,
-	after string,
-	pageSize int,
+	opts *GetCasemanagementCaseStagesOptions,
 ) (*StageListing, error) {
 	path := "/api/v2/casemanagement/cases/{caseId}/stages"
 	path = strings.ReplaceAll(path, "{"+"caseId"+"}", url.PathEscape(fmt.Sprint(caseId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *StageListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -392,6 +430,10 @@ func GetCasemanagementCaseplanVersionIntakesettings(
 	return out, nil
 }
 
+type GetCasemanagementCaseplanVersionStageplanOptions struct {
+	Expands []string
+}
+
 // GetCasemanagementCaseplanVersionStageplan: Get a Stageplan.
 func GetCasemanagementCaseplanVersionStageplan(
 	ctx context.Context,
@@ -399,7 +441,7 @@ func GetCasemanagementCaseplanVersionStageplan(
 	caseplanId string,
 	versionId string,
 	stageplanId string,
-	expands []string,
+	opts *GetCasemanagementCaseplanVersionStageplanOptions,
 ) (*Stageplan, error) {
 	path := "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans/{stageplanId}"
 	path = strings.ReplaceAll(path, "{"+"caseplanId"+"}", url.PathEscape(fmt.Sprint(caseplanId)))
@@ -407,9 +449,11 @@ func GetCasemanagementCaseplanVersionStageplan(
 	path = strings.ReplaceAll(path, "{"+"stageplanId"+"}", url.PathEscape(fmt.Sprint(stageplanId)))
 
 	query := url.Values{}
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *Stageplan
@@ -417,6 +461,10 @@ func GetCasemanagementCaseplanVersionStageplan(
 		return out, err
 	}
 	return out, nil
+}
+
+type GetCasemanagementCaseplanVersionStageplanStepplanOptions struct {
+	Expands []string
 }
 
 // GetCasemanagementCaseplanVersionStageplanStepplan: Get a Stepplan.
@@ -427,7 +475,7 @@ func GetCasemanagementCaseplanVersionStageplanStepplan(
 	versionId string,
 	stageplanId string,
 	stepplanId string,
-	expands []string,
+	opts *GetCasemanagementCaseplanVersionStageplanStepplanOptions,
 ) (*Stepplan, error) {
 	path := "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans/{stageplanId}/stepplans/{stepplanId}"
 	path = strings.ReplaceAll(path, "{"+"caseplanId"+"}", url.PathEscape(fmt.Sprint(caseplanId)))
@@ -436,9 +484,11 @@ func GetCasemanagementCaseplanVersionStageplanStepplan(
 	path = strings.ReplaceAll(path, "{"+"stepplanId"+"}", url.PathEscape(fmt.Sprint(stepplanId)))
 
 	query := url.Values{}
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *Stepplan
@@ -448,6 +498,12 @@ func GetCasemanagementCaseplanVersionStageplanStepplan(
 	return out, nil
 }
 
+type GetCasemanagementCaseplanVersionStageplanStepplansOptions struct {
+	After    *string
+	PageSize *int
+	Expands  []string
+}
+
 // GetCasemanagementCaseplanVersionStageplanStepplans: Get a list of Stepplans.
 func GetCasemanagementCaseplanVersionStageplanStepplans(
 	ctx context.Context,
@@ -455,9 +511,7 @@ func GetCasemanagementCaseplanVersionStageplanStepplans(
 	caseplanId string,
 	versionId string,
 	stageplanId string,
-	after string,
-	pageSize int,
-	expands []string,
+	opts *GetCasemanagementCaseplanVersionStageplanStepplansOptions,
 ) (*StepplanListing, error) {
 	path := "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans/{stageplanId}/stepplans"
 	path = strings.ReplaceAll(path, "{"+"caseplanId"+"}", url.PathEscape(fmt.Sprint(caseplanId)))
@@ -465,13 +519,17 @@ func GetCasemanagementCaseplanVersionStageplanStepplans(
 	path = strings.ReplaceAll(path, "{"+"stageplanId"+"}", url.PathEscape(fmt.Sprint(stageplanId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *StepplanListing
@@ -481,28 +539,36 @@ func GetCasemanagementCaseplanVersionStageplanStepplans(
 	return out, nil
 }
 
+type GetCasemanagementCaseplanVersionStageplansOptions struct {
+	After    *string
+	PageSize *int
+	Expands  []string
+}
+
 // GetCasemanagementCaseplanVersionStageplans: Get a list of Stageplans.
 func GetCasemanagementCaseplanVersionStageplans(
 	ctx context.Context,
 	c *client.Client,
 	caseplanId string,
 	versionId string,
-	after string,
-	pageSize int,
-	expands []string,
+	opts *GetCasemanagementCaseplanVersionStageplansOptions,
 ) (*StageplanListing, error) {
 	path := "/api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans"
 	path = strings.ReplaceAll(path, "{"+"caseplanId"+"}", url.PathEscape(fmt.Sprint(caseplanId)))
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *StageplanListing
@@ -512,27 +578,35 @@ func GetCasemanagementCaseplanVersionStageplans(
 	return out, nil
 }
 
+type GetCasemanagementCaseplansOptions struct {
+	After            *string
+	PageSize         *int
+	CustomerIntentId *string
+	DivisionIds      *string
+}
+
 // GetCasemanagementCaseplans: Get a list of Caseplans.
 func GetCasemanagementCaseplans(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize int,
-	customerIntentId string,
-	divisionIds string,
+	opts *GetCasemanagementCaseplansOptions,
 ) (*CaseplanListing, error) {
 	path := "/api/v2/casemanagement/caseplans"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if customerIntentId != "" {
-		query.Set("customerIntentId", customerIntentId)
-	}
-	if divisionIds != "" {
-		query.Set("divisionIds", divisionIds)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.CustomerIntentId != nil {
+			query.Set("customerIntentId", *opts.CustomerIntentId)
+		}
+		if opts.DivisionIds != nil {
+			query.Set("divisionIds", *opts.DivisionIds)
+		}
 	}
 	var out *CaseplanListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -541,30 +615,38 @@ func GetCasemanagementCaseplans(
 	return out, nil
 }
 
+type GetCasemanagementCasesExternalcontactOptions struct {
+	After       *string
+	PageSize    *int
+	DivisionIds *string
+	Expands     []string
+}
+
 // GetCasemanagementCasesExternalcontact: Get a list of Cases for an External Contact.
 func GetCasemanagementCasesExternalcontact(
 	ctx context.Context,
 	c *client.Client,
 	externalContactId string,
-	after string,
-	pageSize int,
-	divisionIds string,
-	expands []string,
+	opts *GetCasemanagementCasesExternalcontactOptions,
 ) (*CaseListing, error) {
 	path := "/api/v2/casemanagement/cases/externalcontacts/{externalContactId}"
 	path = strings.ReplaceAll(path, "{"+"externalContactId"+"}", url.PathEscape(fmt.Sprint(externalContactId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if divisionIds != "" {
-		query.Set("divisionIds", divisionIds)
-	}
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.DivisionIds != nil {
+			query.Set("divisionIds", *opts.DivisionIds)
+		}
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *CaseListing
@@ -608,20 +690,26 @@ func GetCasemanagementCasesQueryJobResults(
 	return out, nil
 }
 
+type GetCasemanagementCasesReferenceOptions struct {
+	Expands []string
+}
+
 // GetCasemanagementCasesReference: Get a Case by reference.
 func GetCasemanagementCasesReference(
 	ctx context.Context,
 	c *client.Client,
 	referenceId string,
-	expands []string,
+	opts *GetCasemanagementCasesReferenceOptions,
 ) (*Case, error) {
 	path := "/api/v2/casemanagement/cases/references/{referenceId}"
 	path = strings.ReplaceAll(path, "{"+"referenceId"+"}", url.PathEscape(fmt.Sprint(referenceId)))
 
 	query := url.Values{}
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *Case

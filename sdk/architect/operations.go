@@ -97,18 +97,26 @@ func DeleteArchitectIvr(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type DeleteArchitectPromptOptions struct {
+	AllResources *bool
+}
+
 // DeleteArchitectPrompt: Delete specified user prompt
 func DeleteArchitectPrompt(
 	ctx context.Context,
 	c *client.Client,
 	promptId string,
-	allResources bool,
+	opts *DeleteArchitectPromptOptions,
 ) error {
 	path := "/api/v2/architect/prompts/{promptId}"
 	path = strings.ReplaceAll(path, "{"+"promptId"+"}", url.PathEscape(fmt.Sprint(promptId)))
 
 	query := url.Values{}
-	query.Set("allResources", fmt.Sprint(allResources))
+	if opts != nil {
+		if opts.AllResources != nil {
+			query.Set("allResources", fmt.Sprint(*opts.AllResources))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -251,18 +259,26 @@ func DeleteFlows(
 	return out, nil
 }
 
+type DeleteFlowsDatatableOptions struct {
+	Force *bool
+}
+
 // DeleteFlowsDatatable: deletes a specific datatable by id
 func DeleteFlowsDatatable(
 	ctx context.Context,
 	c *client.Client,
 	datatableId string,
-	force bool,
+	opts *DeleteFlowsDatatableOptions,
 ) error {
 	path := "/api/v2/flows/datatables/{datatableId}"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	query.Set("force", fmt.Sprint(force))
+	if opts != nil {
+		if opts.Force != nil {
+			query.Set("force", fmt.Sprint(*opts.Force))
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -309,24 +325,30 @@ func DeleteFlowsMilestone(
 	return out, nil
 }
 
+type GetArchitectCapabilitiesOptions struct {
+	Expand   []string
+	Language []string
+}
+
 // GetArchitectCapabilities: Get Architect capabilities such as actions, data types, flow types, functions, and languages
 func GetArchitectCapabilities(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
-	language []string,
+	opts *GetArchitectCapabilitiesOptions,
 ) (*Capabilities, error) {
 	path := "/api/v2/architect/capabilities"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
-	}
-	for _, v := range language {
-		if v != "" {
-			query.Add("language", v)
+		for _, v := range opts.Language {
+			if v != "" {
+				query.Add("language", v)
+			}
 		}
 	}
 	var out *Capabilities
@@ -336,42 +358,56 @@ func GetArchitectCapabilities(
 	return out, nil
 }
 
+type GetArchitectDependencytrackingOptions struct {
+	PageNumber            *int
+	PageSize              *int
+	ObjectType            []string
+	ConsumedResources     *bool
+	ConsumingResources    *bool
+	ConsumedResourceType  []string
+	ConsumingResourceType []string
+}
+
 // GetArchitectDependencytracking: Get Dependency Tracking objects that have a given display name
 func GetArchitectDependencytracking(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
 	name string,
-	objectType []string,
-	consumedResources bool,
-	consumingResources bool,
-	consumedResourceType []string,
-	consumingResourceType []string,
+	opts *GetArchitectDependencytrackingOptions,
 ) (*DependencyObjectEntityListing, error) {
 	path := "/api/v2/architect/dependencytracking"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	if name != "" {
 		query.Set("name", name)
 	}
-	for _, v := range objectType {
-		if v != "" {
-			query.Add("objectType", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	query.Set("consumedResources", fmt.Sprint(consumedResources))
-	query.Set("consumingResources", fmt.Sprint(consumingResources))
-	for _, v := range consumedResourceType {
-		if v != "" {
-			query.Add("consumedResourceType", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	for _, v := range consumingResourceType {
-		if v != "" {
-			query.Add("consumingResourceType", v)
+		for _, v := range opts.ObjectType {
+			if v != "" {
+				query.Add("objectType", v)
+			}
+		}
+		if opts.ConsumedResources != nil {
+			query.Set("consumedResources", fmt.Sprint(*opts.ConsumedResources))
+		}
+		if opts.ConsumingResources != nil {
+			query.Set("consumingResources", fmt.Sprint(*opts.ConsumingResources))
+		}
+		for _, v := range opts.ConsumedResourceType {
+			if v != "" {
+				query.Add("consumedResourceType", v)
+			}
+		}
+		for _, v := range opts.ConsumingResourceType {
+			if v != "" {
+				query.Add("consumingResourceType", v)
+			}
 		}
 	}
 	var out *DependencyObjectEntityListing
@@ -396,6 +432,12 @@ func GetArchitectDependencytrackingBuild(
 	return out, nil
 }
 
+type GetArchitectDependencytrackingConsumedresourcesOptions struct {
+	ResourceType []string
+	PageNumber   *int
+	PageSize     *int
+}
+
 // GetArchitectDependencytrackingConsumedresources: Get resources that are consumed by a given Dependency Tracking object
 func GetArchitectDependencytrackingConsumedresources(
 	ctx context.Context,
@@ -403,9 +445,7 @@ func GetArchitectDependencytrackingConsumedresources(
 	id string,
 	version string,
 	objectType string,
-	resourceType []string,
-	pageNumber int,
-	pageSize int,
+	opts *GetArchitectDependencytrackingConsumedresourcesOptions,
 ) (*ConsumedResourcesEntityListing, error) {
 	path := "/api/v2/architect/dependencytracking/consumedresources"
 
@@ -419,18 +459,32 @@ func GetArchitectDependencytrackingConsumedresources(
 	if objectType != "" {
 		query.Set("objectType", objectType)
 	}
-	for _, v := range resourceType {
-		if v != "" {
-			query.Add("resourceType", v)
+	if opts != nil {
+		for _, v := range opts.ResourceType {
+			if v != "" {
+				query.Add("resourceType", v)
+			}
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *ConsumedResourcesEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetArchitectDependencytrackingConsumingresourcesOptions struct {
+	ResourceType []string
+	Version      *string
+	PageNumber   *int
+	PageSize     *int
+	FlowFilter   *string
 }
 
 // GetArchitectDependencytrackingConsumingresources: Get resources that consume a given Dependency Tracking object
@@ -439,11 +493,7 @@ func GetArchitectDependencytrackingConsumingresources(
 	c *client.Client,
 	id string,
 	objectType string,
-	resourceType []string,
-	version string,
-	pageNumber int,
-	pageSize int,
-	flowFilter string,
+	opts *GetArchitectDependencytrackingConsumingresourcesOptions,
 ) (*ConsumingResourcesEntityListing, error) {
 	path := "/api/v2/architect/dependencytracking/consumingresources"
 
@@ -454,18 +504,24 @@ func GetArchitectDependencytrackingConsumingresources(
 	if objectType != "" {
 		query.Set("objectType", objectType)
 	}
-	for _, v := range resourceType {
-		if v != "" {
-			query.Add("resourceType", v)
+	if opts != nil {
+		for _, v := range opts.ResourceType {
+			if v != "" {
+				query.Add("resourceType", v)
+			}
 		}
-	}
-	if version != "" {
-		query.Set("version", version)
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if flowFilter != "" {
-		query.Set("flowFilter", flowFilter)
+		if opts.Version != nil {
+			query.Set("version", *opts.Version)
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.FlowFilter != nil {
+			query.Set("flowFilter", *opts.FlowFilter)
+		}
 	}
 	var out *ConsumingResourcesEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -474,40 +530,52 @@ func GetArchitectDependencytrackingConsumingresources(
 	return out, nil
 }
 
+type GetArchitectDependencytrackingDeletedresourceconsumersOptions struct {
+	Name                 *string
+	ObjectType           []string
+	FlowFilter           *string
+	ConsumedResources    *bool
+	ConsumedResourceType []string
+	PageNumber           *int
+	PageSize             *int
+}
+
 // GetArchitectDependencytrackingDeletedresourceconsumers: Get Dependency Tracking objects that consume deleted resources
 func GetArchitectDependencytrackingDeletedresourceconsumers(
 	ctx context.Context,
 	c *client.Client,
-	name string,
-	objectType []string,
-	flowFilter string,
-	consumedResources bool,
-	consumedResourceType []string,
-	pageNumber int,
-	pageSize int,
+	opts *GetArchitectDependencytrackingDeletedresourceconsumersOptions,
 ) (*DependencyObjectEntityListing, error) {
 	path := "/api/v2/architect/dependencytracking/deletedresourceconsumers"
 
 	query := url.Values{}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range objectType {
-		if v != "" {
-			query.Add("objectType", v)
+	if opts != nil {
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.ObjectType {
+			if v != "" {
+				query.Add("objectType", v)
+			}
+		}
+		if opts.FlowFilter != nil {
+			query.Set("flowFilter", *opts.FlowFilter)
+		}
+		if opts.ConsumedResources != nil {
+			query.Set("consumedResources", fmt.Sprint(*opts.ConsumedResources))
+		}
+		for _, v := range opts.ConsumedResourceType {
+			if v != "" {
+				query.Add("consumedResourceType", v)
+			}
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	if flowFilter != "" {
-		query.Set("flowFilter", flowFilter)
-	}
-	query.Set("consumedResources", fmt.Sprint(consumedResources))
-	for _, v := range consumedResourceType {
-		if v != "" {
-			query.Add("consumedResourceType", v)
-		}
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DependencyObjectEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -515,18 +583,22 @@ func GetArchitectDependencytrackingDeletedresourceconsumers(
 	return out, nil
 }
 
+type GetArchitectDependencytrackingObjectOptions struct {
+	Version                 *string
+	ObjectType              *string
+	ConsumedResources       *bool
+	ConsumingResources      *bool
+	ConsumedResourceType    []string
+	ConsumingResourceType   []string
+	ConsumedResourceRequest *bool
+}
+
 // GetArchitectDependencytrackingObject: Get a Dependency Tracking object
 func GetArchitectDependencytrackingObject(
 	ctx context.Context,
 	c *client.Client,
 	id string,
-	version string,
-	objectType string,
-	consumedResources bool,
-	consumingResources bool,
-	consumedResourceType []string,
-	consumingResourceType []string,
-	consumedResourceRequest bool,
+	opts *GetArchitectDependencytrackingObjectOptions,
 ) (*DependencyObject, error) {
 	path := "/api/v2/architect/dependencytracking/object"
 
@@ -534,25 +606,33 @@ func GetArchitectDependencytrackingObject(
 	if id != "" {
 		query.Set("id", id)
 	}
-	if version != "" {
-		query.Set("version", version)
-	}
-	if objectType != "" {
-		query.Set("objectType", objectType)
-	}
-	query.Set("consumedResources", fmt.Sprint(consumedResources))
-	query.Set("consumingResources", fmt.Sprint(consumingResources))
-	for _, v := range consumedResourceType {
-		if v != "" {
-			query.Add("consumedResourceType", v)
+	if opts != nil {
+		if opts.Version != nil {
+			query.Set("version", *opts.Version)
+		}
+		if opts.ObjectType != nil {
+			query.Set("objectType", *opts.ObjectType)
+		}
+		if opts.ConsumedResources != nil {
+			query.Set("consumedResources", fmt.Sprint(*opts.ConsumedResources))
+		}
+		if opts.ConsumingResources != nil {
+			query.Set("consumingResources", fmt.Sprint(*opts.ConsumingResources))
+		}
+		for _, v := range opts.ConsumedResourceType {
+			if v != "" {
+				query.Add("consumedResourceType", v)
+			}
+		}
+		for _, v := range opts.ConsumingResourceType {
+			if v != "" {
+				query.Add("consumingResourceType", v)
+			}
+		}
+		if opts.ConsumedResourceRequest != nil {
+			query.Set("consumedResourceRequest", fmt.Sprint(*opts.ConsumedResourceRequest))
 		}
 	}
-	for _, v := range consumingResourceType {
-		if v != "" {
-			query.Add("consumingResourceType", v)
-		}
-	}
-	query.Set("consumedResourceRequest", fmt.Sprint(consumedResourceRequest))
 	var out *DependencyObject
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -577,18 +657,28 @@ func GetArchitectDependencytrackingType(
 	return out, nil
 }
 
+type GetArchitectDependencytrackingTypesOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetArchitectDependencytrackingTypes: Get Dependency Tracking types.
 func GetArchitectDependencytrackingTypes(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetArchitectDependencytrackingTypesOptions,
 ) (*DependencyTypeEntityListing, error) {
 	path := "/api/v2/architect/dependencytracking/types"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *DependencyTypeEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -596,36 +686,48 @@ func GetArchitectDependencytrackingTypes(
 	return out, nil
 }
 
+type GetArchitectDependencytrackingUpdatedresourceconsumersOptions struct {
+	Name                 *string
+	ObjectType           []string
+	ConsumedResources    *bool
+	ConsumedResourceType []string
+	PageNumber           *int
+	PageSize             *int
+}
+
 // GetArchitectDependencytrackingUpdatedresourceconsumers: Get Dependency Tracking objects that depend on updated resources
 func GetArchitectDependencytrackingUpdatedresourceconsumers(
 	ctx context.Context,
 	c *client.Client,
-	name string,
-	objectType []string,
-	consumedResources bool,
-	consumedResourceType []string,
-	pageNumber int,
-	pageSize int,
+	opts *GetArchitectDependencytrackingUpdatedresourceconsumersOptions,
 ) (*DependencyObjectEntityListing, error) {
 	path := "/api/v2/architect/dependencytracking/updatedresourceconsumers"
 
 	query := url.Values{}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range objectType {
-		if v != "" {
-			query.Add("objectType", v)
+	if opts != nil {
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.ObjectType {
+			if v != "" {
+				query.Add("objectType", v)
+			}
+		}
+		if opts.ConsumedResources != nil {
+			query.Set("consumedResources", fmt.Sprint(*opts.ConsumedResources))
+		}
+		for _, v := range opts.ConsumedResourceType {
+			if v != "" {
+				query.Add("consumedResourceType", v)
+			}
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	query.Set("consumedResources", fmt.Sprint(consumedResources))
-	for _, v := range consumedResourceType {
-		if v != "" {
-			query.Add("consumedResourceType", v)
-		}
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *DependencyObjectEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -650,29 +752,39 @@ func GetArchitectEmergencygroup(
 	return out, nil
 }
 
+type GetArchitectEmergencygroupsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	Name       *string
+}
+
 // GetArchitectEmergencygroups: Get a list of emergency groups.
 func GetArchitectEmergencygroups(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	name string,
+	opts *GetArchitectEmergencygroupsOptions,
 ) (*EmergencyGroupListing, error) {
 	path := "/api/v2/architect/emergencygroups"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *EmergencyGroupListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -681,40 +793,50 @@ func GetArchitectEmergencygroups(
 	return out, nil
 }
 
+type GetArchitectEmergencygroupsDivisionviewsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	Id         []string
+	Name       *string
+	DivisionId []string
+}
+
 // GetArchitectEmergencygroupsDivisionviews: Get a pageable list of basic emergency group objects filterable by query parameters.
 func GetArchitectEmergencygroupsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	divisionId []string,
+	opts *GetArchitectEmergencygroupsDivisionviewsOptions,
 ) (*EmergencyGroupDivisionViewEntityListing, error) {
 	path := "/api/v2/architect/emergencygroups/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *EmergencyGroupDivisionViewEntityListing
@@ -724,18 +846,26 @@ func GetArchitectEmergencygroupsDivisionviews(
 	return out, nil
 }
 
+type GetArchitectGrammarOptions struct {
+	IncludeFileUrls *bool
+}
+
 // GetArchitectGrammar: Get a grammar
 func GetArchitectGrammar(
 	ctx context.Context,
 	c *client.Client,
 	grammarId string,
-	includeFileUrls bool,
+	opts *GetArchitectGrammarOptions,
 ) (*Grammar, error) {
 	path := "/api/v2/architect/grammars/{grammarId}"
 	path = strings.ReplaceAll(path, "{"+"grammarId"+"}", url.PathEscape(fmt.Sprint(grammarId)))
 
 	query := url.Values{}
-	query.Set("includeFileUrls", fmt.Sprint(includeFileUrls))
+	if opts != nil {
+		if opts.IncludeFileUrls != nil {
+			query.Set("includeFileUrls", fmt.Sprint(*opts.IncludeFileUrls))
+		}
+	}
 	var out *Grammar
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -762,46 +892,58 @@ func GetArchitectGrammarLanguage(
 	return out, nil
 }
 
+type GetArchitectGrammarsOptions struct {
+	PageNumber        *int
+	PageSize          *int
+	SortBy            *string
+	SortOrder         *string
+	Id                []string
+	Name              *string
+	Description       *string
+	NameOrDescription *string
+	IncludeFileUrls   *bool
+}
+
 // GetArchitectGrammars: Get a pageable list of grammars, filtered by query parameters
 func GetArchitectGrammars(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	description string,
-	nameOrDescription string,
-	includeFileUrls bool,
+	opts *GetArchitectGrammarsOptions,
 ) (*GrammarListing, error) {
 	path := "/api/v2/architect/grammars"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Description != nil {
+			query.Set("description", *opts.Description)
+		}
+		if opts.NameOrDescription != nil {
+			query.Set("nameOrDescription", *opts.NameOrDescription)
+		}
+		if opts.IncludeFileUrls != nil {
+			query.Set("includeFileUrls", fmt.Sprint(*opts.IncludeFileUrls))
 		}
 	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if description != "" {
-		query.Set("description", description)
-	}
-	if nameOrDescription != "" {
-		query.Set("nameOrDescription", nameOrDescription)
-	}
-	query.Set("includeFileUrls", fmt.Sprint(includeFileUrls))
 	var out *GrammarListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -843,42 +985,52 @@ func GetArchitectIvrIdentityresolution(
 	return out, nil
 }
 
+type GetArchitectIvrsOptions struct {
+	PageNumber    *int
+	PageSize      *int
+	SortBy        *string
+	SortOrder     *string
+	Name          *string
+	Dnis          *string
+	ScheduleGroup *string
+	Expand        []string
+}
+
 // GetArchitectIvrs: Get IVR configs.
 func GetArchitectIvrs(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	name string,
-	dnis string,
-	scheduleGroup string,
-	expand []string,
+	opts *GetArchitectIvrsOptions,
 ) (*IVREntityListing, error) {
 	path := "/api/v2/architect/ivrs"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if dnis != "" {
-		query.Set("dnis", dnis)
-	}
-	if scheduleGroup != "" {
-		query.Set("scheduleGroup", scheduleGroup)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Dnis != nil {
+			query.Set("dnis", *opts.Dnis)
+		}
+		if opts.ScheduleGroup != nil {
+			query.Set("scheduleGroup", *opts.ScheduleGroup)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *IVREntityListing
@@ -888,40 +1040,50 @@ func GetArchitectIvrs(
 	return out, nil
 }
 
+type GetArchitectIvrsDivisionviewsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	Id         []string
+	Name       *string
+	DivisionId []string
+}
+
 // GetArchitectIvrsDivisionviews: Get a pageable list of basic ivr configuration information objects filterable by query parameters.
 func GetArchitectIvrsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	divisionId []string,
+	opts *GetArchitectIvrsDivisionviewsOptions,
 ) (*IVRDivisionViewEntityListing, error) {
 	path := "/api/v2/architect/ivrs/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *IVRDivisionViewEntityListing
@@ -931,24 +1093,34 @@ func GetArchitectIvrsDivisionviews(
 	return out, nil
 }
 
+type GetArchitectPromptOptions struct {
+	IncludeMediaUris *bool
+	IncludeResources *bool
+	Language         []string
+}
+
 // GetArchitectPrompt: Get specified user prompt
 func GetArchitectPrompt(
 	ctx context.Context,
 	c *client.Client,
 	promptId string,
-	includeMediaUris bool,
-	includeResources bool,
-	language []string,
+	opts *GetArchitectPromptOptions,
 ) (*Prompt, error) {
 	path := "/api/v2/architect/prompts/{promptId}"
 	path = strings.ReplaceAll(path, "{"+"promptId"+"}", url.PathEscape(fmt.Sprint(promptId)))
 
 	query := url.Values{}
-	query.Set("includeMediaUris", fmt.Sprint(includeMediaUris))
-	query.Set("includeResources", fmt.Sprint(includeResources))
-	for _, v := range language {
-		if v != "" {
-			query.Add("language", v)
+	if opts != nil {
+		if opts.IncludeMediaUris != nil {
+			query.Set("includeMediaUris", fmt.Sprint(*opts.IncludeMediaUris))
+		}
+		if opts.IncludeResources != nil {
+			query.Set("includeResources", fmt.Sprint(*opts.IncludeResources))
+		}
+		for _, v := range opts.Language {
+			if v != "" {
+				query.Add("language", v)
+			}
 		}
 	}
 	var out *Prompt
@@ -958,34 +1130,44 @@ func GetArchitectPrompt(
 	return out, nil
 }
 
+type GetArchitectPromptHistoryHistoryIdOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortOrder  *string
+	SortBy     *string
+	Action     []string
+}
+
 // GetArchitectPromptHistoryHistoryId: Get generated prompt history
 func GetArchitectPromptHistoryHistoryId(
 	ctx context.Context,
 	c *client.Client,
 	promptId string,
 	historyId string,
-	pageNumber int,
-	pageSize int,
-	sortOrder string,
-	sortBy string,
-	action []string,
+	opts *GetArchitectPromptHistoryHistoryIdOptions,
 ) (*HistoryListing, error) {
 	path := "/api/v2/architect/prompts/{promptId}/history/{historyId}"
 	path = strings.ReplaceAll(path, "{"+"promptId"+"}", url.PathEscape(fmt.Sprint(promptId)))
 	path = strings.ReplaceAll(path, "{"+"historyId"+"}", url.PathEscape(fmt.Sprint(historyId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range action {
-		if v != "" {
-			query.Add("action", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Action {
+			if v != "" {
+				query.Add("action", v)
+			}
 		}
 	}
 	var out *HistoryListing
@@ -1014,20 +1196,30 @@ func GetArchitectPromptResource(
 	return out, nil
 }
 
+type GetArchitectPromptResourcesOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetArchitectPromptResources: Get a pageable list of user prompt resources
 func GetArchitectPromptResources(
 	ctx context.Context,
 	c *client.Client,
 	promptId string,
-	pageNumber int,
-	pageSize int,
+	opts *GetArchitectPromptResourcesOptions,
 ) (*PromptAssetEntityListing, error) {
 	path := "/api/v2/architect/prompts/{promptId}/resources"
 	path = strings.ReplaceAll(path, "{"+"promptId"+"}", url.PathEscape(fmt.Sprint(promptId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *PromptAssetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1035,54 +1227,68 @@ func GetArchitectPromptResources(
 	return out, nil
 }
 
+type GetArchitectPromptsOptions struct {
+	PageNumber        *int
+	PageSize          *int
+	Name              []string
+	Description       *string
+	NameOrDescription *string
+	SortBy            *string
+	SortOrder         *string
+	IncludeMediaUris  *bool
+	IncludeResources  *bool
+	Language          []string
+	DivisionId        []string
+}
+
 // GetArchitectPrompts: Get a pageable list of user prompts
 func GetArchitectPrompts(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	name []string,
-	description string,
-	nameOrDescription string,
-	sortBy string,
-	sortOrder string,
-	includeMediaUris bool,
-	includeResources bool,
-	language []string,
-	divisionId []string,
+	opts *GetArchitectPromptsOptions,
 ) (*PromptEntityListing, error) {
 	path := "/api/v2/architect/prompts"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	for _, v := range name {
-		if v != "" {
-			query.Add("name", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if description != "" {
-		query.Set("description", description)
-	}
-	if nameOrDescription != "" {
-		query.Set("nameOrDescription", nameOrDescription)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	query.Set("includeMediaUris", fmt.Sprint(includeMediaUris))
-	query.Set("includeResources", fmt.Sprint(includeResources))
-	for _, v := range language {
-		if v != "" {
-			query.Add("language", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		for _, v := range opts.Name {
+			if v != "" {
+				query.Add("name", v)
+			}
+		}
+		if opts.Description != nil {
+			query.Set("description", *opts.Description)
+		}
+		if opts.NameOrDescription != nil {
+			query.Set("nameOrDescription", *opts.NameOrDescription)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.IncludeMediaUris != nil {
+			query.Set("includeMediaUris", fmt.Sprint(*opts.IncludeMediaUris))
+		}
+		if opts.IncludeResources != nil {
+			query.Set("includeResources", fmt.Sprint(*opts.IncludeResources))
+		}
+		for _, v := range opts.Language {
+			if v != "" {
+				query.Add("language", v)
+			}
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *PromptEntityListing
@@ -1126,38 +1332,48 @@ func GetArchitectSchedulegroup(
 	return out, nil
 }
 
+type GetArchitectSchedulegroupsOptions struct {
+	PageNumber  *int
+	PageSize    *int
+	SortBy      *string
+	SortOrder   *string
+	Name        *string
+	ScheduleIds *string
+	DivisionId  []string
+}
+
 // GetArchitectSchedulegroups: Get a list of schedule groups.
 func GetArchitectSchedulegroups(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	name string,
-	scheduleIds string,
-	divisionId []string,
+	opts *GetArchitectSchedulegroupsOptions,
 ) (*ScheduleGroupEntityListing, error) {
 	path := "/api/v2/architect/schedulegroups"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if scheduleIds != "" {
-		query.Set("scheduleIds", scheduleIds)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.ScheduleIds != nil {
+			query.Set("scheduleIds", *opts.ScheduleIds)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *ScheduleGroupEntityListing
@@ -1167,40 +1383,50 @@ func GetArchitectSchedulegroups(
 	return out, nil
 }
 
+type GetArchitectSchedulegroupsDivisionviewsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	Id         []string
+	Name       *string
+	DivisionId []string
+}
+
 // GetArchitectSchedulegroupsDivisionviews: Get a pageable list of basic schedule group configuration information objects filterable by query parameters.
 func GetArchitectSchedulegroupsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	divisionId []string,
+	opts *GetArchitectSchedulegroupsDivisionviewsOptions,
 ) (*ScheduleGroupDivisionViewEntityListing, error) {
 	path := "/api/v2/architect/schedulegroups/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *ScheduleGroupDivisionViewEntityListing
@@ -1210,34 +1436,44 @@ func GetArchitectSchedulegroupsDivisionviews(
 	return out, nil
 }
 
+type GetArchitectSchedulesOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	Name       *string
+	DivisionId []string
+}
+
 // GetArchitectSchedules: Get a list of schedules.
 func GetArchitectSchedules(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	name string,
-	divisionId []string,
+	opts *GetArchitectSchedulesOptions,
 ) (*ScheduleEntityListing, error) {
 	path := "/api/v2/architect/schedules"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *ScheduleEntityListing
@@ -1247,40 +1483,50 @@ func GetArchitectSchedules(
 	return out, nil
 }
 
+type GetArchitectSchedulesDivisionviewsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	Id         []string
+	Name       *string
+	DivisionId []string
+}
+
 // GetArchitectSchedulesDivisionviews: Get a pageable list of basic schedule configuration information objects filterable by query parameters.
 func GetArchitectSchedulesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	divisionId []string,
+	opts *GetArchitectSchedulesDivisionviewsOptions,
 ) (*ScheduleDivisionViewEntityListing, error) {
 	path := "/api/v2/architect/schedules/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *ScheduleDivisionViewEntityListing
@@ -1290,24 +1536,34 @@ func GetArchitectSchedulesDivisionviews(
 	return out, nil
 }
 
+type GetArchitectSystempromptOptions struct {
+	IncludeMediaUris *bool
+	IncludeResources *bool
+	Language         []string
+}
+
 // GetArchitectSystemprompt: Get a system prompt
 func GetArchitectSystemprompt(
 	ctx context.Context,
 	c *client.Client,
 	promptId string,
-	includeMediaUris bool,
-	includeResources bool,
-	language []string,
+	opts *GetArchitectSystempromptOptions,
 ) (*SystemPrompt, error) {
 	path := "/api/v2/architect/systemprompts/{promptId}"
 	path = strings.ReplaceAll(path, "{"+"promptId"+"}", url.PathEscape(fmt.Sprint(promptId)))
 
 	query := url.Values{}
-	query.Set("includeMediaUris", fmt.Sprint(includeMediaUris))
-	query.Set("includeResources", fmt.Sprint(includeResources))
-	for _, v := range language {
-		if v != "" {
-			query.Add("language", v)
+	if opts != nil {
+		if opts.IncludeMediaUris != nil {
+			query.Set("includeMediaUris", fmt.Sprint(*opts.IncludeMediaUris))
+		}
+		if opts.IncludeResources != nil {
+			query.Set("includeResources", fmt.Sprint(*opts.IncludeResources))
+		}
+		for _, v := range opts.Language {
+			if v != "" {
+				query.Add("language", v)
+			}
 		}
 	}
 	var out *SystemPrompt
@@ -1317,34 +1573,44 @@ func GetArchitectSystemprompt(
 	return out, nil
 }
 
+type GetArchitectSystempromptHistoryHistoryIdOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortOrder  *string
+	SortBy     *string
+	Action     []string
+}
+
 // GetArchitectSystempromptHistoryHistoryId: Get generated prompt history
 func GetArchitectSystempromptHistoryHistoryId(
 	ctx context.Context,
 	c *client.Client,
 	promptId string,
 	historyId string,
-	pageNumber int,
-	pageSize int,
-	sortOrder string,
-	sortBy string,
-	action []string,
+	opts *GetArchitectSystempromptHistoryHistoryIdOptions,
 ) (*HistoryListing, error) {
 	path := "/api/v2/architect/systemprompts/{promptId}/history/{historyId}"
 	path = strings.ReplaceAll(path, "{"+"promptId"+"}", url.PathEscape(fmt.Sprint(promptId)))
 	path = strings.ReplaceAll(path, "{"+"historyId"+"}", url.PathEscape(fmt.Sprint(historyId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range action {
-		if v != "" {
-			query.Add("action", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Action {
+			if v != "" {
+				query.Add("action", v)
+			}
 		}
 	}
 	var out *HistoryListing
@@ -1373,27 +1639,37 @@ func GetArchitectSystempromptResource(
 	return out, nil
 }
 
+type GetArchitectSystempromptResourcesOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+}
+
 // GetArchitectSystempromptResources: Get system prompt resources.
 func GetArchitectSystempromptResources(
 	ctx context.Context,
 	c *client.Client,
 	promptId string,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
+	opts *GetArchitectSystempromptResourcesOptions,
 ) (*SystemPromptAssetEntityListing, error) {
 	path := "/api/v2/architect/systemprompts/{promptId}/resources"
 	path = strings.ReplaceAll(path, "{"+"promptId"+"}", url.PathEscape(fmt.Sprint(promptId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *SystemPromptAssetEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1402,46 +1678,60 @@ func GetArchitectSystempromptResources(
 	return out, nil
 }
 
+type GetArchitectSystempromptsOptions struct {
+	PageNumber        *int
+	PageSize          *int
+	SortBy            *string
+	SortOrder         *string
+	Name              *string
+	Description       *string
+	NameOrDescription *string
+	IncludeMediaUris  *bool
+	IncludeResources  *bool
+	Language          []string
+}
+
 // GetArchitectSystemprompts: Get System Prompts
 func GetArchitectSystemprompts(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	name string,
-	description string,
-	nameOrDescription string,
-	includeMediaUris bool,
-	includeResources bool,
-	language []string,
+	opts *GetArchitectSystempromptsOptions,
 ) (*SystemPromptEntityListing, error) {
 	path := "/api/v2/architect/systemprompts"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if description != "" {
-		query.Set("description", description)
-	}
-	if nameOrDescription != "" {
-		query.Set("nameOrDescription", nameOrDescription)
-	}
-	query.Set("includeMediaUris", fmt.Sprint(includeMediaUris))
-	query.Set("includeResources", fmt.Sprint(includeResources))
-	for _, v := range language {
-		if v != "" {
-			query.Add("language", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Description != nil {
+			query.Set("description", *opts.Description)
+		}
+		if opts.NameOrDescription != nil {
+			query.Set("nameOrDescription", *opts.NameOrDescription)
+		}
+		if opts.IncludeMediaUris != nil {
+			query.Set("includeMediaUris", fmt.Sprint(*opts.IncludeMediaUris))
+		}
+		if opts.IncludeResources != nil {
+			query.Set("includeResources", fmt.Sprint(*opts.IncludeResources))
+		}
+		for _, v := range opts.Language {
+			if v != "" {
+				query.Add("language", v)
+			}
 		}
 	}
 	var out *SystemPromptEntityListing
@@ -1451,23 +1741,39 @@ func GetArchitectSystemprompts(
 	return out, nil
 }
 
+type GetFlowOptions struct {
+	Deleted *bool
+}
+
 // GetFlow: Get flow
 func GetFlow(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
-	deleted bool,
+	opts *GetFlowOptions,
 ) (*Flow, error) {
 	path := "/api/v2/flows/{flowId}"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	query.Set("deleted", fmt.Sprint(deleted))
+	if opts != nil {
+		if opts.Deleted != nil {
+			query.Set("deleted", fmt.Sprint(*opts.Deleted))
+		}
+	}
 	var out *Flow
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetFlowHistoryHistoryIdOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortOrder  *string
+	SortBy     *string
+	Action     []string
 }
 
 // GetFlowHistoryHistoryId: Get generated flow history
@@ -1476,28 +1782,30 @@ func GetFlowHistoryHistoryId(
 	c *client.Client,
 	flowId string,
 	historyId string,
-	pageNumber int,
-	pageSize int,
-	sortOrder string,
-	sortBy string,
-	action []string,
+	opts *GetFlowHistoryHistoryIdOptions,
 ) (*HistoryListing, error) {
 	path := "/api/v2/flows/{flowId}/history/{historyId}"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 	path = strings.ReplaceAll(path, "{"+"historyId"+"}", url.PathEscape(fmt.Sprint(historyId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	for _, v := range action {
-		if v != "" {
-			query.Add("action", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		for _, v := range opts.Action {
+			if v != "" {
+				query.Add("action", v)
+			}
 		}
 	}
 	var out *HistoryListing
@@ -1507,20 +1815,26 @@ func GetFlowHistoryHistoryId(
 	return out, nil
 }
 
+type GetFlowInstancesSettingsLoglevelsOptions struct {
+	Expand []string
+}
+
 // GetFlowInstancesSettingsLoglevels: Retrieves the log level for a flow by flow id.
 func GetFlowInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
-	expand []string,
+	opts *GetFlowInstancesSettingsLoglevelsOptions,
 ) (*FlowSettingsResponse, error) {
 	path := "/api/v2/flows/{flowId}/instances/settings/loglevels"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *FlowSettingsResponse
@@ -1530,23 +1844,35 @@ func GetFlowInstancesSettingsLoglevels(
 	return out, nil
 }
 
+type GetFlowLatestconfigurationOptions struct {
+	Deleted *bool
+}
+
 // GetFlowLatestconfiguration: Get the latest configuration for flow
 func GetFlowLatestconfiguration(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
-	deleted bool,
+	opts *GetFlowLatestconfigurationOptions,
 ) (map[string]any, error) {
 	path := "/api/v2/flows/{flowId}/latestconfiguration"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	query.Set("deleted", fmt.Sprint(deleted))
+	if opts != nil {
+		if opts.Deleted != nil {
+			query.Set("deleted", fmt.Sprint(*opts.Deleted))
+		}
+	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetFlowVersionOptions struct {
+	Deleted *string
 }
 
 // GetFlowVersion: Get flow version
@@ -1555,15 +1881,17 @@ func GetFlowVersion(
 	c *client.Client,
 	flowId string,
 	versionId string,
-	deleted string,
+	opts *GetFlowVersionOptions,
 ) (*FlowVersion, error) {
 	path := "/api/v2/flows/{flowId}/versions/{versionId}"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	if deleted != "" {
-		query.Set("deleted", deleted)
+	if opts != nil {
+		if opts.Deleted != nil {
+			query.Set("deleted", *opts.Deleted)
+		}
 	}
 	var out *FlowVersion
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1572,21 +1900,27 @@ func GetFlowVersion(
 	return out, nil
 }
 
+type GetFlowVersionConfigurationOptions struct {
+	Deleted *string
+}
+
 // GetFlowVersionConfiguration: Get flow version configuration
 func GetFlowVersionConfiguration(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
 	versionId string,
-	deleted string,
+	opts *GetFlowVersionConfigurationOptions,
 ) (map[string]any, error) {
 	path := "/api/v2/flows/{flowId}/versions/{versionId}/configuration"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	if deleted != "" {
-		query.Set("deleted", deleted)
+	if opts != nil {
+		if opts.Deleted != nil {
+			query.Set("deleted", *opts.Deleted)
+		}
 	}
 	var out map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1595,21 +1929,27 @@ func GetFlowVersionConfiguration(
 	return out, nil
 }
 
+type GetFlowVersionHealthOptions struct {
+	Language *string
+}
+
 // GetFlowVersionHealth: Get overall health scores for all intents present in the NLU domain version associated with the bot flow version.
 func GetFlowVersionHealth(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
 	versionId string,
-	language string,
+	opts *GetFlowVersionHealthOptions,
 ) (*FlowHealth, error) {
 	path := "/api/v2/flows/{flowId}/versions/{versionId}/health"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 	path = strings.ReplaceAll(path, "{"+"versionId"+"}", url.PathEscape(fmt.Sprint(versionId)))
 
 	query := url.Values{}
-	if language != "" {
-		query.Set("language", language)
+	if opts != nil {
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
 	}
 	var out *FlowHealth
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1670,22 +2010,34 @@ func GetFlowVersionIntentUtteranceHealth(
 	return out, nil
 }
 
+type GetFlowVersionsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Deleted    *bool
+}
+
 // GetFlowVersions: Get flow version list
 func GetFlowVersions(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
-	pageNumber int,
-	pageSize int,
-	deleted bool,
+	opts *GetFlowVersionsOptions,
 ) (*FlowVersionEntityListing, error) {
 	path := "/api/v2/flows/{flowId}/versions"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("deleted", fmt.Sprint(deleted))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Deleted != nil {
+			query.Set("deleted", fmt.Sprint(*opts.Deleted))
+		}
+	}
 	var out *FlowVersionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -1693,88 +2045,104 @@ func GetFlowVersions(
 	return out, nil
 }
 
+type GetFlowsOptions struct {
+	Type                []string
+	PageNumber          *int
+	PageSize            *int
+	SortBy              *string
+	SortOrder           *string
+	Id                  []string
+	Name                *string
+	Description         *string
+	NameOrDescription   *string
+	PublishVersionId    *string
+	EditableBy          *string
+	LockedBy            *string
+	LockedByClientId    *string
+	Secure              *string
+	Deleted             *bool
+	IncludeSchemas      *bool
+	VirtualAgentEnabled *bool
+	PublishedAfter      *string
+	PublishedBefore     *string
+	DivisionId          []string
+}
+
 // GetFlows: Get a pageable list of flows, filtered by query parameters
 func GetFlows(
 	ctx context.Context,
 	c *client.Client,
-	pType []string,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	description string,
-	nameOrDescription string,
-	publishVersionId string,
-	editableBy string,
-	lockedBy string,
-	lockedByClientId string,
-	secure string,
-	deleted bool,
-	includeSchemas bool,
-	virtualAgentEnabled bool,
-	publishedAfter string,
-	publishedBefore string,
-	divisionId []string,
+	opts *GetFlowsOptions,
 ) (*FlowEntityListing, error) {
 	path := "/api/v2/flows"
 
 	query := url.Values{}
-	for _, v := range pType {
-		if v != "" {
-			query.Add("type", v)
+	if opts != nil {
+		for _, v := range opts.Type {
+			if v != "" {
+				query.Add("type", v)
+			}
 		}
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if description != "" {
-		query.Set("description", description)
-	}
-	if nameOrDescription != "" {
-		query.Set("nameOrDescription", nameOrDescription)
-	}
-	if publishVersionId != "" {
-		query.Set("publishVersionId", publishVersionId)
-	}
-	if editableBy != "" {
-		query.Set("editableBy", editableBy)
-	}
-	if lockedBy != "" {
-		query.Set("lockedBy", lockedBy)
-	}
-	if lockedByClientId != "" {
-		query.Set("lockedByClientId", lockedByClientId)
-	}
-	if secure != "" {
-		query.Set("secure", secure)
-	}
-	query.Set("deleted", fmt.Sprint(deleted))
-	query.Set("includeSchemas", fmt.Sprint(includeSchemas))
-	query.Set("virtualAgentEnabled", fmt.Sprint(virtualAgentEnabled))
-	if publishedAfter != "" {
-		query.Set("publishedAfter", publishedAfter)
-	}
-	if publishedBefore != "" {
-		query.Set("publishedBefore", publishedBefore)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Description != nil {
+			query.Set("description", *opts.Description)
+		}
+		if opts.NameOrDescription != nil {
+			query.Set("nameOrDescription", *opts.NameOrDescription)
+		}
+		if opts.PublishVersionId != nil {
+			query.Set("publishVersionId", *opts.PublishVersionId)
+		}
+		if opts.EditableBy != nil {
+			query.Set("editableBy", *opts.EditableBy)
+		}
+		if opts.LockedBy != nil {
+			query.Set("lockedBy", *opts.LockedBy)
+		}
+		if opts.LockedByClientId != nil {
+			query.Set("lockedByClientId", *opts.LockedByClientId)
+		}
+		if opts.Secure != nil {
+			query.Set("secure", *opts.Secure)
+		}
+		if opts.Deleted != nil {
+			query.Set("deleted", fmt.Sprint(*opts.Deleted))
+		}
+		if opts.IncludeSchemas != nil {
+			query.Set("includeSchemas", fmt.Sprint(*opts.IncludeSchemas))
+		}
+		if opts.VirtualAgentEnabled != nil {
+			query.Set("virtualAgentEnabled", fmt.Sprint(*opts.VirtualAgentEnabled))
+		}
+		if opts.PublishedAfter != nil {
+			query.Set("publishedAfter", *opts.PublishedAfter)
+		}
+		if opts.PublishedBefore != nil {
+			query.Set("publishedBefore", *opts.PublishedBefore)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *FlowEntityListing
@@ -1784,19 +2152,25 @@ func GetFlows(
 	return out, nil
 }
 
+type GetFlowsDatatableOptions struct {
+	Expand *string
+}
+
 // GetFlowsDatatable: Returns a specific datatable by id
 func GetFlowsDatatable(
 	ctx context.Context,
 	c *client.Client,
 	datatableId string,
-	expand string,
+	opts *GetFlowsDatatableOptions,
 ) (*DataTable, error) {
 	path := "/api/v2/flows/datatables/{datatableId}"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *DataTable
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1843,25 +2217,39 @@ func GetFlowsDatatableImportJob(
 	return out, nil
 }
 
+type GetFlowsDatatableImportJobsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetFlowsDatatableImportJobs: Get all recent import jobs
 func GetFlowsDatatableImportJobs(
 	ctx context.Context,
 	c *client.Client,
 	datatableId string,
-	pageNumber int,
-	pageSize int,
+	opts *GetFlowsDatatableImportJobsOptions,
 ) (*DataTableImportEntityListing, error) {
 	path := "/api/v2/flows/datatables/{datatableId}/import/jobs"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *DataTableImportEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetFlowsDatatableRowOptions struct {
+	Showbrief *bool
 }
 
 // GetFlowsDatatableRow: Returns a specific row for the datatable
@@ -1870,19 +2258,30 @@ func GetFlowsDatatableRow(
 	c *client.Client,
 	datatableId string,
 	rowId string,
-	showbrief bool,
-) (map[string]any, error) {
+	opts *GetFlowsDatatableRowOptions,
+) (map[string]map[string]any, error) {
 	path := "/api/v2/flows/datatables/{datatableId}/rows/{rowId}"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 	path = strings.ReplaceAll(path, "{"+"rowId"+"}", url.PathEscape(fmt.Sprint(rowId)))
 
 	query := url.Values{}
-	query.Set("showbrief", fmt.Sprint(showbrief))
-	var out map[string]any
+	if opts != nil {
+		if opts.Showbrief != nil {
+			query.Set("showbrief", fmt.Sprint(*opts.Showbrief))
+		}
+	}
+	var out map[string]map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
 	return out, nil
+}
+
+type GetFlowsDatatableRowsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	Showbrief  *bool
+	SortOrder  *string
 }
 
 // GetFlowsDatatableRows: Returns the rows for the datatable with the given id
@@ -1890,20 +2289,25 @@ func GetFlowsDatatableRows(
 	ctx context.Context,
 	c *client.Client,
 	datatableId string,
-	pageNumber int,
-	pageSize int,
-	showbrief bool,
-	sortOrder string,
+	opts *GetFlowsDatatableRowsOptions,
 ) (*DataTableRowEntityListing, error) {
 	path := "/api/v2/flows/datatables/{datatableId}/rows"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("showbrief", fmt.Sprint(showbrief))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.Showbrief != nil {
+			query.Set("showbrief", fmt.Sprint(*opts.Showbrief))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *DataTableRowEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1912,39 +2316,49 @@ func GetFlowsDatatableRows(
 	return out, nil
 }
 
+type GetFlowsDatatablesOptions struct {
+	Expand     *string
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	DivisionId []string
+	Name       *string
+}
+
 // GetFlowsDatatables: Retrieve a list of datatables for the org
 func GetFlowsDatatables(
 	ctx context.Context,
 	c *client.Client,
-	expand string,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	divisionId []string,
-	name string,
+	opts *GetFlowsDatatablesOptions,
 ) (*DataTablesDomainEntityListing, error) {
 	path := "/api/v2/flows/datatables"
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *DataTablesDomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1953,19 +2367,25 @@ func GetFlowsDatatables(
 	return out, nil
 }
 
+type GetFlowsDatatablesDivisionviewOptions struct {
+	Expand *string
+}
+
 // GetFlowsDatatablesDivisionview: Returns a specific datatable by id
 func GetFlowsDatatablesDivisionview(
 	ctx context.Context,
 	c *client.Client,
 	datatableId string,
-	expand string,
+	opts *GetFlowsDatatablesDivisionviewOptions,
 ) (*DataTable, error) {
 	path := "/api/v2/flows/datatables/divisionviews/{datatableId}"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *DataTable
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -1974,39 +2394,49 @@ func GetFlowsDatatablesDivisionview(
 	return out, nil
 }
 
+type GetFlowsDatatablesDivisionviewsOptions struct {
+	Expand     *string
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	DivisionId []string
+	Name       *string
+}
+
 // GetFlowsDatatablesDivisionviews: Retrieve a list of datatables for the org
 func GetFlowsDatatablesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	expand string,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	divisionId []string,
-	name string,
+	opts *GetFlowsDatatablesDivisionviewsOptions,
 ) (*DataTablesDomainEntityListing, error) {
 	path := "/api/v2/flows/datatables/divisionviews"
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *DataTablesDomainEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2015,62 +2445,74 @@ func GetFlowsDatatablesDivisionviews(
 	return out, nil
 }
 
+type GetFlowsDivisionviewsOptions struct {
+	Type             []string
+	PageNumber       *int
+	PageSize         *int
+	SortBy           *string
+	SortOrder        *string
+	Id               []string
+	Name             *string
+	PublishVersionId *string
+	PublishedAfter   *string
+	PublishedBefore  *string
+	DivisionId       []string
+	IncludeSchemas   *bool
+}
+
 // GetFlowsDivisionviews: Get a pageable list of basic flow information objects filterable by query parameters.
 func GetFlowsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pType []string,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	publishVersionId string,
-	publishedAfter string,
-	publishedBefore string,
-	divisionId []string,
-	includeSchemas bool,
+	opts *GetFlowsDivisionviewsOptions,
 ) (*FlowDivisionViewEntityListing, error) {
 	path := "/api/v2/flows/divisionviews"
 
 	query := url.Values{}
-	for _, v := range pType {
-		if v != "" {
-			query.Add("type", v)
+	if opts != nil {
+		for _, v := range opts.Type {
+			if v != "" {
+				query.Add("type", v)
+			}
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.PublishVersionId != nil {
+			query.Set("publishVersionId", *opts.PublishVersionId)
+		}
+		if opts.PublishedAfter != nil {
+			query.Set("publishedAfter", *opts.PublishedAfter)
+		}
+		if opts.PublishedBefore != nil {
+			query.Set("publishedBefore", *opts.PublishedBefore)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+		if opts.IncludeSchemas != nil {
+			query.Set("includeSchemas", fmt.Sprint(*opts.IncludeSchemas))
 		}
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
-		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if publishVersionId != "" {
-		query.Set("publishVersionId", publishVersionId)
-	}
-	if publishedAfter != "" {
-		query.Set("publishedAfter", publishedAfter)
-	}
-	if publishedBefore != "" {
-		query.Set("publishedBefore", publishedBefore)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
-		}
-	}
-	query.Set("includeSchemas", fmt.Sprint(includeSchemas))
 	var out *FlowDivisionViewEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2095,20 +2537,26 @@ func GetFlowsExecution(
 	return out, nil
 }
 
+type GetFlowsExportJobOptions struct {
+	Expand []string
+}
+
 // GetFlowsExportJob: Fetch Architect Export Job Status
 func GetFlowsExportJob(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	expand []string,
+	opts *GetFlowsExportJobOptions,
 ) (*ArchitectExportJobStateResponse, error) {
 	path := "/api/v2/flows/export/jobs/{jobId}"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ArchitectExportJobStateResponse
@@ -2118,19 +2566,25 @@ func GetFlowsExportJob(
 	return out, nil
 }
 
+type GetFlowsInstanceOptions struct {
+	Expand *string
+}
+
 // GetFlowsInstance: Start a process (job) to prepare a download of a singular flow execution data instance by Id
 func GetFlowsInstance(
 	ctx context.Context,
 	c *client.Client,
 	instanceId string,
-	expand string,
+	opts *GetFlowsInstanceOptions,
 ) (*GetFlowExecutionDataJobResult, error) {
 	path := "/api/v2/flows/instances/{instanceId}"
 	path = strings.ReplaceAll(path, "{"+"instanceId"+"}", url.PathEscape(fmt.Sprint(instanceId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *GetFlowExecutionDataJobResult
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2156,17 +2610,23 @@ func GetFlowsInstancesJob(
 	return out, nil
 }
 
+type GetFlowsInstancesQuerycapabilitiesOptions struct {
+	Expand *string
+}
+
 // GetFlowsInstancesQuerycapabilities: Retrieve a list of capabilities that the org can use to query for execution data
 func GetFlowsInstancesQuerycapabilities(
 	ctx context.Context,
 	c *client.Client,
-	expand string,
+	opts *GetFlowsInstancesQuerycapabilitiesOptions,
 ) (*FlowsQueryCriteriaResponse, error) {
 	path := "/api/v2/flows/instances/querycapabilities"
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *FlowsQueryCriteriaResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2190,24 +2650,34 @@ func GetFlowsInstancesSettingsExecutiondata(
 	return out, nil
 }
 
+type GetFlowsInstancesSettingsLoglevelsOptions struct {
+	Expand     []string
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetFlowsInstancesSettingsLoglevels: Retrieve a list of LogLevels for the organization.
 func GetFlowsInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
-	pageNumber int,
-	pageSize int,
+	opts *GetFlowsInstancesSettingsLoglevelsOptions,
 ) (*FlowSettingsResponseEntityListing, error) {
 	path := "/api/v2/flows/instances/settings/loglevels"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *FlowSettingsResponseEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -2230,18 +2700,24 @@ func GetFlowsInstancesSettingsLoglevelsCharacteristics(
 	return out, nil
 }
 
+type GetFlowsInstancesSettingsLoglevelsDefaultOptions struct {
+	Expand []string
+}
+
 // GetFlowsInstancesSettingsLoglevelsDefault: Returns the flow default log level.
 func GetFlowsInstancesSettingsLoglevelsDefault(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
+	opts *GetFlowsInstancesSettingsLoglevelsDefaultOptions,
 ) (*FlowSettingsResponse, error) {
 	path := "/api/v2/flows/instances/settings/loglevels/default"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *FlowSettingsResponse
@@ -2251,20 +2727,26 @@ func GetFlowsInstancesSettingsLoglevelsDefault(
 	return out, nil
 }
 
+type GetFlowsJobOptions struct {
+	Expand []string
+}
+
 // GetFlowsJob: Fetch Architect Job Status
 func GetFlowsJob(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	expand []string,
+	opts *GetFlowsJobOptions,
 ) (*ArchitectJobStateResponse, error) {
 	path := "/api/v2/flows/jobs/{jobId}"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ArchitectJobStateResponse
@@ -2274,15 +2756,19 @@ func GetFlowsJob(
 	return out, nil
 }
 
+type GetFlowsLookupOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+}
+
 // GetFlowsLookup: Look up flows by ID
 func GetFlowsLookup(
 	ctx context.Context,
 	c *client.Client,
 	id []string,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
+	opts *GetFlowsLookupOptions,
 ) (*FlowEntityListing, error) {
 	path := "/api/v2/flows/lookup"
 
@@ -2292,13 +2778,19 @@ func GetFlowsLookup(
 			query.Add("id", v)
 		}
 	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *FlowEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -2324,48 +2816,58 @@ func GetFlowsMilestone(
 	return out, nil
 }
 
+type GetFlowsMilestonesOptions struct {
+	PageNumber        *int
+	PageSize          *int
+	SortBy            *string
+	SortOrder         *string
+	Id                []string
+	Name              *string
+	Description       *string
+	NameOrDescription *string
+	DivisionId        []string
+}
+
 // GetFlowsMilestones: Get a pageable list of flow milestones, filtered by query parameters
 func GetFlowsMilestones(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	description string,
-	nameOrDescription string,
-	divisionId []string,
+	opts *GetFlowsMilestonesOptions,
 ) (*FlowMilestoneListing, error) {
 	path := "/api/v2/flows/milestones"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if description != "" {
-		query.Set("description", description)
-	}
-	if nameOrDescription != "" {
-		query.Set("nameOrDescription", nameOrDescription)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Description != nil {
+			query.Set("description", *opts.Description)
+		}
+		if opts.NameOrDescription != nil {
+			query.Set("nameOrDescription", *opts.NameOrDescription)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *FlowMilestoneListing
@@ -2375,40 +2877,50 @@ func GetFlowsMilestones(
 	return out, nil
 }
 
+type GetFlowsMilestonesDivisionviewsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	Id         []string
+	Name       *string
+	DivisionId []string
+}
+
 // GetFlowsMilestonesDivisionviews: Get a pageable list of basic flow milestone information objects filterable by query parameters.
 func GetFlowsMilestonesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	divisionId []string,
+	opts *GetFlowsMilestonesDivisionviewsOptions,
 ) (*FlowMilestoneDivisionViewEntityListing, error) {
 	path := "/api/v2/flows/milestones/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *FlowMilestoneDivisionViewEntityListing
@@ -2435,48 +2947,58 @@ func GetFlowsOutcome(
 	return out, nil
 }
 
+type GetFlowsOutcomesOptions struct {
+	PageNumber        *int
+	PageSize          *int
+	SortBy            *string
+	SortOrder         *string
+	Id                []string
+	Name              *string
+	Description       *string
+	NameOrDescription *string
+	DivisionId        []string
+}
+
 // GetFlowsOutcomes: Get a pageable list of flow outcomes, filtered by query parameters
 func GetFlowsOutcomes(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	description string,
-	nameOrDescription string,
-	divisionId []string,
+	opts *GetFlowsOutcomesOptions,
 ) (*FlowOutcomeListing, error) {
 	path := "/api/v2/flows/outcomes"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	if description != "" {
-		query.Set("description", description)
-	}
-	if nameOrDescription != "" {
-		query.Set("nameOrDescription", nameOrDescription)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		if opts.Description != nil {
+			query.Set("description", *opts.Description)
+		}
+		if opts.NameOrDescription != nil {
+			query.Set("nameOrDescription", *opts.NameOrDescription)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *FlowOutcomeListing
@@ -2486,40 +3008,50 @@ func GetFlowsOutcomes(
 	return out, nil
 }
 
+type GetFlowsOutcomesDivisionviewsOptions struct {
+	PageNumber *int
+	PageSize   *int
+	SortBy     *string
+	SortOrder  *string
+	Id         []string
+	Name       *string
+	DivisionId []string
+}
+
 // GetFlowsOutcomesDivisionviews: Get a pageable list of basic flow outcome information objects filterable by query parameters.
 func GetFlowsOutcomesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
-	sortBy string,
-	sortOrder string,
-	id []string,
-	name string,
-	divisionId []string,
+	opts *GetFlowsOutcomesDivisionviewsOptions,
 ) (*FlowOutcomeDivisionViewEntityListing, error) {
 	path := "/api/v2/flows/outcomes/divisionviews"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
 		}
-	}
-	if name != "" {
-		query.Set("name", name)
-	}
-	for _, v := range divisionId {
-		if v != "" {
-			query.Add("divisionId", v)
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
 		}
 	}
 	var out *FlowOutcomeDivisionViewEntityListing
@@ -2529,20 +3061,26 @@ func GetFlowsOutcomesDivisionviews(
 	return out, nil
 }
 
+type GetFlowsValidateJobOptions struct {
+	Expand []string
+}
+
 // GetFlowsValidateJob: Fetch Architect Validate Job Status
 func GetFlowsValidateJob(
 	ctx context.Context,
 	c *client.Client,
 	jobId string,
-	expand []string,
+	opts *GetFlowsValidateJobOptions,
 ) (*ArchitectValidateJobStateResponse, error) {
 	path := "/api/v2/flows/validate/jobs/{jobId}"
 	path = strings.ReplaceAll(path, "{"+"jobId"+"}", url.PathEscape(fmt.Sprint(jobId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ArchitectValidateJobStateResponse
@@ -2858,21 +3396,27 @@ func PostFlowHistory(
 	return out, nil
 }
 
+type PostFlowInstancesSettingsLoglevelsOptions struct {
+	Expand []string
+}
+
 // PostFlowInstancesSettingsLoglevels: Set the logLevel for a particular flow id
 func PostFlowInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
-	expand []string,
 	body *FlowLogLevelRequest,
+	opts *PostFlowInstancesSettingsLoglevelsOptions,
 ) (*FlowSettingsResponse, error) {
 	path := "/api/v2/flows/{flowId}/instances/settings/loglevels"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *FlowSettingsResponse
@@ -2887,7 +3431,7 @@ func PostFlowVersions(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
-	body map[string]any,
+	body map[string]map[string]any,
 ) (*FlowVersion, error) {
 	path := "/api/v2/flows/{flowId}/versions"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
@@ -2900,18 +3444,24 @@ func PostFlowVersions(
 	return out, nil
 }
 
+type PostFlowsOptions struct {
+	Language *string
+}
+
 // PostFlows: Create flow
 func PostFlows(
 	ctx context.Context,
 	c *client.Client,
-	language string,
 	body *Flow,
+	opts *PostFlowsOptions,
 ) (*Flow, error) {
 	path := "/api/v2/flows"
 
 	query := url.Values{}
-	if language != "" {
-		query.Set("language", language)
+	if opts != nil {
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
 	}
 	var out *Flow
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -2977,12 +3527,16 @@ func PostFlowsActionsDeactivate(
 	return out, nil
 }
 
+type PostFlowsActionsPublishOptions struct {
+	Version *string
+}
+
 // PostFlowsActionsPublish: Publish flow
 func PostFlowsActionsPublish(
 	ctx context.Context,
 	c *client.Client,
 	flow string,
-	version string,
+	opts *PostFlowsActionsPublishOptions,
 ) (*Operation, error) {
 	path := "/api/v2/flows/actions/publish"
 
@@ -2990,8 +3544,10 @@ func PostFlowsActionsPublish(
 	if flow != "" {
 		query.Set("flow", flow)
 	}
-	if version != "" {
-		query.Set("version", version)
+	if opts != nil {
+		if opts.Version != nil {
+			query.Set("version", *opts.Version)
+		}
 	}
 	var out *Operation
 	if err := c.DoJSON(ctx, "POST", path, query, nil, &out); err != nil {
@@ -3096,13 +3652,13 @@ func PostFlowsDatatableRows(
 	ctx context.Context,
 	c *client.Client,
 	datatableId string,
-	body map[string]any,
-) (map[string]any, error) {
+	body map[string]map[string]any,
+) (map[string]map[string]any, error) {
 	path := "/api/v2/flows/datatables/{datatableId}/rows"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	var out map[string]any
+	var out map[string]map[string]any
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
 	}
@@ -3157,18 +3713,24 @@ func PostFlowsExportJobs(
 	return out, nil
 }
 
+type PostFlowsInstancesJobsOptions struct {
+	Expand *string
+}
+
 // PostFlowsInstancesJobs: Start a process (job) that will prepare a list of execution data IDs for download.
 func PostFlowsInstancesJobs(
 	ctx context.Context,
 	c *client.Client,
-	expand string,
 	body *ExecutionDataRequest,
+	opts *PostFlowsInstancesJobsOptions,
 ) (*GetFlowExecutionDataJobResult, error) {
 	path := "/api/v2/flows/instances/jobs"
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *GetFlowExecutionDataJobResult
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
@@ -3177,19 +3739,29 @@ func PostFlowsInstancesJobs(
 	return out, nil
 }
 
+type PostFlowsInstancesQueryOptions struct {
+	IndexOnly *bool
+	PageSize  *int
+}
+
 // PostFlowsInstancesQuery: Query the database of existing flow histories to look for particular flow criteria
 func PostFlowsInstancesQuery(
 	ctx context.Context,
 	c *client.Client,
-	indexOnly bool,
-	pageSize int,
 	body *CriteriaQuery,
+	opts *PostFlowsInstancesQueryOptions,
 ) (*FlowResultEntityListing, error) {
 	path := "/api/v2/flows/instances/query"
 
 	query := url.Values{}
-	query.Set("indexOnly", fmt.Sprint(indexOnly))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.IndexOnly != nil {
+			query.Set("indexOnly", fmt.Sprint(*opts.IndexOnly))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *FlowResultEntityListing
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
@@ -3427,21 +3999,27 @@ func PutFlow(
 	return out, nil
 }
 
+type PutFlowInstancesSettingsLoglevelsOptions struct {
+	Expand []string
+}
+
 // PutFlowInstancesSettingsLoglevels: Edit the logLevel for a particular flow id
 func PutFlowInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
 	flowId string,
-	expand []string,
 	body *FlowLogLevelRequest,
+	opts *PutFlowInstancesSettingsLoglevelsOptions,
 ) (*FlowSettingsResponse, error) {
 	path := "/api/v2/flows/{flowId}/instances/settings/loglevels"
 	path = strings.ReplaceAll(path, "{"+"flowId"+"}", url.PathEscape(fmt.Sprint(flowId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *FlowSettingsResponse
@@ -3451,20 +4029,26 @@ func PutFlowInstancesSettingsLoglevels(
 	return out, nil
 }
 
+type PutFlowsDatatableOptions struct {
+	Expand *string
+}
+
 // PutFlowsDatatable: Updates a specific datatable by id
 func PutFlowsDatatable(
 	ctx context.Context,
 	c *client.Client,
 	datatableId string,
-	expand string,
 	body *DataTable,
+	opts *PutFlowsDatatableOptions,
 ) (*DataTable, error) {
 	path := "/api/v2/flows/datatables/{datatableId}"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *DataTable
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
@@ -3479,33 +4063,39 @@ func PutFlowsDatatableRow(
 	c *client.Client,
 	datatableId string,
 	rowId string,
-	body map[string]any,
-) (map[string]any, error) {
+	body map[string]map[string]any,
+) (map[string]map[string]any, error) {
 	path := "/api/v2/flows/datatables/{datatableId}/rows/{rowId}"
 	path = strings.ReplaceAll(path, "{"+"datatableId"+"}", url.PathEscape(fmt.Sprint(datatableId)))
 	path = strings.ReplaceAll(path, "{"+"rowId"+"}", url.PathEscape(fmt.Sprint(rowId)))
 
 	query := url.Values{}
-	var out map[string]any
+	var out map[string]map[string]any
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err
 	}
 	return out, nil
 }
 
+type PutFlowsInstancesSettingsLoglevelsDefaultOptions struct {
+	Expand []string
+}
+
 // PutFlowsInstancesSettingsLoglevelsDefault: Edit the flow default log level.
 func PutFlowsInstancesSettingsLoglevelsDefault(
 	ctx context.Context,
 	c *client.Client,
-	expand []string,
 	body *FlowLogLevelRequest,
+	opts *PutFlowsInstancesSettingsLoglevelsDefaultOptions,
 ) (*FlowSettingsResponse, error) {
 	path := "/api/v2/flows/instances/settings/loglevels/default"
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *FlowSettingsResponse

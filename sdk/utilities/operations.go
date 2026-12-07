@@ -38,18 +38,28 @@ func GetIpranges(
 	return out, nil
 }
 
+type GetTimezonesOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetTimezones: Get time zones list
 func GetTimezones(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetTimezonesOptions,
 ) (*TimeZoneEntityListing, error) {
 	path := "/api/v2/timezones"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *TimeZoneEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err

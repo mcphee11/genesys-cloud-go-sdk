@@ -26,18 +26,28 @@ func GetGdprRequest(
 	return out, nil
 }
 
+type GetGdprRequestsOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
 // GetGdprRequests: Get all GDPR requests
 func GetGdprRequests(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
+	opts *GetGdprRequestsOptions,
 ) (*GDPRRequestEntityListing, error) {
 	path := "/api/v2/gdpr/requests"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
 	var out *GDPRRequestEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -68,17 +78,25 @@ func GetGdprSubjects(
 	return out, nil
 }
 
+type PostGdprRequestsOptions struct {
+	DeleteConfirmed *bool
+}
+
 // PostGdprRequests: Submit a new GDPR request
 func PostGdprRequests(
 	ctx context.Context,
 	c *client.Client,
-	deleteConfirmed bool,
 	body *GDPRRequest,
+	opts *PostGdprRequestsOptions,
 ) (*GDPRRequest, error) {
 	path := "/api/v2/gdpr/requests"
 
 	query := url.Values{}
-	query.Set("deleteConfirmed", fmt.Sprint(deleteConfirmed))
+	if opts != nil {
+		if opts.DeleteConfirmed != nil {
+			query.Set("deleteConfirmed", fmt.Sprint(*opts.DeleteConfirmed))
+		}
+	}
 	var out *GDPRRequest
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

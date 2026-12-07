@@ -22,20 +22,26 @@ func DeleteUserrecording(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetUserrecordingOptions struct {
+	Expand []string
+}
+
 // GetUserrecording: Get a user recording.
 func GetUserrecording(
 	ctx context.Context,
 	c *client.Client,
 	recordingId string,
-	expand []string,
+	opts *GetUserrecordingOptions,
 ) (*UserRecording, error) {
 	path := "/api/v2/userrecordings/{recordingId}"
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *UserRecording
@@ -45,19 +51,25 @@ func GetUserrecording(
 	return out, nil
 }
 
+type GetUserrecordingTranscodingOptions struct {
+	FormatId *string
+}
+
 // GetUserrecordingTranscoding: Download a user recording.
 func GetUserrecordingTranscoding(
 	ctx context.Context,
 	c *client.Client,
 	recordingId string,
-	formatId string,
+	opts *GetUserrecordingTranscodingOptions,
 ) (*DownloadResponse, error) {
 	path := "/api/v2/userrecordings/{recordingId}/transcoding"
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	if formatId != "" {
-		query.Set("formatId", formatId)
+	if opts != nil {
+		if opts.FormatId != nil {
+			query.Set("formatId", *opts.FormatId)
+		}
 	}
 	var out *DownloadResponse
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -66,22 +78,32 @@ func GetUserrecordingTranscoding(
 	return out, nil
 }
 
+type GetUserrecordingsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Expand     []string
+}
+
 // GetUserrecordings: Get a list of user recordings.
 func GetUserrecordings(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	expand []string,
+	opts *GetUserrecordingsOptions,
 ) (*UserRecordingEntityListing, error) {
 	path := "/api/v2/userrecordings"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *UserRecordingEntityListing
@@ -106,21 +128,27 @@ func GetUserrecordingsSummary(
 	return out, nil
 }
 
+type PutUserrecordingOptions struct {
+	Expand []string
+}
+
 // PutUserrecording: Update a user recording.
 func PutUserrecording(
 	ctx context.Context,
 	c *client.Client,
 	recordingId string,
-	expand []string,
 	body *UserRecording,
+	opts *PutUserrecordingOptions,
 ) (*UserRecording, error) {
 	path := "/api/v2/userrecordings/{recordingId}"
 	path = strings.ReplaceAll(path, "{"+"recordingId"+"}", url.PathEscape(fmt.Sprint(recordingId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *UserRecording

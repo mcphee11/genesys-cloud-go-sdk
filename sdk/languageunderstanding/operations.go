@@ -97,54 +97,70 @@ func GetLanguageunderstandingDomain(
 	return out, nil
 }
 
+type GetLanguageunderstandingDomainFeedbackOptions struct {
+	IntentName                *string
+	Assessment                *string
+	DateStart                 *string
+	DateEnd                   *string
+	IncludeDeleted            *bool
+	Language                  *string
+	PageNumber                *int
+	PageSize                  *int
+	EnableCursorPagination    *bool
+	IncludeTrainingUtterances *bool
+	After                     *string
+	Fields                    []string
+}
+
 // GetLanguageunderstandingDomainFeedback: Get all feedback in the given NLU Domain Version.
 func GetLanguageunderstandingDomainFeedback(
 	ctx context.Context,
 	c *client.Client,
 	domainId string,
-	intentName string,
-	assessment string,
-	dateStart string,
-	dateEnd string,
-	includeDeleted bool,
-	language string,
-	pageNumber int,
-	pageSize int,
-	enableCursorPagination bool,
-	includeTrainingUtterances bool,
-	after string,
-	fields []string,
+	opts *GetLanguageunderstandingDomainFeedbackOptions,
 ) (*NluFeedbackListing, error) {
 	path := "/api/v2/languageunderstanding/domains/{domainId}/feedback"
 	path = strings.ReplaceAll(path, "{"+"domainId"+"}", url.PathEscape(fmt.Sprint(domainId)))
 
 	query := url.Values{}
-	if intentName != "" {
-		query.Set("intentName", intentName)
-	}
-	if assessment != "" {
-		query.Set("assessment", assessment)
-	}
-	if dateStart != "" {
-		query.Set("dateStart", dateStart)
-	}
-	if dateEnd != "" {
-		query.Set("dateEnd", dateEnd)
-	}
-	query.Set("includeDeleted", fmt.Sprint(includeDeleted))
-	if language != "" {
-		query.Set("language", language)
-	}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("enableCursorPagination", fmt.Sprint(enableCursorPagination))
-	query.Set("includeTrainingUtterances", fmt.Sprint(includeTrainingUtterances))
-	if after != "" {
-		query.Set("after", after)
-	}
-	for _, v := range fields {
-		if v != "" {
-			query.Add("fields", v)
+	if opts != nil {
+		if opts.IntentName != nil {
+			query.Set("intentName", *opts.IntentName)
+		}
+		if opts.Assessment != nil {
+			query.Set("assessment", *opts.Assessment)
+		}
+		if opts.DateStart != nil {
+			query.Set("dateStart", *opts.DateStart)
+		}
+		if opts.DateEnd != nil {
+			query.Set("dateEnd", *opts.DateEnd)
+		}
+		if opts.IncludeDeleted != nil {
+			query.Set("includeDeleted", fmt.Sprint(*opts.IncludeDeleted))
+		}
+		if opts.Language != nil {
+			query.Set("language", *opts.Language)
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.EnableCursorPagination != nil {
+			query.Set("enableCursorPagination", fmt.Sprint(*opts.EnableCursorPagination))
+		}
+		if opts.IncludeTrainingUtterances != nil {
+			query.Set("includeTrainingUtterances", fmt.Sprint(*opts.IncludeTrainingUtterances))
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		for _, v := range opts.Fields {
+			if v != "" {
+				query.Add("fields", v)
+			}
 		}
 	}
 	var out *NluFeedbackListing
@@ -154,22 +170,28 @@ func GetLanguageunderstandingDomainFeedback(
 	return out, nil
 }
 
+type GetLanguageunderstandingDomainFeedbackFeedbackIdOptions struct {
+	Fields []string
+}
+
 // GetLanguageunderstandingDomainFeedbackFeedbackId: Find a Feedback
 func GetLanguageunderstandingDomainFeedbackFeedbackId(
 	ctx context.Context,
 	c *client.Client,
 	domainId string,
 	feedbackId string,
-	fields []string,
+	opts *GetLanguageunderstandingDomainFeedbackFeedbackIdOptions,
 ) (*NluFeedbackResponse, error) {
 	path := "/api/v2/languageunderstanding/domains/{domainId}/feedback/{feedbackId}"
 	path = strings.ReplaceAll(path, "{"+"domainId"+"}", url.PathEscape(fmt.Sprint(domainId)))
 	path = strings.ReplaceAll(path, "{"+"feedbackId"+"}", url.PathEscape(fmt.Sprint(feedbackId)))
 
 	query := url.Values{}
-	for _, v := range fields {
-		if v != "" {
-			query.Add("fields", v)
+	if opts != nil {
+		for _, v := range opts.Fields {
+			if v != "" {
+				query.Add("fields", v)
+			}
 		}
 	}
 	var out *NluFeedbackResponse
@@ -179,20 +201,28 @@ func GetLanguageunderstandingDomainFeedbackFeedbackId(
 	return out, nil
 }
 
+type GetLanguageunderstandingDomainVersionOptions struct {
+	IncludeUtterances *bool
+}
+
 // GetLanguageunderstandingDomainVersion: Find an NLU Domain Version.
 func GetLanguageunderstandingDomainVersion(
 	ctx context.Context,
 	c *client.Client,
 	domainId string,
 	domainVersionId string,
-	includeUtterances bool,
+	opts *GetLanguageunderstandingDomainVersionOptions,
 ) (*NluDomainVersion, error) {
 	path := "/api/v2/languageunderstanding/domains/{domainId}/versions/{domainVersionId}"
 	path = strings.ReplaceAll(path, "{"+"domainId"+"}", url.PathEscape(fmt.Sprint(domainId)))
 	path = strings.ReplaceAll(path, "{"+"domainVersionId"+"}", url.PathEscape(fmt.Sprint(domainVersionId)))
 
 	query := url.Values{}
-	query.Set("includeUtterances", fmt.Sprint(includeUtterances))
+	if opts != nil {
+		if opts.IncludeUtterances != nil {
+			query.Set("includeUtterances", fmt.Sprint(*opts.IncludeUtterances))
+		}
+	}
 	var out *NluDomainVersion
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -219,22 +249,34 @@ func GetLanguageunderstandingDomainVersionReport(
 	return out, nil
 }
 
+type GetLanguageunderstandingDomainVersionsOptions struct {
+	IncludeUtterances *bool
+	PageNumber        *int
+	PageSize          *int
+}
+
 // GetLanguageunderstandingDomainVersions: Get all NLU Domain Versions for a given Domain.
 func GetLanguageunderstandingDomainVersions(
 	ctx context.Context,
 	c *client.Client,
 	domainId string,
-	includeUtterances bool,
-	pageNumber int,
-	pageSize int,
+	opts *GetLanguageunderstandingDomainVersionsOptions,
 ) (*NluDomainVersionListing, error) {
 	path := "/api/v2/languageunderstanding/domains/{domainId}/versions"
 	path = strings.ReplaceAll(path, "{"+"domainId"+"}", url.PathEscape(fmt.Sprint(domainId)))
 
 	query := url.Values{}
-	query.Set("includeUtterances", fmt.Sprint(includeUtterances))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.IncludeUtterances != nil {
+			query.Set("includeUtterances", fmt.Sprint(*opts.IncludeUtterances))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *NluDomainVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -242,18 +284,28 @@ func GetLanguageunderstandingDomainVersions(
 	return out, nil
 }
 
+type GetLanguageunderstandingDomainsOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
 // GetLanguageunderstandingDomains: Get all NLU Domains.
 func GetLanguageunderstandingDomains(
 	ctx context.Context,
 	c *client.Client,
-	pageNumber int,
-	pageSize int,
+	opts *GetLanguageunderstandingDomainsOptions,
 ) (*NluDomainListing, error) {
 	path := "/api/v2/languageunderstanding/domains"
 
 	query := url.Values{}
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	query.Set("pageSize", fmt.Sprint(pageSize))
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
 	var out *NluDomainListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -261,31 +313,41 @@ func GetLanguageunderstandingDomains(
 	return out, nil
 }
 
+type GetLanguageunderstandingIgnorephraseOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Text       *string
+	SortOrder  *string
+	SortBy     *string
+}
+
 // GetLanguageunderstandingIgnorephrase: Get list of all ignored phrases of the specified language code
 func GetLanguageunderstandingIgnorephrase(
 	ctx context.Context,
 	c *client.Client,
 	languageCode string,
-	pageSize int,
-	pageNumber int,
-	text string,
-	sortOrder string,
-	sortBy string,
+	opts *GetLanguageunderstandingIgnorephraseOptions,
 ) (*IgnoredMinedPhraseListing, error) {
 	path := "/api/v2/languageunderstanding/ignorephrases/{languageCode}"
 	path = strings.ReplaceAll(path, "{"+"languageCode"+"}", url.PathEscape(fmt.Sprint(languageCode)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if text != "" {
-		query.Set("text", text)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Text != nil {
+			query.Set("text", *opts.Text)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
 	}
 	var out *IgnoredMinedPhraseListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -294,31 +356,41 @@ func GetLanguageunderstandingIgnorephrase(
 	return out, nil
 }
 
+type GetLanguageunderstandingIgnoretopicOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Text       *string
+	SortOrder  *string
+	SortBy     *string
+}
+
 // GetLanguageunderstandingIgnoretopic: Get list of all ignored topics of the specified language code
 func GetLanguageunderstandingIgnoretopic(
 	ctx context.Context,
 	c *client.Client,
 	languageCode string,
-	pageSize int,
-	pageNumber int,
-	text string,
-	sortOrder string,
-	sortBy string,
+	opts *GetLanguageunderstandingIgnoretopicOptions,
 ) (*IgnoredMinedTopicListing, error) {
 	path := "/api/v2/languageunderstanding/ignoretopics/{languageCode}"
 	path = strings.ReplaceAll(path, "{"+"languageCode"+"}", url.PathEscape(fmt.Sprint(languageCode)))
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if text != "" {
-		query.Set("text", text)
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if sortBy != "" {
-		query.Set("sortBy", sortBy)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.Text != nil {
+			query.Set("text", *opts.Text)
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.SortBy != nil {
+			query.Set("sortBy", *opts.SortBy)
+		}
 	}
 	var out *IgnoredMinedTopicListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -344,25 +416,31 @@ func GetLanguageunderstandingMiner(
 	return out, nil
 }
 
+type GetLanguageunderstandingMinerDraftOptions struct {
+	DraftIntentId *string
+	DraftTopicId  *string
+}
+
 // GetLanguageunderstandingMinerDraft: Get information about a draft.
 func GetLanguageunderstandingMinerDraft(
 	ctx context.Context,
 	c *client.Client,
 	minerId string,
 	draftId string,
-	draftIntentId string,
-	draftTopicId string,
+	opts *GetLanguageunderstandingMinerDraftOptions,
 ) (*Draft, error) {
 	path := "/api/v2/languageunderstanding/miners/{minerId}/drafts/{draftId}"
 	path = strings.ReplaceAll(path, "{"+"minerId"+"}", url.PathEscape(fmt.Sprint(minerId)))
 	path = strings.ReplaceAll(path, "{"+"draftId"+"}", url.PathEscape(fmt.Sprint(draftId)))
 
 	query := url.Values{}
-	if draftIntentId != "" {
-		query.Set("draftIntentId", draftIntentId)
-	}
-	if draftTopicId != "" {
-		query.Set("draftTopicId", draftTopicId)
+	if opts != nil {
+		if opts.DraftIntentId != nil {
+			query.Set("draftIntentId", *opts.DraftIntentId)
+		}
+		if opts.DraftTopicId != nil {
+			query.Set("draftTopicId", *opts.DraftTopicId)
+		}
 	}
 	var out *Draft
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -388,21 +466,27 @@ func GetLanguageunderstandingMinerDrafts(
 	return out, nil
 }
 
+type GetLanguageunderstandingMinerIntentOptions struct {
+	Expand *string
+}
+
 // GetLanguageunderstandingMinerIntent: Get information about a mined intent
 func GetLanguageunderstandingMinerIntent(
 	ctx context.Context,
 	c *client.Client,
 	minerId string,
 	intentId string,
-	expand string,
+	opts *GetLanguageunderstandingMinerIntentOptions,
 ) (*MinerIntent, error) {
 	path := "/api/v2/languageunderstanding/miners/{minerId}/intents/{intentId}"
 	path = strings.ReplaceAll(path, "{"+"minerId"+"}", url.PathEscape(fmt.Sprint(minerId)))
 	path = strings.ReplaceAll(path, "{"+"intentId"+"}", url.PathEscape(fmt.Sprint(intentId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *MinerIntent
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -411,19 +495,25 @@ func GetLanguageunderstandingMinerIntent(
 	return out, nil
 }
 
+type GetLanguageunderstandingMinerIntentsOptions struct {
+	Expand *string
+}
+
 // GetLanguageunderstandingMinerIntents: Retrieve a list of mined intents.
 func GetLanguageunderstandingMinerIntents(
 	ctx context.Context,
 	c *client.Client,
 	minerId string,
-	expand string,
+	opts *GetLanguageunderstandingMinerIntentsOptions,
 ) (*MinedIntentsListing, error) {
 	path := "/api/v2/languageunderstanding/miners/{minerId}/intents"
 	path = strings.ReplaceAll(path, "{"+"minerId"+"}", url.PathEscape(fmt.Sprint(minerId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *MinedIntentsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -432,21 +522,27 @@ func GetLanguageunderstandingMinerIntents(
 	return out, nil
 }
 
+type GetLanguageunderstandingMinerTopicOptions struct {
+	Expand *string
+}
+
 // GetLanguageunderstandingMinerTopic: Retrieves details of a particular topic.
 func GetLanguageunderstandingMinerTopic(
 	ctx context.Context,
 	c *client.Client,
 	minerId string,
 	topicId string,
-	expand string,
+	opts *GetLanguageunderstandingMinerTopicOptions,
 ) (*MinerTopic, error) {
 	path := "/api/v2/languageunderstanding/miners/{minerId}/topics/{topicId}"
 	path = strings.ReplaceAll(path, "{"+"minerId"+"}", url.PathEscape(fmt.Sprint(minerId)))
 	path = strings.ReplaceAll(path, "{"+"topicId"+"}", url.PathEscape(fmt.Sprint(topicId)))
 
 	query := url.Values{}
-	if expand != "" {
-		query.Set("expand", expand)
+	if opts != nil {
+		if opts.Expand != nil {
+			query.Set("expand", *opts.Expand)
+		}
 	}
 	var out *MinerTopic
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -493,17 +589,23 @@ func GetLanguageunderstandingMinerTopics(
 	return out, nil
 }
 
+type GetLanguageunderstandingMinersOptions struct {
+	MinerType *string
+}
+
 // GetLanguageunderstandingMiners: Retrieve the list of miners created.
 func GetLanguageunderstandingMiners(
 	ctx context.Context,
 	c *client.Client,
-	minerType string,
+	opts *GetLanguageunderstandingMinersOptions,
 ) (*MinerListing, error) {
 	path := "/api/v2/languageunderstanding/miners"
 
 	query := url.Values{}
-	if minerType != "" {
-		query.Set("minerType", minerType)
+	if opts != nil {
+		if opts.MinerType != nil {
+			query.Set("minerType", *opts.MinerType)
+		}
 	}
 	var out *MinerListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -641,19 +743,27 @@ func PostLanguageunderstandingDomainVersionTrain(
 	return out, nil
 }
 
+type PostLanguageunderstandingDomainVersionsOptions struct {
+	IncludeUtterances *bool
+}
+
 // PostLanguageunderstandingDomainVersions: Create an NLU Domain Version.
 func PostLanguageunderstandingDomainVersions(
 	ctx context.Context,
 	c *client.Client,
 	domainId string,
-	includeUtterances bool,
 	body *NluDomainVersion,
+	opts *PostLanguageunderstandingDomainVersionsOptions,
 ) (*NluDomainVersion, error) {
 	path := "/api/v2/languageunderstanding/domains/{domainId}/versions"
 	path = strings.ReplaceAll(path, "{"+"domainId"+"}", url.PathEscape(fmt.Sprint(domainId)))
 
 	query := url.Values{}
-	query.Set("includeUtterances", fmt.Sprint(includeUtterances))
+	if opts != nil {
+		if opts.IncludeUtterances != nil {
+			query.Set("includeUtterances", fmt.Sprint(*opts.IncludeUtterances))
+		}
+	}
 	var out *NluDomainVersion
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err

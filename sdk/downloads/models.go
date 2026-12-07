@@ -1,5 +1,5 @@
 package downloads
 
 type UrlResponse struct {
-	Url string `json:"url,omitempty"`
+	Url *string `json:"url,omitempty"`
 }

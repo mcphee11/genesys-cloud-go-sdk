@@ -22,20 +22,26 @@ func DeleteLocation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+type GetLocationOptions struct {
+	Expand []string
+}
+
 // GetLocation: Get Location by ID.
 func GetLocation(
 	ctx context.Context,
 	c *client.Client,
 	locationId string,
-	expand []string,
+	opts *GetLocationOptions,
 ) (*LocationDefinition, error) {
 	path := "/api/v2/locations/{locationId}"
 	path = strings.ReplaceAll(path, "{"+"locationId"+"}", url.PathEscape(fmt.Sprint(locationId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *LocationDefinition
@@ -62,27 +68,37 @@ func GetLocationSublocations(
 	return out, nil
 }
 
+type GetLocationsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	Id         []string
+	SortOrder  *string
+}
+
 // GetLocations: Get a list of all locations.
 func GetLocations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	id []string,
-	sortOrder string,
+	opts *GetLocationsOptions,
 ) (*LocationEntityListing, error) {
 	path := "/api/v2/locations"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	for _, v := range id {
-		if v != "" {
-			query.Add("id", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
 		}
-	}
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		for _, v := range opts.Id {
+			if v != "" {
+				query.Add("id", v)
+			}
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *LocationEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -91,12 +107,16 @@ func GetLocations(
 	return out, nil
 }
 
+type GetLocationsSearchOptions struct {
+	Expand []string
+}
+
 // GetLocationsSearch: Search locations using the q64 value returned from a previous search
 func GetLocationsSearch(
 	ctx context.Context,
 	c *client.Client,
 	q64 string,
-	expand []string,
+	opts *GetLocationsSearchOptions,
 ) (*LocationsSearchResponse, error) {
 	path := "/api/v2/locations/search"
 
@@ -104,9 +124,11 @@ func GetLocationsSearch(
 	if q64 != "" {
 		query.Set("q64", q64)
 	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *LocationsSearchResponse

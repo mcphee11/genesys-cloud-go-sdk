@@ -164,25 +164,33 @@ func GetTaskmanagementWorkbin(
 	return out, nil
 }
 
+type GetTaskmanagementWorkbinHistoryOptions struct {
+	After     *string
+	PageSize  *int
+	SortOrder *string
+}
+
 // GetTaskmanagementWorkbinHistory: Get a listing of a workbin's attribute change history
 func GetTaskmanagementWorkbinHistory(
 	ctx context.Context,
 	c *client.Client,
 	workbinId string,
-	after string,
-	pageSize int,
-	sortOrder string,
+	opts *GetTaskmanagementWorkbinHistoryOptions,
 ) (*WorkbinChangeListing, error) {
 	path := "/api/v2/taskmanagement/workbins/{workbinId}/history"
 	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *WorkbinChangeListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -210,25 +218,33 @@ func GetTaskmanagementWorkbinVersion(
 	return out, nil
 }
 
+type GetTaskmanagementWorkbinVersionsOptions struct {
+	After     *string
+	PageSize  *int
+	SortOrder *string
+}
+
 // GetTaskmanagementWorkbinVersions: Get all versions of a workbin
 func GetTaskmanagementWorkbinVersions(
 	ctx context.Context,
 	c *client.Client,
 	workbinId string,
-	after string,
-	pageSize int,
-	sortOrder string,
+	opts *GetTaskmanagementWorkbinVersionsOptions,
 ) (*WorkbinVersionListing, error) {
 	path := "/api/v2/taskmanagement/workbins/{workbinId}/versions"
 	path = strings.ReplaceAll(path, "{"+"workbinId"+"}", url.PathEscape(fmt.Sprint(workbinId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *WorkbinVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -237,20 +253,26 @@ func GetTaskmanagementWorkbinVersions(
 	return out, nil
 }
 
+type GetTaskmanagementWorkitemOptions struct {
+	Expands []string
+}
+
 // GetTaskmanagementWorkitem: Get a workitem
 func GetTaskmanagementWorkitem(
 	ctx context.Context,
 	c *client.Client,
 	workitemId string,
-	expands []string,
+	opts *GetTaskmanagementWorkitemOptions,
 ) (*Workitem, error) {
 	path := "/api/v2/taskmanagement/workitems/{workitemId}"
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 
 	query := url.Values{}
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *Workitem
@@ -260,25 +282,33 @@ func GetTaskmanagementWorkitem(
 	return out, nil
 }
 
+type GetTaskmanagementWorkitemHistoryOptions struct {
+	After     *string
+	PageSize  *int
+	SortOrder *string
+}
+
 // GetTaskmanagementWorkitemHistory: Get a listing of a workitem's attribute change history
 func GetTaskmanagementWorkitemHistory(
 	ctx context.Context,
 	c *client.Client,
 	workitemId string,
-	after string,
-	pageSize int,
-	sortOrder string,
+	opts *GetTaskmanagementWorkitemHistoryOptions,
 ) (*WorkitemChangeListing, error) {
 	path := "/api/v2/taskmanagement/workitems/{workitemId}/history"
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *WorkitemChangeListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -287,31 +317,39 @@ func GetTaskmanagementWorkitemHistory(
 	return out, nil
 }
 
+type GetTaskmanagementWorkitemUserWrapupsOptions struct {
+	Expands   *string
+	After     *string
+	PageSize  *int
+	SortOrder *string
+}
+
 // GetTaskmanagementWorkitemUserWrapups: Get all wrapup codes added for the given user for a workitem.
 func GetTaskmanagementWorkitemUserWrapups(
 	ctx context.Context,
 	c *client.Client,
 	workitemId string,
 	userId string,
-	expands string,
-	after string,
-	pageSize int,
-	sortOrder string,
+	opts *GetTaskmanagementWorkitemUserWrapupsOptions,
 ) (*WorkitemWrapupEntityListing, error) {
 	path := "/api/v2/taskmanagement/workitems/{workitemId}/users/{userId}/wrapups"
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	if expands != "" {
-		query.Set("expands", expands)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.Expands != nil {
+			query.Set("expands", *opts.Expands)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *WorkitemWrapupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -339,25 +377,33 @@ func GetTaskmanagementWorkitemVersion(
 	return out, nil
 }
 
+type GetTaskmanagementWorkitemVersionsOptions struct {
+	After     *string
+	PageSize  *int
+	SortOrder *string
+}
+
 // GetTaskmanagementWorkitemVersions: Get all versions of a workitem
 func GetTaskmanagementWorkitemVersions(
 	ctx context.Context,
 	c *client.Client,
 	workitemId string,
-	after string,
-	pageSize int,
-	sortOrder string,
+	opts *GetTaskmanagementWorkitemVersionsOptions,
 ) (*WorkitemVersionListing, error) {
 	path := "/api/v2/taskmanagement/workitems/{workitemId}/versions"
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *WorkitemVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -366,29 +412,37 @@ func GetTaskmanagementWorkitemVersions(
 	return out, nil
 }
 
+type GetTaskmanagementWorkitemWrapupsOptions struct {
+	Expands   *string
+	After     *string
+	PageSize  *int
+	SortOrder *string
+}
+
 // GetTaskmanagementWorkitemWrapups: Get all wrapup codes added for all users for a workitem.
 func GetTaskmanagementWorkitemWrapups(
 	ctx context.Context,
 	c *client.Client,
 	workitemId string,
-	expands string,
-	after string,
-	pageSize int,
-	sortOrder string,
+	opts *GetTaskmanagementWorkitemWrapupsOptions,
 ) (*WorkitemWrapupEntityListing, error) {
 	path := "/api/v2/taskmanagement/workitems/{workitemId}/wrapups"
 	path = strings.ReplaceAll(path, "{"+"workitemId"+"}", url.PathEscape(fmt.Sprint(workitemId)))
 
 	query := url.Values{}
-	if expands != "" {
-		query.Set("expands", expands)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.Expands != nil {
+			query.Set("expands", *opts.Expands)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *WorkitemWrapupEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -431,27 +485,35 @@ func GetTaskmanagementWorkitemsBulkAddJobResults(
 	return out, nil
 }
 
+type GetTaskmanagementWorkitemsBulkJobsUsersMeOptions struct {
+	After     *string
+	PageSize  *int
+	SortOrder *string
+	Action    *string
+}
+
 // GetTaskmanagementWorkitemsBulkJobsUsersMe: Get bulk jobs created by the currently logged in user.
 func GetTaskmanagementWorkitemsBulkJobsUsersMe(
 	ctx context.Context,
 	c *client.Client,
-	after string,
-	pageSize int,
-	sortOrder string,
-	action string,
+	opts *GetTaskmanagementWorkitemsBulkJobsUsersMeOptions,
 ) (*BulkJobsListing, error) {
 	path := "/api/v2/taskmanagement/workitems/bulk/jobs/users/me"
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if action != "" {
-		query.Set("action", action)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Action != nil {
+			query.Set("action", *opts.Action)
+		}
 	}
 	var out *BulkJobsListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -643,20 +705,26 @@ func GetTaskmanagementWorkitemsSchemasLimits(
 	return out, nil
 }
 
+type GetTaskmanagementWorktypeOptions struct {
+	Expands []string
+}
+
 // GetTaskmanagementWorktype: Get a worktype
 func GetTaskmanagementWorktype(
 	ctx context.Context,
 	c *client.Client,
 	worktypeId string,
-	expands []string,
+	opts *GetTaskmanagementWorktypeOptions,
 ) (*Worktype, error) {
 	path := "/api/v2/taskmanagement/worktypes/{worktypeId}"
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	for _, v := range expands {
-		if v != "" {
-			query.Add("expands", v)
+	if opts != nil {
+		for _, v := range opts.Expands {
+			if v != "" {
+				query.Add("expands", v)
+			}
 		}
 	}
 	var out *Worktype
@@ -685,22 +753,30 @@ func GetTaskmanagementWorktypeFlowsDatebasedRule(
 	return out, nil
 }
 
+type GetTaskmanagementWorktypeFlowsDatebasedRulesOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetTaskmanagementWorktypeFlowsDatebasedRules: Get all date based rules for a worktype
 func GetTaskmanagementWorktypeFlowsDatebasedRules(
 	ctx context.Context,
 	c *client.Client,
 	worktypeId string,
-	after string,
-	pageSize int,
+	opts *GetTaskmanagementWorktypeFlowsDatebasedRulesOptions,
 ) (*WorkitemDateBasedRuleListing, error) {
 	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules"
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *WorkitemDateBasedRuleListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -727,22 +803,30 @@ func GetTaskmanagementWorktypeFlowsOnattributechangeRule(
 	return out, nil
 }
 
+type GetTaskmanagementWorktypeFlowsOnattributechangeRulesOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetTaskmanagementWorktypeFlowsOnattributechangeRules: Get all attribute-change rules for a worktype
 func GetTaskmanagementWorktypeFlowsOnattributechangeRules(
 	ctx context.Context,
 	c *client.Client,
 	worktypeId string,
-	after string,
-	pageSize int,
+	opts *GetTaskmanagementWorktypeFlowsOnattributechangeRulesOptions,
 ) (*WorkitemOnAttributeChangeRuleListing, error) {
 	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules"
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *WorkitemOnAttributeChangeRuleListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -769,22 +853,30 @@ func GetTaskmanagementWorktypeFlowsOncreateRule(
 	return out, nil
 }
 
+type GetTaskmanagementWorktypeFlowsOncreateRulesOptions struct {
+	After    *string
+	PageSize *int
+}
+
 // GetTaskmanagementWorktypeFlowsOncreateRules: Get all on-create rules for a worktype
 func GetTaskmanagementWorktypeFlowsOncreateRules(
 	ctx context.Context,
 	c *client.Client,
 	worktypeId string,
-	after string,
-	pageSize int,
+	opts *GetTaskmanagementWorktypeFlowsOncreateRulesOptions,
 ) (*WorkitemOnCreateRuleListing, error) {
 	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules"
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
 	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
 	var out *WorkitemOnCreateRuleListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -792,30 +884,38 @@ func GetTaskmanagementWorktypeFlowsOncreateRules(
 	return out, nil
 }
 
+type GetTaskmanagementWorktypeHistoryOptions struct {
+	After     *string
+	PageSize  *int
+	SortOrder *string
+	Fields    []string
+}
+
 // GetTaskmanagementWorktypeHistory: Get a listing of a worktype's attribute change history
 func GetTaskmanagementWorktypeHistory(
 	ctx context.Context,
 	c *client.Client,
 	worktypeId string,
-	after string,
-	pageSize int,
-	sortOrder string,
-	fields []string,
+	opts *GetTaskmanagementWorktypeHistoryOptions,
 ) (*WorktypeChangeListing, error) {
 	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/history"
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	for _, v := range fields {
-		if v != "" {
-			query.Add("fields", v)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		for _, v := range opts.Fields {
+			if v != "" {
+				query.Add("fields", v)
+			}
 		}
 	}
 	var out *WorktypeChangeListing
@@ -880,25 +980,33 @@ func GetTaskmanagementWorktypeVersion(
 	return out, nil
 }
 
+type GetTaskmanagementWorktypeVersionsOptions struct {
+	After     *string
+	PageSize  *int
+	SortOrder *string
+}
+
 // GetTaskmanagementWorktypeVersions: Get all versions of a worktype
 func GetTaskmanagementWorktypeVersions(
 	ctx context.Context,
 	c *client.Client,
 	worktypeId string,
-	after string,
-	pageSize int,
-	sortOrder string,
+	opts *GetTaskmanagementWorktypeVersionsOptions,
 ) (*WorktypeVersionListing, error) {
 	path := "/api/v2/taskmanagement/worktypes/{worktypeId}/versions"
 	path = strings.ReplaceAll(path, "{"+"worktypeId"+"}", url.PathEscape(fmt.Sprint(worktypeId)))
 
 	query := url.Values{}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
+	if opts != nil {
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
 	}
 	var out *WorktypeVersionListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {

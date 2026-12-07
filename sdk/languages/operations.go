@@ -39,25 +39,35 @@ func GetLanguage(
 	return out, nil
 }
 
+type GetLanguagesOptions struct {
+	PageSize   *int
+	PageNumber *int
+	SortOrder  *string
+	Name       *string
+}
+
 // GetLanguages: Get the list of supported languages. (Deprecated)
 func GetLanguages(
 	ctx context.Context,
 	c *client.Client,
-	pageSize int,
-	pageNumber int,
-	sortOrder string,
-	name string,
+	opts *GetLanguagesOptions,
 ) (*LanguageEntityListing, error) {
 	path := "/api/v2/languages"
 
 	query := url.Values{}
-	query.Set("pageSize", fmt.Sprint(pageSize))
-	query.Set("pageNumber", fmt.Sprint(pageNumber))
-	if sortOrder != "" {
-		query.Set("sortOrder", sortOrder)
-	}
-	if name != "" {
-		query.Set("name", name)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.SortOrder != nil {
+			query.Set("sortOrder", *opts.SortOrder)
+		}
+		if opts.Name != nil {
+			query.Set("name", *opts.Name)
+		}
 	}
 	var out *LanguageEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -86,14 +96,14 @@ func GetLanguagesTranslationsBuiltin(
 	ctx context.Context,
 	c *client.Client,
 	language string,
-) (map[string]any, error) {
+) (map[string]map[string]any, error) {
 	path := "/api/v2/languages/translations/builtin"
 
 	query := url.Values{}
 	if language != "" {
 		query.Set("language", language)
 	}
-	var out map[string]any
+	var out map[string]map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
@@ -105,14 +115,14 @@ func GetLanguagesTranslationsOrganization(
 	ctx context.Context,
 	c *client.Client,
 	language string,
-) (map[string]any, error) {
+) (map[string]map[string]any, error) {
 	path := "/api/v2/languages/translations/organization"
 
 	query := url.Values{}
 	if language != "" {
 		query.Set("language", language)
 	}
-	var out map[string]any
+	var out map[string]map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}
@@ -124,12 +134,12 @@ func GetLanguagesTranslationsUser(
 	ctx context.Context,
 	c *client.Client,
 	userId string,
-) (map[string]any, error) {
+) (map[string]map[string]any, error) {
 	path := "/api/v2/languages/translations/users/{userId}"
 	path = strings.ReplaceAll(path, "{"+"userId"+"}", url.PathEscape(fmt.Sprint(userId)))
 
 	query := url.Values{}
-	var out map[string]any
+	var out map[string]map[string]any
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
 	}

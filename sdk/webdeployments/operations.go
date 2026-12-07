@@ -3,6 +3,7 @@ package webdeployments
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"net/url"
 	"strings"
 
@@ -54,15 +55,36 @@ func DeleteWebdeploymentsDeploymentCobrowseSessionId(
 	return out, nil
 }
 
+type DeleteWebdeploymentsTokenRevokeOptions struct {
+	XJourneySessionId   *string
+	XJourneySessionType *string
+}
+
 // DeleteWebdeploymentsTokenRevoke: Invalidate JWT
 func DeleteWebdeploymentsTokenRevoke(
 	ctx context.Context,
 	c *client.Client,
+	opts *DeleteWebdeploymentsTokenRevokeOptions,
 ) error {
 	path := "/api/v2/webdeployments/token/revoke"
 
 	query := url.Values{}
-	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+	var headers http.Header
+	if opts != nil {
+		if opts.XJourneySessionId != nil {
+			if headers == nil {
+				headers = make(http.Header)
+			}
+			headers.Set("X-Journey-Session-Id", *opts.XJourneySessionId)
+		}
+		if opts.XJourneySessionType != nil {
+			if headers == nil {
+				headers = make(http.Header)
+			}
+			headers.Set("X-Journey-Session-Type", *opts.XJourneySessionType)
+		}
+	}
+	return c.DoJSONWithHeaders(ctx, "DELETE", path, query, headers, nil, nil)
 }
 
 // GetWebdeploymentsConfigurationVersion: Get a configuration version
@@ -84,27 +106,33 @@ func GetWebdeploymentsConfigurationVersion(
 	return out, nil
 }
 
+type GetWebdeploymentsConfigurationVersionsOptions struct {
+	PageSize *string
+	Before   *string
+	After    *string
+}
+
 // GetWebdeploymentsConfigurationVersions: Get the versions of a configuration
 func GetWebdeploymentsConfigurationVersions(
 	ctx context.Context,
 	c *client.Client,
 	configurationId string,
-	pageSize string,
-	before string,
-	after string,
+	opts *GetWebdeploymentsConfigurationVersionsOptions,
 ) (*WebDeploymentConfigurationVersionEntityListing, error) {
 	path := "/api/v2/webdeployments/configurations/{configurationId}/versions"
 	path = strings.ReplaceAll(path, "{"+"configurationId"+"}", url.PathEscape(fmt.Sprint(configurationId)))
 
 	query := url.Values{}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
 	}
 	var out *WebDeploymentConfigurationVersionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
@@ -130,28 +158,36 @@ func GetWebdeploymentsConfigurationVersionsDraft(
 	return out, nil
 }
 
+type GetWebdeploymentsConfigurationsOptions struct {
+	PageSize          *string
+	Before            *string
+	After             *string
+	ShowOnlyPublished *bool
+}
+
 // GetWebdeploymentsConfigurations: View configuration drafts
 func GetWebdeploymentsConfigurations(
 	ctx context.Context,
 	c *client.Client,
-	pageSize string,
-	before string,
-	after string,
-	showOnlyPublished bool,
+	opts *GetWebdeploymentsConfigurationsOptions,
 ) (*WebDeploymentConfigurationVersionEntityListing, error) {
 	path := "/api/v2/webdeployments/configurations"
 
 	query := url.Values{}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		if opts.ShowOnlyPublished != nil {
+			query.Set("showOnlyPublished", fmt.Sprint(*opts.ShowOnlyPublished))
+		}
 	}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	query.Set("showOnlyPublished", fmt.Sprint(showOnlyPublished))
 	var out *WebDeploymentConfigurationVersionEntityListing
 	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
 		return out, err
@@ -159,20 +195,26 @@ func GetWebdeploymentsConfigurations(
 	return out, nil
 }
 
+type GetWebdeploymentsDeploymentOptions struct {
+	Expand []string
+}
+
 // GetWebdeploymentsDeployment: Get a deployment
 func GetWebdeploymentsDeployment(
 	ctx context.Context,
 	c *client.Client,
 	deploymentId string,
-	expand []string,
+	opts *GetWebdeploymentsDeploymentOptions,
 ) (*WebDeployment, error) {
 	path := "/api/v2/webdeployments/deployments/{deploymentId}"
 	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
 
 	query := url.Values{}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *WebDeployment
@@ -201,24 +243,30 @@ func GetWebdeploymentsDeploymentCobrowseSessionId(
 	return out, nil
 }
 
+type GetWebdeploymentsDeploymentConfigurationsOptions struct {
+	Type   *string
+	Expand []string
+}
+
 // GetWebdeploymentsDeploymentConfigurations: Get active configuration for a given deployment
 func GetWebdeploymentsDeploymentConfigurations(
 	ctx context.Context,
 	c *client.Client,
 	deploymentId string,
-	pType string,
-	expand []string,
+	opts *GetWebdeploymentsDeploymentConfigurationsOptions,
 ) (*WebDeploymentActiveConfigurationOnDeployment, error) {
 	path := "/api/v2/webdeployments/deployments/{deploymentId}/configurations"
 	path = strings.ReplaceAll(path, "{"+"deploymentId"+"}", url.PathEscape(fmt.Sprint(deploymentId)))
 
 	query := url.Values{}
-	if pType != "" {
-		query.Set("type", pType)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.Type != nil {
+			query.Set("type", *opts.Type)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *WebDeploymentActiveConfigurationOnDeployment
@@ -245,30 +293,36 @@ func GetWebdeploymentsDeploymentIdentityresolution(
 	return out, nil
 }
 
+type GetWebdeploymentsDeploymentsOptions struct {
+	PageSize *string
+	Before   *string
+	After    *string
+	Expand   []string
+}
+
 // GetWebdeploymentsDeployments: Get deployments
 func GetWebdeploymentsDeployments(
 	ctx context.Context,
 	c *client.Client,
-	pageSize string,
-	before string,
-	after string,
-	expand []string,
+	opts *GetWebdeploymentsDeploymentsOptions,
 ) (*ExpandableWebDeploymentEntityListing, error) {
 	path := "/api/v2/webdeployments/deployments"
 
 	query := url.Values{}
-	if pageSize != "" {
-		query.Set("pageSize", pageSize)
-	}
-	if before != "" {
-		query.Set("before", before)
-	}
-	if after != "" {
-		query.Set("after", after)
-	}
-	for _, v := range expand {
-		if v != "" {
-			query.Add("expand", v)
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", *opts.PageSize)
+		}
+		if opts.Before != nil {
+			query.Set("before", *opts.Before)
+		}
+		if opts.After != nil {
+			query.Set("after", *opts.After)
+		}
+		for _, v := range opts.Expand {
+			if v != "" {
+				query.Add("expand", v)
+			}
 		}
 	}
 	var out *ExpandableWebDeploymentEntityListing
