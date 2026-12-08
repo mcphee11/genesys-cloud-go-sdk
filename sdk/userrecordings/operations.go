@@ -117,6 +117,57 @@ func GetUserrecordings(
 	return out, nil
 }
 
+// GetUserrecordingsAllPages fetches all pages from GetUserrecordings and concatenates Entities into a single *UserRecordingEntityListing.
+func GetUserrecordingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetUserrecordingsOptions,
+) (*UserRecordingEntityListing, error) {
+	var reqOpts GetUserrecordingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUserrecordings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUserrecordings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetUserrecordingsSummary calls the GET /api/v2/userrecordings/summary endpoint.
 // Get user recording summary
 func GetUserrecordingsSummary(

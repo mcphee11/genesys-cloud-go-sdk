@@ -210,6 +210,57 @@ func GetQualityAgentsActivity(
 	return out, nil
 }
 
+// GetQualityAgentsActivityAllPages fetches all pages from GetQualityAgentsActivity and concatenates Entities into a single *AgentActivityEntityListing.
+func GetQualityAgentsActivityAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityAgentsActivityOptions,
+) (*AgentActivityEntityListing, error) {
+	var reqOpts GetQualityAgentsActivityOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityAgentsActivity(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityAgentsActivity(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetQualityCalibrationOptions struct {
 	CalibratorId   *string
 	ConversationId *string
@@ -306,6 +357,60 @@ func GetQualityCalibrations(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetQualityCalibrationsAllPages fetches all pages from GetQualityCalibrations and concatenates Entities into a single *CalibrationEntityListing.
+func GetQualityCalibrationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	calibratorId string,
+	opts *GetQualityCalibrationsOptions,
+) (*CalibrationEntityListing, error) {
+	var reqOpts GetQualityCalibrationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityCalibrations(
+		ctx,
+		c,
+		calibratorId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityCalibrations(
+			ctx,
+			c,
+			calibratorId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetQualityConversationEvaluationOptions struct {
@@ -520,6 +625,57 @@ func GetQualityEvaluationsQuery(
 	return out, nil
 }
 
+// GetQualityEvaluationsQueryAllPages fetches all pages from GetQualityEvaluationsQuery and concatenates Entities into a single *EvaluationEntityListing.
+func GetQualityEvaluationsQueryAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityEvaluationsQueryOptions,
+) (*EvaluationEntityListing, error) {
+	var reqOpts GetQualityEvaluationsQueryOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityEvaluationsQuery(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityEvaluationsQuery(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetQualityEvaluatorsActivityOptions struct {
 	PageSize     *int
 	PageNumber   *int
@@ -594,6 +750,57 @@ func GetQualityEvaluatorsActivity(
 	return out, nil
 }
 
+// GetQualityEvaluatorsActivityAllPages fetches all pages from GetQualityEvaluatorsActivity and concatenates Entities into a single *EvaluatorActivityEntityListing.
+func GetQualityEvaluatorsActivityAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityEvaluatorsActivityOptions,
+) (*EvaluatorActivityEntityListing, error) {
+	var reqOpts GetQualityEvaluatorsActivityOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityEvaluatorsActivity(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityEvaluatorsActivity(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetQualityForm calls the GET /api/v2/quality/forms/{formId} endpoint.
 // Get an evaluation form
 //
@@ -650,6 +857,62 @@ func GetQualityFormVersions(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetQualityFormVersionsAllPages fetches all pages from GetQualityFormVersions and concatenates Entities into a single *EvaluationFormResponseEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetQualityFormVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	formId string,
+	opts *GetQualityFormVersionsOptions,
+) (*EvaluationFormResponseEntityListing, error) {
+	var reqOpts GetQualityFormVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityFormVersions(
+		ctx,
+		c,
+		formId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityFormVersions(
+			ctx,
+			c,
+			formId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetQualityFormsOptions struct {
@@ -712,6 +975,59 @@ func GetQualityForms(
 	return out, nil
 }
 
+// GetQualityFormsAllPages fetches all pages from GetQualityForms and concatenates Entities into a single *EvaluationFormResponseEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetQualityFormsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityFormsOptions,
+) (*EvaluationFormResponseEntityListing, error) {
+	var reqOpts GetQualityFormsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityForms(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityForms(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetQualityFormsEvaluation calls the GET /api/v2/quality/forms/evaluations/{formId} endpoint.
 // Get an evaluation form
 func GetQualityFormsEvaluation(
@@ -764,6 +1080,60 @@ func GetQualityFormsEvaluationVersions(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetQualityFormsEvaluationVersionsAllPages fetches all pages from GetQualityFormsEvaluationVersions and concatenates Entities into a single *EvaluationFormResponseEntityListing.
+func GetQualityFormsEvaluationVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	formId string,
+	opts *GetQualityFormsEvaluationVersionsOptions,
+) (*EvaluationFormResponseEntityListing, error) {
+	var reqOpts GetQualityFormsEvaluationVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityFormsEvaluationVersions(
+		ctx,
+		c,
+		formId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityFormsEvaluationVersions(
+			ctx,
+			c,
+			formId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetQualityFormsEvaluationsOptions struct {
@@ -825,6 +1195,57 @@ func GetQualityFormsEvaluations(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetQualityFormsEvaluationsAllPages fetches all pages from GetQualityFormsEvaluations and concatenates Entities into a single *EvaluationFormResponseEntityListing.
+func GetQualityFormsEvaluationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityFormsEvaluationsOptions,
+) (*EvaluationFormResponseEntityListing, error) {
+	var reqOpts GetQualityFormsEvaluationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityFormsEvaluations(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityFormsEvaluations(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetQualityFormsEvaluationsBulkOptions struct {
@@ -931,6 +1352,60 @@ func GetQualityFormsSurveyVersions(
 	return out, nil
 }
 
+// GetQualityFormsSurveyVersionsAllPages fetches all pages from GetQualityFormsSurveyVersions and concatenates Entities into a single *SurveyFormEntityListing.
+func GetQualityFormsSurveyVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	formId string,
+	opts *GetQualityFormsSurveyVersionsOptions,
+) (*SurveyFormEntityListing, error) {
+	var reqOpts GetQualityFormsSurveyVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityFormsSurveyVersions(
+		ctx,
+		c,
+		formId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityFormsSurveyVersions(
+			ctx,
+			c,
+			formId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetQualityFormsSurveysOptions struct {
 	PageSize     *int
 	PageNumber   *int
@@ -983,6 +1458,57 @@ func GetQualityFormsSurveys(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetQualityFormsSurveysAllPages fetches all pages from GetQualityFormsSurveys and concatenates Entities into a single *SurveyFormEntityListing.
+func GetQualityFormsSurveysAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityFormsSurveysOptions,
+) (*SurveyFormEntityListing, error) {
+	var reqOpts GetQualityFormsSurveysOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityFormsSurveys(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityFormsSurveys(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetQualityFormsSurveysBulk calls the GET /api/v2/quality/forms/surveys/bulk endpoint.
@@ -1141,6 +1667,59 @@ func GetQualityPublishedforms(
 	return out, nil
 }
 
+// GetQualityPublishedformsAllPages fetches all pages from GetQualityPublishedforms and concatenates Entities into a single *EvaluationFormResponseEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetQualityPublishedformsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityPublishedformsOptions,
+) (*EvaluationFormResponseEntityListing, error) {
+	var reqOpts GetQualityPublishedformsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityPublishedforms(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityPublishedforms(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetQualityPublishedformsEvaluation calls the GET /api/v2/quality/publishedforms/evaluations/{formId} endpoint.
 // Get the most recent published version of an evaluation form.
 func GetQualityPublishedformsEvaluation(
@@ -1199,6 +1778,57 @@ func GetQualityPublishedformsEvaluations(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetQualityPublishedformsEvaluationsAllPages fetches all pages from GetQualityPublishedformsEvaluations and concatenates Entities into a single *EvaluationFormResponseEntityListing.
+func GetQualityPublishedformsEvaluationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityPublishedformsEvaluationsOptions,
+) (*EvaluationFormResponseEntityListing, error) {
+	var reqOpts GetQualityPublishedformsEvaluationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityPublishedformsEvaluations(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityPublishedformsEvaluations(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetQualityPublishedformsEvaluationsDivisionview calls the GET /api/v2/quality/publishedforms/evaluations/divisionviews/{evaluationFormId} endpoint.
@@ -1267,6 +1897,60 @@ func GetQualityPublishedformsEvaluationsDivisionviews(
 	return out, nil
 }
 
+// GetQualityPublishedformsEvaluationsDivisionviewsAllPages fetches all pages from GetQualityPublishedformsEvaluationsDivisionviews and concatenates Entities into a single *EvaluationFormDivisionViewListing.
+func GetQualityPublishedformsEvaluationsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	id []string,
+	opts *GetQualityPublishedformsEvaluationsDivisionviewsOptions,
+) (*EvaluationFormDivisionViewListing, error) {
+	var reqOpts GetQualityPublishedformsEvaluationsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityPublishedformsEvaluationsDivisionviews(
+		ctx,
+		c,
+		id,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityPublishedformsEvaluationsDivisionviews(
+			ctx,
+			c,
+			id,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetQualityPublishedformsSurvey calls the GET /api/v2/quality/publishedforms/surveys/{formId} endpoint.
 // Get the most recent published version of a survey form.
 func GetQualityPublishedformsSurvey(
@@ -1321,6 +2005,57 @@ func GetQualityPublishedformsSurveys(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetQualityPublishedformsSurveysAllPages fetches all pages from GetQualityPublishedformsSurveys and concatenates Entities into a single *SurveyFormEntityListing.
+func GetQualityPublishedformsSurveysAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetQualityPublishedformsSurveysOptions,
+) (*SurveyFormEntityListing, error) {
+	var reqOpts GetQualityPublishedformsSurveysOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityPublishedformsSurveys(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityPublishedformsSurveys(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetQualityPublishedformsSurveysDivisionview calls the GET /api/v2/quality/publishedforms/surveys/divisionviews/{surveyFormId} endpoint.
@@ -1383,6 +2118,60 @@ func GetQualityPublishedformsSurveysDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetQualityPublishedformsSurveysDivisionviewsAllPages fetches all pages from GetQualityPublishedformsSurveysDivisionviews and concatenates Entities into a single *SurveyFormDivisionViewListing.
+func GetQualityPublishedformsSurveysDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	id []string,
+	opts *GetQualityPublishedformsSurveysDivisionviewsOptions,
+) (*SurveyFormDivisionViewListing, error) {
+	var reqOpts GetQualityPublishedformsSurveysDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetQualityPublishedformsSurveysDivisionviews(
+		ctx,
+		c,
+		id,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetQualityPublishedformsSurveysDivisionviews(
+			ctx,
+			c,
+			id,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetQualitySurvey calls the GET /api/v2/quality/surveys/{surveyId} endpoint.

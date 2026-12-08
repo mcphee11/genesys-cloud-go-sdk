@@ -99,6 +99,60 @@ func GetUsersRuleDependents(
 	return out, nil
 }
 
+// GetUsersRuleDependentsAllPages fetches all pages from GetUsersRuleDependents and concatenates Entities into a single *UsersRulesDependentList.
+func GetUsersRuleDependentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	ruleId string,
+	opts *GetUsersRuleDependentsOptions,
+) (*UsersRulesDependentList, error) {
+	var reqOpts GetUsersRuleDependentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUsersRuleDependents(
+		ctx,
+		c,
+		ruleId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUsersRuleDependents(
+			ctx,
+			c,
+			ruleId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetUsersRulesOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -151,6 +205,60 @@ func GetUsersRules(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetUsersRulesAllPages fetches all pages from GetUsersRules and concatenates Entities into a single *UsersRulesRuleList.
+func GetUsersRulesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	types []string,
+	opts *GetUsersRulesOptions,
+) (*UsersRulesRuleList, error) {
+	var reqOpts GetUsersRulesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUsersRules(
+		ctx,
+		c,
+		types,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUsersRules(
+			ctx,
+			c,
+			types,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetUsersRulesSetting calls the GET /api/v2/users/rules/settings/{ruleType} endpoint.

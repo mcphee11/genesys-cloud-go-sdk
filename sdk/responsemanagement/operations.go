@@ -93,6 +93,57 @@ func GetResponsemanagementLibraries(
 	return out, nil
 }
 
+// GetResponsemanagementLibrariesAllPages fetches all pages from GetResponsemanagementLibraries and concatenates Entities into a single *LibraryEntityListing.
+func GetResponsemanagementLibrariesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetResponsemanagementLibrariesOptions,
+) (*LibraryEntityListing, error) {
+	var reqOpts GetResponsemanagementLibrariesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetResponsemanagementLibraries(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetResponsemanagementLibraries(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetResponsemanagementLibrariesDivisionview calls the GET /api/v2/responsemanagement/libraries/divisionviews/{libraryId} endpoint.
 // Get details about an existing response library.
 func GetResponsemanagementLibrariesDivisionview(
@@ -147,6 +198,57 @@ func GetResponsemanagementLibrariesDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetResponsemanagementLibrariesDivisionviewsAllPages fetches all pages from GetResponsemanagementLibrariesDivisionviews and concatenates Entities into a single *LibraryDivisionViewEntityListing.
+func GetResponsemanagementLibrariesDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetResponsemanagementLibrariesDivisionviewsOptions,
+) (*LibraryDivisionViewEntityListing, error) {
+	var reqOpts GetResponsemanagementLibrariesDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetResponsemanagementLibrariesDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetResponsemanagementLibrariesDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetResponsemanagementLibrary calls the GET /api/v2/responsemanagement/libraries/{libraryId} endpoint.
@@ -267,6 +369,60 @@ func GetResponsemanagementResponses(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetResponsemanagementResponsesAllPages fetches all pages from GetResponsemanagementResponses and concatenates Entities into a single *ResponseEntityListing.
+func GetResponsemanagementResponsesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	libraryId string,
+	opts *GetResponsemanagementResponsesOptions,
+) (*ResponseEntityListing, error) {
+	var reqOpts GetResponsemanagementResponsesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetResponsemanagementResponses(
+		ctx,
+		c,
+		libraryId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetResponsemanagementResponses(
+			ctx,
+			c,
+			libraryId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetResponsemanagementResponsesDivisionview calls the GET /api/v2/responsemanagement/responses/divisionviews/{responseId} endpoint.

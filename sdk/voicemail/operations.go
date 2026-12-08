@@ -87,6 +87,60 @@ func GetVoicemailGroupMessages(
 	return out, nil
 }
 
+// GetVoicemailGroupMessagesAllPages fetches all pages from GetVoicemailGroupMessages and concatenates Entities into a single *VoicemailMessageEntityListing.
+func GetVoicemailGroupMessagesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	groupId string,
+	opts *GetVoicemailGroupMessagesOptions,
+) (*VoicemailMessageEntityListing, error) {
+	var reqOpts GetVoicemailGroupMessagesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetVoicemailGroupMessages(
+		ctx,
+		c,
+		groupId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetVoicemailGroupMessages(
+			ctx,
+			c,
+			groupId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetVoicemailGroupPolicy calls the GET /api/v2/voicemail/groups/{groupId}/policy endpoint.
 // Get a group's voicemail policy
 func GetVoicemailGroupPolicy(
@@ -165,6 +219,57 @@ func GetVoicemailMeMessages(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetVoicemailMeMessagesAllPages fetches all pages from GetVoicemailMeMessages and concatenates Entities into a single *VoicemailMessageEntityListing.
+func GetVoicemailMeMessagesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetVoicemailMeMessagesOptions,
+) (*VoicemailMessageEntityListing, error) {
+	var reqOpts GetVoicemailMeMessagesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetVoicemailMeMessages(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetVoicemailMeMessages(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetVoicemailMePolicy calls the GET /api/v2/voicemail/me/policy endpoint.
@@ -323,6 +428,60 @@ func GetVoicemailQueueMessages(
 	return out, nil
 }
 
+// GetVoicemailQueueMessagesAllPages fetches all pages from GetVoicemailQueueMessages and concatenates Entities into a single *VoicemailMessageEntityListing.
+func GetVoicemailQueueMessagesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	queueId string,
+	opts *GetVoicemailQueueMessagesOptions,
+) (*VoicemailMessageEntityListing, error) {
+	var reqOpts GetVoicemailQueueMessagesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetVoicemailQueueMessages(
+		ctx,
+		c,
+		queueId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetVoicemailQueueMessages(
+			ctx,
+			c,
+			queueId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetVoicemailSearchOptions struct {
 	Expand []string
 }
@@ -403,6 +562,60 @@ func GetVoicemailUserMessages(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetVoicemailUserMessagesAllPages fetches all pages from GetVoicemailUserMessages and concatenates Entities into a single *VoicemailMessageEntityListing.
+func GetVoicemailUserMessagesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	opts *GetVoicemailUserMessagesOptions,
+) (*VoicemailMessageEntityListing, error) {
+	var reqOpts GetVoicemailUserMessagesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetVoicemailUserMessages(
+		ctx,
+		c,
+		userId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetVoicemailUserMessages(
+			ctx,
+			c,
+			userId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetVoicemailUserpolicy calls the GET /api/v2/voicemail/userpolicies/{userId} endpoint.

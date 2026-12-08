@@ -53,6 +53,57 @@ func GetEmployeeengagementCelebrations(
 	return out, nil
 }
 
+// GetEmployeeengagementCelebrationsAllPages fetches all pages from GetEmployeeengagementCelebrations and concatenates Entities into a single *GetCelebrationListing.
+func GetEmployeeengagementCelebrationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetEmployeeengagementCelebrationsOptions,
+) (*GetCelebrationListing, error) {
+	var reqOpts GetEmployeeengagementCelebrationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetEmployeeengagementCelebrations(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetEmployeeengagementCelebrations(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetEmployeeengagementRecognition calls the GET /api/v2/employeeengagement/recognitions/{recognitionId} endpoint.
 // Gets a single recognition
 func GetEmployeeengagementRecognition(
@@ -115,6 +166,57 @@ func GetEmployeeengagementRecognitions(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetEmployeeengagementRecognitionsAllPages fetches all pages from GetEmployeeengagementRecognitions and concatenates Entities into a single *Recognitions.
+func GetEmployeeengagementRecognitionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetEmployeeengagementRecognitionsOptions,
+) (*Recognitions, error) {
+	var reqOpts GetEmployeeengagementRecognitionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetEmployeeengagementRecognitions(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetEmployeeengagementRecognitions(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // PatchEmployeeengagementCelebration calls the PATCH /api/v2/employeeengagement/celebrations/{celebrationId} endpoint.

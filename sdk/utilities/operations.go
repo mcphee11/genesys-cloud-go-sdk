@@ -70,6 +70,57 @@ func GetTimezones(
 	return out, nil
 }
 
+// GetTimezonesAllPages fetches all pages from GetTimezones and concatenates Entities into a single *TimeZoneEntityListing.
+func GetTimezonesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTimezonesOptions,
+) (*TimeZoneEntityListing, error) {
+	var reqOpts GetTimezonesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTimezones(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTimezones(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // PostCertificateDetails calls the POST /api/v2/certificate/details endpoint.
 // Returns the information about an X509 PEM encoded certificate or certificate chain.
 func PostCertificateDetails(

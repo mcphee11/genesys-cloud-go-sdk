@@ -203,6 +203,57 @@ func GetIntegrations(
 	return out, nil
 }
 
+// GetIntegrationsAllPages fetches all pages from GetIntegrations and concatenates Entities into a single *IntegrationEntityListing.
+func GetIntegrationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsOptions,
+) (*IntegrationEntityListing, error) {
+	var reqOpts GetIntegrationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrations(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrations(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntegrationsActionOptions struct {
 	Expand        *string
 	Flatten       *bool
@@ -499,6 +550,57 @@ func GetIntegrationsActions(
 	return out, nil
 }
 
+// GetIntegrationsActionsAllPages fetches all pages from GetIntegrationsActions and concatenates Entities into a single *ActionEntityListing.
+func GetIntegrationsActionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsActionsOptions,
+) (*ActionEntityListing, error) {
+	var reqOpts GetIntegrationsActionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsActions(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsActions(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntegrationsActionsCategoriesOptions struct {
 	PageSize     *int
 	PageNumber   *int
@@ -547,6 +649,57 @@ func GetIntegrationsActionsCategories(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntegrationsActionsCategoriesAllPages fetches all pages from GetIntegrationsActionsCategories and concatenates Entities into a single *CategoryEntityListing.
+func GetIntegrationsActionsCategoriesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsActionsCategoriesOptions,
+) (*CategoryEntityListing, error) {
+	var reqOpts GetIntegrationsActionsCategoriesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsActionsCategories(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsActionsCategories(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetIntegrationsActionsCertificatesOptions struct {
@@ -665,6 +818,57 @@ func GetIntegrationsActionsDrafts(
 	return out, nil
 }
 
+// GetIntegrationsActionsDraftsAllPages fetches all pages from GetIntegrationsActionsDrafts and concatenates Entities into a single *ActionEntityListing.
+func GetIntegrationsActionsDraftsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsActionsDraftsOptions,
+) (*ActionEntityListing, error) {
+	var reqOpts GetIntegrationsActionsDraftsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsActionsDrafts(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsActionsDrafts(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetIntegrationsActionsFunctionsRuntimes calls the GET /api/v2/integrations/actions/functions/runtimes endpoint.
 // Get action function settings for Action
 func GetIntegrationsActionsFunctionsRuntimes(
@@ -745,6 +949,63 @@ func GetIntegrationsBotconnectorIntegrationIdBotVersions(
 	return out, nil
 }
 
+// GetIntegrationsBotconnectorIntegrationIdBotVersionsAllPages fetches all pages from GetIntegrationsBotconnectorIntegrationIdBotVersions and concatenates Entities into a single *BotConnectorBotVersionSummaryEntityListing.
+func GetIntegrationsBotconnectorIntegrationIdBotVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	integrationId string,
+	botId string,
+	opts *GetIntegrationsBotconnectorIntegrationIdBotVersionsOptions,
+) (*BotConnectorBotVersionSummaryEntityListing, error) {
+	var reqOpts GetIntegrationsBotconnectorIntegrationIdBotVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsBotconnectorIntegrationIdBotVersions(
+		ctx,
+		c,
+		integrationId,
+		botId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsBotconnectorIntegrationIdBotVersions(
+			ctx,
+			c,
+			integrationId,
+			botId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetIntegrationsBotconnectorIntegrationIdBots calls the GET /api/v2/integrations/botconnector/{integrationId}/bots endpoint.
 // Get a list of botConnector bots for this integration
 func GetIntegrationsBotconnectorIntegrationIdBots(
@@ -795,6 +1056,60 @@ func GetIntegrationsBotconnectorIntegrationIdBotsSummaries(
 	return out, nil
 }
 
+// GetIntegrationsBotconnectorIntegrationIdBotsSummariesAllPages fetches all pages from GetIntegrationsBotconnectorIntegrationIdBotsSummaries and concatenates Entities into a single *BotConnectorBotSummaryEntityListing.
+func GetIntegrationsBotconnectorIntegrationIdBotsSummariesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	integrationId string,
+	opts *GetIntegrationsBotconnectorIntegrationIdBotsSummariesOptions,
+) (*BotConnectorBotSummaryEntityListing, error) {
+	var reqOpts GetIntegrationsBotconnectorIntegrationIdBotsSummariesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsBotconnectorIntegrationIdBotsSummaries(
+		ctx,
+		c,
+		integrationId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsBotconnectorIntegrationIdBotsSummaries(
+			ctx,
+			c,
+			integrationId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntegrationsClientappsOptions struct {
 	PageSize     *int
 	PageNumber   *int
@@ -841,6 +1156,57 @@ func GetIntegrationsClientapps(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntegrationsClientappsAllPages fetches all pages from GetIntegrationsClientapps and concatenates Entities into a single *ClientAppEntityListing.
+func GetIntegrationsClientappsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsClientappsOptions,
+) (*ClientAppEntityListing, error) {
+	var reqOpts GetIntegrationsClientappsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsClientapps(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsClientapps(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetIntegrationsCredential calls the GET /api/v2/integrations/credentials/{credentialId} endpoint.
@@ -893,6 +1259,59 @@ func GetIntegrationsCredentials(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntegrationsCredentialsAllPages fetches all pages from GetIntegrationsCredentials and concatenates Entities into a single *CredentialInfoListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetIntegrationsCredentialsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsCredentialsOptions,
+) (*CredentialInfoListing, error) {
+	var reqOpts GetIntegrationsCredentialsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsCredentials(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsCredentials(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetIntegrationsCredentialsListingOptions struct {
@@ -975,6 +1394,57 @@ func GetIntegrationsSpeechAudioconnector(
 	return out, nil
 }
 
+// GetIntegrationsSpeechAudioconnectorAllPages fetches all pages from GetIntegrationsSpeechAudioconnector and concatenates Entities into a single *AudioConnectorIntegrationEntityListing.
+func GetIntegrationsSpeechAudioconnectorAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsSpeechAudioconnectorOptions,
+) (*AudioConnectorIntegrationEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechAudioconnectorOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechAudioconnector(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechAudioconnector(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetIntegrationsSpeechAudioconnectorIntegrationId calls the GET /api/v2/integrations/speech/audioconnector/{integrationId} endpoint.
 // Get an Audio Connector integration
 func GetIntegrationsSpeechAudioconnectorIntegrationId(
@@ -1045,6 +1515,57 @@ func GetIntegrationsSpeechDialogflowAgents(
 	return out, nil
 }
 
+// GetIntegrationsSpeechDialogflowAgentsAllPages fetches all pages from GetIntegrationsSpeechDialogflowAgents and concatenates Entities into a single *DialogflowAgentSummaryEntityListing.
+func GetIntegrationsSpeechDialogflowAgentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsSpeechDialogflowAgentsOptions,
+) (*DialogflowAgentSummaryEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechDialogflowAgentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechDialogflowAgents(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechDialogflowAgents(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetIntegrationsSpeechDialogflowcxAgent calls the GET /api/v2/integrations/speech/dialogflowcx/agents/{agentId} endpoint.
 // Get details about a Dialogflow CX agent
 func GetIntegrationsSpeechDialogflowcxAgent(
@@ -1095,6 +1616,57 @@ func GetIntegrationsSpeechDialogflowcxAgents(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntegrationsSpeechDialogflowcxAgentsAllPages fetches all pages from GetIntegrationsSpeechDialogflowcxAgents and concatenates Entities into a single *DialogflowCXAgentSummaryEntityListing.
+func GetIntegrationsSpeechDialogflowcxAgentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsSpeechDialogflowcxAgentsOptions,
+) (*DialogflowCXAgentSummaryEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechDialogflowcxAgentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechDialogflowcxAgents(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechDialogflowcxAgents(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetIntegrationsSpeechLexBotAlias calls the GET /api/v2/integrations/speech/lex/bot/alias/{aliasId} endpoint.
@@ -1155,6 +1727,60 @@ func GetIntegrationsSpeechLexBotBotIdAliases(
 	return out, nil
 }
 
+// GetIntegrationsSpeechLexBotBotIdAliasesAllPages fetches all pages from GetIntegrationsSpeechLexBotBotIdAliases and concatenates Entities into a single *LexBotAliasEntityListing.
+func GetIntegrationsSpeechLexBotBotIdAliasesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	botId string,
+	opts *GetIntegrationsSpeechLexBotBotIdAliasesOptions,
+) (*LexBotAliasEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechLexBotBotIdAliasesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechLexBotBotIdAliases(
+		ctx,
+		c,
+		botId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechLexBotBotIdAliases(
+			ctx,
+			c,
+			botId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntegrationsSpeechLexBotsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1187,6 +1813,57 @@ func GetIntegrationsSpeechLexBots(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntegrationsSpeechLexBotsAllPages fetches all pages from GetIntegrationsSpeechLexBots and concatenates Entities into a single *LexBotEntityListing.
+func GetIntegrationsSpeechLexBotsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsSpeechLexBotsOptions,
+) (*LexBotEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechLexBotsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechLexBots(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechLexBots(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetIntegrationsSpeechLexv2BotAlias calls the GET /api/v2/integrations/speech/lexv2/bot/alias/{aliasId} endpoint.
@@ -1247,6 +1924,60 @@ func GetIntegrationsSpeechLexv2BotBotIdAliases(
 	return out, nil
 }
 
+// GetIntegrationsSpeechLexv2BotBotIdAliasesAllPages fetches all pages from GetIntegrationsSpeechLexv2BotBotIdAliases and concatenates Entities into a single *LexV2BotAliasEntityListing.
+func GetIntegrationsSpeechLexv2BotBotIdAliasesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	botId string,
+	opts *GetIntegrationsSpeechLexv2BotBotIdAliasesOptions,
+) (*LexV2BotAliasEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechLexv2BotBotIdAliasesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechLexv2BotBotIdAliases(
+		ctx,
+		c,
+		botId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechLexv2BotBotIdAliases(
+			ctx,
+			c,
+			botId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntegrationsSpeechLexv2BotsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1279,6 +2010,57 @@ func GetIntegrationsSpeechLexv2Bots(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntegrationsSpeechLexv2BotsAllPages fetches all pages from GetIntegrationsSpeechLexv2Bots and concatenates Entities into a single *LexV2BotEntityListing.
+func GetIntegrationsSpeechLexv2BotsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsSpeechLexv2BotsOptions,
+) (*LexV2BotEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechLexv2BotsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechLexv2Bots(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechLexv2Bots(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetIntegrationsSpeechNuanceNuanceIntegrationIdBotOptions struct {
@@ -1399,6 +2181,60 @@ func GetIntegrationsSpeechNuanceNuanceIntegrationIdBots(
 	return out, nil
 }
 
+// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsAllPages fetches all pages from GetIntegrationsSpeechNuanceNuanceIntegrationIdBots and concatenates Entities into a single *NuanceBotEntityListing.
+func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	nuanceIntegrationId string,
+	opts *GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsOptions,
+) (*NuanceBotEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechNuanceNuanceIntegrationIdBots(
+		ctx,
+		c,
+		nuanceIntegrationId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechNuanceNuanceIntegrationIdBots(
+			ctx,
+			c,
+			nuanceIntegrationId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJob calls the GET /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/jobs/{jobId} endpoint.
 // Get the status of an asynchronous Nuance bots GET job
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJob(
@@ -1491,6 +2327,57 @@ func GetIntegrationsSpeechSttEngines(
 	return out, nil
 }
 
+// GetIntegrationsSpeechSttEnginesAllPages fetches all pages from GetIntegrationsSpeechSttEngines and concatenates Entities into a single *SttEngineEntityListing.
+func GetIntegrationsSpeechSttEnginesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsSpeechSttEnginesOptions,
+) (*SttEngineEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechSttEnginesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechSttEngines(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechSttEngines(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntegrationsSpeechTtsEngineOptions struct {
 	IncludeVoices *bool
 }
@@ -1571,6 +2458,60 @@ func GetIntegrationsSpeechTtsEngineVoices(
 	return out, nil
 }
 
+// GetIntegrationsSpeechTtsEngineVoicesAllPages fetches all pages from GetIntegrationsSpeechTtsEngineVoices and concatenates Entities into a single *TtsVoiceEntityListing.
+func GetIntegrationsSpeechTtsEngineVoicesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	engineId string,
+	opts *GetIntegrationsSpeechTtsEngineVoicesOptions,
+) (*TtsVoiceEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechTtsEngineVoicesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechTtsEngineVoices(
+		ctx,
+		c,
+		engineId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechTtsEngineVoices(
+			ctx,
+			c,
+			engineId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntegrationsSpeechTtsEnginesOptions struct {
 	PageNumber    *int
 	PageSize      *int
@@ -1611,6 +2552,57 @@ func GetIntegrationsSpeechTtsEngines(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntegrationsSpeechTtsEnginesAllPages fetches all pages from GetIntegrationsSpeechTtsEngines and concatenates Entities into a single *TtsEngineEntityListing.
+func GetIntegrationsSpeechTtsEnginesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsSpeechTtsEnginesOptions,
+) (*TtsEngineEntityListing, error) {
+	var reqOpts GetIntegrationsSpeechTtsEnginesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsSpeechTtsEngines(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsSpeechTtsEngines(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetIntegrationsSpeechTtsSettings calls the GET /api/v2/integrations/speech/tts/settings endpoint.
@@ -1715,6 +2707,57 @@ func GetIntegrationsTypes(
 	return out, nil
 }
 
+// GetIntegrationsTypesAllPages fetches all pages from GetIntegrationsTypes and concatenates Entities into a single *IntegrationTypeEntityListing.
+func GetIntegrationsTypesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsTypesOptions,
+) (*IntegrationTypeEntityListing, error) {
+	var reqOpts GetIntegrationsTypesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsTypes(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsTypes(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetIntegrationsUnifiedcommunicationsClientapp calls the GET /api/v2/integrations/unifiedcommunications/clientapps/{ucIntegrationId} endpoint.
 // UC integration client application configuration.
 //
@@ -1785,6 +2828,57 @@ func GetIntegrationsUnifiedcommunicationsClientapps(
 	return out, nil
 }
 
+// GetIntegrationsUnifiedcommunicationsClientappsAllPages fetches all pages from GetIntegrationsUnifiedcommunicationsClientapps and concatenates Entities into a single *UnifiedCommunicationsIntegrationListing.
+func GetIntegrationsUnifiedcommunicationsClientappsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsUnifiedcommunicationsClientappsOptions,
+) (*UnifiedCommunicationsIntegrationListing, error) {
+	var reqOpts GetIntegrationsUnifiedcommunicationsClientappsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsUnifiedcommunicationsClientapps(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsUnifiedcommunicationsClientapps(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntegrationsUserappsOptions struct {
 	PageSize     *int
 	PageNumber   *int
@@ -1835,6 +2929,57 @@ func GetIntegrationsUserapps(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntegrationsUserappsAllPages fetches all pages from GetIntegrationsUserapps and concatenates Entities into a single *UserAppEntityListing.
+func GetIntegrationsUserappsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntegrationsUserappsOptions,
+) (*UserAppEntityListing, error) {
+	var reqOpts GetIntegrationsUserappsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntegrationsUserapps(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntegrationsUserapps(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type PatchIntegrationOptions struct {

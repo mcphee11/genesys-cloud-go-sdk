@@ -175,6 +175,60 @@ func GetAuthorizationDivisionGrants(
 	return out, nil
 }
 
+// GetAuthorizationDivisionGrantsAllPages fetches all pages from GetAuthorizationDivisionGrants and concatenates Entities into a single *AuthzDivisionGrantEntityListing.
+func GetAuthorizationDivisionGrantsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	divisionId string,
+	opts *GetAuthorizationDivisionGrantsOptions,
+) (*AuthzDivisionGrantEntityListing, error) {
+	var reqOpts GetAuthorizationDivisionGrantsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationDivisionGrants(
+		ctx,
+		c,
+		divisionId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationDivisionGrants(
+			ctx,
+			c,
+			divisionId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetAuthorizationDivisionsOptions struct {
 	PageSize     *int
 	PageNumber   *int
@@ -240,6 +294,57 @@ func GetAuthorizationDivisions(
 	return out, nil
 }
 
+// GetAuthorizationDivisionsAllPages fetches all pages from GetAuthorizationDivisions and concatenates Entities into a single *AuthzDivisionEntityListing.
+func GetAuthorizationDivisionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetAuthorizationDivisionsOptions,
+) (*AuthzDivisionEntityListing, error) {
+	var reqOpts GetAuthorizationDivisionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationDivisions(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationDivisions(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetAuthorizationDivisionsDeletedOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -268,6 +373,57 @@ func GetAuthorizationDivisionsDeleted(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetAuthorizationDivisionsDeletedAllPages fetches all pages from GetAuthorizationDivisionsDeleted and concatenates Entities into a single *AuthzDivisionEntityListing.
+func GetAuthorizationDivisionsDeletedAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetAuthorizationDivisionsDeletedOptions,
+) (*AuthzDivisionEntityListing, error) {
+	var reqOpts GetAuthorizationDivisionsDeletedOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationDivisionsDeleted(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationDivisionsDeleted(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetAuthorizationDivisionsHome calls the GET /api/v2/authorization/divisions/home endpoint.
@@ -418,6 +574,60 @@ func GetAuthorizationDivisionspermittedPagedMe(
 	return out, nil
 }
 
+// GetAuthorizationDivisionspermittedPagedMeAllPages fetches all pages from GetAuthorizationDivisionspermittedPagedMe and concatenates Entities into a single *DivsPermittedEntityListing.
+func GetAuthorizationDivisionspermittedPagedMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	permission string,
+	opts *GetAuthorizationDivisionspermittedPagedMeOptions,
+) (*DivsPermittedEntityListing, error) {
+	var reqOpts GetAuthorizationDivisionspermittedPagedMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationDivisionspermittedPagedMe(
+		ctx,
+		c,
+		permission,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationDivisionspermittedPagedMe(
+			ctx,
+			c,
+			permission,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetAuthorizationDivisionspermittedPagedSubjectIdOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -458,6 +668,65 @@ func GetAuthorizationDivisionspermittedPagedSubjectId(
 	return out, nil
 }
 
+// GetAuthorizationDivisionspermittedPagedSubjectIdAllPages fetches all pages from GetAuthorizationDivisionspermittedPagedSubjectId and concatenates Entities into a single *DivsPermittedEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetAuthorizationDivisionspermittedPagedSubjectIdAllPages(
+	ctx context.Context,
+	c *client.Client,
+	subjectId string,
+	permission string,
+	opts *GetAuthorizationDivisionspermittedPagedSubjectIdOptions,
+) (*DivsPermittedEntityListing, error) {
+	var reqOpts GetAuthorizationDivisionspermittedPagedSubjectIdOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationDivisionspermittedPagedSubjectId(
+		ctx,
+		c,
+		subjectId,
+		permission,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationDivisionspermittedPagedSubjectId(
+			ctx,
+			c,
+			subjectId,
+			permission,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetAuthorizationPermissionsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -496,6 +765,57 @@ func GetAuthorizationPermissions(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetAuthorizationPermissionsAllPages fetches all pages from GetAuthorizationPermissions and concatenates Entities into a single *PermissionCollectionEntityListing.
+func GetAuthorizationPermissionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetAuthorizationPermissionsOptions,
+) (*PermissionCollectionEntityListing, error) {
+	var reqOpts GetAuthorizationPermissionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationPermissions(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationPermissions(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetAuthorizationPoliciesOptions struct {
@@ -792,6 +1112,60 @@ func GetAuthorizationRoleSubjectgrants(
 	return out, nil
 }
 
+// GetAuthorizationRoleSubjectgrantsAllPages fetches all pages from GetAuthorizationRoleSubjectgrants and concatenates Entities into a single *SubjectDivisionGrantsEntityListing.
+func GetAuthorizationRoleSubjectgrantsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	roleId string,
+	opts *GetAuthorizationRoleSubjectgrantsOptions,
+) (*SubjectDivisionGrantsEntityListing, error) {
+	var reqOpts GetAuthorizationRoleSubjectgrantsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationRoleSubjectgrants(
+		ctx,
+		c,
+		roleId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationRoleSubjectgrants(
+			ctx,
+			c,
+			roleId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetAuthorizationRoleUsersOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -824,6 +1198,60 @@ func GetAuthorizationRoleUsers(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetAuthorizationRoleUsersAllPages fetches all pages from GetAuthorizationRoleUsers and concatenates Entities into a single *UserReferenceEntityListing.
+func GetAuthorizationRoleUsersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	roleId string,
+	opts *GetAuthorizationRoleUsersOptions,
+) (*UserReferenceEntityListing, error) {
+	var reqOpts GetAuthorizationRoleUsersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationRoleUsers(
+		ctx,
+		c,
+		roleId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationRoleUsers(
+			ctx,
+			c,
+			roleId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetAuthorizationRolesOptions struct {
@@ -898,6 +1326,57 @@ func GetAuthorizationRoles(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetAuthorizationRolesAllPages fetches all pages from GetAuthorizationRoles and concatenates Entities into a single *OrganizationRoleEntityListing.
+func GetAuthorizationRolesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetAuthorizationRolesOptions,
+) (*OrganizationRoleEntityListing, error) {
+	var reqOpts GetAuthorizationRolesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAuthorizationRoles(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAuthorizationRoles(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetAuthorizationRolesSettings calls the GET /api/v2/authorization/roles/settings endpoint.

@@ -69,6 +69,60 @@ func GetIntentsAssignmentsExternalcontact(
 	return out, nil
 }
 
+// GetIntentsAssignmentsExternalcontactAllPages fetches all pages from GetIntentsAssignmentsExternalcontact and concatenates Entities into a single *CustomerIntentAssignmentListing.
+func GetIntentsAssignmentsExternalcontactAllPages(
+	ctx context.Context,
+	c *client.Client,
+	externalContactId string,
+	opts *GetIntentsAssignmentsExternalcontactOptions,
+) (*CustomerIntentAssignmentListing, error) {
+	var reqOpts GetIntentsAssignmentsExternalcontactOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntentsAssignmentsExternalcontact(
+		ctx,
+		c,
+		externalContactId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntentsAssignmentsExternalcontact(
+			ctx,
+			c,
+			externalContactId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntentsCategoriesOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -101,6 +155,57 @@ func GetIntentsCategories(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntentsCategoriesAllPages fetches all pages from GetIntentsCategories and concatenates Entities into a single *IntentsCategoryListing.
+func GetIntentsCategoriesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntentsCategoriesOptions,
+) (*IntentsCategoryListing, error) {
+	var reqOpts GetIntentsCategoriesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntentsCategories(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntentsCategories(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetIntentsCategoryOptions struct {
@@ -195,6 +300,60 @@ func GetIntentsCustomerintentSourceintents(
 	return out, nil
 }
 
+// GetIntentsCustomerintentSourceintentsAllPages fetches all pages from GetIntentsCustomerintentSourceintents and concatenates Entities into a single *CustomerSourceIntentListing.
+func GetIntentsCustomerintentSourceintentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	customerIntentId string,
+	opts *GetIntentsCustomerintentSourceintentsOptions,
+) (*CustomerSourceIntentListing, error) {
+	var reqOpts GetIntentsCustomerintentSourceintentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntentsCustomerintentSourceintents(
+		ctx,
+		c,
+		customerIntentId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntentsCustomerintentSourceintents(
+			ctx,
+			c,
+			customerIntentId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntentsCustomerintentsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -233,6 +392,57 @@ func GetIntentsCustomerintents(
 	return out, nil
 }
 
+// GetIntentsCustomerintentsAllPages fetches all pages from GetIntentsCustomerintents and concatenates Entities into a single *CustomerIntentListing.
+func GetIntentsCustomerintentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntentsCustomerintentsOptions,
+) (*CustomerIntentListing, error) {
+	var reqOpts GetIntentsCustomerintentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntentsCustomerintents(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntentsCustomerintents(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetIntentsSourceintentsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -269,6 +479,57 @@ func GetIntentsSourceintents(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetIntentsSourceintentsAllPages fetches all pages from GetIntentsSourceintents and concatenates Entities into a single *CustomerSourceIntentListing.
+func GetIntentsSourceintentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetIntentsSourceintentsOptions,
+) (*CustomerSourceIntentListing, error) {
+	var reqOpts GetIntentsSourceintentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetIntentsSourceintents(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetIntentsSourceintents(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // PatchIntentsCategory calls the PATCH /api/v2/intents/categories/{categoryId} endpoint.

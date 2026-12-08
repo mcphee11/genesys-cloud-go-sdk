@@ -541,6 +541,60 @@ func GetTelephonyProvidersEdgeTrunks(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgeTrunksAllPages fetches all pages from GetTelephonyProvidersEdgeTrunks and concatenates Entities into a single *TrunkEntityListing.
+func GetTelephonyProvidersEdgeTrunksAllPages(
+	ctx context.Context,
+	c *client.Client,
+	edgeId string,
+	opts *GetTelephonyProvidersEdgeTrunksOptions,
+) (*TrunkEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgeTrunksOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgeTrunks(
+		ctx,
+		c,
+		edgeId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgeTrunks(
+			ctx,
+			c,
+			edgeId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetTelephonyProvidersEdgesOptions struct {
 	PageSize       *int
 	PageNumber     *int
@@ -593,6 +647,57 @@ func GetTelephonyProvidersEdges(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesAllPages fetches all pages from GetTelephonyProvidersEdges and concatenates Entities into a single *EdgeEntityListing.
+func GetTelephonyProvidersEdgesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesOptions,
+) (*EdgeEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdges(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdges(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetTelephonyProvidersEdgesAlertablepresencesOptions struct {
@@ -731,6 +836,57 @@ func GetTelephonyProvidersEdgesDidpools(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesDidpoolsAllPages fetches all pages from GetTelephonyProvidersEdgesDidpools and concatenates Entities into a single *DIDPoolEntityListing.
+func GetTelephonyProvidersEdgesDidpoolsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesDidpoolsOptions,
+) (*DIDPoolEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesDidpoolsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesDidpools(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesDidpools(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetTelephonyProvidersEdgesDidpoolsDidsOptions struct {
 	Id          []string
 	NumberMatch *string
@@ -777,6 +933,60 @@ func GetTelephonyProvidersEdgesDidpoolsDids(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesDidpoolsDidsAllPages fetches all pages from GetTelephonyProvidersEdgesDidpoolsDids and concatenates Entities into a single *DIDNumberEntityListing.
+func GetTelephonyProvidersEdgesDidpoolsDidsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	pType string,
+	opts *GetTelephonyProvidersEdgesDidpoolsDidsOptions,
+) (*DIDNumberEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesDidpoolsDidsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesDidpoolsDids(
+		ctx,
+		c,
+		pType,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesDidpoolsDids(
+			ctx,
+			c,
+			pType,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetTelephonyProvidersEdgesDidsOptions struct {
@@ -833,6 +1043,57 @@ func GetTelephonyProvidersEdgesDids(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesDidsAllPages fetches all pages from GetTelephonyProvidersEdgesDids and concatenates Entities into a single *DIDEntityListing.
+func GetTelephonyProvidersEdgesDidsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesDidsOptions,
+) (*DIDEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesDidsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesDids(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesDids(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetTelephonyProvidersEdgesEdgegroupOptions struct {
@@ -925,6 +1186,57 @@ func GetTelephonyProvidersEdgesEdgegroups(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesEdgegroupsAllPages fetches all pages from GetTelephonyProvidersEdgesEdgegroups and concatenates Entities into a single *EdgeGroupEntityListing.
+func GetTelephonyProvidersEdgesEdgegroupsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesEdgegroupsOptions,
+) (*EdgeGroupEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesEdgegroupsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesEdgegroups(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesEdgegroups(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetTelephonyProvidersEdgesEdgeversionreport calls the GET /api/v2/telephony/providers/edges/edgeversionreport endpoint.
@@ -1041,6 +1353,57 @@ func GetTelephonyProvidersEdgesExtensionpools(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesExtensionpoolsAllPages fetches all pages from GetTelephonyProvidersEdgesExtensionpools and concatenates Entities into a single *ExtensionPoolEntityListing.
+func GetTelephonyProvidersEdgesExtensionpoolsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesExtensionpoolsOptions,
+) (*ExtensionPoolEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesExtensionpoolsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesExtensionpools(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesExtensionpools(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetTelephonyProvidersEdgesExtensionpoolsDivisionviewsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1097,6 +1460,57 @@ func GetTelephonyProvidersEdgesExtensionpoolsDivisionviews(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesExtensionpoolsDivisionviewsAllPages fetches all pages from GetTelephonyProvidersEdgesExtensionpoolsDivisionviews and concatenates Entities into a single *ExtensionPoolDivisionViewEntityListing.
+func GetTelephonyProvidersEdgesExtensionpoolsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesExtensionpoolsDivisionviewsOptions,
+) (*ExtensionPoolDivisionViewEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesExtensionpoolsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesExtensionpoolsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesExtensionpoolsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetTelephonyProvidersEdgesExtensionsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1137,6 +1551,57 @@ func GetTelephonyProvidersEdgesExtensions(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesExtensionsAllPages fetches all pages from GetTelephonyProvidersEdgesExtensions and concatenates Entities into a single *ExtensionEntityListing.
+func GetTelephonyProvidersEdgesExtensionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesExtensionsOptions,
+) (*ExtensionEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesExtensionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesExtensions(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesExtensions(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetTelephonyProvidersEdgesLine calls the GET /api/v2/telephony/providers/edges/lines/{lineId} endpoint.
@@ -1219,6 +1684,57 @@ func GetTelephonyProvidersEdgesLinebasesettings(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesLinebasesettingsAllPages fetches all pages from GetTelephonyProvidersEdgesLinebasesettings and concatenates Entities into a single *LineBaseEntityListing.
+func GetTelephonyProvidersEdgesLinebasesettingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesLinebasesettingsOptions,
+) (*LineBaseEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesLinebasesettingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesLinebasesettings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesLinebasesettings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetTelephonyProvidersEdgesLinesOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1261,6 +1777,57 @@ func GetTelephonyProvidersEdgesLines(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesLinesAllPages fetches all pages from GetTelephonyProvidersEdgesLines and concatenates Entities into a single *LineEntityListing.
+func GetTelephonyProvidersEdgesLinesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesLinesOptions,
+) (*LineEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesLinesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesLines(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesLines(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetTelephonyProvidersEdgesLinesTemplate calls the GET /api/v2/telephony/providers/edges/lines/template endpoint.
@@ -1383,6 +1950,57 @@ func GetTelephonyProvidersEdgesOutboundroutes(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesOutboundroutesAllPages fetches all pages from GetTelephonyProvidersEdgesOutboundroutes and concatenates Entities into a single *OutboundRouteEntityListing.
+func GetTelephonyProvidersEdgesOutboundroutesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesOutboundroutesOptions,
+) (*OutboundRouteEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesOutboundroutesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesOutboundroutes(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesOutboundroutes(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetTelephonyProvidersEdgesPhone calls the GET /api/v2/telephony/providers/edges/phones/{phoneId} endpoint.
 // Get a Phone by ID
 func GetTelephonyProvidersEdgesPhone(
@@ -1467,6 +2085,57 @@ func GetTelephonyProvidersEdgesPhonebasesettings(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesPhonebasesettingsAllPages fetches all pages from GetTelephonyProvidersEdgesPhonebasesettings and concatenates Entities into a single *PhoneBaseEntityListing.
+func GetTelephonyProvidersEdgesPhonebasesettingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesPhonebasesettingsOptions,
+) (*PhoneBaseEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesPhonebasesettingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesPhonebasesettings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesPhonebasesettings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabasesOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1495,6 +2164,57 @@ func GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabases(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabasesAllPages fetches all pages from GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabases and concatenates Entities into a single *PhoneMetaBaseEntityListing.
+func GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabasesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabasesOptions,
+) (*PhoneMetaBaseEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabasesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabases(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabases(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetTelephonyProvidersEdgesPhonebasesettingsTemplate calls the GET /api/v2/telephony/providers/edges/phonebasesettings/template endpoint.
@@ -1609,6 +2329,57 @@ func GetTelephonyProvidersEdgesPhones(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesPhonesAllPages fetches all pages from GetTelephonyProvidersEdgesPhones and concatenates Entities into a single *PhoneEntityListing.
+func GetTelephonyProvidersEdgesPhonesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesPhonesOptions,
+) (*PhoneEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesPhonesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesPhones(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesPhones(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetTelephonyProvidersEdgesPhonesTemplate calls the GET /api/v2/telephony/providers/edges/phones/template endpoint.
@@ -1801,6 +2572,60 @@ func GetTelephonyProvidersEdgesSiteOutboundroutes(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesSiteOutboundroutesAllPages fetches all pages from GetTelephonyProvidersEdgesSiteOutboundroutes and concatenates Entities into a single *OutboundRouteBaseEntityListing.
+func GetTelephonyProvidersEdgesSiteOutboundroutesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	siteId string,
+	opts *GetTelephonyProvidersEdgesSiteOutboundroutesOptions,
+) (*OutboundRouteBaseEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesSiteOutboundroutesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesSiteOutboundroutes(
+		ctx,
+		c,
+		siteId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesSiteOutboundroutes(
+			ctx,
+			c,
+			siteId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetTelephonyProvidersEdgesSiteSiteconnections calls the GET /api/v2/telephony/providers/edges/sites/{siteId}/siteconnections endpoint.
 // Get site connections for a site.
 func GetTelephonyProvidersEdgesSiteSiteconnections(
@@ -1875,6 +2700,57 @@ func GetTelephonyProvidersEdgesSites(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesSitesAllPages fetches all pages from GetTelephonyProvidersEdgesSites and concatenates Entities into a single *SiteEntityListing.
+func GetTelephonyProvidersEdgesSitesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesSitesOptions,
+) (*SiteEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesSitesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesSites(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesSites(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetTelephonyProvidersEdgesSitesSearchOptions struct {
 	Expand []string
 }
@@ -1935,6 +2811,57 @@ func GetTelephonyProvidersEdgesTimezones(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesTimezonesAllPages fetches all pages from GetTelephonyProvidersEdgesTimezones and concatenates Entities into a single *TimeZoneEntityListing.
+func GetTelephonyProvidersEdgesTimezonesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesTimezonesOptions,
+) (*TimeZoneEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesTimezonesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesTimezones(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesTimezones(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetTelephonyProvidersEdgesTrunk calls the GET /api/v2/telephony/providers/edges/trunks/{trunkId} endpoint.
@@ -2065,6 +2992,57 @@ func GetTelephonyProvidersEdgesTrunkbasesettings(
 	return out, nil
 }
 
+// GetTelephonyProvidersEdgesTrunkbasesettingsAllPages fetches all pages from GetTelephonyProvidersEdgesTrunkbasesettings and concatenates Entities into a single *TrunkBaseEntityListing.
+func GetTelephonyProvidersEdgesTrunkbasesettingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesTrunkbasesettingsOptions,
+) (*TrunkBaseEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesTrunkbasesettingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesTrunkbasesettings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesTrunkbasesettings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabasesOptions struct {
 	Type       *string
 	PageSize   *int
@@ -2097,6 +3075,57 @@ func GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabases(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabasesAllPages fetches all pages from GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabases and concatenates Entities into a single *TrunkMetabaseEntityListing.
+func GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabasesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabasesOptions,
+) (*TrunkMetabaseEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabasesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabases(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabases(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteIdOptions struct {
@@ -2139,6 +3168,60 @@ func GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteIdAllPages fetches all pages from GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId and concatenates Entities into a single *TrunkBaseEntityListing.
+func GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteIdAllPages(
+	ctx context.Context,
+	c *client.Client,
+	siteId string,
+	opts *GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteIdOptions,
+) (*TrunkBaseEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteIdOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId(
+		ctx,
+		c,
+		siteId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId(
+			ctx,
+			c,
+			siteId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetTelephonyProvidersEdgesTrunkbasesettingsTemplate calls the GET /api/v2/telephony/providers/edges/trunkbasesettings/template endpoint.
@@ -2211,6 +3294,57 @@ func GetTelephonyProvidersEdgesTrunks(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyProvidersEdgesTrunksAllPages fetches all pages from GetTelephonyProvidersEdgesTrunks and concatenates Entities into a single *TrunkEntityListing.
+func GetTelephonyProvidersEdgesTrunksAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyProvidersEdgesTrunksOptions,
+) (*TrunkEntityListing, error) {
+	var reqOpts GetTelephonyProvidersEdgesTrunksOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyProvidersEdgesTrunks(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyProvidersEdgesTrunks(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetTelephonyProvidersEdgesTrunksMetrics calls the GET /api/v2/telephony/providers/edges/trunks/metrics endpoint.

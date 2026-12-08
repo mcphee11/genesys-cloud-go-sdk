@@ -123,6 +123,60 @@ func GetCoachingAppointmentAnnotations(
 	return out, nil
 }
 
+// GetCoachingAppointmentAnnotationsAllPages fetches all pages from GetCoachingAppointmentAnnotations and concatenates Entities into a single *CoachingAnnotationList.
+func GetCoachingAppointmentAnnotationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	appointmentId string,
+	opts *GetCoachingAppointmentAnnotationsOptions,
+) (*CoachingAnnotationList, error) {
+	var reqOpts GetCoachingAppointmentAnnotationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetCoachingAppointmentAnnotations(
+		ctx,
+		c,
+		appointmentId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetCoachingAppointmentAnnotations(
+			ctx,
+			c,
+			appointmentId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetCoachingAppointmentStatusesOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -155,6 +209,60 @@ func GetCoachingAppointmentStatuses(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetCoachingAppointmentStatusesAllPages fetches all pages from GetCoachingAppointmentStatuses and concatenates Entities into a single *CoachingAppointmentStatusResponseList.
+func GetCoachingAppointmentStatusesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	appointmentId string,
+	opts *GetCoachingAppointmentStatusesOptions,
+) (*CoachingAppointmentStatusResponseList, error) {
+	var reqOpts GetCoachingAppointmentStatusesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetCoachingAppointmentStatuses(
+		ctx,
+		c,
+		appointmentId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetCoachingAppointmentStatuses(
+			ctx,
+			c,
+			appointmentId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetCoachingAppointmentsOptions struct {
@@ -231,6 +339,60 @@ func GetCoachingAppointments(
 	return out, nil
 }
 
+// GetCoachingAppointmentsAllPages fetches all pages from GetCoachingAppointments and concatenates Entities into a single *CoachingAppointmentResponseList.
+func GetCoachingAppointmentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userIds []string,
+	opts *GetCoachingAppointmentsOptions,
+) (*CoachingAppointmentResponseList, error) {
+	var reqOpts GetCoachingAppointmentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetCoachingAppointments(
+		ctx,
+		c,
+		userIds,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetCoachingAppointments(
+			ctx,
+			c,
+			userIds,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetCoachingAppointmentsMeOptions struct {
 	Interval           *string
 	PageNumber         *int
@@ -299,6 +461,57 @@ func GetCoachingAppointmentsMe(
 	return out, nil
 }
 
+// GetCoachingAppointmentsMeAllPages fetches all pages from GetCoachingAppointmentsMe and concatenates Entities into a single *CoachingAppointmentResponseList.
+func GetCoachingAppointmentsMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetCoachingAppointmentsMeOptions,
+) (*CoachingAppointmentResponseList, error) {
+	var reqOpts GetCoachingAppointmentsMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetCoachingAppointmentsMe(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetCoachingAppointmentsMe(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetCoachingNotificationOptions struct {
 	Expand []string
 }
@@ -365,6 +578,57 @@ func GetCoachingNotifications(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetCoachingNotificationsAllPages fetches all pages from GetCoachingNotifications and concatenates Entities into a single *CoachingNotificationList.
+func GetCoachingNotificationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetCoachingNotificationsOptions,
+) (*CoachingNotificationList, error) {
+	var reqOpts GetCoachingNotificationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetCoachingNotifications(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetCoachingNotifications(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetCoachingScheduleslotsJob calls the GET /api/v2/coaching/scheduleslots/jobs/{jobId} endpoint.

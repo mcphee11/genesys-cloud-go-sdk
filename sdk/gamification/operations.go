@@ -85,6 +85,57 @@ func GetEmployeeperformanceExternalmetricsDefinitions(
 	return out, nil
 }
 
+// GetEmployeeperformanceExternalmetricsDefinitionsAllPages fetches all pages from GetEmployeeperformanceExternalmetricsDefinitions and concatenates Entities into a single *ExternalMetricDefinitionListing.
+func GetEmployeeperformanceExternalmetricsDefinitionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetEmployeeperformanceExternalmetricsDefinitionsOptions,
+) (*ExternalMetricDefinitionListing, error) {
+	var reqOpts GetEmployeeperformanceExternalmetricsDefinitionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetEmployeeperformanceExternalmetricsDefinitions(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetEmployeeperformanceExternalmetricsDefinitions(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetGamificationContest calls the GET /api/v2/gamification/contests/{contestId} endpoint.
 // Get a Contest by Id
 func GetGamificationContest(
@@ -143,6 +194,60 @@ func GetGamificationContestAgentsScores(
 	return out, nil
 }
 
+// GetGamificationContestAgentsScoresAllPages fetches all pages from GetGamificationContestAgentsScores and concatenates Entities into a single *ContestScoresAgentsPagedList.
+func GetGamificationContestAgentsScoresAllPages(
+	ctx context.Context,
+	c *client.Client,
+	contestId string,
+	opts *GetGamificationContestAgentsScoresOptions,
+) (*ContestScoresAgentsPagedList, error) {
+	var reqOpts GetGamificationContestAgentsScoresOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGamificationContestAgentsScores(
+		ctx,
+		c,
+		contestId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGamificationContestAgentsScores(
+			ctx,
+			c,
+			contestId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetGamificationContestAgentsScoresMeOptions struct {
 	PageNumber  *int
 	PageSize    *int
@@ -181,6 +286,60 @@ func GetGamificationContestAgentsScoresMe(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetGamificationContestAgentsScoresMeAllPages fetches all pages from GetGamificationContestAgentsScoresMe and concatenates Entities into a single *ContestScoresAgentsPagedList.
+func GetGamificationContestAgentsScoresMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	contestId string,
+	opts *GetGamificationContestAgentsScoresMeOptions,
+) (*ContestScoresAgentsPagedList, error) {
+	var reqOpts GetGamificationContestAgentsScoresMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGamificationContestAgentsScoresMe(
+		ctx,
+		c,
+		contestId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGamificationContestAgentsScoresMe(
+			ctx,
+			c,
+			contestId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetGamificationContestAgentsScoresTrends calls the GET /api/v2/gamification/contests/{contestId}/agents/scores/trends endpoint.
@@ -291,6 +450,57 @@ func GetGamificationContests(
 	return out, nil
 }
 
+// GetGamificationContestsAllPages fetches all pages from GetGamificationContests and concatenates Entities into a single *GetContestsEssentialsListing.
+func GetGamificationContestsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetGamificationContestsOptions,
+) (*GetContestsEssentialsListing, error) {
+	var reqOpts GetGamificationContestsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGamificationContests(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGamificationContests(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetGamificationContestsMeOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -345,6 +555,57 @@ func GetGamificationContestsMe(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetGamificationContestsMeAllPages fetches all pages from GetGamificationContestsMe and concatenates Entities into a single *GetContestsEssentialsListing.
+func GetGamificationContestsMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetGamificationContestsMeOptions,
+) (*GetContestsEssentialsListing, error) {
+	var reqOpts GetGamificationContestsMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGamificationContestsMe(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGamificationContestsMe(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetGamificationInsightsOptions struct {
@@ -415,6 +676,72 @@ func GetGamificationInsights(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetGamificationInsightsAllPages fetches all pages from GetGamificationInsights and concatenates Entities into a single *InsightsSummary.
+func GetGamificationInsightsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	filterType string,
+	filterId string,
+	granularity string,
+	comparativePeriodStartWorkday string,
+	primaryPeriodStartWorkday string,
+	opts *GetGamificationInsightsOptions,
+) (*InsightsSummary, error) {
+	var reqOpts GetGamificationInsightsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGamificationInsights(
+		ctx,
+		c,
+		filterType,
+		filterId,
+		granularity,
+		comparativePeriodStartWorkday,
+		primaryPeriodStartWorkday,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGamificationInsights(
+			ctx,
+			c,
+			filterType,
+			filterId,
+			granularity,
+			comparativePeriodStartWorkday,
+			primaryPeriodStartWorkday,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetGamificationInsightsDetails calls the GET /api/v2/gamification/insights/details endpoint.

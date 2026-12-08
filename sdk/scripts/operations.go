@@ -147,6 +147,57 @@ func GetScripts(
 	return out, nil
 }
 
+// GetScriptsAllPages fetches all pages from GetScripts and concatenates Entities into a single *ScriptEntityListing.
+func GetScriptsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetScriptsOptions,
+) (*ScriptEntityListing, error) {
+	var reqOpts GetScriptsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetScripts(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetScripts(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetScriptsDivisionviewsOptions struct {
 	PageSize          *int
 	PageNumber        *int
@@ -209,6 +260,57 @@ func GetScriptsDivisionviews(
 	return out, nil
 }
 
+// GetScriptsDivisionviewsAllPages fetches all pages from GetScriptsDivisionviews and concatenates Entities into a single *ScriptEntityListing.
+func GetScriptsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetScriptsDivisionviewsOptions,
+) (*ScriptEntityListing, error) {
+	var reqOpts GetScriptsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetScriptsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetScriptsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetScriptsPublishedOptions struct {
 	PageSize          *int
 	PageNumber        *int
@@ -261,6 +363,57 @@ func GetScriptsPublished(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetScriptsPublishedAllPages fetches all pages from GetScriptsPublished and concatenates Entities into a single *ScriptEntityListing.
+func GetScriptsPublishedAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetScriptsPublishedOptions,
+) (*ScriptEntityListing, error) {
+	var reqOpts GetScriptsPublishedOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetScriptsPublished(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetScriptsPublished(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetScriptsPublishedDivisionviewVariablesOptions struct {
@@ -355,6 +508,57 @@ func GetScriptsPublishedDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetScriptsPublishedDivisionviewsAllPages fetches all pages from GetScriptsPublishedDivisionviews and concatenates Entities into a single *ScriptEntityListing.
+func GetScriptsPublishedDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetScriptsPublishedDivisionviewsOptions,
+) (*ScriptEntityListing, error) {
+	var reqOpts GetScriptsPublishedDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetScriptsPublishedDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetScriptsPublishedDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetScriptsPublishedScriptIdOptions struct {

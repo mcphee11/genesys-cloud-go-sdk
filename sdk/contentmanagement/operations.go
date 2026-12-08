@@ -237,6 +237,62 @@ func GetContentmanagementDocuments(
 	return out, nil
 }
 
+// GetContentmanagementDocumentsAllPages fetches all pages from GetContentmanagementDocuments and concatenates Entities into a single *DocumentEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetContentmanagementDocumentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	workspaceId string,
+	opts *GetContentmanagementDocumentsOptions,
+) (*DocumentEntityListing, error) {
+	var reqOpts GetContentmanagementDocumentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetContentmanagementDocuments(
+		ctx,
+		c,
+		workspaceId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetContentmanagementDocuments(
+			ctx,
+			c,
+			workspaceId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetContentmanagementQueryOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -429,6 +485,57 @@ func GetContentmanagementShares(
 	return out, nil
 }
 
+// GetContentmanagementSharesAllPages fetches all pages from GetContentmanagementShares and concatenates Entities into a single *ShareEntityListing.
+func GetContentmanagementSharesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetContentmanagementSharesOptions,
+) (*ShareEntityListing, error) {
+	var reqOpts GetContentmanagementSharesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetContentmanagementShares(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetContentmanagementShares(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetContentmanagementStatusOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -457,6 +564,57 @@ func GetContentmanagementStatus(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetContentmanagementStatusAllPages fetches all pages from GetContentmanagementStatus and concatenates Entities into a single *CommandStatusEntityListing.
+func GetContentmanagementStatusAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetContentmanagementStatusOptions,
+) (*CommandStatusEntityListing, error) {
+	var reqOpts GetContentmanagementStatusOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetContentmanagementStatus(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetContentmanagementStatus(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetContentmanagementStatusStatusId calls the GET /api/v2/contentmanagement/status/{statusId} endpoint.
@@ -569,6 +727,60 @@ func GetContentmanagementWorkspaceDocuments(
 	return out, nil
 }
 
+// GetContentmanagementWorkspaceDocumentsAllPages fetches all pages from GetContentmanagementWorkspaceDocuments and concatenates Entities into a single *DocumentEntityListing.
+func GetContentmanagementWorkspaceDocumentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	workspaceId string,
+	opts *GetContentmanagementWorkspaceDocumentsOptions,
+) (*DocumentEntityListing, error) {
+	var reqOpts GetContentmanagementWorkspaceDocumentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetContentmanagementWorkspaceDocuments(
+		ctx,
+		c,
+		workspaceId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetContentmanagementWorkspaceDocuments(
+			ctx,
+			c,
+			workspaceId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetContentmanagementWorkspaceMemberOptions struct {
 	Expand []string
 }
@@ -637,6 +849,60 @@ func GetContentmanagementWorkspaceMembers(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetContentmanagementWorkspaceMembersAllPages fetches all pages from GetContentmanagementWorkspaceMembers and concatenates Entities into a single *WorkspaceMemberEntityListing.
+func GetContentmanagementWorkspaceMembersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	workspaceId string,
+	opts *GetContentmanagementWorkspaceMembersOptions,
+) (*WorkspaceMemberEntityListing, error) {
+	var reqOpts GetContentmanagementWorkspaceMembersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetContentmanagementWorkspaceMembers(
+		ctx,
+		c,
+		workspaceId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetContentmanagementWorkspaceMembers(
+			ctx,
+			c,
+			workspaceId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetContentmanagementWorkspaceTagvalueOptions struct {
@@ -713,6 +979,60 @@ func GetContentmanagementWorkspaceTagvalues(
 	return out, nil
 }
 
+// GetContentmanagementWorkspaceTagvaluesAllPages fetches all pages from GetContentmanagementWorkspaceTagvalues and concatenates Entities into a single *TagValueEntityListing.
+func GetContentmanagementWorkspaceTagvaluesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	workspaceId string,
+	opts *GetContentmanagementWorkspaceTagvaluesOptions,
+) (*TagValueEntityListing, error) {
+	var reqOpts GetContentmanagementWorkspaceTagvaluesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetContentmanagementWorkspaceTagvalues(
+		ctx,
+		c,
+		workspaceId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetContentmanagementWorkspaceTagvalues(
+			ctx,
+			c,
+			workspaceId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetContentmanagementWorkspacesOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -755,6 +1075,57 @@ func GetContentmanagementWorkspaces(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetContentmanagementWorkspacesAllPages fetches all pages from GetContentmanagementWorkspaces and concatenates Entities into a single *WorkspaceEntityListing.
+func GetContentmanagementWorkspacesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetContentmanagementWorkspacesOptions,
+) (*WorkspaceEntityListing, error) {
+	var reqOpts GetContentmanagementWorkspacesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetContentmanagementWorkspaces(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetContentmanagementWorkspaces(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type PostContentmanagementDocumentOptions struct {

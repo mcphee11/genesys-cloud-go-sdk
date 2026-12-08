@@ -91,6 +91,59 @@ func GetLanguages(
 	return out, nil
 }
 
+// GetLanguagesAllPages fetches all pages from GetLanguages and concatenates Entities into a single *LanguageEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetLanguagesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetLanguagesOptions,
+) (*LanguageEntityListing, error) {
+	var reqOpts GetLanguagesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLanguages(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLanguages(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetLanguagesTranslations calls the GET /api/v2/languages/translations endpoint.
 // Get all available languages for translation
 func GetLanguagesTranslations(

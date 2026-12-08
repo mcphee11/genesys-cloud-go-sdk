@@ -203,6 +203,57 @@ func GetAgenticVirtualagents(
 	return out, nil
 }
 
+// GetAgenticVirtualagentsAllPages fetches all pages from GetAgenticVirtualagents and concatenates Entities into a single *AgenticVirtualAgentEntityListing.
+func GetAgenticVirtualagentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetAgenticVirtualagentsOptions,
+) (*AgenticVirtualAgentEntityListing, error) {
+	var reqOpts GetAgenticVirtualagentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAgenticVirtualagents(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAgenticVirtualagents(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetConversationsAllSummariesSettingsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -243,6 +294,57 @@ func GetConversationsAllSummariesSettings(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsAllSummariesSettingsAllPages fetches all pages from GetConversationsAllSummariesSettings and concatenates Entities into a single *SummarySettingsList.
+func GetConversationsAllSummariesSettingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsAllSummariesSettingsOptions,
+) (*SummarySettingsList, error) {
+	var reqOpts GetConversationsAllSummariesSettingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsAllSummariesSettings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsAllSummariesSettings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetConversationsEmailsSummariesSetting calls the GET /api/v2/conversations/emails/summaries/settings/{summarySettingId} endpoint.
@@ -309,6 +411,57 @@ func GetConversationsEmailsSummariesSettings(
 	return out, nil
 }
 
+// GetConversationsEmailsSummariesSettingsAllPages fetches all pages from GetConversationsEmailsSummariesSettings and concatenates Entities into a single *EmailSummarySettingEntityListing.
+func GetConversationsEmailsSummariesSettingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsEmailsSummariesSettingsOptions,
+) (*EmailSummarySettingEntityListing, error) {
+	var reqOpts GetConversationsEmailsSummariesSettingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsEmailsSummariesSettings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsEmailsSummariesSettings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetConversationsSummariesSetting calls the GET /api/v2/conversations/summaries/settings/{summarySettingId} endpoint.
 // Receive a summary setting.
 func GetConversationsSummariesSetting(
@@ -371,6 +524,57 @@ func GetConversationsSummariesSettings(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsSummariesSettingsAllPages fetches all pages from GetConversationsSummariesSettings and concatenates Entities into a single *SummarySettingEntityListing.
+func GetConversationsSummariesSettingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsSummariesSettingsOptions,
+) (*SummarySettingEntityListing, error) {
+	var reqOpts GetConversationsSummariesSettingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsSummariesSettings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsSummariesSettings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetGuide calls the GET /api/v2/guides/{guideId} endpoint.
@@ -501,6 +705,57 @@ func GetGuides(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetGuidesAllPages fetches all pages from GetGuides and concatenates Entities into a single *GuideEntityListing.
+func GetGuidesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetGuidesOptions,
+) (*GuideEntityListing, error) {
+	var reqOpts GetGuidesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGuides(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGuides(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetGuidesJob calls the GET /api/v2/guides/jobs/{jobId} endpoint.

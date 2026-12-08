@@ -84,6 +84,17 @@ type Items struct {
 
 // --- Intermediate Model for Templates ---
 
+type PagedData struct {
+	FuncName              string
+	PageNumberRequired    bool
+	PageNumberOptionField string
+	PageNumberOptionType  string // "*int" or "int"
+	HasPageCount          bool
+	PageCountIsPtr        bool
+	HasPageNumberField    bool
+	PageNumberFieldIsPtr  bool
+}
+
 type EndpointData struct {
 	FuncName            string
 	Method              string
@@ -97,6 +108,7 @@ type EndpointData struct {
 	ReturnType          string // empty if 204/no content
 	DocLines            []string
 	Deprecated          bool
+	Paged               *PagedData
 }
 
 type ParamData struct {
@@ -222,27 +234,44 @@ func main() {
 		closure := expandDefinitionClosure(refsByTag[pkgName], spec.Definitions)
 		structs := buildStructs(closure, spec.Definitions)
 
-		structNames := make(map[string]bool, len(structs))
+		structByName := make(map[string]StructData, len(structs))
+		reservedNames := make(map[string]bool, len(structs)+len(endpoints)*2)
 		for _, st := range structs {
-			structNames[st.GoName] = true
+			structByName[st.GoName] = st
+			reservedNames[st.GoName] = true
 		}
 
-		seenFuncs := make(map[string]bool, len(endpoints))
+		// Pass 1: assign names to all real endpoints and option structs first so
+		// generated *AllPages helpers never steal an existing operation name.
 		for i := range endpoints {
 			name := endpoints[i].FuncName
-			for structNames[name] || seenFuncs[name] {
+			for reservedNames[name] {
 				name = name + "Op"
 			}
 			endpoints[i].FuncName = name
-			seenFuncs[name] = true
+			reservedNames[name] = true
 
 			if len(endpoints[i].OptionFields) > 0 {
 				optsName := name + "Options"
-				for structNames[optsName] || seenFuncs[optsName] {
+				for reservedNames[optsName] {
 					optsName += "Opts"
 				}
 				endpoints[i].OptionsType = optsName
-				seenFuncs[optsName] = true
+				reservedNames[optsName] = true
+			}
+		}
+
+		// Pass 2: attach consistent *AllPages pagination helpers without colliding
+		// with real symbols.
+		for i := range endpoints {
+			endpoints[i].Paged = detectPagedEndpoint(endpoints[i], structByName)
+			if endpoints[i].Paged != nil {
+				allName := endpoints[i].FuncName + "AllPages"
+				for reservedNames[allName] {
+					allName += "Op"
+				}
+				endpoints[i].Paged.FuncName = allName
+				reservedNames[allName] = true
 			}
 		}
 
@@ -303,6 +332,78 @@ func main() {
 	}
 
 	fmt.Printf("Generated %d domain packages into %s\n", len(opsByTag), *outDir)
+}
+
+func detectPagedEndpoint(ep EndpointData, structByName map[string]StructData) *PagedData {
+	if ep.Method != "GET" || !strings.HasPrefix(ep.ReturnType, "*") {
+		return nil
+	}
+
+	retStructName := strings.TrimPrefix(ep.ReturnType, "*")
+	st, ok := structByName[retStructName]
+	if !ok {
+		return nil
+	}
+
+	var hasEntities, hasPageCount, pageCountIsPtr, hasPageNumField, pageNumFieldIsPtr bool
+	for _, f := range st.Fields {
+		switch f.JSONName {
+		case "entities":
+			if strings.HasPrefix(f.GoType, "[]") {
+				hasEntities = true
+			}
+		case "pageCount":
+			switch f.GoType {
+			case "int":
+				hasPageCount = true
+				pageCountIsPtr = false
+			case "*int":
+				hasPageCount = true
+				pageCountIsPtr = true
+			}
+		case "pageNumber":
+			switch f.GoType {
+			case "int":
+				hasPageNumField = true
+				pageNumFieldIsPtr = false
+			case "*int":
+				hasPageNumField = true
+				pageNumFieldIsPtr = true
+			}
+		}
+	}
+
+	if !hasEntities || !hasPageCount {
+		return nil
+	}
+
+	for _, qp := range ep.RequiredQueryParams {
+		if qp.WireName == "pageNumber" && qp.GoType == "int" {
+			return &PagedData{
+				PageNumberRequired:   true,
+				HasPageCount:         hasPageCount,
+				PageCountIsPtr:       pageCountIsPtr,
+				HasPageNumberField:   hasPageNumField,
+				PageNumberFieldIsPtr: pageNumFieldIsPtr,
+			}
+		}
+	}
+
+	for _, opt := range ep.OptionFields {
+		if opt.Kind == "query" && opt.WireName == "pageNumber" && (opt.GoType == "*int" || opt.GoType == "int") {
+			return &PagedData{
+				PageNumberRequired:    false,
+				PageNumberOptionField: opt.GoName,
+				PageNumberOptionType:  opt.GoType,
+				HasPageCount:          hasPageCount,
+				PageCountIsPtr:        pageCountIsPtr,
+				HasPageNumberField:    hasPageNumField,
+				PageNumberFieldIsPtr:  pageNumFieldIsPtr,
+			}
+		}
+	}
+
+	return nil
 }
 
 func buildEndpoint(method, path string, op Operation, defs map[string]Schema) (EndpointData, map[string]bool) {
@@ -1171,6 +1272,7 @@ type {{ .GoName }} struct {
 }
 {{ end }}
 `
+
 const operationsTmpl = `package {{ .PkgName }}
 
 import (
@@ -1190,6 +1292,7 @@ import (
 )
 
 {{ range .Endpoints }}
+{{- $ep := . }}
 {{- if .OptionsType }}
 type {{ .OptionsType }} struct {
 {{- range .OptionFields }}
@@ -1310,5 +1413,116 @@ func {{ .FuncName }}(
 	{{- end }}
 {{- end }}
 }
+{{ if .Paged }}
+{{- $paged := .Paged }}
+// {{ $paged.FuncName }} fetches all pages from {{ .FuncName }} and concatenates Entities into a single {{ .ReturnType }}.
+{{- if .Deprecated }}
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+{{- end }}
+func {{ $paged.FuncName }}(
+	ctx context.Context,
+	c *client.Client,
+{{- range .PathParams }}
+	{{ .GoName }} {{ .GoType }},
+{{- end }}
+{{- range .RequiredQueryParams }}
+	{{ .GoName }} {{ .GoType }},
+{{- end }}
+{{- if .BodyType }}
+	body {{ .BodyType }},
+{{- end }}
+{{- if .OptionsType }}
+	opts *{{ .OptionsType }},
+{{- end }}
+) ({{ .ReturnType }}, error) {
+{{- if $paged.PageNumberRequired }}
+	pageNumber := 1
+{{- else if .OptionsType }}
+	var reqOpts {{ .OptionsType }}
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.{{ $paged.PageNumberOptionField }} = {{ if eq $paged.PageNumberOptionType "*int" }}client.Ptr(1){{ else }}1{{ end }}
+{{- end }}
+
+	first, err := {{ .FuncName }}(
+		ctx,
+		c,
+	{{- range .PathParams }}
+		{{ .GoName }},
+	{{- end }}
+	{{- range .RequiredQueryParams }}
+		{{- if eq .WireName "pageNumber" }}
+		pageNumber,
+		{{- else }}
+		{{ .GoName }},
+		{{- end }}
+	{{- end }}
+	{{- if .BodyType }}
+		body,
+	{{- end }}
+	{{- if .OptionsType }}
+		&reqOpts,
+	{{- end }}
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := {{ if $paged.PageCountIsPtr }}client.Deref(first.PageCount){{ else }}first.PageCount{{ end }}
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		{{- if $paged.HasPageNumberField }}
+		first.PageNumber = {{ if $paged.PageNumberFieldIsPtr }}client.Ptr(1){{ else }}1{{ end }}
+		{{- end }}
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		{{- if $paged.PageNumberRequired }}
+		pageNumber = page
+		{{- else if .OptionsType }}
+		reqOpts.{{ $paged.PageNumberOptionField }} = {{ if eq $paged.PageNumberOptionType "*int" }}client.Ptr(page){{ else }}page{{ end }}
+		{{- end }}
+
+		nextPage, err := {{ .FuncName }}(
+			ctx,
+			c,
+		{{- range .PathParams }}
+			{{ .GoName }},
+		{{- end }}
+		{{- range .RequiredQueryParams }}
+			{{- if eq .WireName "pageNumber" }}
+			pageNumber,
+			{{- else }}
+			{{ .GoName }},
+			{{- end }}
+		{{- end }}
+		{{- if .BodyType }}
+			body,
+		{{- end }}
+		{{- if .OptionsType }}
+			&reqOpts,
+		{{- end }}
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+
+	{{- if $paged.HasPageNumberField }}
+	first.PageNumber = {{ if $paged.PageNumberFieldIsPtr }}client.Ptr(1){{ else }}1{{ end }}
+	{{- end }}
+	first.PageCount = {{ if $paged.PageCountIsPtr }}client.Ptr(1){{ else }}1{{ end }}
+	return first, nil
+}
+{{ end }}
 {{ end }}
 `

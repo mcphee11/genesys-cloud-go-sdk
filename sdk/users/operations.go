@@ -273,6 +273,59 @@ func GetProfilesUsers(
 	return out, nil
 }
 
+// GetProfilesUsersAllPages fetches all pages from GetProfilesUsers and concatenates Entities into a single *UserProfileEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetProfilesUsersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetProfilesUsersOptions,
+) (*UserProfileEntityListing, error) {
+	var reqOpts GetProfilesUsersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetProfilesUsers(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetProfilesUsers(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetUserOptions struct {
 	Expand                       []string
 	IntegrationPresenceSource    *string
@@ -523,6 +576,62 @@ func GetUserFavorites(
 	return out, nil
 }
 
+// GetUserFavoritesAllPages fetches all pages from GetUserFavorites and concatenates Entities into a single *UserEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetUserFavoritesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	opts *GetUserFavoritesOptions,
+) (*UserEntityListing, error) {
+	var reqOpts GetUserFavoritesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUserFavorites(
+		ctx,
+		c,
+		userId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUserFavorites(
+			ctx,
+			c,
+			userId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetUserOutofoffice calls the GET /api/v2/users/{userId}/outofoffice endpoint.
 // Get a OutOfOffice
 func GetUserOutofoffice(
@@ -633,6 +742,60 @@ func GetUserRoutinglanguages(
 	return out, nil
 }
 
+// GetUserRoutinglanguagesAllPages fetches all pages from GetUserRoutinglanguages and concatenates Entities into a single *UserLanguageEntityListing.
+func GetUserRoutinglanguagesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	opts *GetUserRoutinglanguagesOptions,
+) (*UserLanguageEntityListing, error) {
+	var reqOpts GetUserRoutinglanguagesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUserRoutinglanguages(
+		ctx,
+		c,
+		userId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUserRoutinglanguages(
+			ctx,
+			c,
+			userId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetUserRoutingskillsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -667,6 +830,60 @@ func GetUserRoutingskills(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetUserRoutingskillsAllPages fetches all pages from GetUserRoutingskills and concatenates Entities into a single *UserSkillEntityListing.
+func GetUserRoutingskillsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	opts *GetUserRoutingskillsOptions,
+) (*UserSkillEntityListing, error) {
+	var reqOpts GetUserRoutingskillsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUserRoutingskills(
+		ctx,
+		c,
+		userId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUserRoutingskills(
+			ctx,
+			c,
+			userId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetUserRoutingstatus calls the GET /api/v2/users/{userId}/routingstatus endpoint.
@@ -785,6 +1002,60 @@ func GetUserTrustors(
 	return out, nil
 }
 
+// GetUserTrustorsAllPages fetches all pages from GetUserTrustors and concatenates Entities into a single *TrustorEntityListing.
+func GetUserTrustorsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	opts *GetUserTrustorsOptions,
+) (*TrustorEntityListing, error) {
+	var reqOpts GetUserTrustorsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUserTrustors(
+		ctx,
+		c,
+		userId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUserTrustors(
+			ctx,
+			c,
+			userId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetUserVerifier calls the GET /api/v2/users/{userId}/verifiers/{verifierId} endpoint.
 // Get a verifier
 func GetUserVerifier(
@@ -887,6 +1158,57 @@ func GetUsers(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetUsersAllPages fetches all pages from GetUsers and concatenates Entities into a single *UserEntityListing.
+func GetUsersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetUsersOptions,
+) (*UserEntityListing, error) {
+	var reqOpts GetUsersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUsers(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUsers(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetUsersChatsMeOptions struct {
@@ -1129,6 +1451,57 @@ func GetUsersDevelopmentActivities(
 	return out, nil
 }
 
+// GetUsersDevelopmentActivitiesAllPages fetches all pages from GetUsersDevelopmentActivities and concatenates Entities into a single *DevelopmentActivityListing.
+func GetUsersDevelopmentActivitiesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetUsersDevelopmentActivitiesOptions,
+) (*DevelopmentActivityListing, error) {
+	var reqOpts GetUsersDevelopmentActivitiesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUsersDevelopmentActivities(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUsersDevelopmentActivities(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetUsersDevelopmentActivitiesMeOptions struct {
 	ModuleId           *string
 	Interval           *string
@@ -1201,6 +1574,57 @@ func GetUsersDevelopmentActivitiesMe(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetUsersDevelopmentActivitiesMeAllPages fetches all pages from GetUsersDevelopmentActivitiesMe and concatenates Entities into a single *DevelopmentActivityListing.
+func GetUsersDevelopmentActivitiesMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetUsersDevelopmentActivitiesMeOptions,
+) (*DevelopmentActivityListing, error) {
+	var reqOpts GetUsersDevelopmentActivitiesMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUsersDevelopmentActivitiesMe(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUsersDevelopmentActivitiesMe(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetUsersDevelopmentActivity calls the GET /api/v2/users/development/activities/{activityId} endpoint.

@@ -379,6 +379,60 @@ func GetExternalcontactsContactNotes(
 	return out, nil
 }
 
+// GetExternalcontactsContactNotesAllPages fetches all pages from GetExternalcontactsContactNotes and concatenates Entities into a single *NoteListing.
+func GetExternalcontactsContactNotesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	contactId string,
+	opts *GetExternalcontactsContactNotesOptions,
+) (*NoteListing, error) {
+	var reqOpts GetExternalcontactsContactNotesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetExternalcontactsContactNotes(
+		ctx,
+		c,
+		contactId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetExternalcontactsContactNotes(
+			ctx,
+			c,
+			contactId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetExternalcontactsContactUnresolvedOptions struct {
 	Expand []string
 }
@@ -457,6 +511,57 @@ func GetExternalcontactsContacts(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetExternalcontactsContactsAllPages fetches all pages from GetExternalcontactsContacts and concatenates Entities into a single *ContactListing.
+func GetExternalcontactsContactsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetExternalcontactsContactsOptions,
+) (*ContactListing, error) {
+	var reqOpts GetExternalcontactsContactsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetExternalcontactsContacts(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetExternalcontactsContacts(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetExternalcontactsContactsExport calls the GET /api/v2/externalcontacts/contacts/exports/{exportId} endpoint.
@@ -1249,6 +1354,60 @@ func GetExternalcontactsOrganizationContacts(
 	return out, nil
 }
 
+// GetExternalcontactsOrganizationContactsAllPages fetches all pages from GetExternalcontactsOrganizationContacts and concatenates Entities into a single *ContactListing.
+func GetExternalcontactsOrganizationContactsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	externalOrganizationId string,
+	opts *GetExternalcontactsOrganizationContactsOptions,
+) (*ContactListing, error) {
+	var reqOpts GetExternalcontactsOrganizationContactsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetExternalcontactsOrganizationContacts(
+		ctx,
+		c,
+		externalOrganizationId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetExternalcontactsOrganizationContacts(
+			ctx,
+			c,
+			externalOrganizationId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetExternalcontactsOrganizationIdentifiers calls the GET /api/v2/externalcontacts/organizations/{externalOrganizationId}/identifiers endpoint.
 // List the identifiers for an external organization
 func GetExternalcontactsOrganizationIdentifiers(
@@ -1341,6 +1500,60 @@ func GetExternalcontactsOrganizationNotes(
 	return out, nil
 }
 
+// GetExternalcontactsOrganizationNotesAllPages fetches all pages from GetExternalcontactsOrganizationNotes and concatenates Entities into a single *NoteListing.
+func GetExternalcontactsOrganizationNotesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	externalOrganizationId string,
+	opts *GetExternalcontactsOrganizationNotesOptions,
+) (*NoteListing, error) {
+	var reqOpts GetExternalcontactsOrganizationNotesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetExternalcontactsOrganizationNotes(
+		ctx,
+		c,
+		externalOrganizationId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetExternalcontactsOrganizationNotes(
+			ctx,
+			c,
+			externalOrganizationId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetExternalcontactsOrganizationRelationshipsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1381,6 +1594,60 @@ func GetExternalcontactsOrganizationRelationships(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetExternalcontactsOrganizationRelationshipsAllPages fetches all pages from GetExternalcontactsOrganizationRelationships and concatenates Entities into a single *RelationshipListing.
+func GetExternalcontactsOrganizationRelationshipsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	externalOrganizationId string,
+	opts *GetExternalcontactsOrganizationRelationshipsOptions,
+) (*RelationshipListing, error) {
+	var reqOpts GetExternalcontactsOrganizationRelationshipsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetExternalcontactsOrganizationRelationships(
+		ctx,
+		c,
+		externalOrganizationId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetExternalcontactsOrganizationRelationships(
+			ctx,
+			c,
+			externalOrganizationId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetExternalcontactsOrganizationsOptions struct {
@@ -1441,6 +1708,57 @@ func GetExternalcontactsOrganizations(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetExternalcontactsOrganizationsAllPages fetches all pages from GetExternalcontactsOrganizations and concatenates Entities into a single *ExternalOrganizationListing.
+func GetExternalcontactsOrganizationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetExternalcontactsOrganizationsOptions,
+) (*ExternalOrganizationListing, error) {
+	var reqOpts GetExternalcontactsOrganizationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetExternalcontactsOrganizations(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetExternalcontactsOrganizations(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetExternalcontactsOrganizationsExport calls the GET /api/v2/externalcontacts/organizations/exports/{exportId} endpoint.

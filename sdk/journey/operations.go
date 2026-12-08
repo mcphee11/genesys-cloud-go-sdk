@@ -217,6 +217,57 @@ func GetJourneyActionmaps(
 	return out, nil
 }
 
+// GetJourneyActionmapsAllPages fetches all pages from GetJourneyActionmaps and concatenates Entities into a single *ActionMapListing.
+func GetJourneyActionmapsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyActionmapsOptions,
+) (*ActionMapListing, error) {
+	var reqOpts GetJourneyActionmapsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneyActionmaps(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneyActionmaps(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetJourneyActionmapsEstimatesJob calls the GET /api/v2/journey/actionmaps/estimates/jobs/{jobId} endpoint.
 // Deprecated. Get status of job.
 //
@@ -317,6 +368,59 @@ func GetJourneyActiontargets(
 	return out, nil
 }
 
+// GetJourneyActiontargetsAllPages fetches all pages from GetJourneyActiontargets and concatenates Entities into a single *ActionTargetListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetJourneyActiontargetsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyActiontargetsOptions,
+) (*ActionTargetListing, error) {
+	var reqOpts GetJourneyActiontargetsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneyActiontargets(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneyActiontargets(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetJourneyActiontemplate calls the GET /api/v2/journey/actiontemplates/{actionTemplateId} endpoint.
 // Retrieve a single action template.
 func GetJourneyActiontemplate(
@@ -385,6 +489,57 @@ func GetJourneyActiontemplates(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetJourneyActiontemplatesAllPages fetches all pages from GetJourneyActiontemplates and concatenates Entities into a single *ActionTemplateListing.
+func GetJourneyActiontemplatesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyActiontemplatesOptions,
+) (*ActionTemplateListing, error) {
+	var reqOpts GetJourneyActiontemplatesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneyActiontemplates(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneyActiontemplates(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetJourneyDeploymentCustomerPingOptions struct {
@@ -479,6 +634,57 @@ func GetJourneyExternaleventsConfigurations(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetJourneyExternaleventsConfigurationsAllPages fetches all pages from GetJourneyExternaleventsConfigurations and concatenates Entities into a single *ExternalEventsConfigurationListing.
+func GetJourneyExternaleventsConfigurationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyExternaleventsConfigurationsOptions,
+) (*ExternalEventsConfigurationListing, error) {
+	var reqOpts GetJourneyExternaleventsConfigurationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneyExternaleventsConfigurations(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneyExternaleventsConfigurations(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetJourneyExternaleventsSchema calls the GET /api/v2/journey/externalevents/schemas/{schemaId} endpoint.
@@ -721,6 +927,57 @@ func GetJourneySegments(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetJourneySegmentsAllPages fetches all pages from GetJourneySegments and concatenates Entities into a single *SegmentListing.
+func GetJourneySegmentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneySegmentsOptions,
+) (*SegmentListing, error) {
+	var reqOpts GetJourneySegmentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneySegments(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneySegments(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetJourneySession calls the GET /api/v2/journey/sessions/{sessionId} endpoint.
@@ -1035,6 +1292,57 @@ func GetJourneyViews(
 	return out, nil
 }
 
+// GetJourneyViewsAllPages fetches all pages from GetJourneyViews and concatenates Entities into a single *JourneyViewListing.
+func GetJourneyViewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyViewsOptions,
+) (*JourneyViewListing, error) {
+	var reqOpts GetJourneyViewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneyViews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneyViews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetJourneyViewsDataDetails calls the GET /api/v2/journey/views/data/details endpoint.
 // Get details about the data available for journey queries including oldest and newest event dates
 func GetJourneyViewsDataDetails(
@@ -1185,6 +1493,57 @@ func GetJourneyViewsJobs(
 	return out, nil
 }
 
+// GetJourneyViewsJobsAllPages fetches all pages from GetJourneyViewsJobs and concatenates Entities into a single *JourneyViewJobListing.
+func GetJourneyViewsJobsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyViewsJobsOptions,
+) (*JourneyViewJobListing, error) {
+	var reqOpts GetJourneyViewsJobsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneyViewsJobs(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneyViewsJobs(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetJourneyViewsJobsMeOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1223,6 +1582,57 @@ func GetJourneyViewsJobsMe(
 	return out, nil
 }
 
+// GetJourneyViewsJobsMeAllPages fetches all pages from GetJourneyViewsJobsMe and concatenates Entities into a single *JourneyViewJobListing.
+func GetJourneyViewsJobsMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyViewsJobsMeOptions,
+) (*JourneyViewJobListing, error) {
+	var reqOpts GetJourneyViewsJobsMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneyViewsJobsMe(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneyViewsJobsMe(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetJourneyViewsSchedulesOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1251,6 +1661,57 @@ func GetJourneyViewsSchedules(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetJourneyViewsSchedulesAllPages fetches all pages from GetJourneyViewsSchedules and concatenates Entities into a single *JourneyViewScheduleListing.
+func GetJourneyViewsSchedulesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetJourneyViewsSchedulesOptions,
+) (*JourneyViewScheduleListing, error) {
+	var reqOpts GetJourneyViewsSchedulesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetJourneyViewsSchedules(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetJourneyViewsSchedules(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // PatchJourneyActionmap calls the PATCH /api/v2/journey/actionmaps/{actionMapId} endpoint.

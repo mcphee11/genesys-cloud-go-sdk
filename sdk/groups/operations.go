@@ -123,6 +123,60 @@ func GetGroupMembers(
 	return out, nil
 }
 
+// GetGroupMembersAllPages fetches all pages from GetGroupMembers and concatenates Entities into a single *UserEntityListing.
+func GetGroupMembersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	groupId string,
+	opts *GetGroupMembersOptions,
+) (*UserEntityListing, error) {
+	var reqOpts GetGroupMembersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGroupMembers(
+		ctx,
+		c,
+		groupId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGroupMembers(
+			ctx,
+			c,
+			groupId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetGroupProfileOptions struct {
 	Fields *string
 }
@@ -199,6 +253,57 @@ func GetGroups(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetGroupsAllPages fetches all pages from GetGroups and concatenates Entities into a single *GroupEntityListing.
+func GetGroupsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetGroupsOptions,
+) (*GroupEntityListing, error) {
+	var reqOpts GetGroupsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGroups(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGroups(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetGroupsSearchOptions struct {
@@ -281,6 +386,59 @@ func GetProfilesGroups(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetProfilesGroupsAllPages fetches all pages from GetProfilesGroups and concatenates Entities into a single *GroupProfileEntityListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetProfilesGroupsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetProfilesGroupsOptions,
+) (*GroupProfileEntityListing, error) {
+	var reqOpts GetProfilesGroupsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetProfilesGroups(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetProfilesGroups(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // PostGroupMembers calls the POST /api/v2/groups/{groupId}/members endpoint.

@@ -441,6 +441,63 @@ func GetConversationCommunicationInternalmessages(
 	return out, nil
 }
 
+// GetConversationCommunicationInternalmessagesAllPages fetches all pages from GetConversationCommunicationInternalmessages and concatenates Entities into a single *InternalMessageDataEntityListing.
+func GetConversationCommunicationInternalmessagesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	conversationId string,
+	communicationId string,
+	opts *GetConversationCommunicationInternalmessagesOptions,
+) (*InternalMessageDataEntityListing, error) {
+	var reqOpts GetConversationCommunicationInternalmessagesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationCommunicationInternalmessages(
+		ctx,
+		c,
+		conversationId,
+		communicationId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationCommunicationInternalmessages(
+			ctx,
+			c,
+			conversationId,
+			communicationId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetConversationCustomattribute calls the GET /api/v2/conversations/{conversationId}/customattributes/{attributesId} endpoint.
 // Get custom attributes by id
 func GetConversationCustomattribute(
@@ -991,6 +1048,57 @@ func GetConversationsCallsHistory(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsCallsHistoryAllPages fetches all pages from GetConversationsCallsHistory and concatenates Entities into a single *CallHistoryConversationEntityListing.
+func GetConversationsCallsHistoryAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsCallsHistoryOptions,
+) (*CallHistoryConversationEntityListing, error) {
+	var reqOpts GetConversationsCallsHistoryOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsCallsHistory(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsCallsHistory(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetConversationsCallsMaximumconferenceparties calls the GET /api/v2/conversations/calls/maximumconferenceparties endpoint.
@@ -1587,6 +1695,63 @@ func GetConversationsMessageCommunicationMessagesMedia(
 	return out, nil
 }
 
+// GetConversationsMessageCommunicationMessagesMediaAllPages fetches all pages from GetConversationsMessageCommunicationMessagesMedia and concatenates Entities into a single *MessageMediaListing.
+func GetConversationsMessageCommunicationMessagesMediaAllPages(
+	ctx context.Context,
+	c *client.Client,
+	conversationId string,
+	communicationId string,
+	opts *GetConversationsMessageCommunicationMessagesMediaOptions,
+) (*MessageMediaListing, error) {
+	var reqOpts GetConversationsMessageCommunicationMessagesMediaOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessageCommunicationMessagesMedia(
+		ctx,
+		c,
+		conversationId,
+		communicationId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessageCommunicationMessagesMedia(
+			ctx,
+			c,
+			conversationId,
+			communicationId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetConversationsMessageCommunicationMessagesMediaMediaId calls the GET /api/v2/conversations/messages/{conversationId}/communications/{communicationId}/messages/media/{mediaId} endpoint.
 // Get media
 //
@@ -1781,6 +1946,57 @@ func GetConversationsMessagesCachedmedia(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsMessagesCachedmediaAllPages fetches all pages from GetConversationsMessagesCachedmedia and concatenates Entities into a single *CachedMediaItemEntityListing.
+func GetConversationsMessagesCachedmediaAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagesCachedmediaOptions,
+) (*CachedMediaItemEntityListing, error) {
+	var reqOpts GetConversationsMessagesCachedmediaOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagesCachedmedia(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagesCachedmedia(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetConversationsMessagesCachedmediaCachedMediaItemId calls the GET /api/v2/conversations/messages/cachedmedia/{cachedMediaItemId} endpoint.
@@ -2003,6 +2219,57 @@ func GetConversationsMessagingIntegrations(
 	return out, nil
 }
 
+// GetConversationsMessagingIntegrationsAllPages fetches all pages from GetConversationsMessagingIntegrations and concatenates Entities into a single *MessagingIntegrationEntityListing.
+func GetConversationsMessagingIntegrationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingIntegrationsOptions,
+) (*MessagingIntegrationEntityListing, error) {
+	var reqOpts GetConversationsMessagingIntegrationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingIntegrations(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingIntegrations(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetConversationsMessagingIntegrationsAppleOptions struct {
 	PageSize           *int
 	PageNumber         *int
@@ -2043,6 +2310,57 @@ func GetConversationsMessagingIntegrationsApple(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsMessagingIntegrationsAppleAllPages fetches all pages from GetConversationsMessagingIntegrationsApple and concatenates Entities into a single *AppleIntegrationEntityListing.
+func GetConversationsMessagingIntegrationsAppleAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingIntegrationsAppleOptions,
+) (*AppleIntegrationEntityListing, error) {
+	var reqOpts GetConversationsMessagingIntegrationsAppleOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingIntegrationsApple(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingIntegrationsApple(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetConversationsMessagingIntegrationsAppleIntegrationIdOptions struct {
@@ -2115,6 +2433,57 @@ func GetConversationsMessagingIntegrationsFacebook(
 	return out, nil
 }
 
+// GetConversationsMessagingIntegrationsFacebookAllPages fetches all pages from GetConversationsMessagingIntegrationsFacebook and concatenates Entities into a single *FacebookIntegrationEntityListing.
+func GetConversationsMessagingIntegrationsFacebookAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingIntegrationsFacebookOptions,
+) (*FacebookIntegrationEntityListing, error) {
+	var reqOpts GetConversationsMessagingIntegrationsFacebookOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingIntegrationsFacebook(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingIntegrationsFacebook(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetConversationsMessagingIntegrationsFacebookIntegrationIdOptions struct {
 	Expand *string
 }
@@ -2183,6 +2552,57 @@ func GetConversationsMessagingIntegrationsInstagram(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsMessagingIntegrationsInstagramAllPages fetches all pages from GetConversationsMessagingIntegrationsInstagram and concatenates Entities into a single *InstagramIntegrationEntityListing.
+func GetConversationsMessagingIntegrationsInstagramAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingIntegrationsInstagramOptions,
+) (*InstagramIntegrationEntityListing, error) {
+	var reqOpts GetConversationsMessagingIntegrationsInstagramOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingIntegrationsInstagram(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingIntegrationsInstagram(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetConversationsMessagingIntegrationsInstagramIntegrationIdOptions struct {
@@ -2257,6 +2677,57 @@ func GetConversationsMessagingIntegrationsOpen(
 	return out, nil
 }
 
+// GetConversationsMessagingIntegrationsOpenAllPages fetches all pages from GetConversationsMessagingIntegrationsOpen and concatenates Entities into a single *OpenIntegrationEntityListing.
+func GetConversationsMessagingIntegrationsOpenAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingIntegrationsOpenOptions,
+) (*OpenIntegrationEntityListing, error) {
+	var reqOpts GetConversationsMessagingIntegrationsOpenOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingIntegrationsOpen(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingIntegrationsOpen(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetConversationsMessagingIntegrationsOpenIntegrationIdOptions struct {
 	Expand *string
 }
@@ -2327,6 +2798,57 @@ func GetConversationsMessagingIntegrationsTwitter(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsMessagingIntegrationsTwitterAllPages fetches all pages from GetConversationsMessagingIntegrationsTwitter and concatenates Entities into a single *TwitterIntegrationEntityListing.
+func GetConversationsMessagingIntegrationsTwitterAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingIntegrationsTwitterOptions,
+) (*TwitterIntegrationEntityListing, error) {
+	var reqOpts GetConversationsMessagingIntegrationsTwitterOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingIntegrationsTwitter(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingIntegrationsTwitter(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetConversationsMessagingIntegrationsTwitterIntegrationIdOptions struct {
@@ -2413,6 +2935,57 @@ func GetConversationsMessagingIntegrationsWhatsapp(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsMessagingIntegrationsWhatsappAllPages fetches all pages from GetConversationsMessagingIntegrationsWhatsapp and concatenates Entities into a single *WhatsAppIntegrationEntityListing.
+func GetConversationsMessagingIntegrationsWhatsappAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingIntegrationsWhatsappOptions,
+) (*WhatsAppIntegrationEntityListing, error) {
+	var reqOpts GetConversationsMessagingIntegrationsWhatsappOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingIntegrationsWhatsapp(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingIntegrationsWhatsapp(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetConversationsMessagingIntegrationsWhatsappIntegrationIdOptions struct {
@@ -2525,6 +3098,57 @@ func GetConversationsMessagingSettings(
 	return out, nil
 }
 
+// GetConversationsMessagingSettingsAllPages fetches all pages from GetConversationsMessagingSettings and concatenates Entities into a single *MessagingConfigListing.
+func GetConversationsMessagingSettingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingSettingsOptions,
+) (*MessagingConfigListing, error) {
+	var reqOpts GetConversationsMessagingSettingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingSettings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingSettings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetConversationsMessagingSettingsDefault calls the GET /api/v2/conversations/messaging/settings/default endpoint.
 // Get the organization's default settings that will be used as the default when creating an integration.
 //
@@ -2571,6 +3195,57 @@ func GetConversationsMessagingSupportedcontent(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetConversationsMessagingSupportedcontentAllPages fetches all pages from GetConversationsMessagingSupportedcontent and concatenates Entities into a single *SupportedContentListing.
+func GetConversationsMessagingSupportedcontentAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetConversationsMessagingSupportedcontentOptions,
+) (*SupportedContentListing, error) {
+	var reqOpts GetConversationsMessagingSupportedcontentOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetConversationsMessagingSupportedcontent(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetConversationsMessagingSupportedcontent(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetConversationsMessagingSupportedcontentDefault calls the GET /api/v2/conversations/messaging/supportedcontent/default endpoint.

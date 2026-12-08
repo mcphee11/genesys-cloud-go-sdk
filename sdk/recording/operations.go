@@ -447,6 +447,57 @@ func GetOrphanrecordings(
 	return out, nil
 }
 
+// GetOrphanrecordingsAllPages fetches all pages from GetOrphanrecordings and concatenates Entities into a single *OrphanRecordingListing.
+func GetOrphanrecordingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOrphanrecordingsOptions,
+) (*OrphanRecordingListing, error) {
+	var reqOpts GetOrphanrecordingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOrphanrecordings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOrphanrecordings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRecordingBatchrequest calls the GET /api/v2/recording/batchrequests/{jobId} endpoint.
 // Get the status and results for a batch request job, only the user that submitted the job may retrieve results. Each result may contain either a URL to a recording or an error; additionally, a recording could be associated with multiple results.
 func GetRecordingBatchrequest(
@@ -535,6 +586,57 @@ func GetRecordingCrossplatformMediaretentionpolicies(
 	return out, nil
 }
 
+// GetRecordingCrossplatformMediaretentionpoliciesAllPages fetches all pages from GetRecordingCrossplatformMediaretentionpolicies and concatenates Entities into a single *PolicyEntityListing.
+func GetRecordingCrossplatformMediaretentionpoliciesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRecordingCrossplatformMediaretentionpoliciesOptions,
+) (*PolicyEntityListing, error) {
+	var reqOpts GetRecordingCrossplatformMediaretentionpoliciesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRecordingCrossplatformMediaretentionpolicies(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRecordingCrossplatformMediaretentionpolicies(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRecordingCrossplatformMediaretentionpolicy calls the GET /api/v2/recording/crossplatform/mediaretentionpolicies/{policyId} endpoint.
 // Get a media retention policy
 func GetRecordingCrossplatformMediaretentionpolicy(
@@ -611,6 +713,60 @@ func GetRecordingJobFailedrecordings(
 	return out, nil
 }
 
+// GetRecordingJobFailedrecordingsAllPages fetches all pages from GetRecordingJobFailedrecordings and concatenates Entities into a single *FailedRecordingEntityListing.
+func GetRecordingJobFailedrecordingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	jobId string,
+	opts *GetRecordingJobFailedrecordingsOptions,
+) (*FailedRecordingEntityListing, error) {
+	var reqOpts GetRecordingJobFailedrecordingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRecordingJobFailedrecordings(
+		ctx,
+		c,
+		jobId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRecordingJobFailedrecordings(
+			ctx,
+			c,
+			jobId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetRecordingJobsOptions struct {
 	PageSize       *int
 	PageNumber     *int
@@ -663,6 +819,57 @@ func GetRecordingJobs(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRecordingJobsAllPages fetches all pages from GetRecordingJobs and concatenates Entities into a single *RecordingJobEntityListing.
+func GetRecordingJobsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRecordingJobsOptions,
+) (*RecordingJobEntityListing, error) {
+	var reqOpts GetRecordingJobsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRecordingJobs(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRecordingJobs(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetRecordingKeyconfiguration calls the GET /api/v2/recording/keyconfigurations/{keyConfigurationId} endpoint.
@@ -769,6 +976,57 @@ func GetRecordingMediaretentionpolicies(
 	return out, nil
 }
 
+// GetRecordingMediaretentionpoliciesAllPages fetches all pages from GetRecordingMediaretentionpolicies and concatenates Entities into a single *PolicyEntityListing.
+func GetRecordingMediaretentionpoliciesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRecordingMediaretentionpoliciesOptions,
+) (*PolicyEntityListing, error) {
+	var reqOpts GetRecordingMediaretentionpoliciesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRecordingMediaretentionpolicies(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRecordingMediaretentionpolicies(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRecordingMediaretentionpolicy calls the GET /api/v2/recording/mediaretentionpolicies/{policyId} endpoint.
 // Get a media retention policy
 func GetRecordingMediaretentionpolicy(
@@ -815,6 +1073,57 @@ func GetRecordingRecordingkeys(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRecordingRecordingkeysAllPages fetches all pages from GetRecordingRecordingkeys and concatenates Entities into a single *EncryptionKeyEntityListing.
+func GetRecordingRecordingkeysAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRecordingRecordingkeysOptions,
+) (*EncryptionKeyEntityListing, error) {
+	var reqOpts GetRecordingRecordingkeysOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRecordingRecordingkeys(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRecordingRecordingkeys(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetRecordingRecordingkeysRotationschedule calls the GET /api/v2/recording/recordingkeys/rotationschedule endpoint.

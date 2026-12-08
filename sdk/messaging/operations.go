@@ -111,6 +111,59 @@ func GetMessagingSettings(
 	return out, nil
 }
 
+// GetMessagingSettingsAllPages fetches all pages from GetMessagingSettings and concatenates Entities into a single *MessagingConfigListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetMessagingSettingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetMessagingSettingsOptions,
+) (*MessagingConfigListing, error) {
+	var reqOpts GetMessagingSettingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetMessagingSettings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetMessagingSettings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetMessagingSettingsDefault calls the GET /api/v2/messaging/settings/default endpoint.
 // Get the organization's default settings that will be used as the default when creating an integration.
 //
@@ -163,6 +216,59 @@ func GetMessagingSupportedcontent(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetMessagingSupportedcontentAllPages fetches all pages from GetMessagingSupportedcontent and concatenates Entities into a single *SupportedContentListing.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetMessagingSupportedcontentAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetMessagingSupportedcontentOptions,
+) (*SupportedContentListing, error) {
+	var reqOpts GetMessagingSupportedcontentOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetMessagingSupportedcontent(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetMessagingSupportedcontent(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetMessagingSupportedcontentSupportedContentId calls the GET /api/v2/messaging/supportedcontent/{supportedContentId} endpoint.

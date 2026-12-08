@@ -2009,6 +2009,57 @@ func GetKnowledgeSourcesTags(
 	return out, nil
 }
 
+// GetKnowledgeSourcesTagsAllPages fetches all pages from GetKnowledgeSourcesTags and concatenates Entities into a single *OrgV3SourcesTagsResponse.
+func GetKnowledgeSourcesTagsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetKnowledgeSourcesTagsOptions,
+) (*OrgV3SourcesTagsResponse, error) {
+	var reqOpts GetKnowledgeSourcesTagsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetKnowledgeSourcesTags(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetKnowledgeSourcesTags(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetKnowledgeSourcesTagsGroupedOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -2041,6 +2092,57 @@ func GetKnowledgeSourcesTagsGrouped(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetKnowledgeSourcesTagsGroupedAllPages fetches all pages from GetKnowledgeSourcesTagsGrouped and concatenates Entities into a single *V3SourceTagsGroupedResponse.
+func GetKnowledgeSourcesTagsGroupedAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetKnowledgeSourcesTagsGroupedOptions,
+) (*V3SourceTagsGroupedResponse, error) {
+	var reqOpts GetKnowledgeSourcesTagsGroupedOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetKnowledgeSourcesTagsGrouped(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetKnowledgeSourcesTagsGrouped(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // PatchKnowledgeConnection calls the PATCH /api/v2/knowledge/connections/{connectionId} endpoint.

@@ -293,6 +293,60 @@ func GetOrgauthorizationTrusteeGroups(
 	return out, nil
 }
 
+// GetOrgauthorizationTrusteeGroupsAllPages fetches all pages from GetOrgauthorizationTrusteeGroups and concatenates Entities into a single *TrustGroupEntityListing.
+func GetOrgauthorizationTrusteeGroupsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	trusteeOrgId string,
+	opts *GetOrgauthorizationTrusteeGroupsOptions,
+) (*TrustGroupEntityListing, error) {
+	var reqOpts GetOrgauthorizationTrusteeGroupsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOrgauthorizationTrusteeGroups(
+		ctx,
+		c,
+		trusteeOrgId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOrgauthorizationTrusteeGroups(
+			ctx,
+			c,
+			trusteeOrgId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOrgauthorizationTrusteeUser calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId}/users/{trusteeUserId} endpoint.
 // Get Trustee User
 func GetOrgauthorizationTrusteeUser(
@@ -365,6 +419,60 @@ func GetOrgauthorizationTrusteeUsers(
 	return out, nil
 }
 
+// GetOrgauthorizationTrusteeUsersAllPages fetches all pages from GetOrgauthorizationTrusteeUsers and concatenates Entities into a single *TrustUserEntityListing.
+func GetOrgauthorizationTrusteeUsersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	trusteeOrgId string,
+	opts *GetOrgauthorizationTrusteeUsersOptions,
+) (*TrustUserEntityListing, error) {
+	var reqOpts GetOrgauthorizationTrusteeUsersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOrgauthorizationTrusteeUsers(
+		ctx,
+		c,
+		trusteeOrgId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOrgauthorizationTrusteeUsers(
+			ctx,
+			c,
+			trusteeOrgId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetOrgauthorizationTrusteesOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -393,6 +501,57 @@ func GetOrgauthorizationTrustees(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOrgauthorizationTrusteesAllPages fetches all pages from GetOrgauthorizationTrustees and concatenates Entities into a single *TrustEntityListing.
+func GetOrgauthorizationTrusteesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOrgauthorizationTrusteesOptions,
+) (*TrustEntityListing, error) {
+	var reqOpts GetOrgauthorizationTrusteesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOrgauthorizationTrustees(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOrgauthorizationTrustees(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetOrgauthorizationTrusteesCare calls the GET /api/v2/orgauthorization/trustees/care endpoint.
@@ -535,6 +694,60 @@ func GetOrgauthorizationTrustorGroups(
 	return out, nil
 }
 
+// GetOrgauthorizationTrustorGroupsAllPages fetches all pages from GetOrgauthorizationTrustorGroups and concatenates Entities into a single *TrustGroupEntityListing.
+func GetOrgauthorizationTrustorGroupsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	trustorOrgId string,
+	opts *GetOrgauthorizationTrustorGroupsOptions,
+) (*TrustGroupEntityListing, error) {
+	var reqOpts GetOrgauthorizationTrustorGroupsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOrgauthorizationTrustorGroups(
+		ctx,
+		c,
+		trustorOrgId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOrgauthorizationTrustorGroups(
+			ctx,
+			c,
+			trustorOrgId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOrgauthorizationTrustorUser calls the GET /api/v2/orgauthorization/trustors/{trustorOrgId}/users/{trusteeUserId} endpoint.
 // Get Trustee User
 func GetOrgauthorizationTrustorUser(
@@ -587,6 +800,60 @@ func GetOrgauthorizationTrustorUsers(
 	return out, nil
 }
 
+// GetOrgauthorizationTrustorUsersAllPages fetches all pages from GetOrgauthorizationTrustorUsers and concatenates Entities into a single *TrustUserEntityListing.
+func GetOrgauthorizationTrustorUsersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	trustorOrgId string,
+	opts *GetOrgauthorizationTrustorUsersOptions,
+) (*TrustUserEntityListing, error) {
+	var reqOpts GetOrgauthorizationTrustorUsersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOrgauthorizationTrustorUsers(
+		ctx,
+		c,
+		trustorOrgId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOrgauthorizationTrustorUsers(
+			ctx,
+			c,
+			trustorOrgId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetOrgauthorizationTrustorsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -615,6 +882,57 @@ func GetOrgauthorizationTrustors(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOrgauthorizationTrustorsAllPages fetches all pages from GetOrgauthorizationTrustors and concatenates Entities into a single *TrustorEntityListing.
+func GetOrgauthorizationTrustorsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOrgauthorizationTrustorsOptions,
+) (*TrustorEntityListing, error) {
+	var reqOpts GetOrgauthorizationTrustorsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOrgauthorizationTrustors(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOrgauthorizationTrustors(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // PostOrgauthorizationPairings calls the POST /api/v2/orgauthorization/pairings endpoint.

@@ -695,6 +695,60 @@ func GetRoutingEmailDomainRoutes(
 	return out, nil
 }
 
+// GetRoutingEmailDomainRoutesAllPages fetches all pages from GetRoutingEmailDomainRoutes and concatenates Entities into a single *InboundRouteEntityListing.
+func GetRoutingEmailDomainRoutesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	domainName string,
+	opts *GetRoutingEmailDomainRoutesOptions,
+) (*InboundRouteEntityListing, error) {
+	var reqOpts GetRoutingEmailDomainRoutesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingEmailDomainRoutes(
+		ctx,
+		c,
+		domainName,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingEmailDomainRoutes(
+			ctx,
+			c,
+			domainName,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRoutingEmailDomainVerification calls the GET /api/v2/routing/email/domains/{domainId}/verification endpoint.
 // Get domain verification settings
 func GetRoutingEmailDomainVerification(
@@ -753,6 +807,57 @@ func GetRoutingEmailDomains(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRoutingEmailDomainsAllPages fetches all pages from GetRoutingEmailDomains and concatenates Entities into a single *InboundDomainEntityListing.
+func GetRoutingEmailDomainsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingEmailDomainsOptions,
+) (*InboundDomainEntityListing, error) {
+	var reqOpts GetRoutingEmailDomainsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingEmailDomains(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingEmailDomains(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetRoutingEmailOutboundDomainOptions struct {
@@ -839,6 +944,57 @@ func GetRoutingEmailOutboundDomains(
 	return out, nil
 }
 
+// GetRoutingEmailOutboundDomainsAllPages fetches all pages from GetRoutingEmailOutboundDomains and concatenates Entities into a single *OutboundDomainEntityListing.
+func GetRoutingEmailOutboundDomainsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingEmailOutboundDomainsOptions,
+) (*OutboundDomainEntityListing, error) {
+	var reqOpts GetRoutingEmailOutboundDomainsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingEmailOutboundDomains(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingEmailOutboundDomains(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetRoutingEmailSettingOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -867,6 +1023,57 @@ func GetRoutingEmailSetting(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRoutingEmailSettingAllPages fetches all pages from GetRoutingEmailSetting and concatenates Entities into a single *EmailSettingEntityListing.
+func GetRoutingEmailSettingAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingEmailSettingOptions,
+) (*EmailSettingEntityListing, error) {
+	var reqOpts GetRoutingEmailSettingOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingEmailSetting(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingEmailSetting(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetRoutingEmailSettingEmailSettingId calls the GET /api/v2/routing/email/setting/{emailSettingId} endpoint.
@@ -965,6 +1172,57 @@ func GetRoutingLanguages(
 	return out, nil
 }
 
+// GetRoutingLanguagesAllPages fetches all pages from GetRoutingLanguages and concatenates Entities into a single *LanguageEntityListing.
+func GetRoutingLanguagesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingLanguagesOptions,
+) (*LanguageEntityListing, error) {
+	var reqOpts GetRoutingLanguagesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingLanguages(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingLanguages(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRoutingMessageRecipient calls the GET /api/v2/routing/message/recipients/{recipientId} endpoint.
 // Get a recipient
 func GetRoutingMessageRecipient(
@@ -1019,6 +1277,57 @@ func GetRoutingMessageRecipients(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRoutingMessageRecipientsAllPages fetches all pages from GetRoutingMessageRecipients and concatenates Entities into a single *RecipientListing.
+func GetRoutingMessageRecipientsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingMessageRecipientsOptions,
+) (*RecipientListing, error) {
+	var reqOpts GetRoutingMessageRecipientsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingMessageRecipients(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingMessageRecipients(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetRoutingPredictor calls the GET /api/v2/routing/predictors/{predictorId} endpoint.
@@ -1559,6 +1868,62 @@ func GetRoutingQueueUsers(
 	return out, nil
 }
 
+// GetRoutingQueueUsersAllPages fetches all pages from GetRoutingQueueUsers and concatenates Entities into a single *QueueMemberEntityListingV1.
+//
+// Deprecated: This endpoint is deprecated in Genesys Cloud.
+func GetRoutingQueueUsersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	queueId string,
+	opts *GetRoutingQueueUsersOptions,
+) (*QueueMemberEntityListingV1, error) {
+	var reqOpts GetRoutingQueueUsersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingQueueUsers(
+		ctx,
+		c,
+		queueId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingQueueUsers(
+			ctx,
+			c,
+			queueId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetRoutingQueueWrapupcodesOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1593,6 +1958,60 @@ func GetRoutingQueueWrapupcodes(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRoutingQueueWrapupcodesAllPages fetches all pages from GetRoutingQueueWrapupcodes and concatenates Entities into a single *WrapupCodeEntityListing.
+func GetRoutingQueueWrapupcodesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	queueId string,
+	opts *GetRoutingQueueWrapupcodesOptions,
+) (*WrapupCodeEntityListing, error) {
+	var reqOpts GetRoutingQueueWrapupcodesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingQueueWrapupcodes(
+		ctx,
+		c,
+		queueId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingQueueWrapupcodes(
+			ctx,
+			c,
+			queueId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetRoutingQueuesOptions struct {
@@ -1665,6 +2084,57 @@ func GetRoutingQueues(
 	return out, nil
 }
 
+// GetRoutingQueuesAllPages fetches all pages from GetRoutingQueues and concatenates Entities into a single *QueueEntityListing.
+func GetRoutingQueuesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingQueuesOptions,
+) (*QueueEntityListing, error) {
+	var reqOpts GetRoutingQueuesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingQueues(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingQueues(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetRoutingQueuesDivisionviewsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1719,6 +2189,57 @@ func GetRoutingQueuesDivisionviews(
 	return out, nil
 }
 
+// GetRoutingQueuesDivisionviewsAllPages fetches all pages from GetRoutingQueuesDivisionviews and concatenates Entities into a single *QueueEntityListing.
+func GetRoutingQueuesDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingQueuesDivisionviewsOptions,
+) (*QueueEntityListing, error) {
+	var reqOpts GetRoutingQueuesDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingQueuesDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingQueuesDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetRoutingQueuesDivisionviewsAllOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1751,6 +2272,57 @@ func GetRoutingQueuesDivisionviewsAll(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRoutingQueuesDivisionviewsAllAllPages fetches all pages from GetRoutingQueuesDivisionviewsAll and concatenates Entities into a single *QueueEntityListing.
+func GetRoutingQueuesDivisionviewsAllAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingQueuesDivisionviewsAllOptions,
+) (*QueueEntityListing, error) {
+	var reqOpts GetRoutingQueuesDivisionviewsAllOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingQueuesDivisionviewsAll(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingQueuesDivisionviewsAll(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetRoutingQueuesMeOptions struct {
@@ -1789,6 +2361,57 @@ func GetRoutingQueuesMe(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRoutingQueuesMeAllPages fetches all pages from GetRoutingQueuesMe and concatenates Entities into a single *UserQueueEntityListing.
+func GetRoutingQueuesMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingQueuesMeOptions,
+) (*UserQueueEntityListing, error) {
+	var reqOpts GetRoutingQueuesMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingQueuesMe(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingQueuesMe(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetRoutingSettings calls the GET /api/v2/routing/settings endpoint.
@@ -2121,6 +2744,57 @@ func GetRoutingSkills(
 	return out, nil
 }
 
+// GetRoutingSkillsAllPages fetches all pages from GetRoutingSkills and concatenates Entities into a single *SkillEntityListing.
+func GetRoutingSkillsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingSkillsOptions,
+) (*SkillEntityListing, error) {
+	var reqOpts GetRoutingSkillsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingSkills(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingSkills(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRoutingSmsAddress calls the GET /api/v2/routing/sms/addresses/{addressId} endpoint.
 // Get an Address by Id for SMS
 func GetRoutingSmsAddress(
@@ -2167,6 +2841,57 @@ func GetRoutingSmsAddresses(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetRoutingSmsAddressesAllPages fetches all pages from GetRoutingSmsAddresses and concatenates Entities into a single *SmsAddressEntityListing.
+func GetRoutingSmsAddressesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingSmsAddressesOptions,
+) (*SmsAddressEntityListing, error) {
+	var reqOpts GetRoutingSmsAddressesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingSmsAddresses(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingSmsAddresses(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetRoutingSmsAvailablephonenumbersOptions struct {
@@ -2349,6 +3074,57 @@ func GetRoutingSmsPhonenumbers(
 	return out, nil
 }
 
+// GetRoutingSmsPhonenumbersAllPages fetches all pages from GetRoutingSmsPhonenumbers and concatenates Entities into a single *SmsPhoneNumberEntityListing.
+func GetRoutingSmsPhonenumbersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingSmsPhonenumbersOptions,
+) (*SmsPhoneNumberEntityListing, error) {
+	var reqOpts GetRoutingSmsPhonenumbersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingSmsPhonenumbers(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingSmsPhonenumbers(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRoutingUserDirectroutingbackupSettings calls the GET /api/v2/routing/users/{userId}/directroutingbackup/settings endpoint.
 // Get the user's Direct Routing Backup settings.
 func GetRoutingUserDirectroutingbackupSettings(
@@ -2475,6 +3251,57 @@ func GetRoutingUtilizationLabels(
 	return out, nil
 }
 
+// GetRoutingUtilizationLabelsAllPages fetches all pages from GetRoutingUtilizationLabels and concatenates Entities into a single *UtilizationLabelEntityListing.
+func GetRoutingUtilizationLabelsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingUtilizationLabelsOptions,
+) (*UtilizationLabelEntityListing, error) {
+	var reqOpts GetRoutingUtilizationLabelsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingUtilizationLabels(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingUtilizationLabels(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRoutingWrapupcode calls the GET /api/v2/routing/wrapupcodes/{codeId} endpoint.
 // Get details about this wrap-up code.
 func GetRoutingWrapupcode(
@@ -2547,6 +3374,57 @@ func GetRoutingWrapupcodes(
 	return out, nil
 }
 
+// GetRoutingWrapupcodesAllPages fetches all pages from GetRoutingWrapupcodes and concatenates Entities into a single *WrapupCodeEntityListing.
+func GetRoutingWrapupcodesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingWrapupcodesOptions,
+) (*WrapupCodeEntityListing, error) {
+	var reqOpts GetRoutingWrapupcodesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingWrapupcodes(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingWrapupcodes(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetRoutingWrapupcodesDivisionview calls the GET /api/v2/routing/wrapupcodes/divisionviews/{codeId} endpoint.
 // Get a simplified wrap-up code.
 func GetRoutingWrapupcodesDivisionview(
@@ -2617,6 +3495,57 @@ func GetRoutingWrapupcodesDivisionviews(
 	return out, nil
 }
 
+// GetRoutingWrapupcodesDivisionviewsAllPages fetches all pages from GetRoutingWrapupcodesDivisionviews and concatenates Entities into a single *WrapupCodeEntityListing.
+func GetRoutingWrapupcodesDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetRoutingWrapupcodesDivisionviewsOptions,
+) (*WrapupCodeEntityListing, error) {
+	var reqOpts GetRoutingWrapupcodesDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetRoutingWrapupcodesDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetRoutingWrapupcodesDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetUserQueuesOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -2657,6 +3586,60 @@ func GetUserQueues(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetUserQueuesAllPages fetches all pages from GetUserQueues and concatenates Entities into a single *UserQueueEntityListing.
+func GetUserQueuesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	opts *GetUserQueuesOptions,
+) (*UserQueueEntityListing, error) {
+	var reqOpts GetUserQueuesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUserQueues(
+		ctx,
+		c,
+		userId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUserQueues(
+			ctx,
+			c,
+			userId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetUserSkillgroupsOptions struct {

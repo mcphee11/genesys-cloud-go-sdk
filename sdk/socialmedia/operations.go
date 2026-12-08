@@ -305,6 +305,60 @@ func GetSocialmediaEscalationrules(
 	return out, nil
 }
 
+// GetSocialmediaEscalationrulesAllPages fetches all pages from GetSocialmediaEscalationrules and concatenates Entities into a single *SocialEscalationResponseEntityListing.
+func GetSocialmediaEscalationrulesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	divisionId string,
+	opts *GetSocialmediaEscalationrulesOptions,
+) (*SocialEscalationResponseEntityListing, error) {
+	var reqOpts GetSocialmediaEscalationrulesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSocialmediaEscalationrules(
+		ctx,
+		c,
+		divisionId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSocialmediaEscalationrules(
+			ctx,
+			c,
+			divisionId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetSocialmediaTopicOptions struct {
 	IncludeDeleted *bool
 }
@@ -367,6 +421,60 @@ func GetSocialmediaTopicDataingestionrules(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetSocialmediaTopicDataingestionrulesAllPages fetches all pages from GetSocialmediaTopicDataingestionrules and concatenates Entities into a single *GenericDataIngestionRuleResponseEntityListing.
+func GetSocialmediaTopicDataingestionrulesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	topicId string,
+	opts *GetSocialmediaTopicDataingestionrulesOptions,
+) (*GenericDataIngestionRuleResponseEntityListing, error) {
+	var reqOpts GetSocialmediaTopicDataingestionrulesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSocialmediaTopicDataingestionrules(
+		ctx,
+		c,
+		topicId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSocialmediaTopicDataingestionrules(
+			ctx,
+			c,
+			topicId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdOptions struct {
@@ -469,6 +577,63 @@ func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion
 	return out, nil
 }
 
+// GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersionsAllPages fetches all pages from GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersions and concatenates Entities into a single *FacebookDataIngestionRuleVersionResponseEntityListing.
+func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	topicId string,
+	facebookIngestionRuleId string,
+	opts *GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersionsOptions,
+) (*FacebookDataIngestionRuleVersionResponseEntityListing, error) {
+	var reqOpts GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersions(
+		ctx,
+		c,
+		topicId,
+		facebookIngestionRuleId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersions(
+			ctx,
+			c,
+			topicId,
+			facebookIngestionRuleId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdOptions struct {
 	IncludeDeleted *bool
 }
@@ -567,6 +732,63 @@ func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersi
 		return out, err
 	}
 	return out, nil
+}
+
+// GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersionsAllPages fetches all pages from GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersions and concatenates Entities into a single *InstagramDataIngestionRuleVersionResponseEntityListing.
+func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	topicId string,
+	instagramIngestionRuleId string,
+	opts *GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersionsOptions,
+) (*InstagramDataIngestionRuleVersionResponseEntityListing, error) {
+	var reqOpts GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersions(
+		ctx,
+		c,
+		topicId,
+		instagramIngestionRuleId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersions(
+			ctx,
+			c,
+			topicId,
+			instagramIngestionRuleId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetSocialmediaTopicDataingestionrulesOpenOpenIdOptions struct {
@@ -669,6 +891,63 @@ func GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions(
 	return out, nil
 }
 
+// GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionsAllPages fetches all pages from GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions and concatenates Entities into a single *OpenDataIngestionRuleVersionResponseEntityListing.
+func GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	topicId string,
+	openId string,
+	opts *GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionsOptions,
+) (*OpenDataIngestionRuleVersionResponseEntityListing, error) {
+	var reqOpts GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions(
+		ctx,
+		c,
+		topicId,
+		openId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions(
+			ctx,
+			c,
+			topicId,
+			openId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdOptions struct {
 	IncludeDeleted *bool
 }
@@ -769,6 +1048,63 @@ func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions(
 	return out, nil
 }
 
+// GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionsAllPages fetches all pages from GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions and concatenates Entities into a single *TwitterDataIngestionRuleVersionResponseEntityListing.
+func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	topicId string,
+	twitterIngestionRuleId string,
+	opts *GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionsOptions,
+) (*TwitterDataIngestionRuleVersionResponseEntityListing, error) {
+	var reqOpts GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions(
+		ctx,
+		c,
+		topicId,
+		twitterIngestionRuleId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions(
+			ctx,
+			c,
+			topicId,
+			twitterIngestionRuleId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetSocialmediaTopicsOptions struct {
 	PageNumber     *int
 	PageSize       *int
@@ -817,6 +1153,57 @@ func GetSocialmediaTopics(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetSocialmediaTopicsAllPages fetches all pages from GetSocialmediaTopics and concatenates Entities into a single *SocialTopicWithDataIngestionRuleMetadataResponseEntityListing.
+func GetSocialmediaTopicsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetSocialmediaTopicsOptions,
+) (*SocialTopicWithDataIngestionRuleMetadataResponseEntityListing, error) {
+	var reqOpts GetSocialmediaTopicsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSocialmediaTopics(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSocialmediaTopics(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // PatchSocialmediaTopic calls the PATCH /api/v2/socialmedia/topics/{topicId} endpoint.

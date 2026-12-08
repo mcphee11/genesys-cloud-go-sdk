@@ -111,6 +111,57 @@ func GetLicenseUsers(
 	return out, nil
 }
 
+// GetLicenseUsersAllPages fetches all pages from GetLicenseUsers and concatenates Entities into a single *UserLicensesEntityListing.
+func GetLicenseUsersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetLicenseUsersOptions,
+) (*UserLicensesEntityListing, error) {
+	var reqOpts GetLicenseUsersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLicenseUsers(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLicenseUsers(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // PostLicenseInfer calls the POST /api/v2/license/infer endpoint.
 // Get a list of licenses inferred based on a list of roleIds
 func PostLicenseInfer(

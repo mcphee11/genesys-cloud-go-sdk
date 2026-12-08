@@ -1329,6 +1329,57 @@ func GetAnalyticsReportingDashboardsUsers(
 	return out, nil
 }
 
+// GetAnalyticsReportingDashboardsUsersAllPages fetches all pages from GetAnalyticsReportingDashboardsUsers and concatenates Entities into a single *DashboardUserListing.
+func GetAnalyticsReportingDashboardsUsersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetAnalyticsReportingDashboardsUsersOptions,
+) (*DashboardUserListing, error) {
+	var reqOpts GetAnalyticsReportingDashboardsUsersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAnalyticsReportingDashboardsUsers(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAnalyticsReportingDashboardsUsers(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetAnalyticsReportingExportsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1357,6 +1408,57 @@ func GetAnalyticsReportingExports(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetAnalyticsReportingExportsAllPages fetches all pages from GetAnalyticsReportingExports and concatenates Entities into a single *ReportingExportJobListing.
+func GetAnalyticsReportingExportsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetAnalyticsReportingExportsOptions,
+) (*ReportingExportJobListing, error) {
+	var reqOpts GetAnalyticsReportingExportsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAnalyticsReportingExports(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAnalyticsReportingExports(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetAnalyticsReportingExportsMetadata calls the GET /api/v2/analytics/reporting/exports/metadata endpoint.
@@ -1441,6 +1543,63 @@ func GetAnalyticsReportingSettingsDashboardsQuery(
 	return out, nil
 }
 
+// GetAnalyticsReportingSettingsDashboardsQueryAllPages fetches all pages from GetAnalyticsReportingSettingsDashboardsQuery and concatenates Entities into a single *DashboardConfigurationListing.
+func GetAnalyticsReportingSettingsDashboardsQueryAllPages(
+	ctx context.Context,
+	c *client.Client,
+	dashboardType string,
+	dashboardAccessFilter string,
+	opts *GetAnalyticsReportingSettingsDashboardsQueryOptions,
+) (*DashboardConfigurationListing, error) {
+	var reqOpts GetAnalyticsReportingSettingsDashboardsQueryOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAnalyticsReportingSettingsDashboardsQuery(
+		ctx,
+		c,
+		dashboardType,
+		dashboardAccessFilter,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAnalyticsReportingSettingsDashboardsQuery(
+			ctx,
+			c,
+			dashboardType,
+			dashboardAccessFilter,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetAnalyticsReportingSettingsUserDashboardsOptions struct {
 	SortBy       *string
 	PageNumber   *int
@@ -1491,6 +1650,60 @@ func GetAnalyticsReportingSettingsUserDashboards(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetAnalyticsReportingSettingsUserDashboardsAllPages fetches all pages from GetAnalyticsReportingSettingsUserDashboards and concatenates Entities into a single *DashboardConfigurationListing.
+func GetAnalyticsReportingSettingsUserDashboardsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	opts *GetAnalyticsReportingSettingsUserDashboardsOptions,
+) (*DashboardConfigurationListing, error) {
+	var reqOpts GetAnalyticsReportingSettingsUserDashboardsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetAnalyticsReportingSettingsUserDashboards(
+		ctx,
+		c,
+		userId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetAnalyticsReportingSettingsUserDashboards(
+			ctx,
+			c,
+			userId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetAnalyticsResolutionsAggregatesJob calls the GET /api/v2/analytics/resolutions/aggregates/jobs/{jobId} endpoint.

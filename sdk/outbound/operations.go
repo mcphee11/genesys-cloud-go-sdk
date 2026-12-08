@@ -607,6 +607,57 @@ func GetOutboundAttemptlimits(
 	return out, nil
 }
 
+// GetOutboundAttemptlimitsAllPages fetches all pages from GetOutboundAttemptlimits and concatenates Entities into a single *AttemptLimitsEntityListing.
+func GetOutboundAttemptlimitsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundAttemptlimitsOptions,
+) (*AttemptLimitsEntityListing, error) {
+	var reqOpts GetOutboundAttemptlimitsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundAttemptlimits(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundAttemptlimits(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOutboundCallabletimeset calls the GET /api/v2/outbound/callabletimesets/{callableTimeSetId} endpoint.
 // Get callable time set
 func GetOutboundCallabletimeset(
@@ -675,6 +726,57 @@ func GetOutboundCallabletimesets(
 	return out, nil
 }
 
+// GetOutboundCallabletimesetsAllPages fetches all pages from GetOutboundCallabletimesets and concatenates Entities into a single *CallableTimeSetEntityListing.
+func GetOutboundCallabletimesetsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundCallabletimesetsOptions,
+) (*CallableTimeSetEntityListing, error) {
+	var reqOpts GetOutboundCallabletimesetsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundCallabletimesets(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundCallabletimesets(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOutboundCallanalysisresponseset calls the GET /api/v2/outbound/callanalysisresponsesets/{callAnalysisSetId} endpoint.
 // Get a dialer call analysis response set.
 func GetOutboundCallanalysisresponseset(
@@ -741,6 +843,57 @@ func GetOutboundCallanalysisresponsesets(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundCallanalysisresponsesetsAllPages fetches all pages from GetOutboundCallanalysisresponsesets and concatenates Entities into a single *ResponseSetEntityListing.
+func GetOutboundCallanalysisresponsesetsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundCallanalysisresponsesetsOptions,
+) (*ResponseSetEntityListing, error) {
+	var reqOpts GetOutboundCallanalysisresponsesetsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundCallanalysisresponsesets(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundCallanalysisresponsesets(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetOutboundCampaign calls the GET /api/v2/outbound/campaigns/{campaignId} endpoint.
@@ -913,6 +1066,60 @@ func GetOutboundCampaignSkillcombinations(
 	return out, nil
 }
 
+// GetOutboundCampaignSkillcombinationsAllPages fetches all pages from GetOutboundCampaignSkillcombinations and concatenates Entities into a single *PagedSkillCombinationListing.
+func GetOutboundCampaignSkillcombinationsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	campaignId string,
+	opts *GetOutboundCampaignSkillcombinationsOptions,
+) (*PagedSkillCombinationListing, error) {
+	var reqOpts GetOutboundCampaignSkillcombinationsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundCampaignSkillcombinations(
+		ctx,
+		c,
+		campaignId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundCampaignSkillcombinations(
+			ctx,
+			c,
+			campaignId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOutboundCampaignStats calls the GET /api/v2/outbound/campaigns/{campaignId}/stats endpoint.
 // Get statistics about a Dialer Campaign
 func GetOutboundCampaignStats(
@@ -999,6 +1206,57 @@ func GetOutboundCampaignrules(
 	return out, nil
 }
 
+// GetOutboundCampaignrulesAllPages fetches all pages from GetOutboundCampaignrules and concatenates Entities into a single *CampaignRuleEntityListing.
+func GetOutboundCampaignrulesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundCampaignrulesOptions,
+) (*CampaignRuleEntityListing, error) {
+	var reqOpts GetOutboundCampaignrulesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundCampaignrules(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundCampaignrules(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetOutboundCampaignsOptions struct {
 	PageSize                  *int
 	PageNumber                *int
@@ -1077,6 +1335,57 @@ func GetOutboundCampaigns(
 	return out, nil
 }
 
+// GetOutboundCampaignsAllPages fetches all pages from GetOutboundCampaigns and concatenates Entities into a single *CampaignEntityListing.
+func GetOutboundCampaignsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundCampaignsOptions,
+) (*CampaignEntityListing, error) {
+	var reqOpts GetOutboundCampaignsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundCampaigns(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundCampaigns(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetOutboundCampaignsAllOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1133,6 +1442,57 @@ func GetOutboundCampaignsAll(
 	return out, nil
 }
 
+// GetOutboundCampaignsAllAllPages fetches all pages from GetOutboundCampaignsAll and concatenates Entities into a single *CommonCampaignEntityListing.
+func GetOutboundCampaignsAllAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundCampaignsAllOptions,
+) (*CommonCampaignEntityListing, error) {
+	var reqOpts GetOutboundCampaignsAllOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundCampaignsAll(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundCampaignsAll(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetOutboundCampaignsAllDivisionviewsOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -1187,6 +1547,57 @@ func GetOutboundCampaignsAllDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundCampaignsAllDivisionviewsAllPages fetches all pages from GetOutboundCampaignsAllDivisionviews and concatenates Entities into a single *CommonCampaignDivisionViewEntityListing.
+func GetOutboundCampaignsAllDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundCampaignsAllDivisionviewsOptions,
+) (*CommonCampaignDivisionViewEntityListing, error) {
+	var reqOpts GetOutboundCampaignsAllDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundCampaignsAllDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundCampaignsAllDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetOutboundCampaignsDivisionview calls the GET /api/v2/outbound/campaigns/divisionviews/{campaignId} endpoint.
@@ -1261,6 +1672,57 @@ func GetOutboundCampaignsDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundCampaignsDivisionviewsAllPages fetches all pages from GetOutboundCampaignsDivisionviews and concatenates Entities into a single *CampaignDivisionViewListing.
+func GetOutboundCampaignsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundCampaignsDivisionviewsOptions,
+) (*CampaignDivisionViewListing, error) {
+	var reqOpts GetOutboundCampaignsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundCampaignsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundCampaignsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetOutboundContactlistOptions struct {
@@ -1489,6 +1951,57 @@ func GetOutboundContactlistfilters(
 	return out, nil
 }
 
+// GetOutboundContactlistfiltersAllPages fetches all pages from GetOutboundContactlistfilters and concatenates Entities into a single *ContactListFilterEntityListing.
+func GetOutboundContactlistfiltersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundContactlistfiltersOptions,
+) (*ContactListFilterEntityListing, error) {
+	var reqOpts GetOutboundContactlistfiltersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundContactlistfilters(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundContactlistfilters(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetOutboundContactlistsOptions struct {
 	IncludeImportStatus *bool
 	IncludeSize         *bool
@@ -1569,6 +2082,57 @@ func GetOutboundContactlists(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundContactlistsAllPages fetches all pages from GetOutboundContactlists and concatenates Entities into a single *ContactListEntityListing.
+func GetOutboundContactlistsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundContactlistsOptions,
+) (*ContactListEntityListing, error) {
+	var reqOpts GetOutboundContactlistsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundContactlists(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundContactlists(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetOutboundContactlistsDivisionviewOptions struct {
@@ -1667,6 +2231,57 @@ func GetOutboundContactlistsDivisionviews(
 	return out, nil
 }
 
+// GetOutboundContactlistsDivisionviewsAllPages fetches all pages from GetOutboundContactlistsDivisionviews and concatenates Entities into a single *ContactListDivisionViewListing.
+func GetOutboundContactlistsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundContactlistsDivisionviewsOptions,
+) (*ContactListDivisionViewListing, error) {
+	var reqOpts GetOutboundContactlistsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundContactlistsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundContactlistsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOutboundContactlisttemplate calls the GET /api/v2/outbound/contactlisttemplates/{contactListTemplateId} endpoint.
 // Get Contact List Template
 func GetOutboundContactlisttemplate(
@@ -1737,6 +2352,57 @@ func GetOutboundContactlisttemplates(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundContactlisttemplatesAllPages fetches all pages from GetOutboundContactlisttemplates and concatenates Entities into a single *ContactListTemplateEntityListing.
+func GetOutboundContactlisttemplatesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundContactlisttemplatesOptions,
+) (*ContactListTemplateEntityListing, error) {
+	var reqOpts GetOutboundContactlisttemplatesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundContactlisttemplates(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundContactlisttemplates(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetOutboundDiagnosticsCampaignCurrentstate calls the GET /api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate endpoint.
@@ -1847,6 +2513,57 @@ func GetOutboundDigitalrulesets(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundDigitalrulesetsAllPages fetches all pages from GetOutboundDigitalrulesets and concatenates Entities into a single *DigitalRuleSetEntityListing.
+func GetOutboundDigitalrulesetsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundDigitalrulesetsOptions,
+) (*DigitalRuleSetEntityListing, error) {
+	var reqOpts GetOutboundDigitalrulesetsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundDigitalrulesets(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundDigitalrulesets(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetOutboundDnclistOptions struct {
@@ -1995,6 +2712,57 @@ func GetOutboundDnclists(
 	return out, nil
 }
 
+// GetOutboundDnclistsAllPages fetches all pages from GetOutboundDnclists and concatenates Entities into a single *DncListEntityListing.
+func GetOutboundDnclistsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundDnclistsOptions,
+) (*DncListEntityListing, error) {
+	var reqOpts GetOutboundDnclistsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundDnclists(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundDnclists(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetOutboundDnclistsDivisionviewOptions struct {
 	IncludeImportStatus *bool
 	IncludeSize         *bool
@@ -2095,6 +2863,57 @@ func GetOutboundDnclistsDivisionviews(
 	return out, nil
 }
 
+// GetOutboundDnclistsDivisionviewsAllPages fetches all pages from GetOutboundDnclistsDivisionviews and concatenates Entities into a single *DncListDivisionViewListing.
+func GetOutboundDnclistsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundDnclistsDivisionviewsOptions,
+) (*DncListDivisionViewListing, error) {
+	var reqOpts GetOutboundDnclistsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundDnclistsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundDnclistsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOutboundEvent calls the GET /api/v2/outbound/events/{eventId} endpoint.
 // Get Dialer Event
 func GetOutboundEvent(
@@ -2163,6 +2982,57 @@ func GetOutboundEvents(
 	return out, nil
 }
 
+// GetOutboundEventsAllPages fetches all pages from GetOutboundEvents and concatenates Entities into a single *DialerEventEntityListing.
+func GetOutboundEventsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundEventsOptions,
+) (*DialerEventEntityListing, error) {
+	var reqOpts GetOutboundEventsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundEvents(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundEvents(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOutboundFilespecificationtemplate calls the GET /api/v2/outbound/filespecificationtemplates/{fileSpecificationTemplateId} endpoint.
 // Get File Specification Template
 func GetOutboundFilespecificationtemplate(
@@ -2229,6 +3099,57 @@ func GetOutboundFilespecificationtemplates(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundFilespecificationtemplatesAllPages fetches all pages from GetOutboundFilespecificationtemplates and concatenates Entities into a single *FileSpecificationTemplateEntityListing.
+func GetOutboundFilespecificationtemplatesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundFilespecificationtemplatesOptions,
+) (*FileSpecificationTemplateEntityListing, error) {
+	var reqOpts GetOutboundFilespecificationtemplatesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundFilespecificationtemplates(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundFilespecificationtemplates(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetOutboundImporttemplateOptions struct {
@@ -2343,6 +3264,57 @@ func GetOutboundImporttemplates(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundImporttemplatesAllPages fetches all pages from GetOutboundImporttemplates and concatenates Entities into a single *ImportTemplateEntityListing.
+func GetOutboundImporttemplatesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundImporttemplatesOptions,
+) (*ImportTemplateEntityListing, error) {
+	var reqOpts GetOutboundImporttemplatesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundImporttemplates(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundImporttemplates(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetOutboundMessagingcampaign calls the GET /api/v2/outbound/messagingcampaigns/{messagingCampaignId} endpoint.
@@ -2479,6 +3451,57 @@ func GetOutboundMessagingcampaigns(
 	return out, nil
 }
 
+// GetOutboundMessagingcampaignsAllPages fetches all pages from GetOutboundMessagingcampaigns and concatenates Entities into a single *MessagingCampaignEntityListing.
+func GetOutboundMessagingcampaignsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundMessagingcampaignsOptions,
+) (*MessagingCampaignEntityListing, error) {
+	var reqOpts GetOutboundMessagingcampaignsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundMessagingcampaigns(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundMessagingcampaigns(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOutboundMessagingcampaignsDivisionview calls the GET /api/v2/outbound/messagingcampaigns/divisionviews/{messagingCampaignId} endpoint.
 // Get a basic Messaging Campaign information object
 //
@@ -2561,6 +3584,57 @@ func GetOutboundMessagingcampaignsDivisionviews(
 	return out, nil
 }
 
+// GetOutboundMessagingcampaignsDivisionviewsAllPages fetches all pages from GetOutboundMessagingcampaignsDivisionviews and concatenates Entities into a single *MessagingCampaignDivisionViewEntityListing.
+func GetOutboundMessagingcampaignsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundMessagingcampaignsDivisionviewsOptions,
+) (*MessagingCampaignDivisionViewEntityListing, error) {
+	var reqOpts GetOutboundMessagingcampaignsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundMessagingcampaignsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundMessagingcampaignsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetOutboundRuleset calls the GET /api/v2/outbound/rulesets/{ruleSetId} endpoint.
 // Get a Rule Set by ID.
 func GetOutboundRuleset(
@@ -2627,6 +3701,57 @@ func GetOutboundRulesets(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundRulesetsAllPages fetches all pages from GetOutboundRulesets and concatenates Entities into a single *RuleSetEntityListing.
+func GetOutboundRulesetsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundRulesetsOptions,
+) (*RuleSetEntityListing, error) {
+	var reqOpts GetOutboundRulesetsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundRulesets(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundRulesets(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetOutboundSchedulesCampaign calls the GET /api/v2/outbound/schedules/campaigns/{campaignId} endpoint.
@@ -2865,6 +3990,57 @@ func GetOutboundSequences(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetOutboundSequencesAllPages fetches all pages from GetOutboundSequences and concatenates Entities into a single *CampaignSequenceEntityListing.
+func GetOutboundSequencesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetOutboundSequencesOptions,
+) (*CampaignSequenceEntityListing, error) {
+	var reqOpts GetOutboundSequencesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetOutboundSequences(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetOutboundSequences(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetOutboundSettings calls the GET /api/v2/outbound/settings endpoint.

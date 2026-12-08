@@ -167,6 +167,57 @@ func GetSpeechandtextanalyticsCategories(
 	return out, nil
 }
 
+// GetSpeechandtextanalyticsCategoriesAllPages fetches all pages from GetSpeechandtextanalyticsCategories and concatenates Entities into a single *CategoriesEntityListing.
+func GetSpeechandtextanalyticsCategoriesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetSpeechandtextanalyticsCategoriesOptions,
+) (*CategoriesEntityListing, error) {
+	var reqOpts GetSpeechandtextanalyticsCategoriesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSpeechandtextanalyticsCategories(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSpeechandtextanalyticsCategories(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetSpeechandtextanalyticsCategory calls the GET /api/v2/speechandtextanalytics/categories/{categoryId} endpoint.
 // Get a Speech & Text Analytics Category by ID
 func GetSpeechandtextanalyticsCategory(
@@ -233,6 +284,60 @@ func GetSpeechandtextanalyticsConversationCategories(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetSpeechandtextanalyticsConversationCategoriesAllPages fetches all pages from GetSpeechandtextanalyticsConversationCategories and concatenates Entities into a single *ConversationCategoriesEntityListing.
+func GetSpeechandtextanalyticsConversationCategoriesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	conversationId string,
+	opts *GetSpeechandtextanalyticsConversationCategoriesOptions,
+) (*ConversationCategoriesEntityListing, error) {
+	var reqOpts GetSpeechandtextanalyticsConversationCategoriesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSpeechandtextanalyticsConversationCategories(
+		ctx,
+		c,
+		conversationId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSpeechandtextanalyticsConversationCategories(
+			ctx,
+			c,
+			conversationId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline calls the GET /api/v2/speechandtextanalytics/conversations/{conversationId}/communications/{communicationId}/transcriptoutline endpoint.
@@ -631,6 +736,57 @@ func GetSpeechandtextanalyticsProgramsSettingsInsights(
 	return out, nil
 }
 
+// GetSpeechandtextanalyticsProgramsSettingsInsightsAllPages fetches all pages from GetSpeechandtextanalyticsProgramsSettingsInsights and concatenates Entities into a single *ProgramInsightsSettingsEntityListing.
+func GetSpeechandtextanalyticsProgramsSettingsInsightsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetSpeechandtextanalyticsProgramsSettingsInsightsOptions,
+) (*ProgramInsightsSettingsEntityListing, error) {
+	var reqOpts GetSpeechandtextanalyticsProgramsSettingsInsightsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSpeechandtextanalyticsProgramsSettingsInsights(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSpeechandtextanalyticsProgramsSettingsInsights(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetSpeechandtextanalyticsProgramsSettingsProcessingOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -665,6 +821,57 @@ func GetSpeechandtextanalyticsProgramsSettingsProcessing(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetSpeechandtextanalyticsProgramsSettingsProcessingAllPages fetches all pages from GetSpeechandtextanalyticsProgramsSettingsProcessing and concatenates Entities into a single *ProgramProcessingSettingsEntityListing.
+func GetSpeechandtextanalyticsProgramsSettingsProcessingAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetSpeechandtextanalyticsProgramsSettingsProcessingOptions,
+) (*ProgramProcessingSettingsEntityListing, error) {
+	var reqOpts GetSpeechandtextanalyticsProgramsSettingsProcessingOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSpeechandtextanalyticsProgramsSettingsProcessing(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSpeechandtextanalyticsProgramsSettingsProcessing(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetSpeechandtextanalyticsProgramsTopiclinksJob calls the GET /api/v2/speechandtextanalytics/programs/topiclinks/jobs/{jobId} endpoint.
@@ -805,6 +1012,57 @@ func GetSpeechandtextanalyticsReprocessingJobs(
 	return out, nil
 }
 
+// GetSpeechandtextanalyticsReprocessingJobsAllPages fetches all pages from GetSpeechandtextanalyticsReprocessingJobs and concatenates Entities into a single *ReprocessJobEntityListingResponse.
+func GetSpeechandtextanalyticsReprocessingJobsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetSpeechandtextanalyticsReprocessingJobsOptions,
+) (*ReprocessJobEntityListingResponse, error) {
+	var reqOpts GetSpeechandtextanalyticsReprocessingJobsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSpeechandtextanalyticsReprocessingJobs(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSpeechandtextanalyticsReprocessingJobs(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetSpeechandtextanalyticsSentimentDialects calls the GET /api/v2/speechandtextanalytics/sentiment/dialects endpoint.
 // Get the list of Speech & Text Analytics sentiment supported dialects
 func GetSpeechandtextanalyticsSentimentDialects(
@@ -941,6 +1199,55 @@ func GetSpeechandtextanalyticsTopics(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetSpeechandtextanalyticsTopicsAllPages fetches all pages from GetSpeechandtextanalyticsTopics and concatenates Entities into a single *TopicsEntityListing.
+func GetSpeechandtextanalyticsTopicsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetSpeechandtextanalyticsTopicsOptions,
+) (*TopicsEntityListing, error) {
+	var reqOpts GetSpeechandtextanalyticsTopicsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetSpeechandtextanalyticsTopics(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetSpeechandtextanalyticsTopics(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetSpeechandtextanalyticsTopicsDialects calls the GET /api/v2/speechandtextanalytics/topics/dialects endpoint.

@@ -449,6 +449,60 @@ func GetArchitectDependencytracking(
 	return out, nil
 }
 
+// GetArchitectDependencytrackingAllPages fetches all pages from GetArchitectDependencytracking and concatenates Entities into a single *DependencyObjectEntityListing.
+func GetArchitectDependencytrackingAllPages(
+	ctx context.Context,
+	c *client.Client,
+	name string,
+	opts *GetArchitectDependencytrackingOptions,
+) (*DependencyObjectEntityListing, error) {
+	var reqOpts GetArchitectDependencytrackingOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectDependencytracking(
+		ctx,
+		c,
+		name,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectDependencytracking(
+			ctx,
+			c,
+			name,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetArchitectDependencytrackingBuild calls the GET /api/v2/architect/dependencytracking/build endpoint.
 // Get Dependency Tracking build status for an organization
 func GetArchitectDependencytrackingBuild(
@@ -513,6 +567,66 @@ func GetArchitectDependencytrackingConsumedresources(
 	return out, nil
 }
 
+// GetArchitectDependencytrackingConsumedresourcesAllPages fetches all pages from GetArchitectDependencytrackingConsumedresources and concatenates Entities into a single *ConsumedResourcesEntityListing.
+func GetArchitectDependencytrackingConsumedresourcesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	id string,
+	version string,
+	objectType string,
+	opts *GetArchitectDependencytrackingConsumedresourcesOptions,
+) (*ConsumedResourcesEntityListing, error) {
+	var reqOpts GetArchitectDependencytrackingConsumedresourcesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectDependencytrackingConsumedresources(
+		ctx,
+		c,
+		id,
+		version,
+		objectType,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectDependencytrackingConsumedresources(
+			ctx,
+			c,
+			id,
+			version,
+			objectType,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetArchitectDependencytrackingConsumingresourcesOptions struct {
 	ResourceType []string
 	Version      *string
@@ -563,6 +677,63 @@ func GetArchitectDependencytrackingConsumingresources(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectDependencytrackingConsumingresourcesAllPages fetches all pages from GetArchitectDependencytrackingConsumingresources and concatenates Entities into a single *ConsumingResourcesEntityListing.
+func GetArchitectDependencytrackingConsumingresourcesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	id string,
+	objectType string,
+	opts *GetArchitectDependencytrackingConsumingresourcesOptions,
+) (*ConsumingResourcesEntityListing, error) {
+	var reqOpts GetArchitectDependencytrackingConsumingresourcesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectDependencytrackingConsumingresources(
+		ctx,
+		c,
+		id,
+		objectType,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectDependencytrackingConsumingresources(
+			ctx,
+			c,
+			id,
+			objectType,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetArchitectDependencytrackingDeletedresourceconsumersOptions struct {
@@ -617,6 +788,57 @@ func GetArchitectDependencytrackingDeletedresourceconsumers(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectDependencytrackingDeletedresourceconsumersAllPages fetches all pages from GetArchitectDependencytrackingDeletedresourceconsumers and concatenates Entities into a single *DependencyObjectEntityListing.
+func GetArchitectDependencytrackingDeletedresourceconsumersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectDependencytrackingDeletedresourceconsumersOptions,
+) (*DependencyObjectEntityListing, error) {
+	var reqOpts GetArchitectDependencytrackingDeletedresourceconsumersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectDependencytrackingDeletedresourceconsumers(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectDependencytrackingDeletedresourceconsumers(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetArchitectDependencytrackingObjectOptions struct {
@@ -725,6 +947,57 @@ func GetArchitectDependencytrackingTypes(
 	return out, nil
 }
 
+// GetArchitectDependencytrackingTypesAllPages fetches all pages from GetArchitectDependencytrackingTypes and concatenates Entities into a single *DependencyTypeEntityListing.
+func GetArchitectDependencytrackingTypesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectDependencytrackingTypesOptions,
+) (*DependencyTypeEntityListing, error) {
+	var reqOpts GetArchitectDependencytrackingTypesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectDependencytrackingTypes(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectDependencytrackingTypes(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetArchitectDependencytrackingUpdatedresourceconsumersOptions struct {
 	Name                 *string
 	ObjectType           []string
@@ -773,6 +1046,57 @@ func GetArchitectDependencytrackingUpdatedresourceconsumers(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectDependencytrackingUpdatedresourceconsumersAllPages fetches all pages from GetArchitectDependencytrackingUpdatedresourceconsumers and concatenates Entities into a single *DependencyObjectEntityListing.
+func GetArchitectDependencytrackingUpdatedresourceconsumersAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectDependencytrackingUpdatedresourceconsumersOptions,
+) (*DependencyObjectEntityListing, error) {
+	var reqOpts GetArchitectDependencytrackingUpdatedresourceconsumersOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectDependencytrackingUpdatedresourceconsumers(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectDependencytrackingUpdatedresourceconsumers(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetArchitectEmergencygroup calls the GET /api/v2/architect/emergencygroups/{emergencyGroupId} endpoint.
@@ -835,6 +1159,57 @@ func GetArchitectEmergencygroups(
 	return out, nil
 }
 
+// GetArchitectEmergencygroupsAllPages fetches all pages from GetArchitectEmergencygroups and concatenates Entities into a single *EmergencyGroupListing.
+func GetArchitectEmergencygroupsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectEmergencygroupsOptions,
+) (*EmergencyGroupListing, error) {
+	var reqOpts GetArchitectEmergencygroupsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectEmergencygroups(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectEmergencygroups(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetArchitectEmergencygroupsDivisionviewsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -889,6 +1264,57 @@ func GetArchitectEmergencygroupsDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectEmergencygroupsDivisionviewsAllPages fetches all pages from GetArchitectEmergencygroupsDivisionviews and concatenates Entities into a single *EmergencyGroupDivisionViewEntityListing.
+func GetArchitectEmergencygroupsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectEmergencygroupsDivisionviewsOptions,
+) (*EmergencyGroupDivisionViewEntityListing, error) {
+	var reqOpts GetArchitectEmergencygroupsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectEmergencygroupsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectEmergencygroupsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetArchitectGrammarOptions struct {
@@ -1003,6 +1429,57 @@ func GetArchitectGrammars(
 	return out, nil
 }
 
+// GetArchitectGrammarsAllPages fetches all pages from GetArchitectGrammars and concatenates Entities into a single *GrammarListing.
+func GetArchitectGrammarsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectGrammarsOptions,
+) (*GrammarListing, error) {
+	var reqOpts GetArchitectGrammarsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectGrammars(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectGrammars(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetArchitectIvr calls the GET /api/v2/architect/ivrs/{ivrId} endpoint.
 // Get an IVR config.
 func GetArchitectIvr(
@@ -1095,6 +1572,57 @@ func GetArchitectIvrs(
 	return out, nil
 }
 
+// GetArchitectIvrsAllPages fetches all pages from GetArchitectIvrs and concatenates Entities into a single *IVREntityListing.
+func GetArchitectIvrsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectIvrsOptions,
+) (*IVREntityListing, error) {
+	var reqOpts GetArchitectIvrsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectIvrs(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectIvrs(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetArchitectIvrsDivisionviewsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1147,6 +1675,57 @@ func GetArchitectIvrsDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectIvrsDivisionviewsAllPages fetches all pages from GetArchitectIvrsDivisionviews and concatenates Entities into a single *IVRDivisionViewEntityListing.
+func GetArchitectIvrsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectIvrsDivisionviewsOptions,
+) (*IVRDivisionViewEntityListing, error) {
+	var reqOpts GetArchitectIvrsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectIvrsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectIvrsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetArchitectPromptOptions struct {
@@ -1235,6 +1814,63 @@ func GetArchitectPromptHistoryHistoryId(
 	return out, nil
 }
 
+// GetArchitectPromptHistoryHistoryIdAllPages fetches all pages from GetArchitectPromptHistoryHistoryId and concatenates Entities into a single *HistoryListing.
+func GetArchitectPromptHistoryHistoryIdAllPages(
+	ctx context.Context,
+	c *client.Client,
+	promptId string,
+	historyId string,
+	opts *GetArchitectPromptHistoryHistoryIdOptions,
+) (*HistoryListing, error) {
+	var reqOpts GetArchitectPromptHistoryHistoryIdOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectPromptHistoryHistoryId(
+		ctx,
+		c,
+		promptId,
+		historyId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectPromptHistoryHistoryId(
+			ctx,
+			c,
+			promptId,
+			historyId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetArchitectPromptResource calls the GET /api/v2/architect/prompts/{promptId}/resources/{languageCode} endpoint.
 // Get specified user prompt resource
 func GetArchitectPromptResource(
@@ -1287,6 +1923,60 @@ func GetArchitectPromptResources(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectPromptResourcesAllPages fetches all pages from GetArchitectPromptResources and concatenates Entities into a single *PromptAssetEntityListing.
+func GetArchitectPromptResourcesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	promptId string,
+	opts *GetArchitectPromptResourcesOptions,
+) (*PromptAssetEntityListing, error) {
+	var reqOpts GetArchitectPromptResourcesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectPromptResources(
+		ctx,
+		c,
+		promptId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectPromptResources(
+			ctx,
+			c,
+			promptId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetArchitectPromptsOptions struct {
@@ -1361,6 +2051,57 @@ func GetArchitectPrompts(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectPromptsAllPages fetches all pages from GetArchitectPrompts and concatenates Entities into a single *PromptEntityListing.
+func GetArchitectPromptsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectPromptsOptions,
+) (*PromptEntityListing, error) {
+	var reqOpts GetArchitectPromptsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectPrompts(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectPrompts(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetArchitectSchedule calls the GET /api/v2/architect/schedules/{scheduleId} endpoint.
@@ -1451,6 +2192,57 @@ func GetArchitectSchedulegroups(
 	return out, nil
 }
 
+// GetArchitectSchedulegroupsAllPages fetches all pages from GetArchitectSchedulegroups and concatenates Entities into a single *ScheduleGroupEntityListing.
+func GetArchitectSchedulegroupsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectSchedulegroupsOptions,
+) (*ScheduleGroupEntityListing, error) {
+	var reqOpts GetArchitectSchedulegroupsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectSchedulegroups(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectSchedulegroups(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetArchitectSchedulegroupsDivisionviewsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1505,6 +2297,57 @@ func GetArchitectSchedulegroupsDivisionviews(
 	return out, nil
 }
 
+// GetArchitectSchedulegroupsDivisionviewsAllPages fetches all pages from GetArchitectSchedulegroupsDivisionviews and concatenates Entities into a single *ScheduleGroupDivisionViewEntityListing.
+func GetArchitectSchedulegroupsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectSchedulegroupsDivisionviewsOptions,
+) (*ScheduleGroupDivisionViewEntityListing, error) {
+	var reqOpts GetArchitectSchedulegroupsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectSchedulegroupsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectSchedulegroupsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetArchitectSchedulesOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -1551,6 +2394,57 @@ func GetArchitectSchedules(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectSchedulesAllPages fetches all pages from GetArchitectSchedules and concatenates Entities into a single *ScheduleEntityListing.
+func GetArchitectSchedulesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectSchedulesOptions,
+) (*ScheduleEntityListing, error) {
+	var reqOpts GetArchitectSchedulesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectSchedules(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectSchedules(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetArchitectSchedulesDivisionviewsOptions struct {
@@ -1605,6 +2499,57 @@ func GetArchitectSchedulesDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectSchedulesDivisionviewsAllPages fetches all pages from GetArchitectSchedulesDivisionviews and concatenates Entities into a single *ScheduleDivisionViewEntityListing.
+func GetArchitectSchedulesDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectSchedulesDivisionviewsOptions,
+) (*ScheduleDivisionViewEntityListing, error) {
+	var reqOpts GetArchitectSchedulesDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectSchedulesDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectSchedulesDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetArchitectSystempromptOptions struct {
@@ -1693,6 +2638,63 @@ func GetArchitectSystempromptHistoryHistoryId(
 	return out, nil
 }
 
+// GetArchitectSystempromptHistoryHistoryIdAllPages fetches all pages from GetArchitectSystempromptHistoryHistoryId and concatenates Entities into a single *HistoryListing.
+func GetArchitectSystempromptHistoryHistoryIdAllPages(
+	ctx context.Context,
+	c *client.Client,
+	promptId string,
+	historyId string,
+	opts *GetArchitectSystempromptHistoryHistoryIdOptions,
+) (*HistoryListing, error) {
+	var reqOpts GetArchitectSystempromptHistoryHistoryIdOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectSystempromptHistoryHistoryId(
+		ctx,
+		c,
+		promptId,
+		historyId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectSystempromptHistoryHistoryId(
+			ctx,
+			c,
+			promptId,
+			historyId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetArchitectSystempromptResource calls the GET /api/v2/architect/systemprompts/{promptId}/resources/{languageCode} endpoint.
 // Get a system prompt resource.
 func GetArchitectSystempromptResource(
@@ -1751,6 +2753,60 @@ func GetArchitectSystempromptResources(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectSystempromptResourcesAllPages fetches all pages from GetArchitectSystempromptResources and concatenates Entities into a single *SystemPromptAssetEntityListing.
+func GetArchitectSystempromptResourcesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	promptId string,
+	opts *GetArchitectSystempromptResourcesOptions,
+) (*SystemPromptAssetEntityListing, error) {
+	var reqOpts GetArchitectSystempromptResourcesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectSystempromptResources(
+		ctx,
+		c,
+		promptId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectSystempromptResources(
+			ctx,
+			c,
+			promptId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetArchitectSystempromptsOptions struct {
@@ -1815,6 +2871,57 @@ func GetArchitectSystemprompts(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetArchitectSystempromptsAllPages fetches all pages from GetArchitectSystemprompts and concatenates Entities into a single *SystemPromptEntityListing.
+func GetArchitectSystempromptsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetArchitectSystempromptsOptions,
+) (*SystemPromptEntityListing, error) {
+	var reqOpts GetArchitectSystempromptsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetArchitectSystemprompts(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetArchitectSystemprompts(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetFlowOptions struct {
@@ -1891,6 +2998,63 @@ func GetFlowHistoryHistoryId(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetFlowHistoryHistoryIdAllPages fetches all pages from GetFlowHistoryHistoryId and concatenates Entities into a single *HistoryListing.
+func GetFlowHistoryHistoryIdAllPages(
+	ctx context.Context,
+	c *client.Client,
+	flowId string,
+	historyId string,
+	opts *GetFlowHistoryHistoryIdOptions,
+) (*HistoryListing, error) {
+	var reqOpts GetFlowHistoryHistoryIdOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowHistoryHistoryId(
+		ctx,
+		c,
+		flowId,
+		historyId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowHistoryHistoryId(
+			ctx,
+			c,
+			flowId,
+			historyId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetFlowInstancesSettingsLoglevelsOptions struct {
@@ -2131,6 +3295,60 @@ func GetFlowVersions(
 	return out, nil
 }
 
+// GetFlowVersionsAllPages fetches all pages from GetFlowVersions and concatenates Entities into a single *FlowVersionEntityListing.
+func GetFlowVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	flowId string,
+	opts *GetFlowVersionsOptions,
+) (*FlowVersionEntityListing, error) {
+	var reqOpts GetFlowVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowVersions(
+		ctx,
+		c,
+		flowId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowVersions(
+			ctx,
+			c,
+			flowId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetFlowsOptions struct {
 	Type                []string
 	PageNumber          *int
@@ -2241,6 +3459,57 @@ func GetFlows(
 	return out, nil
 }
 
+// GetFlowsAllPages fetches all pages from GetFlows and concatenates Entities into a single *FlowEntityListing.
+func GetFlowsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsOptions,
+) (*FlowEntityListing, error) {
+	var reqOpts GetFlowsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlows(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlows(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetFlowsDatatableOptions struct {
 	Expand *string
 }
@@ -2343,6 +3612,60 @@ func GetFlowsDatatableImportJobs(
 	return out, nil
 }
 
+// GetFlowsDatatableImportJobsAllPages fetches all pages from GetFlowsDatatableImportJobs and concatenates Entities into a single *DataTableImportEntityListing.
+func GetFlowsDatatableImportJobsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	datatableId string,
+	opts *GetFlowsDatatableImportJobsOptions,
+) (*DataTableImportEntityListing, error) {
+	var reqOpts GetFlowsDatatableImportJobsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsDatatableImportJobs(
+		ctx,
+		c,
+		datatableId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsDatatableImportJobs(
+			ctx,
+			c,
+			datatableId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetFlowsDatatableRowOptions struct {
 	Showbrief *bool
 }
@@ -2417,6 +3740,60 @@ func GetFlowsDatatableRows(
 	return out, nil
 }
 
+// GetFlowsDatatableRowsAllPages fetches all pages from GetFlowsDatatableRows and concatenates Entities into a single *DataTableRowEntityListing.
+func GetFlowsDatatableRowsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	datatableId string,
+	opts *GetFlowsDatatableRowsOptions,
+) (*DataTableRowEntityListing, error) {
+	var reqOpts GetFlowsDatatableRowsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsDatatableRows(
+		ctx,
+		c,
+		datatableId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsDatatableRows(
+			ctx,
+			c,
+			datatableId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetFlowsDatatablesOptions struct {
 	Expand     *string
 	PageNumber *int
@@ -2469,6 +3846,57 @@ func GetFlowsDatatables(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetFlowsDatatablesAllPages fetches all pages from GetFlowsDatatables and concatenates Entities into a single *DataTablesDomainEntityListing.
+func GetFlowsDatatablesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsDatatablesOptions,
+) (*DataTablesDomainEntityListing, error) {
+	var reqOpts GetFlowsDatatablesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsDatatables(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsDatatables(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetFlowsDatatablesDivisionviewOptions struct {
@@ -2555,6 +3983,57 @@ func GetFlowsDatatablesDivisionviews(
 	return out, nil
 }
 
+// GetFlowsDatatablesDivisionviewsAllPages fetches all pages from GetFlowsDatatablesDivisionviews and concatenates Entities into a single *DataTablesDomainEntityListing.
+func GetFlowsDatatablesDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsDatatablesDivisionviewsOptions,
+) (*DataTablesDomainEntityListing, error) {
+	var reqOpts GetFlowsDatatablesDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsDatatablesDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsDatatablesDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetFlowsDivisionviewsOptions struct {
 	Type             []string
 	PageNumber       *int
@@ -2631,6 +4110,57 @@ func GetFlowsDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetFlowsDivisionviewsAllPages fetches all pages from GetFlowsDivisionviews and concatenates Entities into a single *FlowDivisionViewEntityListing.
+func GetFlowsDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsDivisionviewsOptions,
+) (*FlowDivisionViewEntityListing, error) {
+	var reqOpts GetFlowsDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetFlowsExecution calls the GET /api/v2/flows/executions/{flowExecutionId} endpoint.
@@ -2811,6 +4341,57 @@ func GetFlowsInstancesSettingsLoglevels(
 	return out, nil
 }
 
+// GetFlowsInstancesSettingsLoglevelsAllPages fetches all pages from GetFlowsInstancesSettingsLoglevels and concatenates Entities into a single *FlowSettingsResponseEntityListing.
+func GetFlowsInstancesSettingsLoglevelsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsInstancesSettingsLoglevelsOptions,
+) (*FlowSettingsResponseEntityListing, error) {
+	var reqOpts GetFlowsInstancesSettingsLoglevelsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsInstancesSettingsLoglevels(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsInstancesSettingsLoglevels(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetFlowsInstancesSettingsLoglevelsCharacteristics calls the GET /api/v2/flows/instances/settings/loglevels/characteristics endpoint.
 // Gets the available flow log level characteristics for this organization.
 //
@@ -2935,6 +4516,60 @@ func GetFlowsLookup(
 	return out, nil
 }
 
+// GetFlowsLookupAllPages fetches all pages from GetFlowsLookup and concatenates Entities into a single *FlowEntityListing.
+func GetFlowsLookupAllPages(
+	ctx context.Context,
+	c *client.Client,
+	id []string,
+	opts *GetFlowsLookupOptions,
+) (*FlowEntityListing, error) {
+	var reqOpts GetFlowsLookupOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsLookup(
+		ctx,
+		c,
+		id,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsLookup(
+			ctx,
+			c,
+			id,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetFlowsMilestone calls the GET /api/v2/flows/milestones/{milestoneId} endpoint.
 // Get a flow milestone
 //
@@ -3019,6 +4654,57 @@ func GetFlowsMilestones(
 	return out, nil
 }
 
+// GetFlowsMilestonesAllPages fetches all pages from GetFlowsMilestones and concatenates Entities into a single *FlowMilestoneListing.
+func GetFlowsMilestonesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsMilestonesOptions,
+) (*FlowMilestoneListing, error) {
+	var reqOpts GetFlowsMilestonesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsMilestones(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsMilestones(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetFlowsMilestonesDivisionviewsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -3073,6 +4759,57 @@ func GetFlowsMilestonesDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetFlowsMilestonesDivisionviewsAllPages fetches all pages from GetFlowsMilestonesDivisionviews and concatenates Entities into a single *FlowMilestoneDivisionViewEntityListing.
+func GetFlowsMilestonesDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsMilestonesDivisionviewsOptions,
+) (*FlowMilestoneDivisionViewEntityListing, error) {
+	var reqOpts GetFlowsMilestonesDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsMilestonesDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsMilestonesDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetFlowsOutcome calls the GET /api/v2/flows/outcomes/{flowOutcomeId} endpoint.
@@ -3159,6 +4896,57 @@ func GetFlowsOutcomes(
 	return out, nil
 }
 
+// GetFlowsOutcomesAllPages fetches all pages from GetFlowsOutcomes and concatenates Entities into a single *FlowOutcomeListing.
+func GetFlowsOutcomesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsOutcomesOptions,
+) (*FlowOutcomeListing, error) {
+	var reqOpts GetFlowsOutcomesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsOutcomes(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsOutcomes(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetFlowsOutcomesDivisionviewsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -3213,6 +5001,57 @@ func GetFlowsOutcomesDivisionviews(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetFlowsOutcomesDivisionviewsAllPages fetches all pages from GetFlowsOutcomesDivisionviews and concatenates Entities into a single *FlowOutcomeDivisionViewEntityListing.
+func GetFlowsOutcomesDivisionviewsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetFlowsOutcomesDivisionviewsOptions,
+) (*FlowOutcomeDivisionViewEntityListing, error) {
+	var reqOpts GetFlowsOutcomesDivisionviewsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetFlowsOutcomesDivisionviews(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetFlowsOutcomesDivisionviews(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetFlowsValidateJobOptions struct {

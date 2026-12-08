@@ -185,6 +185,57 @@ func GetGreetings(
 	return out, nil
 }
 
+// GetGreetingsAllPages fetches all pages from GetGreetings and concatenates Entities into a single *DomainEntityListing.
+func GetGreetingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetGreetingsOptions,
+) (*DomainEntityListing, error) {
+	var reqOpts GetGreetingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGreetings(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGreetings(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 // GetGreetingsDefaults calls the GET /api/v2/greetings/defaults endpoint.
 // Get an Organization's DefaultGreetingList
 func GetGreetingsDefaults(
@@ -231,6 +282,60 @@ func GetGroupGreetings(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetGroupGreetingsAllPages fetches all pages from GetGroupGreetings and concatenates Entities into a single *GreetingListing.
+func GetGroupGreetingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	groupId string,
+	opts *GetGroupGreetingsOptions,
+) (*GreetingListing, error) {
+	var reqOpts GetGroupGreetingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetGroupGreetings(
+		ctx,
+		c,
+		groupId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetGroupGreetings(
+			ctx,
+			c,
+			groupId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetGroupGreetingsDefaults calls the GET /api/v2/groups/{groupId}/greetings/defaults endpoint.
@@ -281,6 +386,60 @@ func GetUserGreetings(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetUserGreetingsAllPages fetches all pages from GetUserGreetings and concatenates Entities into a single *DomainEntityListing.
+func GetUserGreetingsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userId string,
+	opts *GetUserGreetingsOptions,
+) (*DomainEntityListing, error) {
+	var reqOpts GetUserGreetingsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetUserGreetings(
+		ctx,
+		c,
+		userId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetUserGreetings(
+			ctx,
+			c,
+			userId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetUserGreetingsDefaults calls the GET /api/v2/users/{userId}/greetings/defaults endpoint.

@@ -177,6 +177,60 @@ func GetLanguageunderstandingDomainFeedback(
 	return out, nil
 }
 
+// GetLanguageunderstandingDomainFeedbackAllPages fetches all pages from GetLanguageunderstandingDomainFeedback and concatenates Entities into a single *NluFeedbackListing.
+func GetLanguageunderstandingDomainFeedbackAllPages(
+	ctx context.Context,
+	c *client.Client,
+	domainId string,
+	opts *GetLanguageunderstandingDomainFeedbackOptions,
+) (*NluFeedbackListing, error) {
+	var reqOpts GetLanguageunderstandingDomainFeedbackOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLanguageunderstandingDomainFeedback(
+		ctx,
+		c,
+		domainId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLanguageunderstandingDomainFeedback(
+			ctx,
+			c,
+			domainId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetLanguageunderstandingDomainFeedbackFeedbackIdOptions struct {
 	Fields []string
 }
@@ -295,6 +349,60 @@ func GetLanguageunderstandingDomainVersions(
 	return out, nil
 }
 
+// GetLanguageunderstandingDomainVersionsAllPages fetches all pages from GetLanguageunderstandingDomainVersions and concatenates Entities into a single *NluDomainVersionListing.
+func GetLanguageunderstandingDomainVersionsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	domainId string,
+	opts *GetLanguageunderstandingDomainVersionsOptions,
+) (*NluDomainVersionListing, error) {
+	var reqOpts GetLanguageunderstandingDomainVersionsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLanguageunderstandingDomainVersions(
+		ctx,
+		c,
+		domainId,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLanguageunderstandingDomainVersions(
+			ctx,
+			c,
+			domainId,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetLanguageunderstandingDomainsOptions struct {
 	PageNumber *int
 	PageSize   *int
@@ -323,6 +431,57 @@ func GetLanguageunderstandingDomains(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetLanguageunderstandingDomainsAllPages fetches all pages from GetLanguageunderstandingDomains and concatenates Entities into a single *NluDomainListing.
+func GetLanguageunderstandingDomainsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetLanguageunderstandingDomainsOptions,
+) (*NluDomainListing, error) {
+	var reqOpts GetLanguageunderstandingDomainsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLanguageunderstandingDomains(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLanguageunderstandingDomains(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetLanguageunderstandingIgnorephraseOptions struct {
@@ -369,6 +528,60 @@ func GetLanguageunderstandingIgnorephrase(
 	return out, nil
 }
 
+// GetLanguageunderstandingIgnorephraseAllPages fetches all pages from GetLanguageunderstandingIgnorephrase and concatenates Entities into a single *IgnoredMinedPhraseListing.
+func GetLanguageunderstandingIgnorephraseAllPages(
+	ctx context.Context,
+	c *client.Client,
+	languageCode string,
+	opts *GetLanguageunderstandingIgnorephraseOptions,
+) (*IgnoredMinedPhraseListing, error) {
+	var reqOpts GetLanguageunderstandingIgnorephraseOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLanguageunderstandingIgnorephrase(
+		ctx,
+		c,
+		languageCode,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLanguageunderstandingIgnorephrase(
+			ctx,
+			c,
+			languageCode,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetLanguageunderstandingIgnoretopicOptions struct {
 	PageSize   *int
 	PageNumber *int
@@ -411,6 +624,60 @@ func GetLanguageunderstandingIgnoretopic(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetLanguageunderstandingIgnoretopicAllPages fetches all pages from GetLanguageunderstandingIgnoretopic and concatenates Entities into a single *IgnoredMinedTopicListing.
+func GetLanguageunderstandingIgnoretopicAllPages(
+	ctx context.Context,
+	c *client.Client,
+	languageCode string,
+	opts *GetLanguageunderstandingIgnoretopicOptions,
+) (*IgnoredMinedTopicListing, error) {
+	var reqOpts GetLanguageunderstandingIgnoretopicOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLanguageunderstandingIgnoretopic(
+		ctx,
+		c,
+		languageCode,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLanguageunderstandingIgnoretopic(
+			ctx,
+			c,
+			languageCode,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetLanguageunderstandingMiner calls the GET /api/v2/languageunderstanding/miners/{minerId} endpoint.

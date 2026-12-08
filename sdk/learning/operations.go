@@ -205,6 +205,57 @@ func GetLearningAssignments(
 	return out, nil
 }
 
+// GetLearningAssignmentsAllPages fetches all pages from GetLearningAssignments and concatenates Entities into a single *LearningAssignmentsDomainEntity.
+func GetLearningAssignmentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetLearningAssignmentsOptions,
+) (*LearningAssignmentsDomainEntity, error) {
+	var reqOpts GetLearningAssignmentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLearningAssignments(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLearningAssignments(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetLearningAssignmentsMeOptions struct {
 	ModuleId           *string
 	Interval           *string
@@ -287,6 +338,57 @@ func GetLearningAssignmentsMe(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetLearningAssignmentsMeAllPages fetches all pages from GetLearningAssignmentsMe and concatenates Entities into a single *LearningAssignmentsDomainEntity.
+func GetLearningAssignmentsMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetLearningAssignmentsMeOptions,
+) (*LearningAssignmentsDomainEntity, error) {
+	var reqOpts GetLearningAssignmentsMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLearningAssignmentsMe(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLearningAssignmentsMe(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetLearningModuleOptions struct {
@@ -473,6 +575,57 @@ func GetLearningModules(
 	return out, nil
 }
 
+// GetLearningModulesAllPages fetches all pages from GetLearningModules and concatenates Entities into a single *LearningModuleList.
+func GetLearningModulesAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetLearningModulesOptions,
+) (*LearningModuleList, error) {
+	var reqOpts GetLearningModulesOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLearningModules(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLearningModules(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
 type GetLearningModulesAssignmentsOptions struct {
 	PageSize         *int
 	PageNumber       *int
@@ -527,6 +680,60 @@ func GetLearningModulesAssignments(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetLearningModulesAssignmentsAllPages fetches all pages from GetLearningModulesAssignments and concatenates Entities into a single *AssignedLearningModuleDomainEntityListing.
+func GetLearningModulesAssignmentsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	userIds []string,
+	opts *GetLearningModulesAssignmentsOptions,
+) (*AssignedLearningModuleDomainEntityListing, error) {
+	var reqOpts GetLearningModulesAssignmentsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetLearningModulesAssignments(
+		ctx,
+		c,
+		userIds,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetLearningModulesAssignments(
+			ctx,
+			c,
+			userIds,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 // GetLearningModulesCoverartCoverArtId calls the GET /api/v2/learning/modules/coverart/{coverArtId} endpoint.
