@@ -24,6 +24,7 @@ type Operation struct {
 	Tags        []string            `json:"tags"`
 	OperationID string              `json:"operationId"`
 	Summary     string              `json:"summary"`
+	Description string              `json:"description"`
 	Deprecated  bool                `json:"deprecated"`
 	Parameters  []Parameter         `json:"parameters"`
 	Responses   map[string]Response `json:"responses"`
@@ -94,7 +95,7 @@ type EndpointData struct {
 	UsesHeaders         bool
 	BodyType            string // empty if no body
 	ReturnType          string // empty if 204/no content
-	Summary             string
+	DocLines            []string
 	Deprecated          bool
 }
 
@@ -309,18 +310,11 @@ func buildEndpoint(method, path string, op Operation, defs map[string]Schema) (E
 	usedParams := make(map[string]bool)
 	usedOptFields := make(map[string]bool)
 
-	summary := strings.TrimSpace(strings.ReplaceAll(op.Summary, "\n", " "))
-	for _, prefix := range []string{"Deprecated.", "Deprecated:"} {
-		if strings.HasPrefix(strings.ToLower(summary), strings.ToLower(prefix)) {
-			summary = strings.TrimSpace(summary[len(prefix):])
-		}
-	}
-
 	ep := EndpointData{
 		FuncName:   sanitizeGoIdent(op.OperationID),
 		Method:     method,
 		Path:       path,
-		Summary:    summary,
+		DocLines:   buildDocLines(op.Summary, op.Description),
 		Deprecated: op.Deprecated,
 	}
 	if ep.FuncName == "" {
@@ -391,6 +385,48 @@ func buildEndpoint(method, path string, op Operation, defs map[string]Schema) (E
 	}
 
 	return ep, usedDefs
+}
+
+func buildDocLines(summary, description string) []string {
+	s := strings.TrimSpace(summary)
+	d := strings.TrimSpace(description)
+
+	var combined string
+	switch {
+	case s != "" && d != "":
+		if strings.HasPrefix(d, s) {
+			combined = d
+		} else {
+			combined = s + "\n\n" + d
+		}
+	case s != "":
+		combined = s
+	case d != "":
+		combined = d
+	}
+
+	if combined == "" {
+		return nil
+	}
+
+	rawLines := strings.Split(strings.ReplaceAll(combined, "\r\n", "\n"), "\n")
+	lines := make([]string, 0, len(rawLines))
+	prevBlank := false
+
+	for _, line := range rawLines {
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" {
+			if len(lines) > 0 && !prevBlank {
+				lines = append(lines, "")
+				prevBlank = true
+			}
+			continue
+		}
+		lines = append(lines, trimmed)
+		prevBlank = false
+	}
+
+	return lines
 }
 
 // selectSuccessSchema picks the primary 2xx response schema, falling back to
@@ -1162,7 +1198,19 @@ type {{ .OptionsType }} struct {
 {{- end }}
 }
 {{ end }}
-// {{ .FuncName }}: {{ .Summary }}
+{{- if .DocLines }}
+{{- range $i, $line := .DocLines }}
+{{- if eq $i 0 }}
+// {{ $.FuncName }}: {{ $line }}
+{{- else if eq $line "" }}
+//
+{{- else }}
+// {{ $line }}
+{{- end }}
+{{- end }}
+{{- else }}
+// {{ .FuncName }} calls the {{ .Method }} {{ .Path }} endpoint.
+{{- end }}
 {{- if .Deprecated }}
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
