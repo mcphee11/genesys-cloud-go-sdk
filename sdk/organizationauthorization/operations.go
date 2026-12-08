@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteOrgauthorizationTrustee: Delete Org Trust
+// DeleteOrgauthorizationTrustee calls the DELETE /api/v2/orgauthorization/trustees/{trusteeOrgId} endpoint.
+// Delete Org Trust
 func DeleteOrgauthorizationTrustee(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteOrgauthorizationTrustee(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrusteeCloneduser: Deletes cloned user
+// DeleteOrgauthorizationTrusteeCloneduser calls the DELETE /api/v2/orgauthorization/trustees/{trusteeOrgId}/clonedusers/{trusteeUserId} endpoint.
+// Deletes cloned user
 func DeleteOrgauthorizationTrusteeCloneduser(
 	ctx context.Context,
 	c *client.Client,
@@ -37,7 +39,8 @@ func DeleteOrgauthorizationTrusteeCloneduser(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrusteeGroup: Delete Trustee Group
+// DeleteOrgauthorizationTrusteeGroup calls the DELETE /api/v2/orgauthorization/trustees/{trusteeOrgId}/groups/{trusteeGroupId} endpoint.
+// Delete Trustee Group
 func DeleteOrgauthorizationTrusteeGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -52,7 +55,8 @@ func DeleteOrgauthorizationTrusteeGroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrusteeGroupRoles: Delete Trustee Group Roles
+// DeleteOrgauthorizationTrusteeGroupRoles calls the DELETE /api/v2/orgauthorization/trustees/{trusteeOrgId}/groups/{trusteeGroupId}/roles endpoint.
+// Delete Trustee Group Roles
 func DeleteOrgauthorizationTrusteeGroupRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -67,7 +71,8 @@ func DeleteOrgauthorizationTrusteeGroupRoles(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrusteeUser: Delete Trustee User
+// DeleteOrgauthorizationTrusteeUser calls the DELETE /api/v2/orgauthorization/trustees/{trusteeOrgId}/users/{trusteeUserId} endpoint.
+// Delete Trustee User
 func DeleteOrgauthorizationTrusteeUser(
 	ctx context.Context,
 	c *client.Client,
@@ -82,7 +87,8 @@ func DeleteOrgauthorizationTrusteeUser(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrusteeUserRoles: Delete Trustee User Roles
+// DeleteOrgauthorizationTrusteeUserRoles calls the DELETE /api/v2/orgauthorization/trustees/{trusteeOrgId}/users/{trusteeUserId}/roles endpoint.
+// Delete Trustee User Roles
 func DeleteOrgauthorizationTrusteeUserRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -97,7 +103,8 @@ func DeleteOrgauthorizationTrusteeUserRoles(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrustor: Delete Org Trust
+// DeleteOrgauthorizationTrustor calls the DELETE /api/v2/orgauthorization/trustors/{trustorOrgId} endpoint.
+// Delete Org Trust
 func DeleteOrgauthorizationTrustor(
 	ctx context.Context,
 	c *client.Client,
@@ -110,7 +117,8 @@ func DeleteOrgauthorizationTrustor(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrustorCloneduser: Delete Cloned User
+// DeleteOrgauthorizationTrustorCloneduser calls the DELETE /api/v2/orgauthorization/trustors/{trustorOrgId}/clonedusers/{trusteeUserId} endpoint.
+// Delete Cloned User
 func DeleteOrgauthorizationTrustorCloneduser(
 	ctx context.Context,
 	c *client.Client,
@@ -125,7 +133,8 @@ func DeleteOrgauthorizationTrustorCloneduser(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrustorGroup: Delete Trustee Group
+// DeleteOrgauthorizationTrustorGroup calls the DELETE /api/v2/orgauthorization/trustors/{trustorOrgId}/groups/{trustorGroupId} endpoint.
+// Delete Trustee Group
 func DeleteOrgauthorizationTrustorGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -140,7 +149,8 @@ func DeleteOrgauthorizationTrustorGroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrgauthorizationTrustorUser: Delete Trustee User
+// DeleteOrgauthorizationTrustorUser calls the DELETE /api/v2/orgauthorization/trustors/{trustorOrgId}/users/{trusteeUserId} endpoint.
+// Delete Trustee User
 func DeleteOrgauthorizationTrustorUser(
 	ctx context.Context,
 	c *client.Client,
@@ -155,7 +165,8 @@ func DeleteOrgauthorizationTrustorUser(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetOrgauthorizationPairing: Get Pairing Info
+// GetOrgauthorizationPairing calls the GET /api/v2/orgauthorization/pairings/{pairingId} endpoint.
+// Get Pairing Info
 func GetOrgauthorizationPairing(
 	ctx context.Context,
 	c *client.Client,
@@ -172,7 +183,8 @@ func GetOrgauthorizationPairing(
 	return out, nil
 }
 
-// GetOrgauthorizationTrustee: Get Org Trust
+// GetOrgauthorizationTrustee calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId} endpoint.
+// Get Org Trust
 func GetOrgauthorizationTrustee(
 	ctx context.Context,
 	c *client.Client,
@@ -189,7 +201,8 @@ func GetOrgauthorizationTrustee(
 	return out, nil
 }
 
-// GetOrgauthorizationTrusteeClonedusers: The list of cloned users from the trustee organization (i.e. users with a native user record).
+// GetOrgauthorizationTrusteeClonedusers calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId}/clonedusers endpoint.
+// The list of cloned users from the trustee organization (i.e. users with a native user record).
 //
 // There can be no more than 5 cloned users per organization, so results are represented as simple list and not paged
 func GetOrgauthorizationTrusteeClonedusers(
@@ -208,7 +221,8 @@ func GetOrgauthorizationTrusteeClonedusers(
 	return out, nil
 }
 
-// GetOrgauthorizationTrusteeGroup: Get Trustee Group
+// GetOrgauthorizationTrusteeGroup calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId}/groups/{trusteeGroupId} endpoint.
+// Get Trustee Group
 func GetOrgauthorizationTrusteeGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -227,7 +241,8 @@ func GetOrgauthorizationTrusteeGroup(
 	return out, nil
 }
 
-// GetOrgauthorizationTrusteeGroupRoles: Get Trustee Group Roles
+// GetOrgauthorizationTrusteeGroupRoles calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId}/groups/{trusteeGroupId}/roles endpoint.
+// Get Trustee Group Roles
 func GetOrgauthorizationTrusteeGroupRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -251,7 +266,8 @@ type GetOrgauthorizationTrusteeGroupsOptions struct {
 	PageNumber *int
 }
 
-// GetOrgauthorizationTrusteeGroups: The list of trustee groups for this organization (i.e. groups granted access to this organization).
+// GetOrgauthorizationTrusteeGroups calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId}/groups endpoint.
+// The list of trustee groups for this organization (i.e. groups granted access to this organization).
 func GetOrgauthorizationTrusteeGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -277,7 +293,8 @@ func GetOrgauthorizationTrusteeGroups(
 	return out, nil
 }
 
-// GetOrgauthorizationTrusteeUser: Get Trustee User
+// GetOrgauthorizationTrusteeUser calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId}/users/{trusteeUserId} endpoint.
+// Get Trustee User
 func GetOrgauthorizationTrusteeUser(
 	ctx context.Context,
 	c *client.Client,
@@ -296,7 +313,8 @@ func GetOrgauthorizationTrusteeUser(
 	return out, nil
 }
 
-// GetOrgauthorizationTrusteeUserRoles: Get Trustee User Roles
+// GetOrgauthorizationTrusteeUserRoles calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId}/users/{trusteeUserId}/roles endpoint.
+// Get Trustee User Roles
 func GetOrgauthorizationTrusteeUserRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -320,7 +338,8 @@ type GetOrgauthorizationTrusteeUsersOptions struct {
 	PageNumber *int
 }
 
-// GetOrgauthorizationTrusteeUsers: The list of trustee users for this organization (i.e. users granted access to this organization).
+// GetOrgauthorizationTrusteeUsers calls the GET /api/v2/orgauthorization/trustees/{trusteeOrgId}/users endpoint.
+// The list of trustee users for this organization (i.e. users granted access to this organization).
 func GetOrgauthorizationTrusteeUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -351,7 +370,8 @@ type GetOrgauthorizationTrusteesOptions struct {
 	PageNumber *int
 }
 
-// GetOrgauthorizationTrustees: The list of trustees for this organization (i.e. organizations granted access to this organization).
+// GetOrgauthorizationTrustees calls the GET /api/v2/orgauthorization/trustees endpoint.
+// The list of trustees for this organization (i.e. organizations granted access to this organization).
 func GetOrgauthorizationTrustees(
 	ctx context.Context,
 	c *client.Client,
@@ -375,7 +395,8 @@ func GetOrgauthorizationTrustees(
 	return out, nil
 }
 
-// GetOrgauthorizationTrusteesCare: Get Customer Care organization ids.
+// GetOrgauthorizationTrusteesCare calls the GET /api/v2/orgauthorization/trustees/care endpoint.
+// Get Customer Care organization ids.
 func GetOrgauthorizationTrusteesCare(
 	ctx context.Context,
 	c *client.Client,
@@ -390,7 +411,8 @@ func GetOrgauthorizationTrusteesCare(
 	return out, nil
 }
 
-// GetOrgauthorizationTrusteesDefault: Get organization authorization trust with Customer Care, if one exists.
+// GetOrgauthorizationTrusteesDefault calls the GET /api/v2/orgauthorization/trustees/default endpoint.
+// Get organization authorization trust with Customer Care, if one exists.
 func GetOrgauthorizationTrusteesDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -405,7 +427,8 @@ func GetOrgauthorizationTrusteesDefault(
 	return out, nil
 }
 
-// GetOrgauthorizationTrustor: Get Org Trust
+// GetOrgauthorizationTrustor calls the GET /api/v2/orgauthorization/trustors/{trustorOrgId} endpoint.
+// Get Org Trust
 func GetOrgauthorizationTrustor(
 	ctx context.Context,
 	c *client.Client,
@@ -422,7 +445,8 @@ func GetOrgauthorizationTrustor(
 	return out, nil
 }
 
-// GetOrgauthorizationTrustorCloneduser: Get Cloned User
+// GetOrgauthorizationTrustorCloneduser calls the GET /api/v2/orgauthorization/trustors/{trustorOrgId}/clonedusers/{trusteeUserId} endpoint.
+// Get Cloned User
 func GetOrgauthorizationTrustorCloneduser(
 	ctx context.Context,
 	c *client.Client,
@@ -441,7 +465,8 @@ func GetOrgauthorizationTrustorCloneduser(
 	return out, nil
 }
 
-// GetOrgauthorizationTrustorClonedusers: The list of cloned users in the trustor organization (i.e. users with a native user record).
+// GetOrgauthorizationTrustorClonedusers calls the GET /api/v2/orgauthorization/trustors/{trustorOrgId}/clonedusers endpoint.
+// The list of cloned users in the trustor organization (i.e. users with a native user record).
 func GetOrgauthorizationTrustorClonedusers(
 	ctx context.Context,
 	c *client.Client,
@@ -458,7 +483,8 @@ func GetOrgauthorizationTrustorClonedusers(
 	return out, nil
 }
 
-// GetOrgauthorizationTrustorGroup: Get Trustee Group
+// GetOrgauthorizationTrustorGroup calls the GET /api/v2/orgauthorization/trustors/{trustorOrgId}/groups/{trustorGroupId} endpoint.
+// Get Trustee Group
 func GetOrgauthorizationTrustorGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -482,7 +508,8 @@ type GetOrgauthorizationTrustorGroupsOptions struct {
 	PageNumber *int
 }
 
-// GetOrgauthorizationTrustorGroups: The list of groups in the trustor organization (i.e. groups granted access).
+// GetOrgauthorizationTrustorGroups calls the GET /api/v2/orgauthorization/trustors/{trustorOrgId}/groups endpoint.
+// The list of groups in the trustor organization (i.e. groups granted access).
 func GetOrgauthorizationTrustorGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -508,7 +535,8 @@ func GetOrgauthorizationTrustorGroups(
 	return out, nil
 }
 
-// GetOrgauthorizationTrustorUser: Get Trustee User
+// GetOrgauthorizationTrustorUser calls the GET /api/v2/orgauthorization/trustors/{trustorOrgId}/users/{trusteeUserId} endpoint.
+// Get Trustee User
 func GetOrgauthorizationTrustorUser(
 	ctx context.Context,
 	c *client.Client,
@@ -532,7 +560,8 @@ type GetOrgauthorizationTrustorUsersOptions struct {
 	PageNumber *int
 }
 
-// GetOrgauthorizationTrustorUsers: The list of users in the trustor organization (i.e. users granted access).
+// GetOrgauthorizationTrustorUsers calls the GET /api/v2/orgauthorization/trustors/{trustorOrgId}/users endpoint.
+// The list of users in the trustor organization (i.e. users granted access).
 func GetOrgauthorizationTrustorUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -563,7 +592,8 @@ type GetOrgauthorizationTrustorsOptions struct {
 	PageNumber *int
 }
 
-// GetOrgauthorizationTrustors: The list of organizations that have authorized/trusted your organization.
+// GetOrgauthorizationTrustors calls the GET /api/v2/orgauthorization/trustors endpoint.
+// The list of organizations that have authorized/trusted your organization.
 func GetOrgauthorizationTrustors(
 	ctx context.Context,
 	c *client.Client,
@@ -587,7 +617,8 @@ func GetOrgauthorizationTrustors(
 	return out, nil
 }
 
-// PostOrgauthorizationPairings: A pairing id is created by the trustee and given to the trustor to create a trust.
+// PostOrgauthorizationPairings calls the POST /api/v2/orgauthorization/pairings endpoint.
+// A pairing id is created by the trustee and given to the trustor to create a trust.
 func PostOrgauthorizationPairings(
 	ctx context.Context,
 	c *client.Client,
@@ -603,7 +634,8 @@ func PostOrgauthorizationPairings(
 	return out, nil
 }
 
-// PostOrgauthorizationTrusteeGroups: Add a group to the trust.
+// PostOrgauthorizationTrusteeGroups calls the POST /api/v2/orgauthorization/trustees/{trusteeOrgId}/groups endpoint.
+// Add a group to the trust.
 func PostOrgauthorizationTrusteeGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -621,7 +653,8 @@ func PostOrgauthorizationTrusteeGroups(
 	return out, nil
 }
 
-// PostOrgauthorizationTrusteeUsers: Add a user to the trust.
+// PostOrgauthorizationTrusteeUsers calls the POST /api/v2/orgauthorization/trustees/{trusteeOrgId}/users endpoint.
+// Add a user to the trust.
 func PostOrgauthorizationTrusteeUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -639,7 +672,8 @@ func PostOrgauthorizationTrusteeUsers(
 	return out, nil
 }
 
-// PostOrgauthorizationTrustees: Create a new organization authorization trust. This is required to grant other organizations access to your organization.
+// PostOrgauthorizationTrustees calls the POST /api/v2/orgauthorization/trustees endpoint.
+// Create a new organization authorization trust. This is required to grant other organizations access to your organization.
 func PostOrgauthorizationTrustees(
 	ctx context.Context,
 	c *client.Client,
@@ -662,7 +696,8 @@ type PostOrgauthorizationTrusteesAuditsOptions struct {
 	SortOrder  *string
 }
 
-// PostOrgauthorizationTrusteesAudits: Get Org Trustee Audits
+// PostOrgauthorizationTrusteesAudits calls the POST /api/v2/orgauthorization/trustees/audits endpoint.
+// Get Org Trustee Audits
 func PostOrgauthorizationTrusteesAudits(
 	ctx context.Context,
 	c *client.Client,
@@ -700,7 +735,8 @@ type PostOrgauthorizationTrusteesCareOptions struct {
 	AllowTrustedUserAccess *bool
 }
 
-// PostOrgauthorizationTrusteesCare: Create a new organization authorization trust with Customer Care. This is required to grant your regional Customer Care organization access to your organization.
+// PostOrgauthorizationTrusteesCare calls the POST /api/v2/orgauthorization/trustees/care endpoint.
+// Create a new organization authorization trust with Customer Care. This is required to grant your regional Customer Care organization access to your organization.
 func PostOrgauthorizationTrusteesCare(
 	ctx context.Context,
 	c *client.Client,
@@ -735,7 +771,8 @@ type PostOrgauthorizationTrusteesDefaultOptions struct {
 	AutoExpire        *bool
 }
 
-// PostOrgauthorizationTrusteesDefault: Create a new organization authorization trust with Customer Care. This is required to grant your regional Customer Care organization access to your organization.
+// PostOrgauthorizationTrusteesDefault calls the POST /api/v2/orgauthorization/trustees/default endpoint.
+// Create a new organization authorization trust with Customer Care. This is required to grant your regional Customer Care organization access to your organization.
 func PostOrgauthorizationTrusteesDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -766,7 +803,8 @@ type PostOrgauthorizationTrustorAuditsOptions struct {
 	SortOrder  *string
 }
 
-// PostOrgauthorizationTrustorAudits: Get Org Trustor Audits
+// PostOrgauthorizationTrustorAudits calls the POST /api/v2/orgauthorization/trustor/audits endpoint.
+// Get Org Trustor Audits
 func PostOrgauthorizationTrustorAudits(
 	ctx context.Context,
 	c *client.Client,
@@ -797,7 +835,8 @@ func PostOrgauthorizationTrustorAudits(
 	return out, nil
 }
 
-// PutOrgauthorizationTrustee: Update Org Trust
+// PutOrgauthorizationTrustee calls the PUT /api/v2/orgauthorization/trustees/{trusteeOrgId} endpoint.
+// Update Org Trust
 func PutOrgauthorizationTrustee(
 	ctx context.Context,
 	c *client.Client,
@@ -815,7 +854,8 @@ func PutOrgauthorizationTrustee(
 	return out, nil
 }
 
-// PutOrgauthorizationTrusteeGroupRoledivisions: Update Trustee Group Roles
+// PutOrgauthorizationTrusteeGroupRoledivisions calls the PUT /api/v2/orgauthorization/trustees/{trusteeOrgId}/groups/{trusteeGroupId}/roledivisions endpoint.
+// Update Trustee Group Roles
 func PutOrgauthorizationTrusteeGroupRoledivisions(
 	ctx context.Context,
 	c *client.Client,
@@ -835,7 +875,8 @@ func PutOrgauthorizationTrusteeGroupRoledivisions(
 	return out, nil
 }
 
-// PutOrgauthorizationTrusteeGroupRoles: Update Trustee Group Roles
+// PutOrgauthorizationTrusteeGroupRoles calls the PUT /api/v2/orgauthorization/trustees/{trusteeOrgId}/groups/{trusteeGroupId}/roles endpoint.
+// Update Trustee Group Roles
 func PutOrgauthorizationTrusteeGroupRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -855,7 +896,8 @@ func PutOrgauthorizationTrusteeGroupRoles(
 	return out, nil
 }
 
-// PutOrgauthorizationTrusteeUserRoledivisions: Update Trustee User Roles
+// PutOrgauthorizationTrusteeUserRoledivisions calls the PUT /api/v2/orgauthorization/trustees/{trusteeOrgId}/users/{trusteeUserId}/roledivisions endpoint.
+// Update Trustee User Roles
 func PutOrgauthorizationTrusteeUserRoledivisions(
 	ctx context.Context,
 	c *client.Client,
@@ -875,7 +917,8 @@ func PutOrgauthorizationTrusteeUserRoledivisions(
 	return out, nil
 }
 
-// PutOrgauthorizationTrusteeUserRoles: Update Trustee User Roles
+// PutOrgauthorizationTrusteeUserRoles calls the PUT /api/v2/orgauthorization/trustees/{trusteeOrgId}/users/{trusteeUserId}/roles endpoint.
+// Update Trustee User Roles
 func PutOrgauthorizationTrusteeUserRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -895,7 +938,8 @@ func PutOrgauthorizationTrusteeUserRoles(
 	return out, nil
 }
 
-// PutOrgauthorizationTrustorCloneduser: Creates a clone of the trustee user in the trustor org.
+// PutOrgauthorizationTrustorCloneduser calls the PUT /api/v2/orgauthorization/trustors/{trustorOrgId}/clonedusers/{trusteeUserId} endpoint.
+// Creates a clone of the trustee user in the trustor org.
 func PutOrgauthorizationTrustorCloneduser(
 	ctx context.Context,
 	c *client.Client,
@@ -914,7 +958,8 @@ func PutOrgauthorizationTrustorCloneduser(
 	return out, nil
 }
 
-// PutOrgauthorizationTrustorGroup: Add a Trustee Group to the trust.
+// PutOrgauthorizationTrustorGroup calls the PUT /api/v2/orgauthorization/trustors/{trustorOrgId}/groups/{trustorGroupId} endpoint.
+// Add a Trustee Group to the trust.
 func PutOrgauthorizationTrustorGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -933,7 +978,8 @@ func PutOrgauthorizationTrustorGroup(
 	return out, nil
 }
 
-// PutOrgauthorizationTrustorUser: Add a Trustee user to the trust.
+// PutOrgauthorizationTrustorUser calls the PUT /api/v2/orgauthorization/trustors/{trustorOrgId}/users/{trusteeUserId} endpoint.
+// Add a Trustee user to the trust.
 func PutOrgauthorizationTrustorUser(
 	ctx context.Context,
 	c *client.Client,

@@ -8,7 +8,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetDocumentationGknSearch: Search gkn documentation using the q64 value returned from a previous search
+// GetDocumentationGknSearch calls the GET /api/v2/documentation/gkn/search endpoint.
+// Search gkn documentation using the q64 value returned from a previous search
 func GetDocumentationGknSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -27,7 +28,8 @@ func GetDocumentationGknSearch(
 	return out, nil
 }
 
-// GetDocumentationSearch: Search documentation using the q64 value returned from a previous search
+// GetDocumentationSearch calls the GET /api/v2/documentation/search endpoint.
+// Search documentation using the q64 value returned from a previous search
 func GetDocumentationSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -51,7 +53,8 @@ type GetSearchOptions struct {
 	Profile *bool
 }
 
-// GetSearch: Search using the q64 value returned from a previous search.
+// GetSearch calls the GET /api/v2/search endpoint.
+// Search using the q64 value returned from a previous search.
 func GetSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -86,7 +89,8 @@ type GetSearchSuggestOptions struct {
 	Profile *bool
 }
 
-// GetSearchSuggest: Suggest resources using the q64 value returned from a previous suggest query.
+// GetSearchSuggest calls the GET /api/v2/search/suggest endpoint.
+// Suggest resources using the q64 value returned from a previous suggest query.
 func GetSearchSuggest(
 	ctx context.Context,
 	c *client.Client,
@@ -116,7 +120,8 @@ func GetSearchSuggest(
 	return out, nil
 }
 
-// PostDocumentationGknSearch: Search gkn documentation
+// PostDocumentationGknSearch calls the POST /api/v2/documentation/gkn/search endpoint.
+// Search gkn documentation
 func PostDocumentationGknSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -132,7 +137,8 @@ func PostDocumentationGknSearch(
 	return out, nil
 }
 
-// PostDocumentationSearch: Search documentation
+// PostDocumentationSearch calls the POST /api/v2/documentation/search endpoint.
+// Search documentation
 func PostDocumentationSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -152,7 +158,8 @@ type PostSearchOptions struct {
 	Profile *bool
 }
 
-// PostSearch: Search resources.
+// PostSearch calls the POST /api/v2/search endpoint.
+// Search resources.
 func PostSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -178,7 +185,8 @@ type PostSearchSuggestOptions struct {
 	Profile *bool
 }
 
-// PostSearchSuggest: Suggest resources.
+// PostSearchSuggest calls the POST /api/v2/search/suggest endpoint.
+// Suggest resources.
 func PostSearchSuggest(
 	ctx context.Context,
 	c *client.Client,
@@ -200,7 +208,8 @@ func PostSearchSuggest(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsTranscriptsSearch: Search resources.
+// PostSpeechandtextanalyticsTranscriptsSearch calls the POST /api/v2/speechandtextanalytics/transcripts/search endpoint.
+// Search resources.
 func PostSpeechandtextanalyticsTranscriptsSearch(
 	ctx context.Context,
 	c *client.Client,

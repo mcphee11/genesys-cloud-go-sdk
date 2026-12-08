@@ -14,7 +14,8 @@ type DeleteScimUserOptions struct {
 	IfMatch *string
 }
 
-// DeleteScimUser: Delete a user
+// DeleteScimUser calls the DELETE /api/v2/scim/users/{userId} endpoint.
+// Delete a user
 func DeleteScimUser(
 	ctx context.Context,
 	c *client.Client,
@@ -45,7 +46,8 @@ type DeleteScimV2UserOptions struct {
 	IfMatch *string
 }
 
-// DeleteScimV2User: Delete a user
+// DeleteScimV2User calls the DELETE /api/v2/scim/v2/users/{userId} endpoint.
+// Delete a user
 func DeleteScimV2User(
 	ctx context.Context,
 	c *client.Client,
@@ -78,7 +80,8 @@ type GetScimGroupOptions struct {
 	IfNoneMatch        *string
 }
 
-// GetScimGroup: Get a group
+// GetScimGroup calls the GET /api/v2/scim/groups/{groupId} endpoint.
+// Get a group
 func GetScimGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -123,7 +126,8 @@ type GetScimGroupsOptions struct {
 	Filter             *string
 }
 
-// GetScimGroups: Get a list of groups
+// GetScimGroups calls the GET /api/v2/scim/groups endpoint.
+// Get a list of groups
 func GetScimGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -160,7 +164,8 @@ func GetScimGroups(
 	return out, nil
 }
 
-// GetScimResourcetype: Get a resource type
+// GetScimResourcetype calls the GET /api/v2/scim/resourcetypes/{resourceType} endpoint.
+// Get a resource type
 func GetScimResourcetype(
 	ctx context.Context,
 	c *client.Client,
@@ -177,7 +182,8 @@ func GetScimResourcetype(
 	return out, nil
 }
 
-// GetScimResourcetypes: Get a list of resource types
+// GetScimResourcetypes calls the GET /api/v2/scim/resourcetypes endpoint.
+// Get a list of resource types
 func GetScimResourcetypes(
 	ctx context.Context,
 	c *client.Client,
@@ -192,7 +198,8 @@ func GetScimResourcetypes(
 	return out, nil
 }
 
-// GetScimSchema: Get a SCIM schema
+// GetScimSchema calls the GET /api/v2/scim/schemas/{schemaId} endpoint.
+// Get a SCIM schema
 func GetScimSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -213,7 +220,8 @@ type GetScimSchemasOptions struct {
 	Filter *string
 }
 
-// GetScimSchemas: Get a list of SCIM schemas
+// GetScimSchemas calls the GET /api/v2/scim/schemas endpoint.
+// Get a list of SCIM schemas
 func GetScimSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -238,7 +246,8 @@ type GetScimServiceproviderconfigOptions struct {
 	IfNoneMatch *string
 }
 
-// GetScimServiceproviderconfig: Get a service provider's configuration
+// GetScimServiceproviderconfig calls the GET /api/v2/scim/serviceproviderconfig endpoint.
+// Get a service provider's configuration
 func GetScimServiceproviderconfig(
 	ctx context.Context,
 	c *client.Client,
@@ -269,7 +278,8 @@ type GetScimUserOptions struct {
 	IfNoneMatch        *string
 }
 
-// GetScimUser: Get a user
+// GetScimUser calls the GET /api/v2/scim/users/{userId} endpoint.
+// Get a user
 func GetScimUser(
 	ctx context.Context,
 	c *client.Client,
@@ -314,7 +324,8 @@ type GetScimUsersOptions struct {
 	Filter             *string
 }
 
-// GetScimUsers: Get a list of users
+// GetScimUsers calls the GET /api/v2/scim/users endpoint.
+// Get a list of users
 //
 // To return all active users, do not use the filter parameter. To return inactive users, set the filter parameter to "active eq false". By default, returns SCIM attributes "externalId", "enterprise-user:manager", and "roles". To exclude these attributes, set the attributes parameter to "id,active" or the excludeAttributes parameter to "externalId,roles,urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:division".
 func GetScimUsers(
@@ -359,7 +370,8 @@ type GetScimV2GroupOptions struct {
 	IfNoneMatch        *string
 }
 
-// GetScimV2Group: Get a group
+// GetScimV2Group calls the GET /api/v2/scim/v2/groups/{groupId} endpoint.
+// Get a group
 func GetScimV2Group(
 	ctx context.Context,
 	c *client.Client,
@@ -403,7 +415,8 @@ type GetScimV2GroupsOptions struct {
 	ExcludedAttributes []string
 }
 
-// GetScimV2Groups: Get a list of groups
+// GetScimV2Groups calls the GET /api/v2/scim/v2/groups endpoint.
+// Get a list of groups
 func GetScimV2Groups(
 	ctx context.Context,
 	c *client.Client,
@@ -441,7 +454,8 @@ func GetScimV2Groups(
 	return out, nil
 }
 
-// GetScimV2Resourcetype: Get a resource type
+// GetScimV2Resourcetype calls the GET /api/v2/scim/v2/resourcetypes/{resourceType} endpoint.
+// Get a resource type
 func GetScimV2Resourcetype(
 	ctx context.Context,
 	c *client.Client,
@@ -458,7 +472,8 @@ func GetScimV2Resourcetype(
 	return out, nil
 }
 
-// GetScimV2Resourcetypes: Get a list of resource types
+// GetScimV2Resourcetypes calls the GET /api/v2/scim/v2/resourcetypes endpoint.
+// Get a list of resource types
 func GetScimV2Resourcetypes(
 	ctx context.Context,
 	c *client.Client,
@@ -473,7 +488,8 @@ func GetScimV2Resourcetypes(
 	return out, nil
 }
 
-// GetScimV2Schema: Get a SCIM schema
+// GetScimV2Schema calls the GET /api/v2/scim/v2/schemas/{schemaId} endpoint.
+// Get a SCIM schema
 func GetScimV2Schema(
 	ctx context.Context,
 	c *client.Client,
@@ -494,7 +510,8 @@ type GetScimV2SchemasOptions struct {
 	Filter *string
 }
 
-// GetScimV2Schemas: Get a list of SCIM schemas
+// GetScimV2Schemas calls the GET /api/v2/scim/v2/schemas endpoint.
+// Get a list of SCIM schemas
 func GetScimV2Schemas(
 	ctx context.Context,
 	c *client.Client,
@@ -519,7 +536,8 @@ type GetScimV2ServiceproviderconfigOptions struct {
 	IfNoneMatch *string
 }
 
-// GetScimV2Serviceproviderconfig: Get a service provider's configuration
+// GetScimV2Serviceproviderconfig calls the GET /api/v2/scim/v2/serviceproviderconfig endpoint.
+// Get a service provider's configuration
 func GetScimV2Serviceproviderconfig(
 	ctx context.Context,
 	c *client.Client,
@@ -550,7 +568,8 @@ type GetScimV2UserOptions struct {
 	IfNoneMatch        *string
 }
 
-// GetScimV2User: Get a user
+// GetScimV2User calls the GET /api/v2/scim/v2/users/{userId} endpoint.
+// Get a user
 func GetScimV2User(
 	ctx context.Context,
 	c *client.Client,
@@ -595,7 +614,8 @@ type GetScimV2UsersOptions struct {
 	Filter             *string
 }
 
-// GetScimV2Users: Get a list of users
+// GetScimV2Users calls the GET /api/v2/scim/v2/users endpoint.
+// Get a list of users
 //
 // To return all active users, do not use the filter parameter. To return inactive users, set the filter parameter to "active eq false". By default, returns SCIM attributes "externalId", "enterprise-user:manager", and "roles". To exclude these attributes, set the attributes parameter to "id,active" or the excludeAttributes parameter to "externalId,roles,urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:division".
 func GetScimV2Users(
@@ -640,7 +660,8 @@ type PatchScimGroupOptions struct {
 	ExcludedAttributes []string
 }
 
-// PatchScimGroup: Modify a group
+// PatchScimGroup calls the PATCH /api/v2/scim/groups/{groupId} endpoint.
+// Modify a group
 func PatchScimGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -682,7 +703,8 @@ type PatchScimUserOptions struct {
 	IfMatch *string
 }
 
-// PatchScimUser: Modify a user
+// PatchScimUser calls the PATCH /api/v2/scim/users/{userId} endpoint.
+// Modify a user
 func PatchScimUser(
 	ctx context.Context,
 	c *client.Client,
@@ -716,7 +738,8 @@ type PatchScimV2GroupOptions struct {
 	ExcludedAttributes []string
 }
 
-// PatchScimV2Group: Modify a group
+// PatchScimV2Group calls the PATCH /api/v2/scim/v2/groups/{groupId} endpoint.
+// Modify a group
 func PatchScimV2Group(
 	ctx context.Context,
 	c *client.Client,
@@ -758,7 +781,8 @@ type PatchScimV2UserOptions struct {
 	IfMatch *string
 }
 
-// PatchScimV2User: Modify a user
+// PatchScimV2User calls the PATCH /api/v2/scim/v2/users/{userId} endpoint.
+// Modify a user
 func PatchScimV2User(
 	ctx context.Context,
 	c *client.Client,
@@ -786,7 +810,8 @@ func PatchScimV2User(
 	return out, nil
 }
 
-// PostScimUsers: Create a user
+// PostScimUsers calls the POST /api/v2/scim/users endpoint.
+// Create a user
 func PostScimUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -802,7 +827,8 @@ func PostScimUsers(
 	return out, nil
 }
 
-// PostScimV2Users: Create a user
+// PostScimV2Users calls the POST /api/v2/scim/v2/users endpoint.
+// Create a user
 func PostScimV2Users(
 	ctx context.Context,
 	c *client.Client,
@@ -822,7 +848,8 @@ type PutScimGroupOptions struct {
 	IfMatch *string
 }
 
-// PutScimGroup: Replace a group
+// PutScimGroup calls the PUT /api/v2/scim/groups/{groupId} endpoint.
+// Replace a group
 func PutScimGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -854,7 +881,8 @@ type PutScimUserOptions struct {
 	IfMatch *string
 }
 
-// PutScimUser: Replace a user
+// PutScimUser calls the PUT /api/v2/scim/users/{userId} endpoint.
+// Replace a user
 func PutScimUser(
 	ctx context.Context,
 	c *client.Client,
@@ -886,7 +914,8 @@ type PutScimV2GroupOptions struct {
 	IfMatch *string
 }
 
-// PutScimV2Group: Replace a group
+// PutScimV2Group calls the PUT /api/v2/scim/v2/groups/{groupId} endpoint.
+// Replace a group
 func PutScimV2Group(
 	ctx context.Context,
 	c *client.Client,
@@ -918,7 +947,8 @@ type PutScimV2UserOptions struct {
 	IfMatch *string
 }
 
-// PutScimV2User: Replace a user
+// PutScimV2User calls the PUT /api/v2/scim/v2/users/{userId} endpoint.
+// Replace a user
 func PutScimV2User(
 	ctx context.Context,
 	c *client.Client,

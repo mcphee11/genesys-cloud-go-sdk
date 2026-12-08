@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteIntentsCategory: Delete category for categoryId
+// DeleteIntentsCategory calls the DELETE /api/v2/intents/categories/{categoryId} endpoint.
+// Delete category for categoryId
 func DeleteIntentsCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteIntentsCategory(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteIntentsCustomerintent: Delete customer intent for customerIntentId
+// DeleteIntentsCustomerintent calls the DELETE /api/v2/intents/customerintents/{customerIntentId} endpoint.
+// Delete customer intent for customerIntentId
 func DeleteIntentsCustomerintent(
 	ctx context.Context,
 	c *client.Client,
@@ -40,7 +42,8 @@ type GetIntentsAssignmentsExternalcontactOptions struct {
 	PageNumber *int
 }
 
-// GetIntentsAssignmentsExternalcontact: Get customer intent assignments for externalContactId
+// GetIntentsAssignmentsExternalcontact calls the GET /api/v2/intents/assignments/externalcontacts/{externalContactId} endpoint.
+// Get customer intent assignments for externalContactId
 func GetIntentsAssignmentsExternalcontact(
 	ctx context.Context,
 	c *client.Client,
@@ -72,7 +75,8 @@ type GetIntentsCategoriesOptions struct {
 	QueryValue *string
 }
 
-// GetIntentsCategories: Get categories
+// GetIntentsCategories calls the GET /api/v2/intents/categories endpoint.
+// Get categories
 func GetIntentsCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -103,7 +107,8 @@ type GetIntentsCategoryOptions struct {
 	IncludeUsage *bool
 }
 
-// GetIntentsCategory: Get category for categoryId
+// GetIntentsCategory calls the GET /api/v2/intents/categories/{categoryId} endpoint.
+// Get category for categoryId
 func GetIntentsCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -130,7 +135,8 @@ type GetIntentsCustomerintentOptions struct {
 	IncludeUsage *bool
 }
 
-// GetIntentsCustomerintent: Get customer intent for customerIntentId
+// GetIntentsCustomerintent calls the GET /api/v2/intents/customerintents/{customerIntentId} endpoint.
+// Get customer intent for customerIntentId
 func GetIntentsCustomerintent(
 	ctx context.Context,
 	c *client.Client,
@@ -159,7 +165,8 @@ type GetIntentsCustomerintentSourceintentsOptions struct {
 	QueryValue *string
 }
 
-// GetIntentsCustomerintentSourceintents: Get source intents mapped to a customer intent
+// GetIntentsCustomerintentSourceintents calls the GET /api/v2/intents/customerintents/{customerIntentId}/sourceintents endpoint.
+// Get source intents mapped to a customer intent
 func GetIntentsCustomerintentSourceintents(
 	ctx context.Context,
 	c *client.Client,
@@ -195,7 +202,8 @@ type GetIntentsCustomerintentsOptions struct {
 	CategoryId *string
 }
 
-// GetIntentsCustomerintents: Get customer intents
+// GetIntentsCustomerintents calls the GET /api/v2/intents/customerintents endpoint.
+// Get customer intents
 func GetIntentsCustomerintents(
 	ctx context.Context,
 	c *client.Client,
@@ -232,7 +240,8 @@ type GetIntentsSourceintentsOptions struct {
 	SourceId   *string
 }
 
-// GetIntentsSourceintents: Get all mapped source intents by type. If no type selected default is type Segment
+// GetIntentsSourceintents calls the GET /api/v2/intents/sourceintents endpoint.
+// Get all mapped source intents by type. If no type selected default is type Segment
 func GetIntentsSourceintents(
 	ctx context.Context,
 	c *client.Client,
@@ -262,7 +271,8 @@ func GetIntentsSourceintents(
 	return out, nil
 }
 
-// PatchIntentsCategory: Patch category for categoryId
+// PatchIntentsCategory calls the PATCH /api/v2/intents/categories/{categoryId} endpoint.
+// Patch category for categoryId
 func PatchIntentsCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -280,7 +290,8 @@ func PatchIntentsCategory(
 	return out, nil
 }
 
-// PatchIntentsCustomerintent: Patch customer intent for customerIntentId
+// PatchIntentsCustomerintent calls the PATCH /api/v2/intents/customerintents/{customerIntentId} endpoint.
+// Patch customer intent for customerIntentId
 func PatchIntentsCustomerintent(
 	ctx context.Context,
 	c *client.Client,
@@ -298,7 +309,8 @@ func PatchIntentsCustomerintent(
 	return out, nil
 }
 
-// PostIntentsAssignmentsExternalcontactCustomerintentAssignment: Create customer intent assignment for external contact
+// PostIntentsAssignmentsExternalcontactCustomerintentAssignment calls the POST /api/v2/intents/assignments/externalcontacts/{externalContactId}/customerintents/{customerIntentId}/assignment endpoint.
+// Create customer intent assignment for external contact
 func PostIntentsAssignmentsExternalcontactCustomerintentAssignment(
 	ctx context.Context,
 	c *client.Client,
@@ -318,7 +330,8 @@ func PostIntentsAssignmentsExternalcontactCustomerintentAssignment(
 	return out, nil
 }
 
-// PostIntentsCategories: Create category
+// PostIntentsCategories calls the POST /api/v2/intents/categories endpoint.
+// Create category
 func PostIntentsCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -334,7 +347,8 @@ func PostIntentsCategories(
 	return out, nil
 }
 
-// PostIntentsCustomerintentSourceintentsBulkAdd: Bulk add source intents to a customer intent
+// PostIntentsCustomerintentSourceintentsBulkAdd calls the POST /api/v2/intents/customerintents/{customerIntentId}/sourceintents/bulk/add endpoint.
+// Bulk add source intents to a customer intent
 func PostIntentsCustomerintentSourceintentsBulkAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -352,7 +366,8 @@ func PostIntentsCustomerintentSourceintentsBulkAdd(
 	return out, nil
 }
 
-// PostIntentsCustomerintentSourceintentsBulkRemove: Bulk remove source intents mapped to a customer intent
+// PostIntentsCustomerintentSourceintentsBulkRemove calls the POST /api/v2/intents/customerintents/{customerIntentId}/sourceintents/bulk/remove endpoint.
+// Bulk remove source intents mapped to a customer intent
 func PostIntentsCustomerintentSourceintentsBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -370,7 +385,8 @@ func PostIntentsCustomerintentSourceintentsBulkRemove(
 	return out, nil
 }
 
-// PostIntentsCustomerintents: Create customer intents
+// PostIntentsCustomerintents calls the POST /api/v2/intents/customerintents endpoint.
+// Create customer intents
 func PostIntentsCustomerintents(
 	ctx context.Context,
 	c *client.Client,
@@ -386,7 +402,8 @@ func PostIntentsCustomerintents(
 	return out, nil
 }
 
-// PostIntentsCustomerintentsBulkRetrieve: Get customer intents by IDs
+// PostIntentsCustomerintentsBulkRetrieve calls the POST /api/v2/intents/customerintents/bulk/retrieve endpoint.
+// Get customer intents by IDs
 func PostIntentsCustomerintentsBulkRetrieve(
 	ctx context.Context,
 	c *client.Client,

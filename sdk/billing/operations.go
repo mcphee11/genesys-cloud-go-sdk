@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetBillingReportsBillableusage: Get a report of the billable license usages
+// GetBillingReportsBillableusage calls the GET /api/v2/billing/reports/billableusage endpoint.
+// Get a report of the billable license usages
 //
 // Report is of the billable usages (e.g. licenses and devices utilized) for a given period. If response's status is InProgress, wait a few seconds, then try the same request again.
 func GetBillingReportsBillableusage(
@@ -38,7 +39,8 @@ type GetBillingTrusteebillingoverviewTrustorOrgIdOptions struct {
 	BillingPeriodIndex *int
 }
 
-// GetBillingTrusteebillingoverviewTrustorOrgId: Get the billing overview for an organization that is managed by a partner.
+// GetBillingTrusteebillingoverviewTrustorOrgId calls the GET /api/v2/billing/trusteebillingoverview/{trustorOrgId} endpoint.
+// Get the billing overview for an organization that is managed by a partner.
 //
 // Tax Disclaimer: Prices returned by this API do not include applicable taxes. It is the responsibility of the customer to pay all taxes that are appropriate in their jurisdiction. See the PureCloud API Documentation in the Developer Center for more information about this API: https://developer.mypurecloud.com/api/rest/v2/
 func GetBillingTrusteebillingoverviewTrustorOrgId(
@@ -63,7 +65,8 @@ func GetBillingTrusteebillingoverviewTrustorOrgId(
 	return out, nil
 }
 
-// PostBillingVendorusageOrganization: Submit metered app usage data.
+// PostBillingVendorusageOrganization calls the POST /api/v2/billing/vendorusage/organizations/{organizationId} endpoint.
+// Submit metered app usage data.
 func PostBillingVendorusageOrganization(
 	ctx context.Context,
 	c *client.Client,

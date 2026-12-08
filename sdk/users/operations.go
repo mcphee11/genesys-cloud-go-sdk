@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteUser: Delete user
+// DeleteUser calls the DELETE /api/v2/users/{userId} endpoint.
+// Delete user
 func DeleteUser(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func DeleteUser(
 	return out, nil
 }
 
-// DeleteUserCustomattribute: Delete a custom attributes record.
+// DeleteUserCustomattribute calls the DELETE /api/v2/users/{userId}/customattributes/{schemaId} endpoint.
+// Delete a custom attributes record.
 func DeleteUserCustomattribute(
 	ctx context.Context,
 	c *client.Client,
@@ -41,7 +43,8 @@ func DeleteUserCustomattribute(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteUserExternalidAuthorityNameExternalKey: Delete the external identifier for user.
+// DeleteUserExternalidAuthorityNameExternalKey calls the DELETE /api/v2/users/{userId}/externalid/{authorityName}/{externalKey} endpoint.
+// Delete the external identifier for user.
 func DeleteUserExternalidAuthorityNameExternalKey(
 	ctx context.Context,
 	c *client.Client,
@@ -58,7 +61,8 @@ func DeleteUserExternalidAuthorityNameExternalKey(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteUserRoutinglanguage: Remove a routing language from a user
+// DeleteUserRoutinglanguage calls the DELETE /api/v2/users/{userId}/routinglanguages/{languageId} endpoint.
+// Remove a routing language from a user
 func DeleteUserRoutinglanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -73,7 +77,8 @@ func DeleteUserRoutinglanguage(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteUserRoutingskill: Remove a routing skill from a user
+// DeleteUserRoutingskill calls the DELETE /api/v2/users/{userId}/routingskills/{skillId} endpoint.
+// Remove a routing skill from a user
 func DeleteUserRoutingskill(
 	ctx context.Context,
 	c *client.Client,
@@ -88,7 +93,8 @@ func DeleteUserRoutingskill(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteUserStationAssociatedstation: Clear associated station
+// DeleteUserStationAssociatedstation calls the DELETE /api/v2/users/{userId}/station/associatedstation endpoint.
+// Clear associated station
 func DeleteUserStationAssociatedstation(
 	ctx context.Context,
 	c *client.Client,
@@ -101,7 +107,8 @@ func DeleteUserStationAssociatedstation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteUserStationDefaultstation: Clear default station
+// DeleteUserStationDefaultstation calls the DELETE /api/v2/users/{userId}/station/defaultstation endpoint.
+// Clear default station
 func DeleteUserStationDefaultstation(
 	ctx context.Context,
 	c *client.Client,
@@ -114,7 +121,8 @@ func DeleteUserStationDefaultstation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteUserVerifier: Delete a verifier
+// DeleteUserVerifier calls the DELETE /api/v2/users/{userId}/verifiers/{verifierId} endpoint.
+// Delete a verifier
 func DeleteUserVerifier(
 	ctx context.Context,
 	c *client.Client,
@@ -129,7 +137,8 @@ func DeleteUserVerifier(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteUsersCustomattributesSchema: Delete a schema
+// DeleteUsersCustomattributesSchema calls the DELETE /api/v2/users/customattributes/schemas/{schemaId} endpoint.
+// Delete a schema
 func DeleteUsersCustomattributesSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -146,7 +155,8 @@ type DeleteUsersMeVerifierOptions struct {
 	ReplacementDefaultVerifierId *string
 }
 
-// DeleteUsersMeVerifier: Delete a verifier
+// DeleteUsersMeVerifier calls the DELETE /api/v2/users/me/verifiers/{verifierId} endpoint.
+// Delete a verifier
 func DeleteUsersMeVerifier(
 	ctx context.Context,
 	c *client.Client,
@@ -169,7 +179,8 @@ func DeleteUsersMeVerifier(
 	return out, nil
 }
 
-// DeleteUsersStationsMeAssociatedstation: Clear self associated station
+// DeleteUsersStationsMeAssociatedstation calls the DELETE /api/v2/users/stations/me/associatedstation endpoint.
+// Clear self associated station
 func DeleteUsersStationsMeAssociatedstation(
 	ctx context.Context,
 	c *client.Client,
@@ -180,7 +191,8 @@ func DeleteUsersStationsMeAssociatedstation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetFieldconfig: Fetch field config for an entity type
+// GetFieldconfig calls the GET /api/v2/fieldconfig endpoint.
+// Fetch field config for an entity type
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetFieldconfig(
@@ -211,7 +223,8 @@ type GetProfilesUsersOptions struct {
 	IntegrationPresenceSource *string
 }
 
-// GetProfilesUsers: Get a user profile listing
+// GetProfilesUsers calls the GET /api/v2/profiles/users endpoint.
+// Get a user profile listing
 //
 // This api is deprecated. User /api/v2/users
 //
@@ -267,7 +280,8 @@ type GetUserOptions struct {
 	State                        *string
 }
 
-// GetUser: Get user.
+// GetUser calls the GET /api/v2/users/{userId} endpoint.
+// Get user.
 func GetUser(
 	ctx context.Context,
 	c *client.Client,
@@ -307,7 +321,8 @@ type GetUserAdjacentsOptions struct {
 	Expand []string
 }
 
-// GetUserAdjacents: Get adjacents
+// GetUserAdjacents calls the GET /api/v2/users/{userId}/adjacents endpoint.
+// Get adjacents
 func GetUserAdjacents(
 	ctx context.Context,
 	c *client.Client,
@@ -332,7 +347,8 @@ func GetUserAdjacents(
 	return out, nil
 }
 
-// GetUserCallforwarding: Get a user's CallForwarding
+// GetUserCallforwarding calls the GET /api/v2/users/{userId}/callforwarding endpoint.
+// Get a user's CallForwarding
 func GetUserCallforwarding(
 	ctx context.Context,
 	c *client.Client,
@@ -349,7 +365,8 @@ func GetUserCallforwarding(
 	return out, nil
 }
 
-// GetUserCustomattribute: Get custom attributes by schema id
+// GetUserCustomattribute calls the GET /api/v2/users/{userId}/customattributes/{schemaId} endpoint.
+// Get custom attributes by schema id
 func GetUserCustomattribute(
 	ctx context.Context,
 	c *client.Client,
@@ -368,7 +385,8 @@ func GetUserCustomattribute(
 	return out, nil
 }
 
-// GetUserCustomattributesBulk: Get multiple custom attributes records by schema ids
+// GetUserCustomattributesBulk calls the GET /api/v2/users/{userId}/customattributes/bulk endpoint.
+// Get multiple custom attributes records by schema ids
 func GetUserCustomattributesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -395,7 +413,8 @@ type GetUserDirectreportsOptions struct {
 	Expand []string
 }
 
-// GetUserDirectreports: Get direct reports
+// GetUserDirectreports calls the GET /api/v2/users/{userId}/directreports endpoint.
+// Get direct reports
 func GetUserDirectreports(
 	ctx context.Context,
 	c *client.Client,
@@ -420,7 +439,8 @@ func GetUserDirectreports(
 	return out, nil
 }
 
-// GetUserExternalid: Get the external identifiers for a user.
+// GetUserExternalid calls the GET /api/v2/users/{userId}/externalid endpoint.
+// Get the external identifiers for a user.
 func GetUserExternalid(
 	ctx context.Context,
 	c *client.Client,
@@ -437,7 +457,8 @@ func GetUserExternalid(
 	return out, nil
 }
 
-// GetUserExternalidAuthorityName: Get the external identifier of user for an authority.
+// GetUserExternalidAuthorityName calls the GET /api/v2/users/{userId}/externalid/{authorityName} endpoint.
+// Get the external identifier of user for an authority.
 //
 // Authority name and external key are case sensitive.
 func GetUserExternalidAuthorityName(
@@ -465,7 +486,8 @@ type GetUserFavoritesOptions struct {
 	Expand     []string
 }
 
-// GetUserFavorites: Deprecated; will be revived with new contract
+// GetUserFavorites calls the GET /api/v2/users/{userId}/favorites endpoint.
+// Deprecated; will be revived with new contract
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetUserFavorites(
@@ -501,7 +523,8 @@ func GetUserFavorites(
 	return out, nil
 }
 
-// GetUserOutofoffice: Get a OutOfOffice
+// GetUserOutofoffice calls the GET /api/v2/users/{userId}/outofoffice endpoint.
+// Get a OutOfOffice
 func GetUserOutofoffice(
 	ctx context.Context,
 	c *client.Client,
@@ -523,7 +546,8 @@ type GetUserProfileOptions struct {
 	IntegrationPresenceSource *string
 }
 
-// GetUserProfile: Get user profile
+// GetUserProfile calls the GET /api/v2/users/{userId}/profile endpoint.
+// Get user profile
 //
 // This api has been deprecated. Use api/v2/users instead
 //
@@ -555,7 +579,8 @@ func GetUserProfile(
 	return out, nil
 }
 
-// GetUserProfileskills: List profile skills for a user
+// GetUserProfileskills calls the GET /api/v2/users/{userId}/profileskills endpoint.
+// List profile skills for a user
 func GetUserProfileskills(
 	ctx context.Context,
 	c *client.Client,
@@ -578,7 +603,8 @@ type GetUserRoutinglanguagesOptions struct {
 	SortOrder  *string
 }
 
-// GetUserRoutinglanguages: List routing languages assigned to a user
+// GetUserRoutinglanguages calls the GET /api/v2/users/{userId}/routinglanguages endpoint.
+// List routing languages assigned to a user
 func GetUserRoutinglanguages(
 	ctx context.Context,
 	c *client.Client,
@@ -613,7 +639,8 @@ type GetUserRoutingskillsOptions struct {
 	SortOrder  *string
 }
 
-// GetUserRoutingskills: List routing skills assigned to a user
+// GetUserRoutingskills calls the GET /api/v2/users/{userId}/routingskills endpoint.
+// List routing skills assigned to a user
 func GetUserRoutingskills(
 	ctx context.Context,
 	c *client.Client,
@@ -642,7 +669,8 @@ func GetUserRoutingskills(
 	return out, nil
 }
 
-// GetUserRoutingstatus: Fetch the routing status of a user
+// GetUserRoutingstatus calls the GET /api/v2/users/{userId}/routingstatus endpoint.
+// Fetch the routing status of a user
 func GetUserRoutingstatus(
 	ctx context.Context,
 	c *client.Client,
@@ -659,7 +687,8 @@ func GetUserRoutingstatus(
 	return out, nil
 }
 
-// GetUserState: Get user state information.
+// GetUserState calls the GET /api/v2/users/{userId}/state endpoint.
+// Get user state information.
 func GetUserState(
 	ctx context.Context,
 	c *client.Client,
@@ -676,7 +705,8 @@ func GetUserState(
 	return out, nil
 }
 
-// GetUserStation: Get station information for user
+// GetUserStation calls the GET /api/v2/users/{userId}/station endpoint.
+// Get station information for user
 func GetUserStation(
 	ctx context.Context,
 	c *client.Client,
@@ -697,7 +727,8 @@ type GetUserSuperiorsOptions struct {
 	Expand []string
 }
 
-// GetUserSuperiors: Get superiors
+// GetUserSuperiors calls the GET /api/v2/users/{userId}/superiors endpoint.
+// Get superiors
 func GetUserSuperiors(
 	ctx context.Context,
 	c *client.Client,
@@ -727,7 +758,8 @@ type GetUserTrustorsOptions struct {
 	PageNumber *int
 }
 
-// GetUserTrustors: List the organizations that have authorized/trusted the user.
+// GetUserTrustors calls the GET /api/v2/users/{userId}/trustors endpoint.
+// List the organizations that have authorized/trusted the user.
 func GetUserTrustors(
 	ctx context.Context,
 	c *client.Client,
@@ -753,7 +785,8 @@ func GetUserTrustors(
 	return out, nil
 }
 
-// GetUserVerifier: Get a verifier
+// GetUserVerifier calls the GET /api/v2/users/{userId}/verifiers/{verifierId} endpoint.
+// Get a verifier
 func GetUserVerifier(
 	ctx context.Context,
 	c *client.Client,
@@ -772,7 +805,8 @@ func GetUserVerifier(
 	return out, nil
 }
 
-// GetUserVerifiers: Get a list of verifiers
+// GetUserVerifiers calls the GET /api/v2/users/{userId}/verifiers endpoint.
+// Get a list of verifiers
 func GetUserVerifiers(
 	ctx context.Context,
 	c *client.Client,
@@ -801,7 +835,8 @@ type GetUsersOptions struct {
 	State                        *string
 }
 
-// GetUsers: Get the list of available users.
+// GetUsers calls the GET /api/v2/users endpoint.
+// Get the list of available users.
 func GetUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -861,7 +896,8 @@ type GetUsersChatsMeOptions struct {
 	After             *string
 }
 
-// GetUsersChatsMe: Get chats for a user
+// GetUsersChatsMe calls the GET /api/v2/users/chats/me endpoint.
+// Get chats for a user
 func GetUsersChatsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -891,7 +927,8 @@ func GetUsersChatsMe(
 	return out, nil
 }
 
-// GetUsersCustomattributesSchema: Get a schema
+// GetUsersCustomattributesSchema calls the GET /api/v2/users/customattributes/schemas/{schemaId} endpoint.
+// Get a schema
 func GetUsersCustomattributesSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -908,7 +945,8 @@ func GetUsersCustomattributesSchema(
 	return out, nil
 }
 
-// GetUsersCustomattributesSchemaVersion: Get a specific version of a schema
+// GetUsersCustomattributesSchemaVersion calls the GET /api/v2/users/customattributes/schemas/{schemaId}/versions/{versionId} endpoint.
+// Get a specific version of a schema
 func GetUsersCustomattributesSchemaVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -927,7 +965,8 @@ func GetUsersCustomattributesSchemaVersion(
 	return out, nil
 }
 
-// GetUsersCustomattributesSchemaVersions: Get all versions of a user schema
+// GetUsersCustomattributesSchemaVersions calls the GET /api/v2/users/customattributes/schemas/{schemaId}/versions endpoint.
+// Get all versions of a user schema
 func GetUsersCustomattributesSchemaVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -944,7 +983,8 @@ func GetUsersCustomattributesSchemaVersions(
 	return out, nil
 }
 
-// GetUsersCustomattributesSchemas: Get a list of schemas.
+// GetUsersCustomattributesSchemas calls the GET /api/v2/users/customattributes/schemas endpoint.
+// Get a list of schemas.
 func GetUsersCustomattributesSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -959,7 +999,8 @@ func GetUsersCustomattributesSchemas(
 	return out, nil
 }
 
-// GetUsersCustomattributesSchemasCoretype: Get the core types from which all schemas are built.
+// GetUsersCustomattributesSchemasCoretype calls the GET /api/v2/users/customattributes/schemas/coretypes/{coreTypeName} endpoint.
+// Get the core types from which all schemas are built.
 func GetUsersCustomattributesSchemasCoretype(
 	ctx context.Context,
 	c *client.Client,
@@ -976,7 +1017,8 @@ func GetUsersCustomattributesSchemasCoretype(
 	return out, nil
 }
 
-// GetUsersCustomattributesSchemasCoretypes: Get the list of core types enabled for a specific namespace.
+// GetUsersCustomattributesSchemasCoretypes calls the GET /api/v2/users/customattributes/schemas/coretypes endpoint.
+// Get the list of core types enabled for a specific namespace.
 func GetUsersCustomattributesSchemasCoretypes(
 	ctx context.Context,
 	c *client.Client,
@@ -991,7 +1033,8 @@ func GetUsersCustomattributesSchemasCoretypes(
 	return out, nil
 }
 
-// GetUsersCustomattributesSchemasLimits: Get quantitative limits on schemas
+// GetUsersCustomattributesSchemasLimits calls the GET /api/v2/users/customattributes/schemas/limits endpoint.
+// Get quantitative limits on schemas
 func GetUsersCustomattributesSchemasLimits(
 	ctx context.Context,
 	c *client.Client,
@@ -1021,7 +1064,8 @@ type GetUsersDevelopmentActivitiesOptions struct {
 	Relationship       []string
 }
 
-// GetUsersDevelopmentActivities: Get list of Development Activities
+// GetUsersDevelopmentActivities calls the GET /api/v2/users/development/activities endpoint.
+// Get list of Development Activities
 //
 // Either moduleId or userId is required. Results are filtered based on the applicable permissions.
 func GetUsersDevelopmentActivities(
@@ -1099,7 +1143,8 @@ type GetUsersDevelopmentActivitiesMeOptions struct {
 	Relationship       []string
 }
 
-// GetUsersDevelopmentActivitiesMe: Get list of Development Activities for current user
+// GetUsersDevelopmentActivitiesMe calls the GET /api/v2/users/development/activities/me endpoint.
+// Get list of Development Activities for current user
 //
 // Results are filtered based on the applicable permissions.
 func GetUsersDevelopmentActivitiesMe(
@@ -1158,7 +1203,8 @@ func GetUsersDevelopmentActivitiesMe(
 	return out, nil
 }
 
-// GetUsersDevelopmentActivity: Get a Development Activity
+// GetUsersDevelopmentActivity calls the GET /api/v2/users/development/activities/{activityId} endpoint.
+// Get a Development Activity
 //
 // Permission not required if you are the attendee, creator or facilitator of the coaching appointment or you are the assigned user of the learning assignment.
 func GetUsersDevelopmentActivity(
@@ -1185,7 +1231,8 @@ type GetUsersExternalidAuthorityNameExternalKeyOptions struct {
 	Expand []string
 }
 
-// GetUsersExternalidAuthorityNameExternalKey: Get the user associated with external identifier.
+// GetUsersExternalidAuthorityNameExternalKey calls the GET /api/v2/users/externalid/{authorityName}/{externalKey} endpoint.
+// Get the user associated with external identifier.
 //
 // Authority name and external key are case sensitive.
 func GetUsersExternalidAuthorityNameExternalKey(
@@ -1220,7 +1267,8 @@ type GetUsersMeOptions struct {
 	UserCustomAttributeSchemaIds []string
 }
 
-// GetUsersMe: Get current user details.
+// GetUsersMe calls the GET /api/v2/users/me endpoint.
+// Get current user details.
 //
 // This request is not valid when using the Client Credentials OAuth grant.
 func GetUsersMe(
@@ -1253,7 +1301,8 @@ func GetUsersMe(
 	return out, nil
 }
 
-// GetUsersMeVerifiers: Get a list of my verifiers
+// GetUsersMeVerifiers calls the GET /api/v2/users/me/verifiers endpoint.
+// Get a list of my verifiers
 func GetUsersMeVerifiers(
 	ctx context.Context,
 	c *client.Client,
@@ -1278,7 +1327,8 @@ type GetUsersQueryOptions struct {
 	State                        *string
 }
 
-// GetUsersQuery: Get list of available users, paged by cursor token, No division filtering available so directory:user:view permission for all divisions is required
+// GetUsersQuery calls the GET /api/v2/users/query endpoint.
+// Get list of available users, paged by cursor token, No division filtering available so directory:user:view permission for all divisions is required
 func GetUsersQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1326,7 +1376,8 @@ type GetUsersSearchOptions struct {
 	IntegrationPresenceSource *string
 }
 
-// GetUsersSearch: Search users using the q64 value returned from a previous search
+// GetUsersSearch calls the GET /api/v2/users/search endpoint.
+// Search users using the q64 value returned from a previous search
 func GetUsersSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -1356,7 +1407,8 @@ func GetUsersSearch(
 	return out, nil
 }
 
-// GetUsersStationsMe: Get station information for self
+// GetUsersStationsMe calls the GET /api/v2/users/stations/me endpoint.
+// Get station information for self
 func GetUsersStationsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -1371,7 +1423,8 @@ func GetUsersStationsMe(
 	return out, nil
 }
 
-// PatchUserCallforwarding: Patch a user's CallForwarding
+// PatchUserCallforwarding calls the PATCH /api/v2/users/{userId}/callforwarding endpoint.
+// Patch a user's CallForwarding
 func PatchUserCallforwarding(
 	ctx context.Context,
 	c *client.Client,
@@ -1389,7 +1442,8 @@ func PatchUserCallforwarding(
 	return out, nil
 }
 
-// PatchUserCustomattributes: Update a single custom attributes record by amending the data with only the provided fields.
+// PatchUserCustomattributes calls the PATCH /api/v2/users/{userId}/customattributes endpoint.
+// Update a single custom attributes record by amending the data with only the provided fields.
 func PatchUserCustomattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -1407,7 +1461,8 @@ func PatchUserCustomattributes(
 	return out, nil
 }
 
-// PatchUserCustomattributesBulk: Update multiple custom attributes records by amending the data with only the provided fields.
+// PatchUserCustomattributesBulk calls the PATCH /api/v2/users/{userId}/customattributes/bulk endpoint.
+// Update multiple custom attributes records by amending the data with only the provided fields.
 func PatchUserCustomattributesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -1425,7 +1480,8 @@ func PatchUserCustomattributesBulk(
 	return out, nil
 }
 
-// PatchUserOp: Update user
+// PatchUserOp calls the PATCH /api/v2/users/{userId} endpoint.
+// Update user
 //
 // Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
 func PatchUserOp(
@@ -1445,7 +1501,8 @@ func PatchUserOp(
 	return out, nil
 }
 
-// PatchUserRoutinglanguage: Update an assigned routing language's proficiency
+// PatchUserRoutinglanguage calls the PATCH /api/v2/users/{userId}/routinglanguages/{languageId} endpoint.
+// Update an assigned routing language's proficiency
 func PatchUserRoutinglanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -1465,7 +1522,8 @@ func PatchUserRoutinglanguage(
 	return out, nil
 }
 
-// PatchUserRoutinglanguagesBulk: Assign multiple routing languages to a user. Max 50 routing languages in request body
+// PatchUserRoutinglanguagesBulk calls the PATCH /api/v2/users/{userId}/routinglanguages/bulk endpoint.
+// Assign multiple routing languages to a user. Max 50 routing languages in request body
 func PatchUserRoutinglanguagesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -1483,7 +1541,8 @@ func PatchUserRoutinglanguagesBulk(
 	return out, nil
 }
 
-// PatchUserRoutingskillsBulk: Assign multiple routing skills to a user
+// PatchUserRoutingskillsBulk calls the PATCH /api/v2/users/{userId}/routingskills/bulk endpoint.
+// Assign multiple routing skills to a user
 func PatchUserRoutingskillsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -1501,7 +1560,8 @@ func PatchUserRoutingskillsBulk(
 	return out, nil
 }
 
-// PatchUsersBulk: Update bulk acd autoanswer on users. Max 50 users can be updated at a time.
+// PatchUsersBulk calls the PATCH /api/v2/users/bulk endpoint.
+// Update bulk acd autoanswer on users. Max 50 users can be updated at a time.
 func PatchUsersBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -1517,7 +1577,8 @@ func PatchUsersBulk(
 	return out, nil
 }
 
-// PostUserExternalid: Create mapping between external identifier and user. Limit 100 per entity.
+// PostUserExternalid calls the POST /api/v2/users/{userId}/externalid endpoint.
+// Create mapping between external identifier and user. Limit 100 per entity.
 //
 // Authority Name and External key are case sensitive.
 func PostUserExternalid(
@@ -1541,7 +1602,8 @@ type PostUserInviteOptions struct {
 	Force *bool
 }
 
-// PostUserInvite: Send an activation email to the user
+// PostUserInvite calls the POST /api/v2/users/{userId}/invite endpoint.
+// Send an activation email to the user
 func PostUserInvite(
 	ctx context.Context,
 	c *client.Client,
@@ -1560,7 +1622,8 @@ func PostUserInvite(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostUserPassword: Change a users password
+// PostUserPassword calls the POST /api/v2/users/{userId}/password endpoint.
+// Change a users password
 func PostUserPassword(
 	ctx context.Context,
 	c *client.Client,
@@ -1574,7 +1637,8 @@ func PostUserPassword(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostUserRoutinglanguages: Assign a routing language to a user
+// PostUserRoutinglanguages calls the POST /api/v2/users/{userId}/routinglanguages endpoint.
+// Assign a routing language to a user
 func PostUserRoutinglanguages(
 	ctx context.Context,
 	c *client.Client,
@@ -1592,7 +1656,8 @@ func PostUserRoutinglanguages(
 	return out, nil
 }
 
-// PostUserRoutingskills: Assign a routing skill to a user
+// PostUserRoutingskills calls the POST /api/v2/users/{userId}/routingskills endpoint.
+// Assign a routing skill to a user
 func PostUserRoutingskills(
 	ctx context.Context,
 	c *client.Client,
@@ -1610,7 +1675,8 @@ func PostUserRoutingskills(
 	return out, nil
 }
 
-// PostUsers: Create user
+// PostUsers calls the POST /api/v2/users endpoint.
+// Create user
 //
 // If user creation is successful but the provided password is invalid or configuration fails, POST api/v2/users/{userId}/password can be used to re-attempt password configuration.
 func PostUsers(
@@ -1628,7 +1694,8 @@ func PostUsers(
 	return out, nil
 }
 
-// PostUsersCustomattributesSchemas: Create a schema
+// PostUsersCustomattributesSchemas calls the POST /api/v2/users/customattributes/schemas endpoint.
+// Create a schema
 func PostUsersCustomattributesSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -1644,7 +1711,8 @@ func PostUsersCustomattributesSchemas(
 	return out, nil
 }
 
-// PostUsersDevelopmentActivitiesAggregatesQuery: Retrieve aggregated development activity data
+// PostUsersDevelopmentActivitiesAggregatesQuery calls the POST /api/v2/users/development/activities/aggregates/query endpoint.
+// Retrieve aggregated development activity data
 //
 // Results are filtered based on the applicable permissions.
 func PostUsersDevelopmentActivitiesAggregatesQuery(
@@ -1662,7 +1730,8 @@ func PostUsersDevelopmentActivitiesAggregatesQuery(
 	return out, nil
 }
 
-// PostUsersMePassword: Change your password
+// PostUsersMePassword calls the POST /api/v2/users/me/password endpoint.
+// Change your password
 func PostUsersMePassword(
 	ctx context.Context,
 	c *client.Client,
@@ -1674,7 +1743,8 @@ func PostUsersMePassword(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostUsersMeVerifiersTotp: Add a new TOTP verifier
+// PostUsersMeVerifiersTotp calls the POST /api/v2/users/me/verifiers/totp endpoint.
+// Add a new TOTP verifier
 func PostUsersMeVerifiersTotp(
 	ctx context.Context,
 	c *client.Client,
@@ -1690,7 +1760,8 @@ func PostUsersMeVerifiersTotp(
 	return out, nil
 }
 
-// PostUsersMeVerifiersTotpVerifierId: Validate a TOTP verifier
+// PostUsersMeVerifiersTotpVerifierId calls the POST /api/v2/users/me/verifiers/totp/{verifierId} endpoint.
+// Validate a TOTP verifier
 func PostUsersMeVerifiersTotpVerifierId(
 	ctx context.Context,
 	c *client.Client,
@@ -1704,7 +1775,8 @@ func PostUsersMeVerifiersTotpVerifierId(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostUsersMeVerifiersWebauthnRegister: Finish WebAuthn verifier registration
+// PostUsersMeVerifiersWebauthnRegister calls the POST /api/v2/users/me/verifiers/webauthn/register endpoint.
+// Finish WebAuthn verifier registration
 //
 // Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
 func PostUsersMeVerifiersWebauthnRegister(
@@ -1722,7 +1794,8 @@ func PostUsersMeVerifiersWebauthnRegister(
 	return out, nil
 }
 
-// PostUsersMeVerifiersWebauthnRegisterOptions: Begin WebAuthn verifier registration
+// PostUsersMeVerifiersWebauthnRegisterOptions calls the POST /api/v2/users/me/verifiers/webauthn/register/options endpoint.
+// Begin WebAuthn verifier registration
 //
 // Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
 func PostUsersMeVerifiersWebauthnRegisterOptions(
@@ -1739,7 +1812,8 @@ func PostUsersMeVerifiersWebauthnRegisterOptions(
 	return out, nil
 }
 
-// PostUsersSearch: Search users
+// PostUsersSearch calls the POST /api/v2/users/search endpoint.
+// Search users
 func PostUsersSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -1755,7 +1829,8 @@ func PostUsersSearch(
 	return out, nil
 }
 
-// PostUsersSearchTeamsAssign: Search users assigned to teams
+// PostUsersSearchTeamsAssign calls the POST /api/v2/users/search/teams/assign endpoint.
+// Search users assigned to teams
 func PostUsersSearchTeamsAssign(
 	ctx context.Context,
 	c *client.Client,
@@ -1771,7 +1846,8 @@ func PostUsersSearchTeamsAssign(
 	return out, nil
 }
 
-// PutUserCallforwarding: Update a user's CallForwarding
+// PutUserCallforwarding calls the PUT /api/v2/users/{userId}/callforwarding endpoint.
+// Update a user's CallForwarding
 func PutUserCallforwarding(
 	ctx context.Context,
 	c *client.Client,
@@ -1789,7 +1865,8 @@ func PutUserCallforwarding(
 	return out, nil
 }
 
-// PutUserCustomattributes: Create or update a single custom attributes record. Updating replaces all data with the provided fields.
+// PutUserCustomattributes calls the PUT /api/v2/users/{userId}/customattributes endpoint.
+// Create or update a single custom attributes record. Updating replaces all data with the provided fields.
 func PutUserCustomattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -1807,7 +1884,8 @@ func PutUserCustomattributes(
 	return out, nil
 }
 
-// PutUserOutofoffice: Update an OutOfOffice
+// PutUserOutofoffice calls the PUT /api/v2/users/{userId}/outofoffice endpoint.
+// Update an OutOfOffice
 func PutUserOutofoffice(
 	ctx context.Context,
 	c *client.Client,
@@ -1825,7 +1903,8 @@ func PutUserOutofoffice(
 	return out, nil
 }
 
-// PutUserProfileskills: Update profile skills for a user
+// PutUserProfileskills calls the PUT /api/v2/users/{userId}/profileskills endpoint.
+// Update profile skills for a user
 func PutUserProfileskills(
 	ctx context.Context,
 	c *client.Client,
@@ -1843,7 +1922,8 @@ func PutUserProfileskills(
 	return out, nil
 }
 
-// PutUserRoutingskill: Update an assigned routing skill's proficiency
+// PutUserRoutingskill calls the PUT /api/v2/users/{userId}/routingskills/{skillId} endpoint.
+// Update an assigned routing skill's proficiency
 func PutUserRoutingskill(
 	ctx context.Context,
 	c *client.Client,
@@ -1863,7 +1943,8 @@ func PutUserRoutingskill(
 	return out, nil
 }
 
-// PutUserRoutingskillsBulk: Assign multiple routing skills to a user, replacing any current assignments
+// PutUserRoutingskillsBulk calls the PUT /api/v2/users/{userId}/routingskills/bulk endpoint.
+// Assign multiple routing skills to a user, replacing any current assignments
 func PutUserRoutingskillsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -1881,7 +1962,8 @@ func PutUserRoutingskillsBulk(
 	return out, nil
 }
 
-// PutUserRoutingstatus: Update the routing status of a user
+// PutUserRoutingstatus calls the PUT /api/v2/users/{userId}/routingstatus endpoint.
+// Update the routing status of a user
 func PutUserRoutingstatus(
 	ctx context.Context,
 	c *client.Client,
@@ -1899,7 +1981,8 @@ func PutUserRoutingstatus(
 	return out, nil
 }
 
-// PutUserState: Update user state information.
+// PutUserState calls the PUT /api/v2/users/{userId}/state endpoint.
+// Update user state information.
 func PutUserState(
 	ctx context.Context,
 	c *client.Client,
@@ -1917,7 +2000,8 @@ func PutUserState(
 	return out, nil
 }
 
-// PutUserStationAssociatedstationStationId: Set associated station
+// PutUserStationAssociatedstationStationId calls the PUT /api/v2/users/{userId}/station/associatedstation/{stationId} endpoint.
+// Set associated station
 func PutUserStationAssociatedstationStationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1932,7 +2016,8 @@ func PutUserStationAssociatedstationStationId(
 	return c.DoJSON(ctx, "PUT", path, query, nil, nil)
 }
 
-// PutUserStationDefaultstationStationId: Set default station
+// PutUserStationDefaultstationStationId calls the PUT /api/v2/users/{userId}/station/defaultstation/{stationId} endpoint.
+// Set default station
 func PutUserStationDefaultstationStationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1947,7 +2032,8 @@ func PutUserStationDefaultstationStationId(
 	return c.DoJSON(ctx, "PUT", path, query, nil, nil)
 }
 
-// PutUserVerifier: Update a verifier
+// PutUserVerifier calls the PUT /api/v2/users/{userId}/verifiers/{verifierId} endpoint.
+// Update a verifier
 func PutUserVerifier(
 	ctx context.Context,
 	c *client.Client,
@@ -1967,7 +2053,8 @@ func PutUserVerifier(
 	return out, nil
 }
 
-// PutUsersCustomattributesSchema: Update a schema
+// PutUsersCustomattributesSchema calls the PUT /api/v2/users/customattributes/schemas/{schemaId} endpoint.
+// Update a schema
 func PutUsersCustomattributesSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -1985,7 +2072,8 @@ func PutUsersCustomattributesSchema(
 	return out, nil
 }
 
-// PutUsersMeVerifier: Update a verifier
+// PutUsersMeVerifier calls the PUT /api/v2/users/me/verifiers/{verifierId} endpoint.
+// Update a verifier
 func PutUsersMeVerifier(
 	ctx context.Context,
 	c *client.Client,
@@ -2003,7 +2091,8 @@ func PutUsersMeVerifier(
 	return out, nil
 }
 
-// PutUsersStationsMeAssociatedstationStationId: Set self associated station
+// PutUsersStationsMeAssociatedstationStationId calls the PUT /api/v2/users/stations/me/associatedstation/{stationId} endpoint.
+// Set self associated station
 func PutUsersStationsMeAssociatedstationStationId(
 	ctx context.Context,
 	c *client.Client,

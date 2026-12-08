@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteDiagnosticsLogcaptureBrowserUser: Disable browser log capture for the user
+// DeleteDiagnosticsLogcaptureBrowserUser calls the DELETE /api/v2/diagnostics/logcapture/browser/users/{userId} endpoint.
+// Disable browser log capture for the user
 func DeleteDiagnosticsLogcaptureBrowserUser(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteDiagnosticsLogcaptureBrowserUser(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetDiagnosticsLogcaptureBrowserEntriesDownloadJob: Gets status of async download execution
+// GetDiagnosticsLogcaptureBrowserEntriesDownloadJob calls the GET /api/v2/diagnostics/logcapture/browser/entries/download/jobs/{jobId} endpoint.
+// Gets status of async download execution
 func GetDiagnosticsLogcaptureBrowserEntriesDownloadJob(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func GetDiagnosticsLogcaptureBrowserEntriesDownloadJob(
 	return out, nil
 }
 
-// GetDiagnosticsLogcaptureBrowserUser: Get log capture configuration for the user
+// GetDiagnosticsLogcaptureBrowserUser calls the GET /api/v2/diagnostics/logcapture/browser/users/{userId} endpoint.
+// Get log capture configuration for the user
 func GetDiagnosticsLogcaptureBrowserUser(
 	ctx context.Context,
 	c *client.Client,
@@ -60,7 +63,8 @@ type GetDiagnosticsLogcaptureBrowserUsersOptions struct {
 	IncludeExpired *bool
 }
 
-// GetDiagnosticsLogcaptureBrowserUsers: Get all log capture enabled users for an org
+// GetDiagnosticsLogcaptureBrowserUsers calls the GET /api/v2/diagnostics/logcapture/browser/users endpoint.
+// Get all log capture enabled users for an org
 func GetDiagnosticsLogcaptureBrowserUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -81,7 +85,8 @@ func GetDiagnosticsLogcaptureBrowserUsers(
 	return out, nil
 }
 
-// PostDiagnosticsLogcaptureBrowserEntriesDownloadJobs: Creates an async download execution
+// PostDiagnosticsLogcaptureBrowserEntriesDownloadJobs calls the POST /api/v2/diagnostics/logcapture/browser/entries/download/jobs endpoint.
+// Creates an async download execution
 func PostDiagnosticsLogcaptureBrowserEntriesDownloadJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -102,7 +107,8 @@ type PostDiagnosticsLogcaptureBrowserEntriesQueryOptions struct {
 	PageSize *string
 }
 
-// PostDiagnosticsLogcaptureBrowserEntriesQuery: Query collected log entries. It returns a limited amount of records, to get all records use download endpoint.
+// PostDiagnosticsLogcaptureBrowserEntriesQuery calls the POST /api/v2/diagnostics/logcapture/browser/entries/query endpoint.
+// Query collected log entries. It returns a limited amount of records, to get all records use download endpoint.
 func PostDiagnosticsLogcaptureBrowserEntriesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -127,7 +133,8 @@ func PostDiagnosticsLogcaptureBrowserEntriesQuery(
 	return out, nil
 }
 
-// PostDiagnosticsLogcaptureBrowserUser: Enable log capture for a user or update expiration
+// PostDiagnosticsLogcaptureBrowserUser calls the POST /api/v2/diagnostics/logcapture/browser/users/{userId} endpoint.
+// Enable log capture for a user or update expiration
 func PostDiagnosticsLogcaptureBrowserUser(
 	ctx context.Context,
 	c *client.Client,

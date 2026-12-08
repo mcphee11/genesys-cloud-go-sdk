@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteVoicemailMessage: Delete a voicemail message.
+// DeleteVoicemailMessage calls the DELETE /api/v2/voicemail/messages/{messageId} endpoint.
+// Delete a voicemail message.
 //
 // A user voicemail can only be deleted by its associated user. A group voicemail can only be deleted by a user that is a member of the group. A queue voicemail can only be deleted by a user with the acd voicemail delete permission.
 func DeleteVoicemailMessage(
@@ -24,7 +25,8 @@ func DeleteVoicemailMessage(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteVoicemailMessages: Delete all voicemail messages
+// DeleteVoicemailMessages calls the DELETE /api/v2/voicemail/messages endpoint.
+// Delete all voicemail messages
 func DeleteVoicemailMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -35,7 +37,8 @@ func DeleteVoicemailMessages(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetVoicemailGroupMailbox: Get the group's mailbox information
+// GetVoicemailGroupMailbox calls the GET /api/v2/voicemail/groups/{groupId}/mailbox endpoint.
+// Get the group's mailbox information
 func GetVoicemailGroupMailbox(
 	ctx context.Context,
 	c *client.Client,
@@ -57,7 +60,8 @@ type GetVoicemailGroupMessagesOptions struct {
 	PageNumber *int
 }
 
-// GetVoicemailGroupMessages: List voicemail messages
+// GetVoicemailGroupMessages calls the GET /api/v2/voicemail/groups/{groupId}/messages endpoint.
+// List voicemail messages
 func GetVoicemailGroupMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -83,7 +87,8 @@ func GetVoicemailGroupMessages(
 	return out, nil
 }
 
-// GetVoicemailGroupPolicy: Get a group's voicemail policy
+// GetVoicemailGroupPolicy calls the GET /api/v2/voicemail/groups/{groupId}/policy endpoint.
+// Get a group's voicemail policy
 func GetVoicemailGroupPolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -100,7 +105,8 @@ func GetVoicemailGroupPolicy(
 	return out, nil
 }
 
-// GetVoicemailMailbox: Get the current user's mailbox information
+// GetVoicemailMailbox calls the GET /api/v2/voicemail/mailbox endpoint.
+// Get the current user's mailbox information
 func GetVoicemailMailbox(
 	ctx context.Context,
 	c *client.Client,
@@ -115,7 +121,8 @@ func GetVoicemailMailbox(
 	return out, nil
 }
 
-// GetVoicemailMeMailbox: Get the current user's mailbox information
+// GetVoicemailMeMailbox calls the GET /api/v2/voicemail/me/mailbox endpoint.
+// Get the current user's mailbox information
 func GetVoicemailMeMailbox(
 	ctx context.Context,
 	c *client.Client,
@@ -135,7 +142,8 @@ type GetVoicemailMeMessagesOptions struct {
 	PageNumber *int
 }
 
-// GetVoicemailMeMessages: List voicemail messages
+// GetVoicemailMeMessages calls the GET /api/v2/voicemail/me/messages endpoint.
+// List voicemail messages
 func GetVoicemailMeMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -159,7 +167,8 @@ func GetVoicemailMeMessages(
 	return out, nil
 }
 
-// GetVoicemailMePolicy: Get the current user's voicemail policy
+// GetVoicemailMePolicy calls the GET /api/v2/voicemail/me/policy endpoint.
+// Get the current user's voicemail policy
 func GetVoicemailMePolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -178,7 +187,8 @@ type GetVoicemailMessageOptions struct {
 	Expand []string
 }
 
-// GetVoicemailMessage: Get a voicemail message
+// GetVoicemailMessage calls the GET /api/v2/voicemail/messages/{messageId} endpoint.
+// Get a voicemail message
 func GetVoicemailMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -207,7 +217,8 @@ type GetVoicemailMessageMediaOptions struct {
 	FormatId *string
 }
 
-// GetVoicemailMessageMedia: Get media playback URI for this voicemail message
+// GetVoicemailMessageMedia calls the GET /api/v2/voicemail/messages/{messageId}/media endpoint.
+// Get media playback URI for this voicemail message
 //
 // API should migrate to use GET api/v2/voicemail/messages/{messageId}/downloads
 func GetVoicemailMessageMedia(
@@ -237,7 +248,8 @@ type GetVoicemailMessagesOptions struct {
 	Expand []string
 }
 
-// GetVoicemailMessages: List voicemail messages
+// GetVoicemailMessages calls the GET /api/v2/voicemail/messages endpoint.
+// List voicemail messages
 func GetVoicemailMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -263,7 +275,8 @@ func GetVoicemailMessages(
 	return out, nil
 }
 
-// GetVoicemailPolicy: Get a policy
+// GetVoicemailPolicy calls the GET /api/v2/voicemail/policy endpoint.
+// Get a policy
 func GetVoicemailPolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -283,7 +296,8 @@ type GetVoicemailQueueMessagesOptions struct {
 	PageNumber *int
 }
 
-// GetVoicemailQueueMessages: List voicemail messages
+// GetVoicemailQueueMessages calls the GET /api/v2/voicemail/queues/{queueId}/messages endpoint.
+// List voicemail messages
 func GetVoicemailQueueMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -313,7 +327,8 @@ type GetVoicemailSearchOptions struct {
 	Expand []string
 }
 
-// GetVoicemailSearch: Search voicemails using the q64 value returned from a previous search
+// GetVoicemailSearch calls the GET /api/v2/voicemail/search endpoint.
+// Search voicemails using the q64 value returned from a previous search
 func GetVoicemailSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -340,7 +355,8 @@ func GetVoicemailSearch(
 	return out, nil
 }
 
-// GetVoicemailUserMailbox: Get a user's mailbox information
+// GetVoicemailUserMailbox calls the GET /api/v2/voicemail/users/{userId}/mailbox endpoint.
+// Get a user's mailbox information
 func GetVoicemailUserMailbox(
 	ctx context.Context,
 	c *client.Client,
@@ -362,7 +378,8 @@ type GetVoicemailUserMessagesOptions struct {
 	PageNumber *int
 }
 
-// GetVoicemailUserMessages: List voicemail messages
+// GetVoicemailUserMessages calls the GET /api/v2/voicemail/users/{userId}/messages endpoint.
+// List voicemail messages
 func GetVoicemailUserMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -388,7 +405,8 @@ func GetVoicemailUserMessages(
 	return out, nil
 }
 
-// GetVoicemailUserpolicy: Get a user's voicemail policy
+// GetVoicemailUserpolicy calls the GET /api/v2/voicemail/userpolicies/{userId} endpoint.
+// Get a user's voicemail policy
 func GetVoicemailUserpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -405,7 +423,8 @@ func GetVoicemailUserpolicy(
 	return out, nil
 }
 
-// PatchVoicemailGroupPolicy: Update a group's voicemail policy
+// PatchVoicemailGroupPolicy calls the PATCH /api/v2/voicemail/groups/{groupId}/policy endpoint.
+// Update a group's voicemail policy
 func PatchVoicemailGroupPolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -423,7 +442,8 @@ func PatchVoicemailGroupPolicy(
 	return out, nil
 }
 
-// PatchVoicemailMePolicy: Update the current user's voicemail policy
+// PatchVoicemailMePolicy calls the PATCH /api/v2/voicemail/me/policy endpoint.
+// Update the current user's voicemail policy
 func PatchVoicemailMePolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -439,7 +459,8 @@ func PatchVoicemailMePolicy(
 	return out, nil
 }
 
-// PatchVoicemailMessage: Update a voicemail message
+// PatchVoicemailMessage calls the PATCH /api/v2/voicemail/messages/{messageId} endpoint.
+// Update a voicemail message
 //
 // A user voicemail can only be modified by its associated user. A group voicemail can only be modified by a user that is a member of the group. A queue voicemail can only be modified by a participant of the conversation the voicemail is associated with.
 func PatchVoicemailMessage(
@@ -459,7 +480,8 @@ func PatchVoicemailMessage(
 	return out, nil
 }
 
-// PatchVoicemailUserpolicy: Update a user's voicemail policy
+// PatchVoicemailUserpolicy calls the PATCH /api/v2/voicemail/userpolicies/{userId} endpoint.
+// Update a user's voicemail policy
 func PatchVoicemailUserpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -477,7 +499,8 @@ func PatchVoicemailUserpolicy(
 	return out, nil
 }
 
-// PostVoicemailMessages: Copy a voicemail message to a user or group
+// PostVoicemailMessages calls the POST /api/v2/voicemail/messages endpoint.
+// Copy a voicemail message to a user or group
 func PostVoicemailMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -493,7 +516,8 @@ func PostVoicemailMessages(
 	return out, nil
 }
 
-// PostVoicemailSearch: Search voicemails
+// PostVoicemailSearch calls the POST /api/v2/voicemail/search endpoint.
+// Search voicemails
 func PostVoicemailSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -509,7 +533,8 @@ func PostVoicemailSearch(
 	return out, nil
 }
 
-// PutVoicemailMessage: Update a voicemail message
+// PutVoicemailMessage calls the PUT /api/v2/voicemail/messages/{messageId} endpoint.
+// Update a voicemail message
 //
 // A user voicemail can only be modified by its associated user. A group voicemail can only be modified by a user that is a member of the group. A queue voicemail can only be modified by a participant of the conversation the voicemail is associated with.
 func PutVoicemailMessage(
@@ -529,7 +554,8 @@ func PutVoicemailMessage(
 	return out, nil
 }
 
-// PutVoicemailPolicy: Update a policy
+// PutVoicemailPolicy calls the PUT /api/v2/voicemail/policy endpoint.
+// Update a policy
 func PutVoicemailPolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -545,7 +571,8 @@ func PutVoicemailPolicy(
 	return out, nil
 }
 
-// PutVoicemailUserpolicy: Update a user's voicemail policy
+// PutVoicemailUserpolicy calls the PUT /api/v2/voicemail/userpolicies/{userId} endpoint.
+// Update a user's voicemail policy
 func PutVoicemailUserpolicy(
 	ctx context.Context,
 	c *client.Client,

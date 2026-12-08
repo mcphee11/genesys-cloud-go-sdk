@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteFaxDocument: Delete a fax document.
+// DeleteFaxDocument calls the DELETE /api/v2/fax/documents/{documentId} endpoint.
+// Delete a fax document.
 func DeleteFaxDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteFaxDocument(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetFaxDocument: Get a document.
+// GetFaxDocument calls the GET /api/v2/fax/documents/{documentId} endpoint.
+// Get a document.
 func GetFaxDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func GetFaxDocument(
 	return out, nil
 }
 
-// GetFaxDocumentContent: Download a fax document.
+// GetFaxDocumentContent calls the GET /api/v2/fax/documents/{documentId}/content endpoint.
+// Download a fax document.
 func GetFaxDocumentContent(
 	ctx context.Context,
 	c *client.Client,
@@ -61,7 +64,8 @@ type GetFaxDocumentsOptions struct {
 	PageNumber *int
 }
 
-// GetFaxDocuments: Get a list of fax documents.
+// GetFaxDocuments calls the GET /api/v2/fax/documents endpoint.
+// Get a list of fax documents.
 func GetFaxDocuments(
 	ctx context.Context,
 	c *client.Client,
@@ -85,7 +89,8 @@ func GetFaxDocuments(
 	return out, nil
 }
 
-// GetFaxFaxIdStatus: Get fax status
+// GetFaxFaxIdStatus calls the GET /api/v2/fax/{faxId}/status endpoint.
+// Get fax status
 //
 // Retrieves status for an outbound (sent) fax. Only the authenticated user who sent the fax can fetch its status; this operation does not expose inbound or other users' faxes. When the `result` field is present on the response body, it describes the terminal outcome of **transmitting** the fax to the remote endpoint (e.g. SUCCESS or FAILURE).
 func GetFaxFaxIdStatus(
@@ -104,7 +109,8 @@ func GetFaxFaxIdStatus(
 	return out, nil
 }
 
-// GetFaxSettings: Get organization config for given organization
+// GetFaxSettings calls the GET /api/v2/fax/settings endpoint.
+// Get organization config for given organization
 func GetFaxSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -119,7 +125,8 @@ func GetFaxSettings(
 	return out, nil
 }
 
-// GetFaxSummary: Get fax summary
+// GetFaxSummary calls the GET /api/v2/fax/summary endpoint.
+// Get fax summary
 func GetFaxSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -134,7 +141,8 @@ func GetFaxSummary(
 	return out, nil
 }
 
-// PutFaxDocument: Update a fax document.
+// PutFaxDocument calls the PUT /api/v2/fax/documents/{documentId} endpoint.
+// Update a fax document.
 func PutFaxDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -152,7 +160,8 @@ func PutFaxDocument(
 	return out, nil
 }
 
-// PutFaxSettings: Update/write organization config for given organization
+// PutFaxSettings calls the PUT /api/v2/fax/settings endpoint.
+// Update/write organization config for given organization
 func PutFaxSettings(
 	ctx context.Context,
 	c *client.Client,

@@ -13,7 +13,8 @@ type GetInfrastructureascodeAcceleratorOptions struct {
 	PreferredLanguage *string
 }
 
-// GetInfrastructureascodeAccelerator: Get information about an accelerator
+// GetInfrastructureascodeAccelerator calls the GET /api/v2/infrastructureascode/accelerators/{acceleratorId} endpoint.
+// Get information about an accelerator
 //
 // Get the complete metadata specification for an accelerator, including requirements and parameters.
 func GetInfrastructureascodeAccelerator(
@@ -51,7 +52,8 @@ type GetInfrastructureascodeAcceleratorsOptions struct {
 	Tags           *string
 }
 
-// GetInfrastructureascodeAccelerators: Get a list of available accelerators
+// GetInfrastructureascodeAccelerators calls the GET /api/v2/infrastructureascode/accelerators endpoint.
+// Get a list of available accelerators
 //
 // Search for accelerators that can be run.
 func GetInfrastructureascodeAccelerators(
@@ -105,7 +107,8 @@ type GetInfrastructureascodeJobOptions struct {
 	Details *bool
 }
 
-// GetInfrastructureascodeJob: Get job status and results
+// GetInfrastructureascodeJob calls the GET /api/v2/infrastructureascode/jobs/{jobId} endpoint.
+// Get job status and results
 //
 // Get the execution status of a submitted job, optionally including results and error details.
 func GetInfrastructureascodeJob(
@@ -140,7 +143,8 @@ type GetInfrastructureascodeJobsOptions struct {
 	Status        *string
 }
 
-// GetInfrastructureascodeJobs: Get job history
+// GetInfrastructureascodeJobs calls the GET /api/v2/infrastructureascode/jobs endpoint.
+// Get job history
 //
 // Get a history of submitted jobs, optionally including error messages.
 func GetInfrastructureascodeJobs(
@@ -181,7 +185,8 @@ func GetInfrastructureascodeJobs(
 	return out, nil
 }
 
-// PostInfrastructureascodeJobs: Create a Job
+// PostInfrastructureascodeJobs calls the POST /api/v2/infrastructureascode/jobs endpoint.
+// Create a Job
 //
 // Create and submit a job for remote execution or see job planning results.
 func PostInfrastructureascodeJobs(

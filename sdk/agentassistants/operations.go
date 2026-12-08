@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteAssistant: Delete an assistant.
+// DeleteAssistant calls the DELETE /api/v2/assistants/{assistantId} endpoint.
+// Delete an assistant.
 func DeleteAssistant(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteAssistant(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAssistantQueue: Disassociate a queue from an assistant.
+// DeleteAssistantQueue calls the DELETE /api/v2/assistants/{assistantId}/queues/{queueId} endpoint.
+// Disassociate a queue from an assistant.
 func DeleteAssistantQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -41,7 +43,8 @@ type DeleteAssistantQueuesOptions struct {
 	QueueIds *string
 }
 
-// DeleteAssistantQueues: Disassociate the queues from an assistant for the given assistant ID and queue IDs.
+// DeleteAssistantQueues calls the DELETE /api/v2/assistants/{assistantId}/queues endpoint.
+// Disassociate the queues from an assistant for the given assistant ID and queue IDs.
 func DeleteAssistantQueues(
 	ctx context.Context,
 	c *client.Client,
@@ -60,7 +63,8 @@ func DeleteAssistantQueues(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAssistantsAgentchecklist: Delete an agent checklist
+// DeleteAssistantsAgentchecklist calls the DELETE /api/v2/assistants/agentchecklists/{agentChecklistId} endpoint.
+// Delete an agent checklist
 func DeleteAssistantsAgentchecklist(
 	ctx context.Context,
 	c *client.Client,
@@ -79,7 +83,8 @@ type GetAssistantOptions struct {
 	FallbackToPrimaryAssistant *bool
 }
 
-// GetAssistant: Get an assistant.
+// GetAssistant calls the GET /api/v2/assistants/{assistantId} endpoint.
+// Get an assistant.
 func GetAssistant(
 	ctx context.Context,
 	c *client.Client,
@@ -112,7 +117,8 @@ type GetAssistantQueueOptions struct {
 	Expand *string
 }
 
-// GetAssistantQueue: Get queue Information for an assistant.
+// GetAssistantQueue calls the GET /api/v2/assistants/{assistantId}/queues/{queueId} endpoint.
+// Get queue Information for an assistant.
 func GetAssistantQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -137,7 +143,8 @@ func GetAssistantQueue(
 	return out, nil
 }
 
-// GetAssistantQueueUsersJob: Get job details.
+// GetAssistantQueueUsersJob calls the GET /api/v2/assistants/{assistantId}/queues/{queueId}/users/jobs/{jobId} endpoint.
+// Get job details.
 func GetAssistantQueueUsersJob(
 	ctx context.Context,
 	c *client.Client,
@@ -165,7 +172,8 @@ type GetAssistantQueuesOptions struct {
 	Expand   *string
 }
 
-// GetAssistantQueues: Get all the queues associated with an assistant.
+// GetAssistantQueues calls the GET /api/v2/assistants/{assistantId}/queues endpoint.
+// Get all the queues associated with an assistant.
 func GetAssistantQueues(
 	ctx context.Context,
 	c *client.Client,
@@ -206,7 +214,8 @@ type GetAssistantsOptions struct {
 	Expand   *string
 }
 
-// GetAssistants: Get all assistants.
+// GetAssistants calls the GET /api/v2/assistants endpoint.
+// Get all assistants.
 func GetAssistants(
 	ctx context.Context,
 	c *client.Client,
@@ -242,7 +251,8 @@ func GetAssistants(
 	return out, nil
 }
 
-// GetAssistantsAgentchecklist: Get an agent checklist
+// GetAssistantsAgentchecklist calls the GET /api/v2/assistants/agentchecklists/{agentChecklistId} endpoint.
+// Get an agent checklist
 func GetAssistantsAgentchecklist(
 	ctx context.Context,
 	c *client.Client,
@@ -270,7 +280,8 @@ type GetAssistantsAgentchecklistsOptions struct {
 	AgentChecklistIds []string
 }
 
-// GetAssistantsAgentchecklists: Get the list of agent checklists
+// GetAssistantsAgentchecklists calls the GET /api/v2/assistants/agentchecklists endpoint.
+// Get the list of agent checklists
 func GetAssistantsAgentchecklists(
 	ctx context.Context,
 	c *client.Client,
@@ -314,7 +325,8 @@ func GetAssistantsAgentchecklists(
 	return out, nil
 }
 
-// GetAssistantsAgentchecklistsLanguages: Get the list of supported languages
+// GetAssistantsAgentchecklistsLanguages calls the GET /api/v2/assistants/agentchecklists/languages endpoint.
+// Get the list of supported languages
 func GetAssistantsAgentchecklistsLanguages(
 	ctx context.Context,
 	c *client.Client,
@@ -337,7 +349,8 @@ type GetAssistantsQueuesOptions struct {
 	Expand   *string
 }
 
-// GetAssistantsQueues: Get all queues assigned to any assistant.
+// GetAssistantsQueues calls the GET /api/v2/assistants/queues endpoint.
+// Get all queues assigned to any assistant.
 func GetAssistantsQueues(
 	ctx context.Context,
 	c *client.Client,
@@ -370,7 +383,8 @@ func GetAssistantsQueues(
 	return out, nil
 }
 
-// PatchAssistant: Update an assistant.
+// PatchAssistant calls the PATCH /api/v2/assistants/{assistantId} endpoint.
+// Update an assistant.
 func PatchAssistant(
 	ctx context.Context,
 	c *client.Client,
@@ -388,7 +402,8 @@ func PatchAssistant(
 	return out, nil
 }
 
-// PatchAssistantQueues: Update Queues for an Assistant.
+// PatchAssistantQueues calls the PATCH /api/v2/assistants/{assistantId}/queues endpoint.
+// Update Queues for an Assistant.
 func PatchAssistantQueues(
 	ctx context.Context,
 	c *client.Client,
@@ -406,7 +421,8 @@ func PatchAssistantQueues(
 	return out, nil
 }
 
-// PostAssistantQueueUsersBulkAdd: Bulk add users to assistant-queue (requires manual assignment mode).
+// PostAssistantQueueUsersBulkAdd calls the POST /api/v2/assistants/{assistantId}/queues/{queueId}/users/bulk/add endpoint.
+// Bulk add users to assistant-queue (requires manual assignment mode).
 func PostAssistantQueueUsersBulkAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -426,7 +442,8 @@ func PostAssistantQueueUsersBulkAdd(
 	return out, nil
 }
 
-// PostAssistantQueueUsersBulkRemove: Bulk remove users from assistant-queue (requires manual assignment mode).
+// PostAssistantQueueUsersBulkRemove calls the POST /api/v2/assistants/{assistantId}/queues/{queueId}/users/bulk/remove endpoint.
+// Bulk remove users from assistant-queue (requires manual assignment mode).
 func PostAssistantQueueUsersBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -446,7 +463,8 @@ func PostAssistantQueueUsersBulkRemove(
 	return out, nil
 }
 
-// PostAssistantQueueUsersJobs: Start a new job to assistant-queue.
+// PostAssistantQueueUsersJobs calls the POST /api/v2/assistants/{assistantId}/queues/{queueId}/users/jobs endpoint.
+// Start a new job to assistant-queue.
 func PostAssistantQueueUsersJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -470,7 +488,8 @@ type PostAssistantQueueUsersQueryOptions struct {
 	Expand []string
 }
 
-// PostAssistantQueueUsersQuery: Query for users in the assistant-queue (requires manual assignment mode).
+// PostAssistantQueueUsersQuery calls the POST /api/v2/assistants/{assistantId}/queues/{queueId}/users/query endpoint.
+// Query for users in the assistant-queue (requires manual assignment mode).
 func PostAssistantQueueUsersQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -498,7 +517,8 @@ func PostAssistantQueueUsersQuery(
 	return out, nil
 }
 
-// PostAssistants: Create an Assistant.
+// PostAssistants calls the POST /api/v2/assistants endpoint.
+// Create an Assistant.
 func PostAssistants(
 	ctx context.Context,
 	c *client.Client,
@@ -514,7 +534,8 @@ func PostAssistants(
 	return out, nil
 }
 
-// PostAssistantsAgentchecklists: Create an agent checklist
+// PostAssistantsAgentchecklists calls the POST /api/v2/assistants/agentchecklists endpoint.
+// Create an agent checklist
 func PostAssistantsAgentchecklists(
 	ctx context.Context,
 	c *client.Client,
@@ -530,7 +551,8 @@ func PostAssistantsAgentchecklists(
 	return out, nil
 }
 
-// PutAssistantQueue: Create a queue assistant association.
+// PutAssistantQueue calls the PUT /api/v2/assistants/{assistantId}/queues/{queueId} endpoint.
+// Create a queue assistant association.
 func PutAssistantQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -550,7 +572,8 @@ func PutAssistantQueue(
 	return out, nil
 }
 
-// PutAssistantsAgentchecklist: Update an agent checklist
+// PutAssistantsAgentchecklist calls the PUT /api/v2/assistants/agentchecklists/{agentChecklistId} endpoint.
+// Update an agent checklist
 func PutAssistantsAgentchecklist(
 	ctx context.Context,
 	c *client.Client,

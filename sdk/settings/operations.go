@@ -7,7 +7,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteExternalcontactsSettings: Delete settings
+// DeleteExternalcontactsSettings calls the DELETE /api/v2/externalcontacts/settings endpoint.
+// Delete settings
 func DeleteExternalcontactsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteExternalcontactsSettings(
 	return out, nil
 }
 
-// GetExternalcontactsSettings: Get settings
+// GetExternalcontactsSettings calls the GET /api/v2/externalcontacts/settings endpoint.
+// Get settings
 func GetExternalcontactsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -37,7 +39,8 @@ func GetExternalcontactsSettings(
 	return out, nil
 }
 
-// GetSettingsExecutiondata: Get the execution history enabled setting.
+// GetSettingsExecutiondata calls the GET /api/v2/settings/executiondata endpoint.
+// Get the execution history enabled setting.
 func GetSettingsExecutiondata(
 	ctx context.Context,
 	c *client.Client,
@@ -52,7 +55,8 @@ func GetSettingsExecutiondata(
 	return out, nil
 }
 
-// PatchSettingsExecutiondata: Edit the execution history on off setting.
+// PatchSettingsExecutiondata calls the PATCH /api/v2/settings/executiondata endpoint.
+// Edit the execution history on off setting.
 func PatchSettingsExecutiondata(
 	ctx context.Context,
 	c *client.Client,
@@ -68,7 +72,8 @@ func PatchSettingsExecutiondata(
 	return out, nil
 }
 
-// PutExternalcontactsSettings: Set settings
+// PutExternalcontactsSettings calls the PUT /api/v2/externalcontacts/settings endpoint.
+// Set settings
 func PutExternalcontactsSettings(
 	ctx context.Context,
 	c *client.Client,

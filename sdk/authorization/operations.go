@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteAuthorizationCustomattributesItemtype: Delete the default search criteria for an itemType.
+// DeleteAuthorizationCustomattributesItemtype calls the DELETE /api/v2/authorization/customattributes/itemtypes/{itemType} endpoint.
+// Delete the default search criteria for an itemType.
 func DeleteAuthorizationCustomattributesItemtype(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ type DeleteAuthorizationDivisionOptions struct {
 	Force *bool
 }
 
-// DeleteAuthorizationDivision: Delete a division.
+// DeleteAuthorizationDivision calls the DELETE /api/v2/authorization/divisions/{divisionId} endpoint.
+// Delete a division.
 func DeleteAuthorizationDivision(
 	ctx context.Context,
 	c *client.Client,
@@ -45,7 +47,8 @@ func DeleteAuthorizationDivision(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAuthorizationPoliciesTargetSubjectSubjectId: Delete an access control policy
+// DeleteAuthorizationPoliciesTargetSubjectSubjectId calls the DELETE /api/v2/authorization/policies/targets/{targetName}/subject/{subjectId} endpoint.
+// Delete an access control policy
 func DeleteAuthorizationPoliciesTargetSubjectSubjectId(
 	ctx context.Context,
 	c *client.Client,
@@ -60,7 +63,8 @@ func DeleteAuthorizationPoliciesTargetSubjectSubjectId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAuthorizationRole: Delete an organization role.
+// DeleteAuthorizationRole calls the DELETE /api/v2/authorization/roles/{roleId} endpoint.
+// Delete an organization role.
 func DeleteAuthorizationRole(
 	ctx context.Context,
 	c *client.Client,
@@ -73,7 +77,8 @@ func DeleteAuthorizationRole(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAuthorizationSubjectDivisionRole: Delete a grant of a role in a division
+// DeleteAuthorizationSubjectDivisionRole calls the DELETE /api/v2/authorization/subjects/{subjectId}/divisions/{divisionId}/roles/{roleId} endpoint.
+// Delete a grant of a role in a division
 func DeleteAuthorizationSubjectDivisionRole(
 	ctx context.Context,
 	c *client.Client,
@@ -90,7 +95,8 @@ func DeleteAuthorizationSubjectDivisionRole(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetAuthorizationCustomattributesItemtype: Get the default search criteria for an itemType.
+// GetAuthorizationCustomattributesItemtype calls the GET /api/v2/authorization/customattributes/itemtypes/{itemType} endpoint.
+// Get the default search criteria for an itemType.
 func GetAuthorizationCustomattributesItemtype(
 	ctx context.Context,
 	c *client.Client,
@@ -111,7 +117,8 @@ type GetAuthorizationDivisionOptions struct {
 	ObjectCount *bool
 }
 
-// GetAuthorizationDivision: Returns an authorization division.
+// GetAuthorizationDivision calls the GET /api/v2/authorization/divisions/{divisionId} endpoint.
+// Returns an authorization division.
 func GetAuthorizationDivision(
 	ctx context.Context,
 	c *client.Client,
@@ -139,7 +146,8 @@ type GetAuthorizationDivisionGrantsOptions struct {
 	PageSize   *int
 }
 
-// GetAuthorizationDivisionGrants: Gets all grants for a given division.
+// GetAuthorizationDivisionGrants calls the GET /api/v2/authorization/divisions/{divisionId}/grants endpoint.
+// Gets all grants for a given division.
 //
 // Returns all grants assigned to a given division. Maximum page size is 500.
 func GetAuthorizationDivisionGrants(
@@ -179,7 +187,8 @@ type GetAuthorizationDivisionsOptions struct {
 	Name         *string
 }
 
-// GetAuthorizationDivisions: Retrieve a list of all divisions defined for the organization
+// GetAuthorizationDivisions calls the GET /api/v2/authorization/divisions endpoint.
+// Retrieve a list of all divisions defined for the organization
 //
 // Request specific divisions by id using a query param "id", e.g.
 // ?id=5f777167-63be-4c24-ad41-374155d9e28b&id=72e9fb25-c484-488d-9312-7acba82435b3
@@ -236,7 +245,8 @@ type GetAuthorizationDivisionsDeletedOptions struct {
 	PageSize   *int
 }
 
-// GetAuthorizationDivisionsDeleted: Get a list of soft deleted divisions for the org
+// GetAuthorizationDivisionsDeleted calls the GET /api/v2/authorization/divisions/deleted endpoint.
+// Get a list of soft deleted divisions for the org
 func GetAuthorizationDivisionsDeleted(
 	ctx context.Context,
 	c *client.Client,
@@ -260,7 +270,8 @@ func GetAuthorizationDivisionsDeleted(
 	return out, nil
 }
 
-// GetAuthorizationDivisionsHome: Retrieve the home division for the organization.
+// GetAuthorizationDivisionsHome calls the GET /api/v2/authorization/divisions/home endpoint.
+// Retrieve the home division for the organization.
 //
 // Will not include object counts.
 func GetAuthorizationDivisionsHome(
@@ -277,7 +288,8 @@ func GetAuthorizationDivisionsHome(
 	return out, nil
 }
 
-// GetAuthorizationDivisionsLimit: Returns the maximum allowed number of divisions.
+// GetAuthorizationDivisionsLimit calls the GET /api/v2/authorization/divisions/limit endpoint.
+// Returns the maximum allowed number of divisions.
 func GetAuthorizationDivisionsLimit(
 	ctx context.Context,
 	c *client.Client,
@@ -300,7 +312,8 @@ type GetAuthorizationDivisionsQueryOptions struct {
 	Name     *string
 }
 
-// GetAuthorizationDivisionsQuery: Retrieve a list of all divisions defined for the organization with cursor
+// GetAuthorizationDivisionsQuery calls the GET /api/v2/authorization/divisions/query endpoint.
+// Retrieve a list of all divisions defined for the organization with cursor
 //
 // Use "after" and "before" param to fetch next/previous page}
 func GetAuthorizationDivisionsQuery(
@@ -341,7 +354,8 @@ type GetAuthorizationDivisionspermittedMeOptions struct {
 	Name *string
 }
 
-// GetAuthorizationDivisionspermittedMe: Returns which divisions the current user has the given permission in.
+// GetAuthorizationDivisionspermittedMe calls the GET /api/v2/authorization/divisionspermitted/me endpoint.
+// Returns which divisions the current user has the given permission in.
 //
 // This route is deprecated, use authorization/divisionspermitted/paged/me instead.
 //
@@ -375,7 +389,8 @@ type GetAuthorizationDivisionspermittedPagedMeOptions struct {
 	PageSize   *int
 }
 
-// GetAuthorizationDivisionspermittedPagedMe: Returns which divisions the current user has the given permission in.
+// GetAuthorizationDivisionspermittedPagedMe calls the GET /api/v2/authorization/divisionspermitted/paged/me endpoint.
+// Returns which divisions the current user has the given permission in.
 func GetAuthorizationDivisionspermittedPagedMe(
 	ctx context.Context,
 	c *client.Client,
@@ -408,7 +423,8 @@ type GetAuthorizationDivisionspermittedPagedSubjectIdOptions struct {
 	PageSize   *int
 }
 
-// GetAuthorizationDivisionspermittedPagedSubjectId: Returns which divisions the specified user has the given permission in.
+// GetAuthorizationDivisionspermittedPagedSubjectId calls the GET /api/v2/authorization/divisionspermitted/paged/{subjectId} endpoint.
+// Returns which divisions the specified user has the given permission in.
 //
 // This route is deprecated, use authorization/divisionspermitted/paged/me instead.
 //
@@ -449,7 +465,8 @@ type GetAuthorizationPermissionsOptions struct {
 	Query      *string
 }
 
-// GetAuthorizationPermissions: Get all permissions.
+// GetAuthorizationPermissions calls the GET /api/v2/authorization/permissions endpoint.
+// Get all permissions.
 //
 // Retrieve a list of all permission defined in the system.
 func GetAuthorizationPermissions(
@@ -486,7 +503,8 @@ type GetAuthorizationPoliciesOptions struct {
 	PageSize *int
 }
 
-// GetAuthorizationPolicies: Get a page of access policies for an organization
+// GetAuthorizationPolicies calls the GET /api/v2/authorization/policies endpoint.
+// Get a page of access policies for an organization
 func GetAuthorizationPolicies(
 	ctx context.Context,
 	c *client.Client,
@@ -515,7 +533,8 @@ type GetAuthorizationPoliciesSubjectSubjectIdOptions struct {
 	PageSize *int
 }
 
-// GetAuthorizationPoliciesSubjectSubjectId: Get a page of access policies for a given subject
+// GetAuthorizationPoliciesSubjectSubjectId calls the GET /api/v2/authorization/policies/subject/{subjectId} endpoint.
+// Get a page of access policies for a given subject
 func GetAuthorizationPoliciesSubjectSubjectId(
 	ctx context.Context,
 	c *client.Client,
@@ -546,7 +565,8 @@ type GetAuthorizationPoliciesTargetOptions struct {
 	PageSize *int
 }
 
-// GetAuthorizationPoliciesTarget: Get a page of access policies for a given policy target
+// GetAuthorizationPoliciesTarget calls the GET /api/v2/authorization/policies/targets/{targetName} endpoint.
+// Get a page of access policies for a given policy target
 func GetAuthorizationPoliciesTarget(
 	ctx context.Context,
 	c *client.Client,
@@ -572,7 +592,8 @@ func GetAuthorizationPoliciesTarget(
 	return out, nil
 }
 
-// GetAuthorizationPoliciesTargetSubjectSubjectId: Get an access control policy for a specified resource target and subject
+// GetAuthorizationPoliciesTargetSubjectSubjectId calls the GET /api/v2/authorization/policies/targets/{targetName}/subject/{subjectId} endpoint.
+// Get an access control policy for a specified resource target and subject
 func GetAuthorizationPoliciesTargetSubjectSubjectId(
 	ctx context.Context,
 	c *client.Client,
@@ -591,7 +612,8 @@ func GetAuthorizationPoliciesTargetSubjectSubjectId(
 	return out, nil
 }
 
-// GetAuthorizationPoliciesTargets: Get a map of policy targets to valid attributes for those targets
+// GetAuthorizationPoliciesTargets calls the GET /api/v2/authorization/policies/targets endpoint.
+// Get a map of policy targets to valid attributes for those targets
 func GetAuthorizationPoliciesTargets(
 	ctx context.Context,
 	c *client.Client,
@@ -606,7 +628,8 @@ func GetAuthorizationPoliciesTargets(
 	return out, nil
 }
 
-// GetAuthorizationPolicy: Get an access control policy with the specified policy ID
+// GetAuthorizationPolicy calls the GET /api/v2/authorization/policies/{policyId} endpoint.
+// Get an access control policy with the specified policy ID
 func GetAuthorizationPolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -623,7 +646,8 @@ func GetAuthorizationPolicy(
 	return out, nil
 }
 
-// GetAuthorizationPolicyAttributes: Get the list of attributes used to evaluate an access control policy with the specified policy ID
+// GetAuthorizationPolicyAttributes calls the GET /api/v2/authorization/policies/{policyId}/attributes endpoint.
+// Get the list of attributes used to evaluate an access control policy with the specified policy ID
 func GetAuthorizationPolicyAttributes(
 	ctx context.Context,
 	c *client.Client,
@@ -640,7 +664,8 @@ func GetAuthorizationPolicyAttributes(
 	return out, nil
 }
 
-// GetAuthorizationProducts: Get the list of enabled products
+// GetAuthorizationProducts calls the GET /api/v2/authorization/products endpoint.
+// Get the list of enabled products
 //
 // Gets the list of enabled products. Some example product names are: collaborateFree, collaboratePro, communicate, and engage.
 func GetAuthorizationProducts(
@@ -662,7 +687,8 @@ type GetAuthorizationRoleOptions struct {
 	Expand    []string
 }
 
-// GetAuthorizationRole: Get a single organization role.
+// GetAuthorizationRole calls the GET /api/v2/authorization/roles/{roleId} endpoint.
+// Get a single organization role.
 //
 // Get the organization role specified by its ID.
 func GetAuthorizationRole(
@@ -692,7 +718,8 @@ func GetAuthorizationRole(
 	return out, nil
 }
 
-// GetAuthorizationRoleComparedefaultRightRoleId: Get an org role to default role comparison
+// GetAuthorizationRoleComparedefaultRightRoleId calls the GET /api/v2/authorization/roles/{leftRoleId}/comparedefault/{rightRoleId} endpoint.
+// Get an org role to default role comparison
 //
 // Compares any organization role to a default role id and show differences
 func GetAuthorizationRoleComparedefaultRightRoleId(
@@ -722,7 +749,8 @@ type GetAuthorizationRoleSubjectgrantsOptions struct {
 	PreviousPage *string
 }
 
-// GetAuthorizationRoleSubjectgrants: Get the subjects' granted divisions in the specified role.
+// GetAuthorizationRoleSubjectgrants calls the GET /api/v2/authorization/roles/{roleId}/subjectgrants endpoint.
+// Get the subjects' granted divisions in the specified role.
 //
 // Includes the divisions for which the subject has a grant.
 func GetAuthorizationRoleSubjectgrants(
@@ -769,7 +797,8 @@ type GetAuthorizationRoleUsersOptions struct {
 	PageNumber *int
 }
 
-// GetAuthorizationRoleUsers: Get a list of the users in a specified role.
+// GetAuthorizationRoleUsers calls the GET /api/v2/authorization/roles/{roleId}/users endpoint.
+// Get a list of the users in a specified role.
 //
 // Get an array of the UUIDs of the users in the specified role.
 func GetAuthorizationRoleUsers(
@@ -811,7 +840,8 @@ type GetAuthorizationRolesOptions struct {
 	Id            []string
 }
 
-// GetAuthorizationRoles: Retrieve a list of all roles defined for the organization
+// GetAuthorizationRoles calls the GET /api/v2/authorization/roles endpoint.
+// Retrieve a list of all roles defined for the organization
 func GetAuthorizationRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -870,7 +900,8 @@ func GetAuthorizationRoles(
 	return out, nil
 }
 
-// GetAuthorizationRolesSettings: Get authorization role settings
+// GetAuthorizationRolesSettings calls the GET /api/v2/authorization/roles/settings endpoint.
+// Get authorization role settings
 func GetAuthorizationRolesSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -885,7 +916,8 @@ func GetAuthorizationRolesSettings(
 	return out, nil
 }
 
-// GetAuthorizationSettings: Get authorization settings
+// GetAuthorizationSettings calls the GET /api/v2/authorization/settings endpoint.
+// Get authorization settings
 func GetAuthorizationSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -905,7 +937,8 @@ type GetAuthorizationSubjectOptions struct {
 	IncludeFullRoles  *bool
 }
 
-// GetAuthorizationSubject: Returns a listing of roles and permissions for a user.
+// GetAuthorizationSubject calls the GET /api/v2/authorization/subjects/{subjectId} endpoint.
+// Returns a listing of roles and permissions for a user.
 func GetAuthorizationSubject(
 	ctx context.Context,
 	c *client.Client,
@@ -936,7 +969,8 @@ type GetAuthorizationSubjectsMeOptions struct {
 	IncludeFullRoles  *bool
 }
 
-// GetAuthorizationSubjectsMe: Returns a listing of roles and permissions for the currently authenticated user.
+// GetAuthorizationSubjectsMe calls the GET /api/v2/authorization/subjects/me endpoint.
+// Returns a listing of roles and permissions for the currently authenticated user.
 func GetAuthorizationSubjectsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -964,7 +998,8 @@ type GetAuthorizationSubjectsRolecountsOptions struct {
 	Id []string
 }
 
-// GetAuthorizationSubjectsRolecounts: Get the count of roles granted to a list of subjects
+// GetAuthorizationSubjectsRolecounts calls the GET /api/v2/authorization/subjects/rolecounts endpoint.
+// Get the count of roles granted to a list of subjects
 func GetAuthorizationSubjectsRolecounts(
 	ctx context.Context,
 	c *client.Client,
@@ -987,7 +1022,8 @@ func GetAuthorizationSubjectsRolecounts(
 	return out, nil
 }
 
-// GetUserRoles: Returns a listing of roles and permissions for a user.
+// GetUserRoles calls the GET /api/v2/users/{subjectId}/roles endpoint.
+// Returns a listing of roles and permissions for a user.
 func GetUserRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -1004,7 +1040,8 @@ func GetUserRoles(
 	return out, nil
 }
 
-// PatchAuthorizationRole: Patch Organization Role for needsUpdate Field
+// PatchAuthorizationRole calls the PATCH /api/v2/authorization/roles/{roleId} endpoint.
+// Patch Organization Role for needsUpdate Field
 func PatchAuthorizationRole(
 	ctx context.Context,
 	c *client.Client,
@@ -1022,7 +1059,8 @@ func PatchAuthorizationRole(
 	return out, nil
 }
 
-// PatchAuthorizationSettings: Change authorization settings
+// PatchAuthorizationSettings calls the PATCH /api/v2/authorization/settings endpoint.
+// Change authorization settings
 func PatchAuthorizationSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1038,7 +1076,8 @@ func PatchAuthorizationSettings(
 	return out, nil
 }
 
-// PostAuthorizationCustomattributesItemtype: Add a new default search criteria for an itemType.
+// PostAuthorizationCustomattributesItemtype calls the POST /api/v2/authorization/customattributes/itemtypes/{itemType} endpoint.
+// Add a new default search criteria for an itemType.
 func PostAuthorizationCustomattributesItemtype(
 	ctx context.Context,
 	c *client.Client,
@@ -1056,7 +1095,8 @@ func PostAuthorizationCustomattributesItemtype(
 	return out, nil
 }
 
-// PostAuthorizationDivisionObject: Assign a list of objects to a division
+// PostAuthorizationDivisionObject calls the POST /api/v2/authorization/divisions/{divisionId}/objects/{objectType} endpoint.
+// Assign a list of objects to a division
 //
 // Set the division of a specified list of objects. The objects must all be of the same type, one of:
 // CAMPAIGN, MANAGEMENTUNIT, FLOW, QUEUE, DATATABLES or USER.
@@ -1077,7 +1117,8 @@ func PostAuthorizationDivisionObject(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostAuthorizationDivisionRestore: Recreate a previously deleted division.
+// PostAuthorizationDivisionRestore calls the POST /api/v2/authorization/divisions/{divisionId}/restore endpoint.
+// Recreate a previously deleted division.
 func PostAuthorizationDivisionRestore(
 	ctx context.Context,
 	c *client.Client,
@@ -1095,7 +1136,8 @@ func PostAuthorizationDivisionRestore(
 	return out, nil
 }
 
-// PostAuthorizationDivisions: Create a division.
+// PostAuthorizationDivisions calls the POST /api/v2/authorization/divisions endpoint.
+// Create a division.
 func PostAuthorizationDivisions(
 	ctx context.Context,
 	c *client.Client,
@@ -1115,7 +1157,8 @@ type PostAuthorizationPoliciesTargetOptions struct {
 	SkipLockoutCheck *bool
 }
 
-// PostAuthorizationPoliciesTarget: Add an access control policy for a specified resource target and subject
+// PostAuthorizationPoliciesTarget calls the POST /api/v2/authorization/policies/targets/{targetName} endpoint.
+// Add an access control policy for a specified resource target and subject
 func PostAuthorizationPoliciesTarget(
 	ctx context.Context,
 	c *client.Client,
@@ -1139,7 +1182,8 @@ func PostAuthorizationPoliciesTarget(
 	return out, nil
 }
 
-// PostAuthorizationPoliciesTargetValidate: Validate the conditions and attributes of an access control policy for a specified resource target
+// PostAuthorizationPoliciesTargetValidate calls the POST /api/v2/authorization/policies/targets/{targetName}/validate endpoint.
+// Validate the conditions and attributes of an access control policy for a specified resource target
 func PostAuthorizationPoliciesTargetValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -1157,7 +1201,8 @@ func PostAuthorizationPoliciesTargetValidate(
 	return out, nil
 }
 
-// PostAuthorizationPolicySimulate: Simulate a request and evaluate the specified policy ID against the provided values
+// PostAuthorizationPolicySimulate calls the POST /api/v2/authorization/policies/{policyId}/simulate endpoint.
+// Simulate a request and evaluate the specified policy ID against the provided values
 func PostAuthorizationPolicySimulate(
 	ctx context.Context,
 	c *client.Client,
@@ -1179,7 +1224,8 @@ type PostAuthorizationRoleOptions struct {
 	SubjectType *string
 }
 
-// PostAuthorizationRole: Bulk-grant subjects and divisions with an organization role.
+// PostAuthorizationRole calls the POST /api/v2/authorization/roles/{roleId} endpoint.
+// Bulk-grant subjects and divisions with an organization role.
 func PostAuthorizationRole(
 	ctx context.Context,
 	c *client.Client,
@@ -1199,7 +1245,8 @@ func PostAuthorizationRole(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostAuthorizationRoleComparedefaultRightRoleId: Get an unsaved org role to default role comparison
+// PostAuthorizationRoleComparedefaultRightRoleId calls the POST /api/v2/authorization/roles/{leftRoleId}/comparedefault/{rightRoleId} endpoint.
+// Get an unsaved org role to default role comparison
 //
 // Allows users to compare their existing roles in an unsaved state to its default role
 func PostAuthorizationRoleComparedefaultRightRoleId(
@@ -1221,7 +1268,8 @@ func PostAuthorizationRoleComparedefaultRightRoleId(
 	return out, nil
 }
 
-// PostAuthorizationRoles: Create an organization role.
+// PostAuthorizationRoles calls the POST /api/v2/authorization/roles endpoint.
+// Create an organization role.
 func PostAuthorizationRoles(
 	ctx context.Context,
 	c *client.Client,
@@ -1241,7 +1289,8 @@ type PostAuthorizationRolesDefaultOptions struct {
 	Force *bool
 }
 
-// PostAuthorizationRolesDefault: Restores all default roles
+// PostAuthorizationRolesDefault calls the POST /api/v2/authorization/roles/default endpoint.
+// Restores all default roles
 //
 // This endpoint serves several purposes. 1. It provides the org with default roles. This is important for default roles that will be added after go-live (they can retroactively add the new default-role). Note: When not using a query param of force=true, it only adds the default roles not configured for the org; it does not overwrite roles. 2. Using the query param force=true, you can restore all default roles. Note: This does not have an effect on custom roles.
 func PostAuthorizationRolesDefault(
@@ -1268,7 +1317,8 @@ type PostAuthorizationSubjectBulkaddOptions struct {
 	SubjectType *string
 }
 
-// PostAuthorizationSubjectBulkadd: Bulk-grant roles and divisions to a subject.
+// PostAuthorizationSubjectBulkadd calls the POST /api/v2/authorization/subjects/{subjectId}/bulkadd endpoint.
+// Bulk-grant roles and divisions to a subject.
 func PostAuthorizationSubjectBulkadd(
 	ctx context.Context,
 	c *client.Client,
@@ -1288,7 +1338,8 @@ func PostAuthorizationSubjectBulkadd(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostAuthorizationSubjectBulkremove: Bulk-remove grants from a subject.
+// PostAuthorizationSubjectBulkremove calls the POST /api/v2/authorization/subjects/{subjectId}/bulkremove endpoint.
+// Bulk-remove grants from a subject.
 func PostAuthorizationSubjectBulkremove(
 	ctx context.Context,
 	c *client.Client,
@@ -1306,7 +1357,8 @@ type PostAuthorizationSubjectBulkreplaceOptions struct {
 	SubjectType *string
 }
 
-// PostAuthorizationSubjectBulkreplace: Replace subject's roles and divisions with the exact list supplied in the request.
+// PostAuthorizationSubjectBulkreplace calls the POST /api/v2/authorization/subjects/{subjectId}/bulkreplace endpoint.
+// Replace subject's roles and divisions with the exact list supplied in the request.
 //
 // This operation will not remove grants that are inherited from group membership. It will only set the grants directly applied to the subject.
 func PostAuthorizationSubjectBulkreplace(
@@ -1332,7 +1384,8 @@ type PostAuthorizationSubjectDivisionRoleOptions struct {
 	SubjectType *string
 }
 
-// PostAuthorizationSubjectDivisionRole: Make a grant of a role in a division
+// PostAuthorizationSubjectDivisionRole calls the POST /api/v2/authorization/subjects/{subjectId}/divisions/{divisionId}/roles/{roleId} endpoint.
+// Make a grant of a role in a division
 func PostAuthorizationSubjectDivisionRole(
 	ctx context.Context,
 	c *client.Client,
@@ -1355,7 +1408,8 @@ func PostAuthorizationSubjectDivisionRole(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostAuthorizationSubjectDivisionsQuery: Gets all divisions for a particular user in an org.
+// PostAuthorizationSubjectDivisionsQuery calls the POST /api/v2/authorization/subjects/{subjectId}/divisions/query endpoint.
+// Gets all divisions for a particular user in an org.
 func PostAuthorizationSubjectDivisionsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1373,7 +1427,8 @@ func PostAuthorizationSubjectDivisionsQuery(
 	return out, nil
 }
 
-// PutAuthorizationDivision: Update a division.
+// PutAuthorizationDivision calls the PUT /api/v2/authorization/divisions/{divisionId} endpoint.
+// Update a division.
 func PutAuthorizationDivision(
 	ctx context.Context,
 	c *client.Client,
@@ -1395,7 +1450,8 @@ type PutAuthorizationPoliciesTargetOptions struct {
 	SkipLockoutCheck *bool
 }
 
-// PutAuthorizationPoliciesTarget: Add an access control policy for a specified resource target and subject, overwriting any existing policy
+// PutAuthorizationPoliciesTarget calls the PUT /api/v2/authorization/policies/targets/{targetName} endpoint.
+// Add an access control policy for a specified resource target and subject, overwriting any existing policy
 func PutAuthorizationPoliciesTarget(
 	ctx context.Context,
 	c *client.Client,
@@ -1423,7 +1479,8 @@ type PutAuthorizationPolicyOptions struct {
 	SkipLockoutCheck *bool
 }
 
-// PutAuthorizationPolicy: Update an access control policy with a given ID
+// PutAuthorizationPolicy calls the PUT /api/v2/authorization/policies/{policyId} endpoint.
+// Update an access control policy with a given ID
 func PutAuthorizationPolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -1447,7 +1504,8 @@ func PutAuthorizationPolicy(
 	return out, nil
 }
 
-// PutAuthorizationRole: Update an organization role.
+// PutAuthorizationRole calls the PUT /api/v2/authorization/roles/{roleId} endpoint.
+// Update an organization role.
 //
 // Update
 func PutAuthorizationRole(
@@ -1467,7 +1525,8 @@ func PutAuthorizationRole(
 	return out, nil
 }
 
-// PutAuthorizationRoleUsersAdd: Sets the users for the role
+// PutAuthorizationRoleUsersAdd calls the PUT /api/v2/authorization/roles/{roleId}/users/add endpoint.
+// Sets the users for the role
 func PutAuthorizationRoleUsersAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -1485,7 +1544,8 @@ func PutAuthorizationRoleUsersAdd(
 	return out, nil
 }
 
-// PutAuthorizationRoleUsersRemove: Removes the users from the role
+// PutAuthorizationRoleUsersRemove calls the PUT /api/v2/authorization/roles/{roleId}/users/remove endpoint.
+// Removes the users from the role
 func PutAuthorizationRoleUsersRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -1503,7 +1563,8 @@ func PutAuthorizationRoleUsersRemove(
 	return out, nil
 }
 
-// PutAuthorizationRolesDefault: Restore specified default roles
+// PutAuthorizationRolesDefault calls the PUT /api/v2/authorization/roles/default endpoint.
+// Restore specified default roles
 func PutAuthorizationRolesDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -1519,7 +1580,8 @@ func PutAuthorizationRolesDefault(
 	return out, nil
 }
 
-// PutAuthorizationRolesSettings: Change authorization role settings
+// PutAuthorizationRolesSettings calls the PUT /api/v2/authorization/roles/settings endpoint.
+// Change authorization role settings
 //
 // Change role settings
 func PutAuthorizationRolesSettings(
@@ -1537,7 +1599,8 @@ func PutAuthorizationRolesSettings(
 	return out, nil
 }
 
-// PutUserRoles: Sets the user's roles
+// PutUserRoles calls the PUT /api/v2/users/{subjectId}/roles endpoint.
+// Sets the user's roles
 func PutUserRoles(
 	ctx context.Context,
 	c *client.Client,

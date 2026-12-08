@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteProcessautomationScheduledtrigger: Delete a Scheduled Trigger
+// DeleteProcessautomationScheduledtrigger calls the DELETE /api/v2/processautomation/scheduledtriggers/{scheduledTriggerId} endpoint.
+// Delete a Scheduled Trigger
 func DeleteProcessautomationScheduledtrigger(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteProcessautomationScheduledtrigger(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteProcessautomationTrigger: Delete a Trigger
+// DeleteProcessautomationTrigger calls the DELETE /api/v2/processautomation/triggers/{triggerId} endpoint.
+// Delete a Trigger
 func DeleteProcessautomationTrigger(
 	ctx context.Context,
 	c *client.Client,
@@ -35,7 +37,8 @@ func DeleteProcessautomationTrigger(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetProcessautomationScheduledtrigger: Retrieve a single Scheduled Trigger matching id
+// GetProcessautomationScheduledtrigger calls the GET /api/v2/processautomation/scheduledtriggers/{scheduledTriggerId} endpoint.
+// Retrieve a single Scheduled Trigger matching id
 func GetProcessautomationScheduledtrigger(
 	ctx context.Context,
 	c *client.Client,
@@ -59,7 +62,8 @@ type GetProcessautomationScheduledtriggersOptions struct {
 	Enabled  *bool
 }
 
-// GetProcessautomationScheduledtriggers: Retrieves all scheduled triggers, optionally filtered by query parameters.
+// GetProcessautomationScheduledtriggers calls the GET /api/v2/processautomation/scheduledtriggers endpoint.
+// Retrieves all scheduled triggers, optionally filtered by query parameters.
 func GetProcessautomationScheduledtriggers(
 	ctx context.Context,
 	c *client.Client,
@@ -89,7 +93,8 @@ func GetProcessautomationScheduledtriggers(
 	return out, nil
 }
 
-// GetProcessautomationTrigger: Retrieve a single Trigger matching id
+// GetProcessautomationTrigger calls the GET /api/v2/processautomation/triggers/{triggerId} endpoint.
+// Retrieve a single Trigger matching id
 func GetProcessautomationTrigger(
 	ctx context.Context,
 	c *client.Client,
@@ -115,7 +120,8 @@ type GetProcessautomationTriggersOptions struct {
 	HasDelayBy *bool
 }
 
-// GetProcessautomationTriggers: Retrieves all triggers, optionally filtered by query parameters.
+// GetProcessautomationTriggers calls the GET /api/v2/processautomation/triggers endpoint.
+// Retrieves all triggers, optionally filtered by query parameters.
 func GetProcessautomationTriggers(
 	ctx context.Context,
 	c *client.Client,
@@ -157,7 +163,8 @@ type GetProcessautomationTriggersTopicsOptions struct {
 	PageSize *string
 }
 
-// GetProcessautomationTriggersTopics: Get topics available for organization
+// GetProcessautomationTriggersTopics calls the GET /api/v2/processautomation/triggers/topics endpoint.
+// Get topics available for organization
 func GetProcessautomationTriggersTopics(
 	ctx context.Context,
 	c *client.Client,
@@ -184,7 +191,8 @@ func GetProcessautomationTriggersTopics(
 	return out, nil
 }
 
-// PostProcessautomationScheduledtriggers: Create a scheduled Trigger
+// PostProcessautomationScheduledtriggers calls the POST /api/v2/processautomation/scheduledtriggers endpoint.
+// Create a scheduled Trigger
 func PostProcessautomationScheduledtriggers(
 	ctx context.Context,
 	c *client.Client,
@@ -200,7 +208,8 @@ func PostProcessautomationScheduledtriggers(
 	return out, nil
 }
 
-// PostProcessautomationTriggerTest: Test the matching of a Trigger based on provided event body
+// PostProcessautomationTriggerTest calls the POST /api/v2/processautomation/triggers/{triggerId}/test endpoint.
+// Test the matching of a Trigger based on provided event body
 func PostProcessautomationTriggerTest(
 	ctx context.Context,
 	c *client.Client,
@@ -218,7 +227,8 @@ func PostProcessautomationTriggerTest(
 	return out, nil
 }
 
-// PostProcessautomationTriggers: Create a Trigger
+// PostProcessautomationTriggers calls the POST /api/v2/processautomation/triggers endpoint.
+// Create a Trigger
 func PostProcessautomationTriggers(
 	ctx context.Context,
 	c *client.Client,
@@ -234,7 +244,8 @@ func PostProcessautomationTriggers(
 	return out, nil
 }
 
-// PostProcessautomationTriggersTopicTest: Test the matching of all organization Triggers on given topic using provided event body
+// PostProcessautomationTriggersTopicTest calls the POST /api/v2/processautomation/triggers/topics/{topicName}/test endpoint.
+// Test the matching of all organization Triggers on given topic using provided event body
 func PostProcessautomationTriggersTopicTest(
 	ctx context.Context,
 	c *client.Client,
@@ -252,7 +263,8 @@ func PostProcessautomationTriggersTopicTest(
 	return out, nil
 }
 
-// PutProcessautomationScheduledtrigger: Update a Scheduled Trigger
+// PutProcessautomationScheduledtrigger calls the PUT /api/v2/processautomation/scheduledtriggers/{scheduledTriggerId} endpoint.
+// Update a Scheduled Trigger
 func PutProcessautomationScheduledtrigger(
 	ctx context.Context,
 	c *client.Client,
@@ -270,7 +282,8 @@ func PutProcessautomationScheduledtrigger(
 	return out, nil
 }
 
-// PutProcessautomationTrigger: Update a Trigger
+// PutProcessautomationTrigger calls the PUT /api/v2/processautomation/triggers/{triggerId} endpoint.
+// Update a Trigger
 func PutProcessautomationTrigger(
 	ctx context.Context,
 	c *client.Client,

@@ -17,7 +17,8 @@ type GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredbyOptions struct 
 	AfterSourceId    *string
 }
 
-// GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredby: Get entities that require the given entity
+// GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredby calls the GET /api/v2/dependencies/type/{entityType}/id/{entityId}/connections/requiredby endpoint.
+// Get entities that require the given entity
 func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredby(
 	ctx context.Context,
 	c *client.Client,
@@ -54,7 +55,8 @@ func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredby(
 	return out, nil
 }
 
-// GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredbycounts: An estimated count of entities that depend on this entity, including indirect dependencies.
+// GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredbycounts calls the GET /api/v2/dependencies/type/{entityType}/id/{entityId}/connections/requiredbycounts endpoint.
+// An estimated count of entities that depend on this entity, including indirect dependencies.
 func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredbycounts(
 	ctx context.Context,
 	c *client.Client,
@@ -81,7 +83,8 @@ type GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequiresOptions struct {
 	AfterSourceId    *string
 }
 
-// GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequires: Get entities that the given entity requires
+// GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequires calls the GET /api/v2/dependencies/type/{entityType}/id/{entityId}/connections/requires endpoint.
+// Get entities that the given entity requires
 func GetDependenciesTypeEntityTypeIdEntityIdConnectionsRequires(
 	ctx context.Context,
 	c *client.Client,

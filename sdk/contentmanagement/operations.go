@@ -13,7 +13,8 @@ type DeleteContentmanagementDocumentOptions struct {
 	Override *bool
 }
 
-// DeleteContentmanagementDocument: Delete a document.
+// DeleteContentmanagementDocument calls the DELETE /api/v2/contentmanagement/documents/{documentId} endpoint.
+// Delete a document.
 func DeleteContentmanagementDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -32,7 +33,8 @@ func DeleteContentmanagementDocument(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteContentmanagementShare: Deletes an existing share.
+// DeleteContentmanagementShare calls the DELETE /api/v2/contentmanagement/shares/{shareId} endpoint.
+// Deletes an existing share.
 //
 // This revokes sharing rights specified in the share record
 func DeleteContentmanagementShare(
@@ -47,7 +49,8 @@ func DeleteContentmanagementShare(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteContentmanagementStatusStatusId: Cancel the command for this status
+// DeleteContentmanagementStatusStatusId calls the DELETE /api/v2/contentmanagement/status/{statusId} endpoint.
+// Cancel the command for this status
 func DeleteContentmanagementStatusStatusId(
 	ctx context.Context,
 	c *client.Client,
@@ -64,7 +67,8 @@ type DeleteContentmanagementWorkspaceOptions struct {
 	MoveChildrenToWorkspaceId *string
 }
 
-// DeleteContentmanagementWorkspace: Delete a workspace
+// DeleteContentmanagementWorkspace calls the DELETE /api/v2/contentmanagement/workspaces/{workspaceId} endpoint.
+// Delete a workspace
 func DeleteContentmanagementWorkspace(
 	ctx context.Context,
 	c *client.Client,
@@ -83,7 +87,8 @@ func DeleteContentmanagementWorkspace(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteContentmanagementWorkspaceMember: Delete a member from a workspace
+// DeleteContentmanagementWorkspaceMember calls the DELETE /api/v2/contentmanagement/workspaces/{workspaceId}/members/{memberId} endpoint.
+// Delete a member from a workspace
 func DeleteContentmanagementWorkspaceMember(
 	ctx context.Context,
 	c *client.Client,
@@ -98,7 +103,8 @@ func DeleteContentmanagementWorkspaceMember(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteContentmanagementWorkspaceTagvalue: Delete workspace tag
+// DeleteContentmanagementWorkspaceTagvalue calls the DELETE /api/v2/contentmanagement/workspaces/{workspaceId}/tagvalues/{tagId} endpoint.
+// Delete workspace tag
 //
 // Delete a tag from a workspace. Will remove this tag from all documents.
 func DeleteContentmanagementWorkspaceTagvalue(
@@ -119,7 +125,8 @@ type GetContentmanagementDocumentOptions struct {
 	Expand []string
 }
 
-// GetContentmanagementDocument: Get a document.
+// GetContentmanagementDocument calls the GET /api/v2/contentmanagement/documents/{documentId} endpoint.
+// Get a document.
 func GetContentmanagementDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -149,7 +156,8 @@ type GetContentmanagementDocumentContentOptions struct {
 	ContentType *string
 }
 
-// GetContentmanagementDocumentContent: Download a document.
+// GetContentmanagementDocumentContent calls the GET /api/v2/contentmanagement/documents/{documentId}/content endpoint.
+// Download a document.
 func GetContentmanagementDocumentContent(
 	ctx context.Context,
 	c *client.Client,
@@ -184,7 +192,8 @@ type GetContentmanagementDocumentsOptions struct {
 	SortOrder  *string
 }
 
-// GetContentmanagementDocuments: Get a list of documents.
+// GetContentmanagementDocuments calls the GET /api/v2/contentmanagement/documents endpoint.
+// Get a list of documents.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetContentmanagementDocuments(
@@ -236,7 +245,8 @@ type GetContentmanagementQueryOptions struct {
 	Expand     []string
 }
 
-// GetContentmanagementQuery: Query content
+// GetContentmanagementQuery calls the GET /api/v2/contentmanagement/query endpoint.
+// Query content
 func GetContentmanagementQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -275,7 +285,8 @@ func GetContentmanagementQuery(
 	return out, nil
 }
 
-// GetContentmanagementSecurityprofile: Get a Security Profile
+// GetContentmanagementSecurityprofile calls the GET /api/v2/contentmanagement/securityprofiles/{securityProfileId} endpoint.
+// Get a Security Profile
 func GetContentmanagementSecurityprofile(
 	ctx context.Context,
 	c *client.Client,
@@ -292,7 +303,8 @@ func GetContentmanagementSecurityprofile(
 	return out, nil
 }
 
-// GetContentmanagementSecurityprofiles: Get a List of Security Profiles
+// GetContentmanagementSecurityprofiles calls the GET /api/v2/contentmanagement/securityprofiles endpoint.
+// Get a List of Security Profiles
 func GetContentmanagementSecurityprofiles(
 	ctx context.Context,
 	c *client.Client,
@@ -311,7 +323,8 @@ type GetContentmanagementShareOptions struct {
 	Expand []string
 }
 
-// GetContentmanagementShare: Retrieve details about an existing share.
+// GetContentmanagementShare calls the GET /api/v2/contentmanagement/shares/{shareId} endpoint.
+// Retrieve details about an existing share.
 func GetContentmanagementShare(
 	ctx context.Context,
 	c *client.Client,
@@ -342,7 +355,8 @@ type GetContentmanagementSharedSharedIdOptions struct {
 	Expand      *string
 }
 
-// GetContentmanagementSharedSharedId: Get shared documents. Securely download a shared document.
+// GetContentmanagementSharedSharedId calls the GET /api/v2/contentmanagement/shared/{sharedId} endpoint.
+// Get shared documents. Securely download a shared document.
 //
 // This method requires the download sharing URI obtained in the get document response (downloadSharingUri). Documents may be shared between users in the same workspace. Documents may also be shared between any user by creating a content management share.
 func GetContentmanagementSharedSharedId(
@@ -380,7 +394,8 @@ type GetContentmanagementSharesOptions struct {
 	PageNumber *int
 }
 
-// GetContentmanagementShares: Gets a list of shares.  You must specify at least one filter (e.g. entityId).
+// GetContentmanagementShares calls the GET /api/v2/contentmanagement/shares endpoint.
+// Gets a list of shares.  You must specify at least one filter (e.g. entityId).
 //
 // Failing to specify a filter will return 400.
 func GetContentmanagementShares(
@@ -419,7 +434,8 @@ type GetContentmanagementStatusOptions struct {
 	PageNumber *int
 }
 
-// GetContentmanagementStatus: Get a list of statuses for pending operations
+// GetContentmanagementStatus calls the GET /api/v2/contentmanagement/status endpoint.
+// Get a list of statuses for pending operations
 func GetContentmanagementStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -443,7 +459,8 @@ func GetContentmanagementStatus(
 	return out, nil
 }
 
-// GetContentmanagementStatusStatusId: Get a status.
+// GetContentmanagementStatusStatusId calls the GET /api/v2/contentmanagement/status/{statusId} endpoint.
+// Get a status.
 func GetContentmanagementStatusStatusId(
 	ctx context.Context,
 	c *client.Client,
@@ -460,7 +477,8 @@ func GetContentmanagementStatusStatusId(
 	return out, nil
 }
 
-// GetContentmanagementUsage: Get usage details.
+// GetContentmanagementUsage calls the GET /api/v2/contentmanagement/usage endpoint.
+// Get usage details.
 func GetContentmanagementUsage(
 	ctx context.Context,
 	c *client.Client,
@@ -479,7 +497,8 @@ type GetContentmanagementWorkspaceOptions struct {
 	Expand []string
 }
 
-// GetContentmanagementWorkspace: Get a workspace.
+// GetContentmanagementWorkspace calls the GET /api/v2/contentmanagement/workspaces/{workspaceId} endpoint.
+// Get a workspace.
 func GetContentmanagementWorkspace(
 	ctx context.Context,
 	c *client.Client,
@@ -512,7 +531,8 @@ type GetContentmanagementWorkspaceDocumentsOptions struct {
 	SortOrder  *string
 }
 
-// GetContentmanagementWorkspaceDocuments: Get a list of documents.
+// GetContentmanagementWorkspaceDocuments calls the GET /api/v2/contentmanagement/workspaces/{workspaceId}/documents endpoint.
+// Get a list of documents.
 func GetContentmanagementWorkspaceDocuments(
 	ctx context.Context,
 	c *client.Client,
@@ -553,7 +573,8 @@ type GetContentmanagementWorkspaceMemberOptions struct {
 	Expand []string
 }
 
-// GetContentmanagementWorkspaceMember: Get a workspace member
+// GetContentmanagementWorkspaceMember calls the GET /api/v2/contentmanagement/workspaces/{workspaceId}/members/{memberId} endpoint.
+// Get a workspace member
 func GetContentmanagementWorkspaceMember(
 	ctx context.Context,
 	c *client.Client,
@@ -586,7 +607,8 @@ type GetContentmanagementWorkspaceMembersOptions struct {
 	Expand     []string
 }
 
-// GetContentmanagementWorkspaceMembers: Get a list workspace members
+// GetContentmanagementWorkspaceMembers calls the GET /api/v2/contentmanagement/workspaces/{workspaceId}/members endpoint.
+// Get a list workspace members
 func GetContentmanagementWorkspaceMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -621,7 +643,8 @@ type GetContentmanagementWorkspaceTagvalueOptions struct {
 	Expand []string
 }
 
-// GetContentmanagementWorkspaceTagvalue: Get a workspace tag
+// GetContentmanagementWorkspaceTagvalue calls the GET /api/v2/contentmanagement/workspaces/{workspaceId}/tagvalues/{tagId} endpoint.
+// Get a workspace tag
 func GetContentmanagementWorkspaceTagvalue(
 	ctx context.Context,
 	c *client.Client,
@@ -655,7 +678,8 @@ type GetContentmanagementWorkspaceTagvaluesOptions struct {
 	Expand     []string
 }
 
-// GetContentmanagementWorkspaceTagvalues: Get a list of workspace tags
+// GetContentmanagementWorkspaceTagvalues calls the GET /api/v2/contentmanagement/workspaces/{workspaceId}/tagvalues endpoint.
+// Get a list of workspace tags
 func GetContentmanagementWorkspaceTagvalues(
 	ctx context.Context,
 	c *client.Client,
@@ -696,7 +720,8 @@ type GetContentmanagementWorkspacesOptions struct {
 	Expand     []string
 }
 
-// GetContentmanagementWorkspaces: Get a list of workspaces.
+// GetContentmanagementWorkspaces calls the GET /api/v2/contentmanagement/workspaces endpoint.
+// Get a list of workspaces.
 //
 // Specifying 'content' access will return all workspaces the user has document access to, while 'admin' access will return all group workspaces the user has administrative rights to.
 func GetContentmanagementWorkspaces(
@@ -737,7 +762,8 @@ type PostContentmanagementDocumentOptions struct {
 	Override *bool
 }
 
-// PostContentmanagementDocument: Update a document.
+// PostContentmanagementDocument calls the POST /api/v2/contentmanagement/documents/{documentId} endpoint.
+// Update a document.
 func PostContentmanagementDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -768,7 +794,8 @@ type PostContentmanagementDocumentContentOptions struct {
 	Override *bool
 }
 
-// PostContentmanagementDocumentContent: Replace the contents of a document.
+// PostContentmanagementDocumentContent calls the POST /api/v2/contentmanagement/documents/{documentId}/content endpoint.
+// Replace the contents of a document.
 func PostContentmanagementDocumentContent(
 	ctx context.Context,
 	c *client.Client,
@@ -798,7 +825,8 @@ type PostContentmanagementDocumentsOptions struct {
 	Override   *bool
 }
 
-// PostContentmanagementDocuments: Add a document.
+// PostContentmanagementDocuments calls the POST /api/v2/contentmanagement/documents endpoint.
+// Add a document.
 func PostContentmanagementDocuments(
 	ctx context.Context,
 	c *client.Client,
@@ -830,7 +858,8 @@ type PostContentmanagementQueryOptions struct {
 	Expand *string
 }
 
-// PostContentmanagementQuery: Query content
+// PostContentmanagementQuery calls the POST /api/v2/contentmanagement/query endpoint.
+// Query content
 func PostContentmanagementQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -852,7 +881,8 @@ func PostContentmanagementQuery(
 	return out, nil
 }
 
-// PostContentmanagementShares: Creates a new share or updates an existing share if the entity has already been shared
+// PostContentmanagementShares calls the POST /api/v2/contentmanagement/shares endpoint.
+// Creates a new share or updates an existing share if the entity has already been shared
 func PostContentmanagementShares(
 	ctx context.Context,
 	c *client.Client,
@@ -868,7 +898,8 @@ func PostContentmanagementShares(
 	return out, nil
 }
 
-// PostContentmanagementWorkspaceTagvalues: Create a workspace tag
+// PostContentmanagementWorkspaceTagvalues calls the POST /api/v2/contentmanagement/workspaces/{workspaceId}/tagvalues endpoint.
+// Create a workspace tag
 func PostContentmanagementWorkspaceTagvalues(
 	ctx context.Context,
 	c *client.Client,
@@ -890,7 +921,8 @@ type PostContentmanagementWorkspaceTagvaluesQueryOptions struct {
 	Expand []string
 }
 
-// PostContentmanagementWorkspaceTagvaluesQuery: Perform a prefix query on tags in the workspace
+// PostContentmanagementWorkspaceTagvaluesQuery calls the POST /api/v2/contentmanagement/workspaces/{workspaceId}/tagvalues/query endpoint.
+// Perform a prefix query on tags in the workspace
 func PostContentmanagementWorkspaceTagvaluesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -916,7 +948,8 @@ func PostContentmanagementWorkspaceTagvaluesQuery(
 	return out, nil
 }
 
-// PostContentmanagementWorkspaces: Create a group workspace
+// PostContentmanagementWorkspaces calls the POST /api/v2/contentmanagement/workspaces endpoint.
+// Create a group workspace
 func PostContentmanagementWorkspaces(
 	ctx context.Context,
 	c *client.Client,
@@ -932,7 +965,8 @@ func PostContentmanagementWorkspaces(
 	return out, nil
 }
 
-// PutContentmanagementWorkspace: Update a workspace
+// PutContentmanagementWorkspace calls the PUT /api/v2/contentmanagement/workspaces/{workspaceId} endpoint.
+// Update a workspace
 func PutContentmanagementWorkspace(
 	ctx context.Context,
 	c *client.Client,
@@ -950,7 +984,8 @@ func PutContentmanagementWorkspace(
 	return out, nil
 }
 
-// PutContentmanagementWorkspaceMember: Add a member to a workspace
+// PutContentmanagementWorkspaceMember calls the PUT /api/v2/contentmanagement/workspaces/{workspaceId}/members/{memberId} endpoint.
+// Add a member to a workspace
 func PutContentmanagementWorkspaceMember(
 	ctx context.Context,
 	c *client.Client,
@@ -970,7 +1005,8 @@ func PutContentmanagementWorkspaceMember(
 	return out, nil
 }
 
-// PutContentmanagementWorkspaceTagvalue: Update a workspace tag. Will update all documents with the new tag value.
+// PutContentmanagementWorkspaceTagvalue calls the PUT /api/v2/contentmanagement/workspaces/{workspaceId}/tagvalues/{tagId} endpoint.
+// Update a workspace tag. Will update all documents with the new tag value.
 func PutContentmanagementWorkspaceTagvalue(
 	ctx context.Context,
 	c *client.Client,

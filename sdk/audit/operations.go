@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetAuditsQueryRealtimeServicemapping: Get service mapping information used in realtime audits.
+// GetAuditsQueryRealtimeServicemapping calls the GET /api/v2/audits/query/realtime/servicemapping endpoint.
+// Get service mapping information used in realtime audits.
 func GetAuditsQueryRealtimeServicemapping(
 	ctx context.Context,
 	c *client.Client,
@@ -24,7 +25,8 @@ func GetAuditsQueryRealtimeServicemapping(
 	return out, nil
 }
 
-// GetAuditsQueryServicemapping: Get service mapping information used in audits.
+// GetAuditsQueryServicemapping calls the GET /api/v2/audits/query/servicemapping endpoint.
+// Get service mapping information used in audits.
 func GetAuditsQueryServicemapping(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func GetAuditsQueryServicemapping(
 	return out, nil
 }
 
-// GetAuditsQueryTransactionId: Get status of audit query execution
+// GetAuditsQueryTransactionId calls the GET /api/v2/audits/query/{transactionId} endpoint.
+// Get status of audit query execution
 func GetAuditsQueryTransactionId(
 	ctx context.Context,
 	c *client.Client,
@@ -63,7 +66,8 @@ type GetAuditsQueryTransactionIdResultsOptions struct {
 	AllowRedirect *bool
 }
 
-// GetAuditsQueryTransactionIdResults: Get results of audit query
+// GetAuditsQueryTransactionIdResults calls the GET /api/v2/audits/query/{transactionId}/results endpoint.
+// Get results of audit query
 func GetAuditsQueryTransactionIdResults(
 	ctx context.Context,
 	c *client.Client,
@@ -97,7 +101,8 @@ func GetAuditsQueryTransactionIdResults(
 	return out, nil
 }
 
-// PostAuditsQuery: Create audit query execution
+// PostAuditsQuery calls the POST /api/v2/audits/query endpoint.
+// Create audit query execution
 //
 // Use /api/v2/audits/query/servicemapping endpoint for a list of valid values
 func PostAuditsQuery(
@@ -119,7 +124,8 @@ type PostAuditsQueryRealtimeOptions struct {
 	Expand []string
 }
 
-// PostAuditsQueryRealtime: This endpoint will only retrieve 14 days worth of audits for certain services. Please use /query to get a full list and older audits.
+// PostAuditsQueryRealtime calls the POST /api/v2/audits/query/realtime endpoint.
+// This endpoint will only retrieve 14 days worth of audits for certain services. Please use /query to get a full list and older audits.
 //
 // Use /api/v2/audits/query/realtime/servicemapping endpoint for a list of valid values
 func PostAuditsQueryRealtime(
@@ -149,7 +155,8 @@ type PostAuditsQueryRealtimeRelatedOptions struct {
 	Expand []string
 }
 
-// PostAuditsQueryRealtimeRelated: Often a single action results in multiple audits. The endpoint retrieves all audits created by the same action as the given audit id.
+// PostAuditsQueryRealtimeRelated calls the POST /api/v2/audits/query/realtime/related endpoint.
+// Often a single action results in multiple audits. The endpoint retrieves all audits created by the same action as the given audit id.
 func PostAuditsQueryRealtimeRelated(
 	ctx context.Context,
 	c *client.Client,

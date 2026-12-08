@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteTaskmanagementWorkbin: Delete a workbin
+// DeleteTaskmanagementWorkbin calls the DELETE /api/v2/taskmanagement/workbins/{workbinId} endpoint.
+// Delete a workbin
 func DeleteTaskmanagementWorkbin(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteTaskmanagementWorkbin(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorkitem: Delete a workitem
+// DeleteTaskmanagementWorkitem calls the DELETE /api/v2/taskmanagement/workitems/{workitemId} endpoint.
+// Delete a workitem
 func DeleteTaskmanagementWorkitem(
 	ctx context.Context,
 	c *client.Client,
@@ -35,7 +37,8 @@ func DeleteTaskmanagementWorkitem(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorkitemsBulkAddJob: Delete a bulk add job
+// DeleteTaskmanagementWorkitemsBulkAddJob calls the DELETE /api/v2/taskmanagement/workitems/bulk/add/jobs/{bulkJobId} endpoint.
+// Delete a bulk add job
 func DeleteTaskmanagementWorkitemsBulkAddJob(
 	ctx context.Context,
 	c *client.Client,
@@ -48,7 +51,8 @@ func DeleteTaskmanagementWorkitemsBulkAddJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorkitemsBulkTerminateJob: Delete a Bulk job
+// DeleteTaskmanagementWorkitemsBulkTerminateJob calls the DELETE /api/v2/taskmanagement/workitems/bulk/terminate/jobs/{bulkJobId} endpoint.
+// Delete a Bulk job
 func DeleteTaskmanagementWorkitemsBulkTerminateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -61,7 +65,8 @@ func DeleteTaskmanagementWorkitemsBulkTerminateJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorkitemsSchema: Delete a schema
+// DeleteTaskmanagementWorkitemsSchema calls the DELETE /api/v2/taskmanagement/workitems/schemas/{schemaId} endpoint.
+// Delete a schema
 func DeleteTaskmanagementWorkitemsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -74,7 +79,8 @@ func DeleteTaskmanagementWorkitemsSchema(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorktype: Delete a worktype
+// DeleteTaskmanagementWorktype calls the DELETE /api/v2/taskmanagement/worktypes/{worktypeId} endpoint.
+// Delete a worktype
 func DeleteTaskmanagementWorktype(
 	ctx context.Context,
 	c *client.Client,
@@ -87,7 +93,8 @@ func DeleteTaskmanagementWorktype(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorktypeFlowsDatebasedRule: Delete a date based rule
+// DeleteTaskmanagementWorktypeFlowsDatebasedRule calls the DELETE /api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules/{ruleId} endpoint.
+// Delete a date based rule
 func DeleteTaskmanagementWorktypeFlowsDatebasedRule(
 	ctx context.Context,
 	c *client.Client,
@@ -102,7 +109,8 @@ func DeleteTaskmanagementWorktypeFlowsDatebasedRule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorktypeFlowsOnattributechangeRule: Delete a rule
+// DeleteTaskmanagementWorktypeFlowsOnattributechangeRule calls the DELETE /api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules/{ruleId} endpoint.
+// Delete a rule
 func DeleteTaskmanagementWorktypeFlowsOnattributechangeRule(
 	ctx context.Context,
 	c *client.Client,
@@ -117,7 +125,8 @@ func DeleteTaskmanagementWorktypeFlowsOnattributechangeRule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorktypeFlowsOncreateRule: Delete a rule
+// DeleteTaskmanagementWorktypeFlowsOncreateRule calls the DELETE /api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules/{ruleId} endpoint.
+// Delete a rule
 func DeleteTaskmanagementWorktypeFlowsOncreateRule(
 	ctx context.Context,
 	c *client.Client,
@@ -132,7 +141,8 @@ func DeleteTaskmanagementWorktypeFlowsOncreateRule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTaskmanagementWorktypeStatus: Delete a status
+// DeleteTaskmanagementWorktypeStatus calls the DELETE /api/v2/taskmanagement/worktypes/{worktypeId}/statuses/{statusId} endpoint.
+// Delete a status
 func DeleteTaskmanagementWorktypeStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -147,7 +157,8 @@ func DeleteTaskmanagementWorktypeStatus(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetTaskmanagementWorkbin: Get a workbin
+// GetTaskmanagementWorkbin calls the GET /api/v2/taskmanagement/workbins/{workbinId} endpoint.
+// Get a workbin
 func GetTaskmanagementWorkbin(
 	ctx context.Context,
 	c *client.Client,
@@ -170,7 +181,8 @@ type GetTaskmanagementWorkbinHistoryOptions struct {
 	SortOrder *string
 }
 
-// GetTaskmanagementWorkbinHistory: Get a listing of a workbin's attribute change history
+// GetTaskmanagementWorkbinHistory calls the GET /api/v2/taskmanagement/workbins/{workbinId}/history endpoint.
+// Get a listing of a workbin's attribute change history
 func GetTaskmanagementWorkbinHistory(
 	ctx context.Context,
 	c *client.Client,
@@ -199,7 +211,8 @@ func GetTaskmanagementWorkbinHistory(
 	return out, nil
 }
 
-// GetTaskmanagementWorkbinVersion: Get a version of a workbin
+// GetTaskmanagementWorkbinVersion calls the GET /api/v2/taskmanagement/workbins/{workbinId}/versions/{entityVersion} endpoint.
+// Get a version of a workbin
 func GetTaskmanagementWorkbinVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -224,7 +237,8 @@ type GetTaskmanagementWorkbinVersionsOptions struct {
 	SortOrder *string
 }
 
-// GetTaskmanagementWorkbinVersions: Get all versions of a workbin
+// GetTaskmanagementWorkbinVersions calls the GET /api/v2/taskmanagement/workbins/{workbinId}/versions endpoint.
+// Get all versions of a workbin
 func GetTaskmanagementWorkbinVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -257,7 +271,8 @@ type GetTaskmanagementWorkitemOptions struct {
 	Expands []string
 }
 
-// GetTaskmanagementWorkitem: Get a workitem
+// GetTaskmanagementWorkitem calls the GET /api/v2/taskmanagement/workitems/{workitemId} endpoint.
+// Get a workitem
 func GetTaskmanagementWorkitem(
 	ctx context.Context,
 	c *client.Client,
@@ -288,7 +303,8 @@ type GetTaskmanagementWorkitemHistoryOptions struct {
 	SortOrder *string
 }
 
-// GetTaskmanagementWorkitemHistory: Get a listing of a workitem's attribute change history
+// GetTaskmanagementWorkitemHistory calls the GET /api/v2/taskmanagement/workitems/{workitemId}/history endpoint.
+// Get a listing of a workitem's attribute change history
 func GetTaskmanagementWorkitemHistory(
 	ctx context.Context,
 	c *client.Client,
@@ -324,7 +340,8 @@ type GetTaskmanagementWorkitemUserWrapupsOptions struct {
 	SortOrder *string
 }
 
-// GetTaskmanagementWorkitemUserWrapups: Get all wrapup codes added for the given user for a workitem.
+// GetTaskmanagementWorkitemUserWrapups calls the GET /api/v2/taskmanagement/workitems/{workitemId}/users/{userId}/wrapups endpoint.
+// Get all wrapup codes added for the given user for a workitem.
 func GetTaskmanagementWorkitemUserWrapups(
 	ctx context.Context,
 	c *client.Client,
@@ -358,7 +375,8 @@ func GetTaskmanagementWorkitemUserWrapups(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemVersion: Get a version of a workitem
+// GetTaskmanagementWorkitemVersion calls the GET /api/v2/taskmanagement/workitems/{workitemId}/versions/{entityVersion} endpoint.
+// Get a version of a workitem
 func GetTaskmanagementWorkitemVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -383,7 +401,8 @@ type GetTaskmanagementWorkitemVersionsOptions struct {
 	SortOrder *string
 }
 
-// GetTaskmanagementWorkitemVersions: Get all versions of a workitem
+// GetTaskmanagementWorkitemVersions calls the GET /api/v2/taskmanagement/workitems/{workitemId}/versions endpoint.
+// Get all versions of a workitem
 func GetTaskmanagementWorkitemVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -419,7 +438,8 @@ type GetTaskmanagementWorkitemWrapupsOptions struct {
 	SortOrder *string
 }
 
-// GetTaskmanagementWorkitemWrapups: Get all wrapup codes added for all users for a workitem.
+// GetTaskmanagementWorkitemWrapups calls the GET /api/v2/taskmanagement/workitems/{workitemId}/wrapups endpoint.
+// Get all wrapup codes added for all users for a workitem.
 func GetTaskmanagementWorkitemWrapups(
 	ctx context.Context,
 	c *client.Client,
@@ -451,7 +471,8 @@ func GetTaskmanagementWorkitemWrapups(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsBulkAddJob: Get the bulk add job associated with the job id.
+// GetTaskmanagementWorkitemsBulkAddJob calls the GET /api/v2/taskmanagement/workitems/bulk/add/jobs/{bulkJobId} endpoint.
+// Get the bulk add job associated with the job id.
 func GetTaskmanagementWorkitemsBulkAddJob(
 	ctx context.Context,
 	c *client.Client,
@@ -468,7 +489,8 @@ func GetTaskmanagementWorkitemsBulkAddJob(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsBulkAddJobResults: Get bulk add job results.
+// GetTaskmanagementWorkitemsBulkAddJobResults calls the GET /api/v2/taskmanagement/workitems/bulk/add/jobs/{bulkJobId}/results endpoint.
+// Get bulk add job results.
 func GetTaskmanagementWorkitemsBulkAddJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -492,7 +514,8 @@ type GetTaskmanagementWorkitemsBulkJobsUsersMeOptions struct {
 	Action    *string
 }
 
-// GetTaskmanagementWorkitemsBulkJobsUsersMe: Get bulk jobs created by the currently logged in user.
+// GetTaskmanagementWorkitemsBulkJobsUsersMe calls the GET /api/v2/taskmanagement/workitems/bulk/jobs/users/me endpoint.
+// Get bulk jobs created by the currently logged in user.
 func GetTaskmanagementWorkitemsBulkJobsUsersMe(
 	ctx context.Context,
 	c *client.Client,
@@ -522,7 +545,8 @@ func GetTaskmanagementWorkitemsBulkJobsUsersMe(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsBulkTerminateJob: Get the bulk job associated with the job id.
+// GetTaskmanagementWorkitemsBulkTerminateJob calls the GET /api/v2/taskmanagement/workitems/bulk/terminate/jobs/{bulkJobId} endpoint.
+// Get the bulk job associated with the job id.
 func GetTaskmanagementWorkitemsBulkTerminateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -539,7 +563,8 @@ func GetTaskmanagementWorkitemsBulkTerminateJob(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsBulkTerminateJobResults: Get bulk terminate job results.
+// GetTaskmanagementWorkitemsBulkTerminateJobResults calls the GET /api/v2/taskmanagement/workitems/bulk/terminate/jobs/{bulkJobId}/results endpoint.
+// Get bulk terminate job results.
 func GetTaskmanagementWorkitemsBulkTerminateJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -556,7 +581,8 @@ func GetTaskmanagementWorkitemsBulkTerminateJobResults(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsQueryJob: Get the workitem query job associated with the job id.
+// GetTaskmanagementWorkitemsQueryJob calls the GET /api/v2/taskmanagement/workitems/query/jobs/{jobId} endpoint.
+// Get the workitem query job associated with the job id.
 func GetTaskmanagementWorkitemsQueryJob(
 	ctx context.Context,
 	c *client.Client,
@@ -573,7 +599,8 @@ func GetTaskmanagementWorkitemsQueryJob(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsQueryJobResults: Get results from for workitem query job
+// GetTaskmanagementWorkitemsQueryJobResults calls the GET /api/v2/taskmanagement/workitems/query/jobs/{jobId}/results endpoint.
+// Get results from for workitem query job
 func GetTaskmanagementWorkitemsQueryJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -590,7 +617,8 @@ func GetTaskmanagementWorkitemsQueryJobResults(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsSchema: Get a schema
+// GetTaskmanagementWorkitemsSchema calls the GET /api/v2/taskmanagement/workitems/schemas/{schemaId} endpoint.
+// Get a schema
 func GetTaskmanagementWorkitemsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -607,7 +635,8 @@ func GetTaskmanagementWorkitemsSchema(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsSchemaVersion: Get a specific version of a schema
+// GetTaskmanagementWorkitemsSchemaVersion calls the GET /api/v2/taskmanagement/workitems/schemas/{schemaId}/versions/{versionId} endpoint.
+// Get a specific version of a schema
 func GetTaskmanagementWorkitemsSchemaVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -626,7 +655,8 @@ func GetTaskmanagementWorkitemsSchemaVersion(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsSchemaVersions: Get all versions of a schema
+// GetTaskmanagementWorkitemsSchemaVersions calls the GET /api/v2/taskmanagement/workitems/schemas/{schemaId}/versions endpoint.
+// Get all versions of a schema
 func GetTaskmanagementWorkitemsSchemaVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -643,7 +673,8 @@ func GetTaskmanagementWorkitemsSchemaVersions(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsSchemas: Get a list of schemas.
+// GetTaskmanagementWorkitemsSchemas calls the GET /api/v2/taskmanagement/workitems/schemas endpoint.
+// Get a list of schemas.
 func GetTaskmanagementWorkitemsSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -658,7 +689,8 @@ func GetTaskmanagementWorkitemsSchemas(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsSchemasCoretype: Get a specific named core type.
+// GetTaskmanagementWorkitemsSchemasCoretype calls the GET /api/v2/taskmanagement/workitems/schemas/coretypes/{coreTypeName} endpoint.
+// Get a specific named core type.
 func GetTaskmanagementWorkitemsSchemasCoretype(
 	ctx context.Context,
 	c *client.Client,
@@ -675,7 +707,8 @@ func GetTaskmanagementWorkitemsSchemasCoretype(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsSchemasCoretypes: Get the core types from which all schemas are built.
+// GetTaskmanagementWorkitemsSchemasCoretypes calls the GET /api/v2/taskmanagement/workitems/schemas/coretypes endpoint.
+// Get the core types from which all schemas are built.
 func GetTaskmanagementWorkitemsSchemasCoretypes(
 	ctx context.Context,
 	c *client.Client,
@@ -690,7 +723,8 @@ func GetTaskmanagementWorkitemsSchemasCoretypes(
 	return out, nil
 }
 
-// GetTaskmanagementWorkitemsSchemasLimits: Get quantitative limits on schemas
+// GetTaskmanagementWorkitemsSchemasLimits calls the GET /api/v2/taskmanagement/workitems/schemas/limits endpoint.
+// Get quantitative limits on schemas
 func GetTaskmanagementWorkitemsSchemasLimits(
 	ctx context.Context,
 	c *client.Client,
@@ -709,7 +743,8 @@ type GetTaskmanagementWorktypeOptions struct {
 	Expands []string
 }
 
-// GetTaskmanagementWorktype: Get a worktype
+// GetTaskmanagementWorktype calls the GET /api/v2/taskmanagement/worktypes/{worktypeId} endpoint.
+// Get a worktype
 func GetTaskmanagementWorktype(
 	ctx context.Context,
 	c *client.Client,
@@ -734,7 +769,8 @@ func GetTaskmanagementWorktype(
 	return out, nil
 }
 
-// GetTaskmanagementWorktypeFlowsDatebasedRule: Get a date based rule
+// GetTaskmanagementWorktypeFlowsDatebasedRule calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules/{ruleId} endpoint.
+// Get a date based rule
 func GetTaskmanagementWorktypeFlowsDatebasedRule(
 	ctx context.Context,
 	c *client.Client,
@@ -758,7 +794,8 @@ type GetTaskmanagementWorktypeFlowsDatebasedRulesOptions struct {
 	PageSize *int
 }
 
-// GetTaskmanagementWorktypeFlowsDatebasedRules: Get all date based rules for a worktype
+// GetTaskmanagementWorktypeFlowsDatebasedRules calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules endpoint.
+// Get all date based rules for a worktype
 func GetTaskmanagementWorktypeFlowsDatebasedRules(
 	ctx context.Context,
 	c *client.Client,
@@ -784,7 +821,8 @@ func GetTaskmanagementWorktypeFlowsDatebasedRules(
 	return out, nil
 }
 
-// GetTaskmanagementWorktypeFlowsOnattributechangeRule: Get an attribute change rule
+// GetTaskmanagementWorktypeFlowsOnattributechangeRule calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules/{ruleId} endpoint.
+// Get an attribute change rule
 func GetTaskmanagementWorktypeFlowsOnattributechangeRule(
 	ctx context.Context,
 	c *client.Client,
@@ -808,7 +846,8 @@ type GetTaskmanagementWorktypeFlowsOnattributechangeRulesOptions struct {
 	PageSize *int
 }
 
-// GetTaskmanagementWorktypeFlowsOnattributechangeRules: Get all attribute-change rules for a worktype
+// GetTaskmanagementWorktypeFlowsOnattributechangeRules calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules endpoint.
+// Get all attribute-change rules for a worktype
 func GetTaskmanagementWorktypeFlowsOnattributechangeRules(
 	ctx context.Context,
 	c *client.Client,
@@ -834,7 +873,8 @@ func GetTaskmanagementWorktypeFlowsOnattributechangeRules(
 	return out, nil
 }
 
-// GetTaskmanagementWorktypeFlowsOncreateRule: Get an on-create rule
+// GetTaskmanagementWorktypeFlowsOncreateRule calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules/{ruleId} endpoint.
+// Get an on-create rule
 func GetTaskmanagementWorktypeFlowsOncreateRule(
 	ctx context.Context,
 	c *client.Client,
@@ -858,7 +898,8 @@ type GetTaskmanagementWorktypeFlowsOncreateRulesOptions struct {
 	PageSize *int
 }
 
-// GetTaskmanagementWorktypeFlowsOncreateRules: Get all on-create rules for a worktype
+// GetTaskmanagementWorktypeFlowsOncreateRules calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules endpoint.
+// Get all on-create rules for a worktype
 func GetTaskmanagementWorktypeFlowsOncreateRules(
 	ctx context.Context,
 	c *client.Client,
@@ -891,7 +932,8 @@ type GetTaskmanagementWorktypeHistoryOptions struct {
 	Fields    []string
 }
 
-// GetTaskmanagementWorktypeHistory: Get a listing of a worktype's attribute change history
+// GetTaskmanagementWorktypeHistory calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/history endpoint.
+// Get a listing of a worktype's attribute change history
 func GetTaskmanagementWorktypeHistory(
 	ctx context.Context,
 	c *client.Client,
@@ -925,7 +967,8 @@ func GetTaskmanagementWorktypeHistory(
 	return out, nil
 }
 
-// GetTaskmanagementWorktypeStatus: Get a status
+// GetTaskmanagementWorktypeStatus calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/statuses/{statusId} endpoint.
+// Get a status
 func GetTaskmanagementWorktypeStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -944,7 +987,8 @@ func GetTaskmanagementWorktypeStatus(
 	return out, nil
 }
 
-// GetTaskmanagementWorktypeStatuses: Get list of statuses for this worktype.
+// GetTaskmanagementWorktypeStatuses calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/statuses endpoint.
+// Get list of statuses for this worktype.
 func GetTaskmanagementWorktypeStatuses(
 	ctx context.Context,
 	c *client.Client,
@@ -961,7 +1005,8 @@ func GetTaskmanagementWorktypeStatuses(
 	return out, nil
 }
 
-// GetTaskmanagementWorktypeVersion: Get a version of a worktype
+// GetTaskmanagementWorktypeVersion calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/versions/{entityVersion} endpoint.
+// Get a version of a worktype
 func GetTaskmanagementWorktypeVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -986,7 +1031,8 @@ type GetTaskmanagementWorktypeVersionsOptions struct {
 	SortOrder *string
 }
 
-// GetTaskmanagementWorktypeVersions: Get all versions of a worktype
+// GetTaskmanagementWorktypeVersions calls the GET /api/v2/taskmanagement/worktypes/{worktypeId}/versions endpoint.
+// Get all versions of a worktype
 func GetTaskmanagementWorktypeVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -1015,7 +1061,8 @@ func GetTaskmanagementWorktypeVersions(
 	return out, nil
 }
 
-// PatchTaskmanagementWorkbin: Update the attributes of a workbin
+// PatchTaskmanagementWorkbin calls the PATCH /api/v2/taskmanagement/workbins/{workbinId} endpoint.
+// Update the attributes of a workbin
 func PatchTaskmanagementWorkbin(
 	ctx context.Context,
 	c *client.Client,
@@ -1033,7 +1080,8 @@ func PatchTaskmanagementWorkbin(
 	return out, nil
 }
 
-// PatchTaskmanagementWorkitem: Update the attributes of a workitem
+// PatchTaskmanagementWorkitem calls the PATCH /api/v2/taskmanagement/workitems/{workitemId} endpoint.
+// Update the attributes of a workitem
 func PatchTaskmanagementWorkitem(
 	ctx context.Context,
 	c *client.Client,
@@ -1051,7 +1099,8 @@ func PatchTaskmanagementWorkitem(
 	return out, nil
 }
 
-// PatchTaskmanagementWorkitemAssignment: Attempts to manually assign a specified workitem to a specified user.  Ignores bullseye ring, PAR score, skills, and languages.
+// PatchTaskmanagementWorkitemAssignment calls the PATCH /api/v2/taskmanagement/workitems/{workitemId}/assignment endpoint.
+// Attempts to manually assign a specified workitem to a specified user.  Ignores bullseye ring, PAR score, skills, and languages.
 func PatchTaskmanagementWorkitemAssignment(
 	ctx context.Context,
 	c *client.Client,
@@ -1065,7 +1114,8 @@ func PatchTaskmanagementWorkitemAssignment(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchTaskmanagementWorkitemUserWrapups: Add/Remove a wrapup code for a given user in a workitem.
+// PatchTaskmanagementWorkitemUserWrapups calls the PATCH /api/v2/taskmanagement/workitems/{workitemId}/users/{userId}/wrapups endpoint.
+// Add/Remove a wrapup code for a given user in a workitem.
 func PatchTaskmanagementWorkitemUserWrapups(
 	ctx context.Context,
 	c *client.Client,
@@ -1081,7 +1131,8 @@ func PatchTaskmanagementWorkitemUserWrapups(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchTaskmanagementWorkitemUsersMeWrapups: Add/Remove a wrapup code for the current user in a workitem.
+// PatchTaskmanagementWorkitemUsersMeWrapups calls the PATCH /api/v2/taskmanagement/workitems/{workitemId}/users/me/wrapups endpoint.
+// Add/Remove a wrapup code for the current user in a workitem.
 func PatchTaskmanagementWorkitemUsersMeWrapups(
 	ctx context.Context,
 	c *client.Client,
@@ -1095,7 +1146,8 @@ func PatchTaskmanagementWorkitemUsersMeWrapups(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchTaskmanagementWorkitemsBulkAddJob: Update workitem bulk add job.
+// PatchTaskmanagementWorkitemsBulkAddJob calls the PATCH /api/v2/taskmanagement/workitems/bulk/add/jobs/{bulkJobId} endpoint.
+// Update workitem bulk add job.
 func PatchTaskmanagementWorkitemsBulkAddJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1113,7 +1165,8 @@ func PatchTaskmanagementWorkitemsBulkAddJob(
 	return out, nil
 }
 
-// PatchTaskmanagementWorkitemsBulkTerminateJob: Update workitem bulk terminate job.
+// PatchTaskmanagementWorkitemsBulkTerminateJob calls the PATCH /api/v2/taskmanagement/workitems/bulk/terminate/jobs/{bulkJobId} endpoint.
+// Update workitem bulk terminate job.
 func PatchTaskmanagementWorkitemsBulkTerminateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1131,7 +1184,8 @@ func PatchTaskmanagementWorkitemsBulkTerminateJob(
 	return out, nil
 }
 
-// PatchTaskmanagementWorktype: Update the attributes of a worktype
+// PatchTaskmanagementWorktype calls the PATCH /api/v2/taskmanagement/worktypes/{worktypeId} endpoint.
+// Update the attributes of a worktype
 func PatchTaskmanagementWorktype(
 	ctx context.Context,
 	c *client.Client,
@@ -1149,7 +1203,8 @@ func PatchTaskmanagementWorktype(
 	return out, nil
 }
 
-// PatchTaskmanagementWorktypeFlowsDatebasedRule: Update the attributes of a date based rule
+// PatchTaskmanagementWorktypeFlowsDatebasedRule calls the PATCH /api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules/{ruleId} endpoint.
+// Update the attributes of a date based rule
 func PatchTaskmanagementWorktypeFlowsDatebasedRule(
 	ctx context.Context,
 	c *client.Client,
@@ -1169,7 +1224,8 @@ func PatchTaskmanagementWorktypeFlowsDatebasedRule(
 	return out, nil
 }
 
-// PatchTaskmanagementWorktypeFlowsOnattributechangeRule: Update the attributes of a rule
+// PatchTaskmanagementWorktypeFlowsOnattributechangeRule calls the PATCH /api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules/{ruleId} endpoint.
+// Update the attributes of a rule
 func PatchTaskmanagementWorktypeFlowsOnattributechangeRule(
 	ctx context.Context,
 	c *client.Client,
@@ -1189,7 +1245,8 @@ func PatchTaskmanagementWorktypeFlowsOnattributechangeRule(
 	return out, nil
 }
 
-// PatchTaskmanagementWorktypeFlowsOncreateRule: Update the attributes of a rule
+// PatchTaskmanagementWorktypeFlowsOncreateRule calls the PATCH /api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules/{ruleId} endpoint.
+// Update the attributes of a rule
 func PatchTaskmanagementWorktypeFlowsOncreateRule(
 	ctx context.Context,
 	c *client.Client,
@@ -1209,7 +1266,8 @@ func PatchTaskmanagementWorktypeFlowsOncreateRule(
 	return out, nil
 }
 
-// PatchTaskmanagementWorktypeStatus: Update the attributes of a status
+// PatchTaskmanagementWorktypeStatus calls the PATCH /api/v2/taskmanagement/worktypes/{worktypeId}/statuses/{statusId} endpoint.
+// Update the attributes of a status
 func PatchTaskmanagementWorktypeStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -1229,7 +1287,8 @@ func PatchTaskmanagementWorktypeStatus(
 	return out, nil
 }
 
-// PostTaskmanagementWorkbins: Create a workbin
+// PostTaskmanagementWorkbins calls the POST /api/v2/taskmanagement/workbins endpoint.
+// Create a workbin
 func PostTaskmanagementWorkbins(
 	ctx context.Context,
 	c *client.Client,
@@ -1245,7 +1304,8 @@ func PostTaskmanagementWorkbins(
 	return out, nil
 }
 
-// PostTaskmanagementWorkbinsQuery: Query for workbins
+// PostTaskmanagementWorkbinsQuery calls the POST /api/v2/taskmanagement/workbins/query endpoint.
+// Query for workbins
 func PostTaskmanagementWorkbinsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1261,7 +1321,8 @@ func PostTaskmanagementWorkbinsQuery(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitemAcdCancel: Cancel the assignment process for a workitem that is currently queued for assignment through ACD.
+// PostTaskmanagementWorkitemAcdCancel calls the POST /api/v2/taskmanagement/workitems/{workitemId}/acd/cancel endpoint.
+// Cancel the assignment process for a workitem that is currently queued for assignment through ACD.
 func PostTaskmanagementWorkitemAcdCancel(
 	ctx context.Context,
 	c *client.Client,
@@ -1278,7 +1339,8 @@ func PostTaskmanagementWorkitemAcdCancel(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitemDisconnect: Disconnect the assignee of the workitem
+// PostTaskmanagementWorkitemDisconnect calls the POST /api/v2/taskmanagement/workitems/{workitemId}/disconnect endpoint.
+// Disconnect the assignee of the workitem
 func PostTaskmanagementWorkitemDisconnect(
 	ctx context.Context,
 	c *client.Client,
@@ -1295,7 +1357,8 @@ func PostTaskmanagementWorkitemDisconnect(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitemTerminate: Terminate a workitem
+// PostTaskmanagementWorkitemTerminate calls the POST /api/v2/taskmanagement/workitems/{workitemId}/terminate endpoint.
+// Terminate a workitem
 func PostTaskmanagementWorkitemTerminate(
 	ctx context.Context,
 	c *client.Client,
@@ -1313,7 +1376,8 @@ func PostTaskmanagementWorkitemTerminate(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitems: Create a workitem
+// PostTaskmanagementWorkitems calls the POST /api/v2/taskmanagement/workitems endpoint.
+// Create a workitem
 func PostTaskmanagementWorkitems(
 	ctx context.Context,
 	c *client.Client,
@@ -1329,7 +1393,8 @@ func PostTaskmanagementWorkitems(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitemsBulkAddJobs: Create a workitem bulk add job.
+// PostTaskmanagementWorkitemsBulkAddJobs calls the POST /api/v2/taskmanagement/workitems/bulk/add/jobs endpoint.
+// Create a workitem bulk add job.
 func PostTaskmanagementWorkitemsBulkAddJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1345,7 +1410,8 @@ func PostTaskmanagementWorkitemsBulkAddJobs(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitemsBulkTerminateJobs: Create a workitem bulk terminate job.
+// PostTaskmanagementWorkitemsBulkTerminateJobs calls the POST /api/v2/taskmanagement/workitems/bulk/terminate/jobs endpoint.
+// Create a workitem bulk terminate job.
 func PostTaskmanagementWorkitemsBulkTerminateJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1361,7 +1427,8 @@ func PostTaskmanagementWorkitemsBulkTerminateJobs(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitemsQuery: Query for workitems
+// PostTaskmanagementWorkitemsQuery calls the POST /api/v2/taskmanagement/workitems/query endpoint.
+// Query for workitems
 //
 // This query requires at least one EQ filter on the workbinId, assigneeId, queueId or typeId attributes. A maximum of three filters are allowed.
 func PostTaskmanagementWorkitemsQuery(
@@ -1379,7 +1446,8 @@ func PostTaskmanagementWorkitemsQuery(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitemsQueryJobs: Create a workitem query job
+// PostTaskmanagementWorkitemsQueryJobs calls the POST /api/v2/taskmanagement/workitems/query/jobs endpoint.
+// Create a workitem query job
 func PostTaskmanagementWorkitemsQueryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1395,7 +1463,8 @@ func PostTaskmanagementWorkitemsQueryJobs(
 	return out, nil
 }
 
-// PostTaskmanagementWorkitemsSchemas: Create a schema
+// PostTaskmanagementWorkitemsSchemas calls the POST /api/v2/taskmanagement/workitems/schemas endpoint.
+// Create a schema
 func PostTaskmanagementWorkitemsSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -1411,7 +1480,8 @@ func PostTaskmanagementWorkitemsSchemas(
 	return out, nil
 }
 
-// PostTaskmanagementWorktypeFlowsDatebasedRules: Add a date based rule to a worktype
+// PostTaskmanagementWorktypeFlowsDatebasedRules calls the POST /api/v2/taskmanagement/worktypes/{worktypeId}/flows/datebased/rules endpoint.
+// Add a date based rule to a worktype
 func PostTaskmanagementWorktypeFlowsDatebasedRules(
 	ctx context.Context,
 	c *client.Client,
@@ -1429,7 +1499,8 @@ func PostTaskmanagementWorktypeFlowsDatebasedRules(
 	return out, nil
 }
 
-// PostTaskmanagementWorktypeFlowsOnattributechangeRules: Add an attribute-change rule to a worktype
+// PostTaskmanagementWorktypeFlowsOnattributechangeRules calls the POST /api/v2/taskmanagement/worktypes/{worktypeId}/flows/onattributechange/rules endpoint.
+// Add an attribute-change rule to a worktype
 func PostTaskmanagementWorktypeFlowsOnattributechangeRules(
 	ctx context.Context,
 	c *client.Client,
@@ -1447,7 +1518,8 @@ func PostTaskmanagementWorktypeFlowsOnattributechangeRules(
 	return out, nil
 }
 
-// PostTaskmanagementWorktypeFlowsOncreateRules: Add an on-create rule to a worktype
+// PostTaskmanagementWorktypeFlowsOncreateRules calls the POST /api/v2/taskmanagement/worktypes/{worktypeId}/flows/oncreate/rules endpoint.
+// Add an on-create rule to a worktype
 func PostTaskmanagementWorktypeFlowsOncreateRules(
 	ctx context.Context,
 	c *client.Client,
@@ -1465,7 +1537,8 @@ func PostTaskmanagementWorktypeFlowsOncreateRules(
 	return out, nil
 }
 
-// PostTaskmanagementWorktypeStatuses: Add a status to a worktype
+// PostTaskmanagementWorktypeStatuses calls the POST /api/v2/taskmanagement/worktypes/{worktypeId}/statuses endpoint.
+// Add a status to a worktype
 func PostTaskmanagementWorktypeStatuses(
 	ctx context.Context,
 	c *client.Client,
@@ -1483,7 +1556,8 @@ func PostTaskmanagementWorktypeStatuses(
 	return out, nil
 }
 
-// PostTaskmanagementWorktypes: Create a worktype
+// PostTaskmanagementWorktypes calls the POST /api/v2/taskmanagement/worktypes endpoint.
+// Create a worktype
 func PostTaskmanagementWorktypes(
 	ctx context.Context,
 	c *client.Client,
@@ -1499,7 +1573,8 @@ func PostTaskmanagementWorktypes(
 	return out, nil
 }
 
-// PostTaskmanagementWorktypesQuery: Query for worktypes
+// PostTaskmanagementWorktypesQuery calls the POST /api/v2/taskmanagement/worktypes/query endpoint.
+// Query for worktypes
 //
 // Optional request field 'expands' may include 'schema' to populate the name on each worktype's schema reference.
 func PostTaskmanagementWorktypesQuery(
@@ -1517,7 +1592,8 @@ func PostTaskmanagementWorktypesQuery(
 	return out, nil
 }
 
-// PutTaskmanagementWorkitemsSchema: Update a schema
+// PutTaskmanagementWorkitemsSchema calls the PUT /api/v2/taskmanagement/workitems/schemas/{schemaId} endpoint.
+// Update a schema
 func PutTaskmanagementWorkitemsSchema(
 	ctx context.Context,
 	c *client.Client,

@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteWebmessagingDeploymentPushdevice: Delete device information
+// DeleteWebmessagingDeploymentPushdevice calls the DELETE /api/v2/webmessaging/deployments/{deploymentId}/pushdevices/{tokenId} endpoint.
+// Delete device information
 func DeleteWebmessagingDeploymentPushdevice(
 	ctx context.Context,
 	c *client.Client,
@@ -29,7 +30,8 @@ type GetWebmessagingMessagesOptions struct {
 	PageNumber *int
 }
 
-// GetWebmessagingMessages: Get the messages for a web messaging session.
+// GetWebmessagingMessages calls the GET /api/v2/webmessaging/messages endpoint.
+// Get the messages for a web messaging session.
 func GetWebmessagingMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -53,7 +55,8 @@ func GetWebmessagingMessages(
 	return out, nil
 }
 
-// PatchWebmessagingDeploymentPushdevice: Edit device information
+// PatchWebmessagingDeploymentPushdevice calls the PATCH /api/v2/webmessaging/deployments/{deploymentId}/pushdevices/{tokenId} endpoint.
+// Edit device information
 func PatchWebmessagingDeploymentPushdevice(
 	ctx context.Context,
 	c *client.Client,
@@ -69,7 +72,8 @@ func PatchWebmessagingDeploymentPushdevice(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PostWebmessagingDeploymentPushdevice: Add a new device information
+// PostWebmessagingDeploymentPushdevice calls the POST /api/v2/webmessaging/deployments/{deploymentId}/pushdevices/{tokenId} endpoint.
+// Add a new device information
 func PostWebmessagingDeploymentPushdevice(
 	ctx context.Context,
 	c *client.Client,

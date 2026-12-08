@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetScript: Get a script
+// GetScript calls the GET /api/v2/scripts/{scriptId} endpoint.
+// Get a script
 func GetScript(
 	ctx context.Context,
 	c *client.Client,
@@ -30,7 +31,8 @@ type GetScriptPageOptions struct {
 	ScriptDataVersion *string
 }
 
-// GetScriptPage: Get a page
+// GetScriptPage calls the GET /api/v2/scripts/{scriptId}/pages/{pageId} endpoint.
+// Get a page
 func GetScriptPage(
 	ctx context.Context,
 	c *client.Client,
@@ -59,7 +61,8 @@ type GetScriptPagesOptions struct {
 	ScriptDataVersion *string
 }
 
-// GetScriptPages: Get the list of pages
+// GetScriptPages calls the GET /api/v2/scripts/{scriptId}/pages endpoint.
+// Get the list of pages
 func GetScriptPages(
 	ctx context.Context,
 	c *client.Client,
@@ -95,7 +98,8 @@ type GetScriptsOptions struct {
 	DivisionIds       *string
 }
 
-// GetScripts: Get the list of scripts
+// GetScripts calls the GET /api/v2/scripts endpoint.
+// Get the list of scripts
 func GetScripts(
 	ctx context.Context,
 	c *client.Client,
@@ -156,7 +160,8 @@ type GetScriptsDivisionviewsOptions struct {
 	DivisionIds       *string
 }
 
-// GetScriptsDivisionviews: Get the metadata for a list of scripts
+// GetScriptsDivisionviews calls the GET /api/v2/scripts/divisionviews endpoint.
+// Get the metadata for a list of scripts
 func GetScriptsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -215,7 +220,8 @@ type GetScriptsPublishedOptions struct {
 	DivisionIds       *string
 }
 
-// GetScriptsPublished: Get the published scripts.
+// GetScriptsPublished calls the GET /api/v2/scripts/published endpoint.
+// Get the published scripts.
 func GetScriptsPublished(
 	ctx context.Context,
 	c *client.Client,
@@ -264,7 +270,8 @@ type GetScriptsPublishedDivisionviewVariablesOptions struct {
 	ScriptDataVersion *string
 }
 
-// GetScriptsPublishedDivisionviewVariables: Get the published variables
+// GetScriptsPublishedDivisionviewVariables calls the GET /api/v2/scripts/published/divisionviews/{scriptId}/variables endpoint.
+// Get the published variables
 func GetScriptsPublishedDivisionviewVariables(
 	ctx context.Context,
 	c *client.Client,
@@ -307,7 +314,8 @@ type GetScriptsPublishedDivisionviewsOptions struct {
 	DivisionIds       *string
 }
 
-// GetScriptsPublishedDivisionviews: Get the published scripts metadata.
+// GetScriptsPublishedDivisionviews calls the GET /api/v2/scripts/published/divisionviews endpoint.
+// Get the published scripts metadata.
 func GetScriptsPublishedDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -353,7 +361,8 @@ type GetScriptsPublishedScriptIdOptions struct {
 	ScriptDataVersion *string
 }
 
-// GetScriptsPublishedScriptId: Get the published script.
+// GetScriptsPublishedScriptId calls the GET /api/v2/scripts/published/{scriptId} endpoint.
+// Get the published script.
 func GetScriptsPublishedScriptId(
 	ctx context.Context,
 	c *client.Client,
@@ -380,7 +389,8 @@ type GetScriptsPublishedScriptIdPageOptions struct {
 	ScriptDataVersion *string
 }
 
-// GetScriptsPublishedScriptIdPage: Get the published page.
+// GetScriptsPublishedScriptIdPage calls the GET /api/v2/scripts/published/{scriptId}/pages/{pageId} endpoint.
+// Get the published page.
 func GetScriptsPublishedScriptIdPage(
 	ctx context.Context,
 	c *client.Client,
@@ -409,7 +419,8 @@ type GetScriptsPublishedScriptIdPagesOptions struct {
 	ScriptDataVersion *string
 }
 
-// GetScriptsPublishedScriptIdPages: Get the list of published pages
+// GetScriptsPublishedScriptIdPages calls the GET /api/v2/scripts/published/{scriptId}/pages endpoint.
+// Get the list of published pages
 func GetScriptsPublishedScriptIdPages(
 	ctx context.Context,
 	c *client.Client,
@@ -439,7 +450,8 @@ type GetScriptsPublishedScriptIdVariablesOptions struct {
 	ScriptDataVersion *string
 }
 
-// GetScriptsPublishedScriptIdVariables: Get the published variables
+// GetScriptsPublishedScriptIdVariables calls the GET /api/v2/scripts/published/{scriptId}/variables endpoint.
+// Get the published variables
 func GetScriptsPublishedScriptIdVariables(
 	ctx context.Context,
 	c *client.Client,
@@ -475,7 +487,8 @@ type GetScriptsUploadStatusOptions struct {
 	LongPoll *bool
 }
 
-// GetScriptsUploadStatus: Get the upload status of an imported script
+// GetScriptsUploadStatus calls the GET /api/v2/scripts/uploads/{uploadId}/status endpoint.
+// Get the upload status of an imported script
 func GetScriptsUploadStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -498,7 +511,8 @@ func GetScriptsUploadStatus(
 	return out, nil
 }
 
-// PostScriptExport: Export a script via download service.
+// PostScriptExport calls the POST /api/v2/scripts/{scriptId}/export endpoint.
+// Export a script via download service.
 func PostScriptExport(
 	ctx context.Context,
 	c *client.Client,
@@ -520,7 +534,8 @@ type PostScriptsPublishedOptions struct {
 	ScriptDataVersion *string
 }
 
-// PostScriptsPublished: Publish a script.
+// PostScriptsPublished calls the POST /api/v2/scripts/published endpoint.
+// Publish a script.
 func PostScriptsPublished(
 	ctx context.Context,
 	c *client.Client,

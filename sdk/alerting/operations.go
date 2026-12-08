@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteAlertingAlert: Delete an alert
+// DeleteAlertingAlert calls the DELETE /api/v2/alerting/alerts/{alertId} endpoint.
+// Delete an alert
 func DeleteAlertingAlert(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteAlertingAlert(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAlertingAlertsAll: Delete all alerts for the user
+// DeleteAlertingAlertsAll calls the DELETE /api/v2/alerting/alerts/all endpoint.
+// Delete all alerts for the user
 func DeleteAlertingAlertsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -37,7 +39,8 @@ func DeleteAlertingAlertsAll(
 	return out, nil
 }
 
-// DeleteAlertingRule: Delete a rule.
+// DeleteAlertingRule calls the DELETE /api/v2/alerting/rules/{ruleId} endpoint.
+// Delete a rule.
 func DeleteAlertingRule(
 	ctx context.Context,
 	c *client.Client,
@@ -50,7 +53,8 @@ func DeleteAlertingRule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetAlertingAlert: Get an alert
+// GetAlertingAlert calls the GET /api/v2/alerting/alerts/{alertId} endpoint.
+// Get an alert
 func GetAlertingAlert(
 	ctx context.Context,
 	c *client.Client,
@@ -67,7 +71,8 @@ func GetAlertingAlert(
 	return out, nil
 }
 
-// GetAlertingRule: Get a rule.
+// GetAlertingRule calls the GET /api/v2/alerting/rules/{ruleId} endpoint.
+// Get a rule.
 func GetAlertingRule(
 	ctx context.Context,
 	c *client.Client,
@@ -84,7 +89,8 @@ func GetAlertingRule(
 	return out, nil
 }
 
-// PatchAlertingAlert: Allows an entity to mute/snooze an alert, update the unread status of the alert, or close an alert.
+// PatchAlertingAlert calls the PATCH /api/v2/alerting/alerts/{alertId} endpoint.
+// Allows an entity to mute/snooze an alert, update the unread status of the alert, or close an alert.
 //
 // Snoozing an alert temporarily stop it from resending notifications to individualsas well as other services within Genesys Cloud for a given period.  Muting an alert will only block the notifications to individuals. Closing an alert will mark it as closed.
 func PatchAlertingAlert(
@@ -104,7 +110,8 @@ func PatchAlertingAlert(
 	return out, nil
 }
 
-// PatchAlertingAlertsAll: Updates all alerts
+// PatchAlertingAlertsAll calls the PATCH /api/v2/alerting/alerts/all endpoint.
+// Updates all alerts
 func PatchAlertingAlertsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -120,7 +127,8 @@ func PatchAlertingAlertsAll(
 	return out, nil
 }
 
-// PatchAlertingAlertsBulk: Bulk alert updates
+// PatchAlertingAlertsBulk calls the PATCH /api/v2/alerting/alerts/bulk endpoint.
+// Bulk alert updates
 func PatchAlertingAlertsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -136,7 +144,8 @@ func PatchAlertingAlertsBulk(
 	return out, nil
 }
 
-// PatchAlertingRulesBulk: Bulk update of notification lists
+// PatchAlertingRulesBulk calls the PATCH /api/v2/alerting/rules/bulk endpoint.
+// Bulk update of notification lists
 func PatchAlertingRulesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -152,7 +161,8 @@ func PatchAlertingRulesBulk(
 	return out, nil
 }
 
-// PostAlertingAlertsQuery: Gets a paged list of alerts. The max page size is 50
+// PostAlertingAlertsQuery calls the POST /api/v2/alerting/alerts/query endpoint.
+// Gets a paged list of alerts. The max page size is 50
 func PostAlertingAlertsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -168,7 +178,8 @@ func PostAlertingAlertsQuery(
 	return out, nil
 }
 
-// PostAlertingRules: Create a Rule.
+// PostAlertingRules calls the POST /api/v2/alerting/rules endpoint.
+// Create a Rule.
 func PostAlertingRules(
 	ctx context.Context,
 	c *client.Client,
@@ -184,7 +195,8 @@ func PostAlertingRules(
 	return out, nil
 }
 
-// PostAlertingRulesBulkRemove: Bulk remove rules
+// PostAlertingRulesBulkRemove calls the POST /api/v2/alerting/rules/bulk/remove endpoint.
+// Bulk remove rules
 func PostAlertingRulesBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -200,7 +212,8 @@ func PostAlertingRulesBulkRemove(
 	return out, nil
 }
 
-// PostAlertingRulesQuery: Get a paged list of rules.  The max size of the page is 50 items.
+// PostAlertingRulesQuery calls the POST /api/v2/alerting/rules/query endpoint.
+// Get a paged list of rules.  The max size of the page is 50 items.
 func PostAlertingRulesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -216,7 +229,8 @@ func PostAlertingRulesQuery(
 	return out, nil
 }
 
-// PutAlertingAlert: Update an alert read status
+// PutAlertingAlert calls the PUT /api/v2/alerting/alerts/{alertId} endpoint.
+// Update an alert read status
 func PutAlertingAlert(
 	ctx context.Context,
 	c *client.Client,
@@ -234,7 +248,8 @@ func PutAlertingAlert(
 	return out, nil
 }
 
-// PutAlertingRule: Update a rule
+// PutAlertingRule calls the PUT /api/v2/alerting/rules/{ruleId} endpoint.
+// Update a rule
 func PutAlertingRule(
 	ctx context.Context,
 	c *client.Client,

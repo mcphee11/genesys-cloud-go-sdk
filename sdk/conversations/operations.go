@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteConversation: Update a conversation by disconnecting all of the participants
+// DeleteConversation calls the DELETE /api/v2/conversations/{conversationId} endpoint.
+// Update a conversation by disconnecting all of the participants
 func DeleteConversation(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteConversation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationCustomattribute: Delete a custom attributes record.
+// DeleteConversationCustomattribute calls the DELETE /api/v2/conversations/{conversationId}/customattributes/{attributesId} endpoint.
+// Delete a custom attributes record.
 func DeleteConversationCustomattribute(
 	ctx context.Context,
 	c *client.Client,
@@ -37,7 +39,8 @@ func DeleteConversationCustomattribute(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationParticipantCode: Delete a code used to add a communication to this participant
+// DeleteConversationParticipantCode calls the DELETE /api/v2/conversations/{conversationId}/participants/{participantId}/codes/{addCommunicationCode} endpoint.
+// Delete a code used to add a communication to this participant
 func DeleteConversationParticipantCode(
 	ctx context.Context,
 	c *client.Client,
@@ -54,7 +57,8 @@ func DeleteConversationParticipantCode(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationParticipantFlaggedreason: Remove flagged reason from conversation participant.
+// DeleteConversationParticipantFlaggedreason calls the DELETE /api/v2/conversations/{conversationId}/participants/{participantId}/flaggedreason endpoint.
+// Remove flagged reason from conversation participant.
 func DeleteConversationParticipantFlaggedreason(
 	ctx context.Context,
 	c *client.Client,
@@ -69,7 +73,8 @@ func DeleteConversationParticipantFlaggedreason(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsCallParticipantCommunicationPostflowaction: Remove mandatory post call actions.
+// DeleteConversationsCallParticipantCommunicationPostflowaction calls the DELETE /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/postflowaction endpoint.
+// Remove mandatory post call actions.
 func DeleteConversationsCallParticipantCommunicationPostflowaction(
 	ctx context.Context,
 	c *client.Client,
@@ -86,7 +91,8 @@ func DeleteConversationsCallParticipantCommunicationPostflowaction(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsCallParticipantConsult: Cancel the transfer
+// DeleteConversationsCallParticipantConsult calls the DELETE /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult endpoint.
+// Cancel the transfer
 func DeleteConversationsCallParticipantConsult(
 	ctx context.Context,
 	c *client.Client,
@@ -101,7 +107,8 @@ func DeleteConversationsCallParticipantConsult(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsEmailDraft: Discard an email draft and reset to initial state
+// DeleteConversationsEmailDraft calls the DELETE /api/v2/conversations/emails/{conversationId}/draft endpoint.
+// Discard an email draft and reset to initial state
 func DeleteConversationsEmailDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -114,7 +121,8 @@ func DeleteConversationsEmailDraft(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsEmailMessagesDraftAttachment: Delete attachment from draft
+// DeleteConversationsEmailMessagesDraftAttachment calls the DELETE /api/v2/conversations/emails/{conversationId}/messages/draft/attachments/{attachmentId} endpoint.
+// Delete attachment from draft
 func DeleteConversationsEmailMessagesDraftAttachment(
 	ctx context.Context,
 	c *client.Client,
@@ -129,7 +137,8 @@ func DeleteConversationsEmailMessagesDraftAttachment(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagesCachedmediaCachedMediaItemId: Remove a cached media item asychronously
+// DeleteConversationsMessagesCachedmediaCachedMediaItemId calls the DELETE /api/v2/conversations/messages/cachedmedia/{cachedMediaItemId} endpoint.
+// Remove a cached media item asychronously
 func DeleteConversationsMessagesCachedmediaCachedMediaItemId(
 	ctx context.Context,
 	c *client.Client,
@@ -142,7 +151,8 @@ func DeleteConversationsMessagesCachedmediaCachedMediaItemId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagingIntegrationsAppleIntegrationId: Delete an Apple messaging integration
+// DeleteConversationsMessagingIntegrationsAppleIntegrationId calls the DELETE /api/v2/conversations/messaging/integrations/apple/{integrationId} endpoint.
+// Delete an Apple messaging integration
 func DeleteConversationsMessagingIntegrationsAppleIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -155,7 +165,8 @@ func DeleteConversationsMessagingIntegrationsAppleIntegrationId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagingIntegrationsFacebookIntegrationId: Delete a Facebook messaging integration
+// DeleteConversationsMessagingIntegrationsFacebookIntegrationId calls the DELETE /api/v2/conversations/messaging/integrations/facebook/{integrationId} endpoint.
+// Delete a Facebook messaging integration
 func DeleteConversationsMessagingIntegrationsFacebookIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -168,7 +179,8 @@ func DeleteConversationsMessagingIntegrationsFacebookIntegrationId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagingIntegrationsInstagramIntegrationId: Delete Instagram messaging integration
+// DeleteConversationsMessagingIntegrationsInstagramIntegrationId calls the DELETE /api/v2/conversations/messaging/integrations/instagram/{integrationId} endpoint.
+// Delete Instagram messaging integration
 func DeleteConversationsMessagingIntegrationsInstagramIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -181,7 +193,8 @@ func DeleteConversationsMessagingIntegrationsInstagramIntegrationId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagingIntegrationsOpenIntegrationId: Delete an Open messaging integration
+// DeleteConversationsMessagingIntegrationsOpenIntegrationId calls the DELETE /api/v2/conversations/messaging/integrations/open/{integrationId} endpoint.
+// Delete an Open messaging integration
 //
 // See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func DeleteConversationsMessagingIntegrationsOpenIntegrationId(
@@ -196,7 +209,8 @@ func DeleteConversationsMessagingIntegrationsOpenIntegrationId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagingIntegrationsTwitterIntegrationId: Delete Twitter messaging integration
+// DeleteConversationsMessagingIntegrationsTwitterIntegrationId calls the DELETE /api/v2/conversations/messaging/integrations/twitter/{integrationId} endpoint.
+// Delete Twitter messaging integration
 func DeleteConversationsMessagingIntegrationsTwitterIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -209,7 +223,8 @@ func DeleteConversationsMessagingIntegrationsTwitterIntegrationId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagingIntegrationsWhatsappIntegrationId: Delete a WhatsApp messaging integration
+// DeleteConversationsMessagingIntegrationsWhatsappIntegrationId calls the DELETE /api/v2/conversations/messaging/integrations/whatsapp/{integrationId} endpoint.
+// Delete a WhatsApp messaging integration
 func DeleteConversationsMessagingIntegrationsWhatsappIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -226,7 +241,8 @@ func DeleteConversationsMessagingIntegrationsWhatsappIntegrationId(
 	return out, nil
 }
 
-// DeleteConversationsMessagingSetting: Delete a messaging setting
+// DeleteConversationsMessagingSetting calls the DELETE /api/v2/conversations/messaging/settings/{messageSettingId} endpoint.
+// Delete a messaging setting
 func DeleteConversationsMessagingSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -239,7 +255,8 @@ func DeleteConversationsMessagingSetting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagingSettingsDefault: Delete the organization's default setting, a global default will be applied to integrations without settings
+// DeleteConversationsMessagingSettingsDefault calls the DELETE /api/v2/conversations/messaging/settings/default endpoint.
+// Delete the organization's default setting, a global default will be applied to integrations without settings
 //
 // When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be assigned to it.
 func DeleteConversationsMessagingSettingsDefault(
@@ -252,7 +269,8 @@ func DeleteConversationsMessagingSettingsDefault(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsMessagingSupportedcontentSupportedContentId: Delete a supported content profile
+// DeleteConversationsMessagingSupportedcontentSupportedContentId calls the DELETE /api/v2/conversations/messaging/supportedcontent/{supportedContentId} endpoint.
+// Delete a supported content profile
 func DeleteConversationsMessagingSupportedcontentSupportedContentId(
 	ctx context.Context,
 	c *client.Client,
@@ -265,7 +283,8 @@ func DeleteConversationsMessagingSupportedcontentSupportedContentId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetConversation: Get conversation
+// GetConversation calls the GET /api/v2/conversations/{conversationId} endpoint.
+// Get conversation
 func GetConversation(
 	ctx context.Context,
 	c *client.Client,
@@ -282,7 +301,8 @@ func GetConversation(
 	return out, nil
 }
 
-// GetConversationAccessattributes: Get the access attributes on a conversation.
+// GetConversationAccessattributes calls the GET /api/v2/conversations/{conversationId}/accessattributes endpoint.
+// Get the access attributes on a conversation.
 func GetConversationAccessattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -299,7 +319,8 @@ func GetConversationAccessattributes(
 	return out, nil
 }
 
-// GetConversationCommunicationAgentchecklist: Get checklist info for a single checklist.
+// GetConversationCommunicationAgentchecklist calls the GET /api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId} endpoint.
+// Get checklist info for a single checklist.
 func GetConversationCommunicationAgentchecklist(
 	ctx context.Context,
 	c *client.Client,
@@ -320,7 +341,8 @@ func GetConversationCommunicationAgentchecklist(
 	return out, nil
 }
 
-// GetConversationCommunicationAgentchecklistJob: Get inference job status
+// GetConversationCommunicationAgentchecklistJob calls the GET /api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId}/jobs/{jobId} endpoint.
+// Get inference job status
 func GetConversationCommunicationAgentchecklistJob(
 	ctx context.Context,
 	c *client.Client,
@@ -343,7 +365,8 @@ func GetConversationCommunicationAgentchecklistJob(
 	return out, nil
 }
 
-// GetConversationCommunicationAgentchecklists: Get information of all checklists associated with a conversation.
+// GetConversationCommunicationAgentchecklists calls the GET /api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists endpoint.
+// Get information of all checklists associated with a conversation.
 func GetConversationCommunicationAgentchecklists(
 	ctx context.Context,
 	c *client.Client,
@@ -362,7 +385,8 @@ func GetConversationCommunicationAgentchecklists(
 	return out, nil
 }
 
-// GetConversationCommunicationInternalmessage: Get message
+// GetConversationCommunicationInternalmessage calls the GET /api/v2/conversations/{conversationId}/communications/{communicationId}/internalmessages/{messageId} endpoint.
+// Get message
 func GetConversationCommunicationInternalmessage(
 	ctx context.Context,
 	c *client.Client,
@@ -388,7 +412,8 @@ type GetConversationCommunicationInternalmessagesOptions struct {
 	PageNumber *int
 }
 
-// GetConversationCommunicationInternalmessages: Get messages for communication
+// GetConversationCommunicationInternalmessages calls the GET /api/v2/conversations/{conversationId}/communications/{communicationId}/internalmessages endpoint.
+// Get messages for communication
 func GetConversationCommunicationInternalmessages(
 	ctx context.Context,
 	c *client.Client,
@@ -416,7 +441,8 @@ func GetConversationCommunicationInternalmessages(
 	return out, nil
 }
 
-// GetConversationCustomattribute: Get custom attributes by id
+// GetConversationCustomattribute calls the GET /api/v2/conversations/{conversationId}/customattributes/{attributesId} endpoint.
+// Get custom attributes by id
 func GetConversationCustomattribute(
 	ctx context.Context,
 	c *client.Client,
@@ -435,7 +461,8 @@ func GetConversationCustomattribute(
 	return out, nil
 }
 
-// GetConversationCustomattributes: Get a list of custom attributes for a conversation.
+// GetConversationCustomattributes calls the GET /api/v2/conversations/{conversationId}/customattributes endpoint.
+// Get a list of custom attributes for a conversation.
 func GetConversationCustomattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -452,7 +479,8 @@ func GetConversationCustomattributes(
 	return out, nil
 }
 
-// GetConversationParticipantSecureivrsession: Fetch info on a secure session
+// GetConversationParticipantSecureivrsession calls the GET /api/v2/conversations/{conversationId}/participants/{participantId}/secureivrsessions/{secureSessionId} endpoint.
+// Fetch info on a secure session
 func GetConversationParticipantSecureivrsession(
 	ctx context.Context,
 	c *client.Client,
@@ -473,7 +501,8 @@ func GetConversationParticipantSecureivrsession(
 	return out, nil
 }
 
-// GetConversationParticipantSecureivrsessions: Get a list of secure sessions for this participant.
+// GetConversationParticipantSecureivrsessions calls the GET /api/v2/conversations/{conversationId}/participants/{participantId}/secureivrsessions endpoint.
+// Get a list of secure sessions for this participant.
 func GetConversationParticipantSecureivrsessions(
 	ctx context.Context,
 	c *client.Client,
@@ -496,7 +525,8 @@ type GetConversationParticipantWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationParticipantWrapup: Get the wrap-up for this conversation participant.
+// GetConversationParticipantWrapup calls the GET /api/v2/conversations/{conversationId}/participants/{participantId}/wrapup endpoint.
+// Get the wrap-up for this conversation participant.
 func GetConversationParticipantWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -521,7 +551,8 @@ func GetConversationParticipantWrapup(
 	return out, nil
 }
 
-// GetConversationParticipantWrapupcodes: Get list of wrapup codes for this conversation participant
+// GetConversationParticipantWrapupcodes calls the GET /api/v2/conversations/{conversationId}/participants/{participantId}/wrapupcodes endpoint.
+// Get list of wrapup codes for this conversation participant
 func GetConversationParticipantWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -540,7 +571,8 @@ func GetConversationParticipantWrapupcodes(
 	return out, nil
 }
 
-// GetConversationSecureattributes: Get the secure attributes on a conversation.
+// GetConversationSecureattributes calls the GET /api/v2/conversations/{conversationId}/secureattributes endpoint.
+// Get the secure attributes on a conversation.
 func GetConversationSecureattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -557,7 +589,8 @@ func GetConversationSecureattributes(
 	return out, nil
 }
 
-// GetConversationSuggestion: Get Suggestion.
+// GetConversationSuggestion calls the GET /api/v2/conversations/{conversationId}/suggestions/{suggestionId} endpoint.
+// Get Suggestion.
 func GetConversationSuggestion(
 	ctx context.Context,
 	c *client.Client,
@@ -584,7 +617,8 @@ type GetConversationSuggestionsOptions struct {
 	State    *string
 }
 
-// GetConversationSuggestions: Get all suggestions for a conversation.
+// GetConversationSuggestions calls the GET /api/v2/conversations/{conversationId}/suggestions endpoint.
+// Get all suggestions for a conversation.
 func GetConversationSuggestions(
 	ctx context.Context,
 	c *client.Client,
@@ -619,7 +653,8 @@ func GetConversationSuggestions(
 	return out, nil
 }
 
-// GetConversationSummaries: Get the summaries of the conversation.
+// GetConversationSummaries calls the GET /api/v2/conversations/{conversationId}/summaries endpoint.
+// Get the summaries of the conversation.
 func GetConversationSummaries(
 	ctx context.Context,
 	c *client.Client,
@@ -636,7 +671,8 @@ func GetConversationSummaries(
 	return out, nil
 }
 
-// GetConversationSummary: Get a single conversation summary by ID.
+// GetConversationSummary calls the GET /api/v2/conversations/{conversationId}/summaries/{summaryId} endpoint.
+// Get a single conversation summary by ID.
 func GetConversationSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -659,7 +695,8 @@ type GetConversationsOptions struct {
 	CommunicationType *string
 }
 
-// GetConversations: Get active conversations for the logged in user
+// GetConversations calls the GET /api/v2/conversations endpoint.
+// Get active conversations for the logged in user
 func GetConversations(
 	ctx context.Context,
 	c *client.Client,
@@ -680,7 +717,8 @@ func GetConversations(
 	return out, nil
 }
 
-// GetConversationsCall: Get call conversation
+// GetConversationsCall calls the GET /api/v2/conversations/calls/{conversationId} endpoint.
+// Get call conversation
 func GetConversationsCall(
 	ctx context.Context,
 	c *client.Client,
@@ -701,7 +739,8 @@ type GetConversationsCallParticipantCommunicationWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsCallParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+// GetConversationsCallParticipantCommunicationWrapup calls the GET /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Get the wrap-up for this conversation communication.
 func GetConversationsCallParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -732,7 +771,8 @@ type GetConversationsCallParticipantWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsCallParticipantWrapup: Get the wrap-up for this conversation participant.
+// GetConversationsCallParticipantWrapup calls the GET /api/v2/conversations/calls/{conversationId}/participants/{participantId}/wrapup endpoint.
+// Get the wrap-up for this conversation participant.
 func GetConversationsCallParticipantWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -757,7 +797,8 @@ func GetConversationsCallParticipantWrapup(
 	return out, nil
 }
 
-// GetConversationsCallParticipantWrapupcodes: Get list of wrapup codes for this conversation participant
+// GetConversationsCallParticipantWrapupcodes calls the GET /api/v2/conversations/calls/{conversationId}/participants/{participantId}/wrapupcodes endpoint.
+// Get list of wrapup codes for this conversation participant
 func GetConversationsCallParticipantWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -776,7 +817,8 @@ func GetConversationsCallParticipantWrapupcodes(
 	return out, nil
 }
 
-// GetConversationsCallback: Get callback conversation
+// GetConversationsCallback calls the GET /api/v2/conversations/callbacks/{conversationId} endpoint.
+// Get callback conversation
 func GetConversationsCallback(
 	ctx context.Context,
 	c *client.Client,
@@ -797,7 +839,8 @@ type GetConversationsCallbackParticipantCommunicationWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsCallbackParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+// GetConversationsCallbackParticipantCommunicationWrapup calls the GET /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Get the wrap-up for this conversation communication.
 func GetConversationsCallbackParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -828,7 +871,8 @@ type GetConversationsCallbackParticipantWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsCallbackParticipantWrapup: Get the wrap-up for this conversation participant.
+// GetConversationsCallbackParticipantWrapup calls the GET /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/wrapup endpoint.
+// Get the wrap-up for this conversation participant.
 func GetConversationsCallbackParticipantWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -853,7 +897,8 @@ func GetConversationsCallbackParticipantWrapup(
 	return out, nil
 }
 
-// GetConversationsCallbackParticipantWrapupcodes: Get list of wrapup codes for this conversation participant
+// GetConversationsCallbackParticipantWrapupcodes calls the GET /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/wrapupcodes endpoint.
+// Get list of wrapup codes for this conversation participant
 func GetConversationsCallbackParticipantWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -872,7 +917,8 @@ func GetConversationsCallbackParticipantWrapupcodes(
 	return out, nil
 }
 
-// GetConversationsCallbacks: Get the logged-in user's active conversations and their Callback participants state.
+// GetConversationsCallbacks calls the GET /api/v2/conversations/callbacks endpoint.
+// Get the logged-in user's active conversations and their Callback participants state.
 //
 // This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include Callbacks?  - Is the user directly participating in a Callback within that conversation?
 func GetConversationsCallbacks(
@@ -889,7 +935,8 @@ func GetConversationsCallbacks(
 	return out, nil
 }
 
-// GetConversationsCalls: Get the logged-in user's active conversations and their Call participants state.
+// GetConversationsCalls calls the GET /api/v2/conversations/calls endpoint.
+// Get the logged-in user's active conversations and their Call participants state.
 //
 // This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include Calls?  - Is the user directly participating in a Call within that conversation?
 func GetConversationsCalls(
@@ -913,7 +960,8 @@ type GetConversationsCallsHistoryOptions struct {
 	Expand     []string
 }
 
-// GetConversationsCallsHistory: Get call history
+// GetConversationsCallsHistory calls the GET /api/v2/conversations/calls/history endpoint.
+// Get call history
 func GetConversationsCallsHistory(
 	ctx context.Context,
 	c *client.Client,
@@ -945,7 +993,8 @@ func GetConversationsCallsHistory(
 	return out, nil
 }
 
-// GetConversationsCallsMaximumconferenceparties: Get the maximum number of participants that this user can have on a conference
+// GetConversationsCallsMaximumconferenceparties calls the GET /api/v2/conversations/calls/maximumconferenceparties endpoint.
+// Get the maximum number of participants that this user can have on a conference
 func GetConversationsCallsMaximumconferenceparties(
 	ctx context.Context,
 	c *client.Client,
@@ -960,7 +1009,8 @@ func GetConversationsCallsMaximumconferenceparties(
 	return out, nil
 }
 
-// GetConversationsCobrowsesession: Get cobrowse conversation
+// GetConversationsCobrowsesession calls the GET /api/v2/conversations/cobrowsesessions/{conversationId} endpoint.
+// Get cobrowse conversation
 func GetConversationsCobrowsesession(
 	ctx context.Context,
 	c *client.Client,
@@ -981,7 +1031,8 @@ type GetConversationsCobrowsesessionParticipantCommunicationWrapupOptions struct
 	Provisional *bool
 }
 
-// GetConversationsCobrowsesessionParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+// GetConversationsCobrowsesessionParticipantCommunicationWrapup calls the GET /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Get the wrap-up for this conversation communication.
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -1016,7 +1067,8 @@ type GetConversationsCobrowsesessionParticipantWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsCobrowsesessionParticipantWrapup: Get the wrap-up for this conversation participant.
+// GetConversationsCobrowsesessionParticipantWrapup calls the GET /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/wrapup endpoint.
+// Get the wrap-up for this conversation participant.
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -1045,7 +1097,8 @@ func GetConversationsCobrowsesessionParticipantWrapup(
 	return out, nil
 }
 
-// GetConversationsCobrowsesessionParticipantWrapupcodes: Get list of wrapup codes for this conversation participant
+// GetConversationsCobrowsesessionParticipantWrapupcodes calls the GET /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/wrapupcodes endpoint.
+// Get list of wrapup codes for this conversation participant
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -1068,7 +1121,8 @@ func GetConversationsCobrowsesessionParticipantWrapupcodes(
 	return out, nil
 }
 
-// GetConversationsCobrowsesessions: Get active cobrowse conversations for the logged in user
+// GetConversationsCobrowsesessions calls the GET /api/v2/conversations/cobrowsesessions endpoint.
+// Get active cobrowse conversations for the logged in user
 func GetConversationsCobrowsesessions(
 	ctx context.Context,
 	c *client.Client,
@@ -1083,7 +1137,8 @@ func GetConversationsCobrowsesessions(
 	return out, nil
 }
 
-// GetConversationsCustomattributesSchema: Get a schema
+// GetConversationsCustomattributesSchema calls the GET /api/v2/conversations/customattributes/schemas/{schemaId} endpoint.
+// Get a schema
 func GetConversationsCustomattributesSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -1100,7 +1155,8 @@ func GetConversationsCustomattributesSchema(
 	return out, nil
 }
 
-// GetConversationsCustomattributesSchemaVersion: Get a specific version of a schema
+// GetConversationsCustomattributesSchemaVersion calls the GET /api/v2/conversations/customattributes/schemas/{schemaId}/versions/{versionId} endpoint.
+// Get a specific version of a schema
 func GetConversationsCustomattributesSchemaVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -1119,7 +1175,8 @@ func GetConversationsCustomattributesSchemaVersion(
 	return out, nil
 }
 
-// GetConversationsCustomattributesSchemaVersions: Get all versions of a CCA schema
+// GetConversationsCustomattributesSchemaVersions calls the GET /api/v2/conversations/customattributes/schemas/{schemaId}/versions endpoint.
+// Get all versions of a CCA schema
 func GetConversationsCustomattributesSchemaVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -1136,7 +1193,8 @@ func GetConversationsCustomattributesSchemaVersions(
 	return out, nil
 }
 
-// GetConversationsCustomattributesSchemas: Get a list of schemas.
+// GetConversationsCustomattributesSchemas calls the GET /api/v2/conversations/customattributes/schemas endpoint.
+// Get a list of schemas.
 func GetConversationsCustomattributesSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -1151,7 +1209,8 @@ func GetConversationsCustomattributesSchemas(
 	return out, nil
 }
 
-// GetConversationsCustomattributesSchemasCoretype: Get the core types from which all schemas are built.
+// GetConversationsCustomattributesSchemasCoretype calls the GET /api/v2/conversations/customattributes/schemas/coretypes/{coreTypeName} endpoint.
+// Get the core types from which all schemas are built.
 func GetConversationsCustomattributesSchemasCoretype(
 	ctx context.Context,
 	c *client.Client,
@@ -1168,7 +1227,8 @@ func GetConversationsCustomattributesSchemasCoretype(
 	return out, nil
 }
 
-// GetConversationsCustomattributesSchemasCoretypes: Get the list of core types enabled for a specific namespace.
+// GetConversationsCustomattributesSchemasCoretypes calls the GET /api/v2/conversations/customattributes/schemas/coretypes endpoint.
+// Get the list of core types enabled for a specific namespace.
 func GetConversationsCustomattributesSchemasCoretypes(
 	ctx context.Context,
 	c *client.Client,
@@ -1183,7 +1243,8 @@ func GetConversationsCustomattributesSchemasCoretypes(
 	return out, nil
 }
 
-// GetConversationsCustomattributesSchemasLimits: Get quantitative limits on schemas
+// GetConversationsCustomattributesSchemasLimits calls the GET /api/v2/conversations/customattributes/schemas/limits endpoint.
+// Get quantitative limits on schemas
 func GetConversationsCustomattributesSchemasLimits(
 	ctx context.Context,
 	c *client.Client,
@@ -1198,7 +1259,8 @@ func GetConversationsCustomattributesSchemasLimits(
 	return out, nil
 }
 
-// GetConversationsEmail: Get email conversation
+// GetConversationsEmail calls the GET /api/v2/conversations/emails/{conversationId} endpoint.
+// Get email conversation
 func GetConversationsEmail(
 	ctx context.Context,
 	c *client.Client,
@@ -1215,7 +1277,8 @@ func GetConversationsEmail(
 	return out, nil
 }
 
-// GetConversationsEmailMessage: Get conversation message
+// GetConversationsEmailMessage calls the GET /api/v2/conversations/emails/{conversationId}/messages/{messageId} endpoint.
+// Get conversation message
 func GetConversationsEmailMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -1238,7 +1301,8 @@ type GetConversationsEmailMessagesOptions struct {
 	IncludeAgentlessStitchedMessages *bool
 }
 
-// GetConversationsEmailMessages: Get conversation messages
+// GetConversationsEmailMessages calls the GET /api/v2/conversations/emails/{conversationId}/messages endpoint.
+// Get conversation messages
 func GetConversationsEmailMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -1261,7 +1325,8 @@ func GetConversationsEmailMessages(
 	return out, nil
 }
 
-// GetConversationsEmailMessagesDraft: Get conversation draft reply
+// GetConversationsEmailMessagesDraft calls the GET /api/v2/conversations/emails/{conversationId}/messages/draft endpoint.
+// Get conversation draft reply
 func GetConversationsEmailMessagesDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -1282,7 +1347,8 @@ type GetConversationsEmailParticipantCommunicationWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsEmailParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+// GetConversationsEmailParticipantCommunicationWrapup calls the GET /api/v2/conversations/emails/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Get the wrap-up for this conversation communication.
 func GetConversationsEmailParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -1313,7 +1379,8 @@ type GetConversationsEmailParticipantWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsEmailParticipantWrapup: Get the wrap-up for this conversation participant.
+// GetConversationsEmailParticipantWrapup calls the GET /api/v2/conversations/emails/{conversationId}/participants/{participantId}/wrapup endpoint.
+// Get the wrap-up for this conversation participant.
 func GetConversationsEmailParticipantWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -1338,7 +1405,8 @@ func GetConversationsEmailParticipantWrapup(
 	return out, nil
 }
 
-// GetConversationsEmailParticipantWrapupcodes: Get list of wrapup codes for this conversation participant
+// GetConversationsEmailParticipantWrapupcodes calls the GET /api/v2/conversations/emails/{conversationId}/participants/{participantId}/wrapupcodes endpoint.
+// Get list of wrapup codes for this conversation participant
 func GetConversationsEmailParticipantWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -1357,7 +1425,8 @@ func GetConversationsEmailParticipantWrapupcodes(
 	return out, nil
 }
 
-// GetConversationsEmailSettings: Get emails settings for a given conversation
+// GetConversationsEmailSettings calls the GET /api/v2/conversations/emails/{conversationId}/settings endpoint.
+// Get emails settings for a given conversation
 func GetConversationsEmailSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1374,7 +1443,8 @@ func GetConversationsEmailSettings(
 	return out, nil
 }
 
-// GetConversationsEmails: Get the logged-in user's active conversations and their Email participants state.
+// GetConversationsEmails calls the GET /api/v2/conversations/emails endpoint.
+// Get the logged-in user's active conversations and their Email participants state.
 //
 // This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include Emails?  - Is the user directly participating in an Email within that conversation?
 func GetConversationsEmails(
@@ -1391,7 +1461,8 @@ func GetConversationsEmails(
 	return out, nil
 }
 
-// GetConversationsInternalmessage: Get internal message conversation
+// GetConversationsInternalmessage calls the GET /api/v2/conversations/internalmessages/{conversationId} endpoint.
+// Get internal message conversation
 func GetConversationsInternalmessage(
 	ctx context.Context,
 	c *client.Client,
@@ -1408,7 +1479,8 @@ func GetConversationsInternalmessage(
 	return out, nil
 }
 
-// GetConversationsInternalmessages: Get the logged-in user's active conversations and their InternalMessage participants state.
+// GetConversationsInternalmessages calls the GET /api/v2/conversations/internalmessages endpoint.
+// Get the logged-in user's active conversations and their InternalMessage participants state.
 //
 // This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include InternalMessages?  - Is the user directly participating in an InternalMessage within that conversation?
 func GetConversationsInternalmessages(
@@ -1425,7 +1497,8 @@ func GetConversationsInternalmessages(
 	return out, nil
 }
 
-// GetConversationsKeyconfiguration: Get the encryption key configurations
+// GetConversationsKeyconfiguration calls the GET /api/v2/conversations/keyconfigurations/{keyconfigurationsId} endpoint.
+// Get the encryption key configurations
 func GetConversationsKeyconfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -1442,7 +1515,8 @@ func GetConversationsKeyconfiguration(
 	return out, nil
 }
 
-// GetConversationsKeyconfigurations: Get a list of key configurations data
+// GetConversationsKeyconfigurations calls the GET /api/v2/conversations/keyconfigurations endpoint.
+// Get a list of key configurations data
 func GetConversationsKeyconfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -1457,7 +1531,8 @@ func GetConversationsKeyconfigurations(
 	return out, nil
 }
 
-// GetConversationsMessage: Get message conversation
+// GetConversationsMessage calls the GET /api/v2/conversations/messages/{conversationId} endpoint.
+// Get message conversation
 func GetConversationsMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -1480,7 +1555,8 @@ type GetConversationsMessageCommunicationMessagesMediaOptions struct {
 	PageSize   *int
 }
 
-// GetConversationsMessageCommunicationMessagesMedia: Get message media list by status
+// GetConversationsMessageCommunicationMessagesMedia calls the GET /api/v2/conversations/messages/{conversationId}/communications/{communicationId}/messages/media endpoint.
+// Get message media list by status
 func GetConversationsMessageCommunicationMessagesMedia(
 	ctx context.Context,
 	c *client.Client,
@@ -1511,7 +1587,8 @@ func GetConversationsMessageCommunicationMessagesMedia(
 	return out, nil
 }
 
-// GetConversationsMessageCommunicationMessagesMediaMediaId: Get media
+// GetConversationsMessageCommunicationMessagesMediaMediaId calls the GET /api/v2/conversations/messages/{conversationId}/communications/{communicationId}/messages/media/{mediaId} endpoint.
+// Get media
 //
 // See https://developer.genesys.cloud/commdigital/digital/messagemediaupload/ for example usage.
 func GetConversationsMessageCommunicationMessagesMediaMediaId(
@@ -1534,7 +1611,8 @@ func GetConversationsMessageCommunicationMessagesMediaMediaId(
 	return out, nil
 }
 
-// GetConversationsMessageDetails: Get message
+// GetConversationsMessageDetails calls the GET /api/v2/conversations/messages/{messageId}/details endpoint.
+// Get message
 func GetConversationsMessageDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -1551,7 +1629,8 @@ func GetConversationsMessageDetails(
 	return out, nil
 }
 
-// GetConversationsMessageMessage: Get conversation message
+// GetConversationsMessageMessage calls the GET /api/v2/conversations/messages/{conversationId}/messages/{messageId} endpoint.
+// Get conversation message
 func GetConversationsMessageMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -1574,7 +1653,8 @@ type GetConversationsMessageParticipantCommunicationWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsMessageParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+// GetConversationsMessageParticipantCommunicationWrapup calls the GET /api/v2/conversations/messages/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Get the wrap-up for this conversation communication.
 func GetConversationsMessageParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -1605,7 +1685,8 @@ type GetConversationsMessageParticipantWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsMessageParticipantWrapup: Get the wrap-up for this conversation participant.
+// GetConversationsMessageParticipantWrapup calls the GET /api/v2/conversations/messages/{conversationId}/participants/{participantId}/wrapup endpoint.
+// Get the wrap-up for this conversation participant.
 func GetConversationsMessageParticipantWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -1630,7 +1711,8 @@ func GetConversationsMessageParticipantWrapup(
 	return out, nil
 }
 
-// GetConversationsMessageParticipantWrapupcodes: Get list of wrapup codes for this conversation participant
+// GetConversationsMessageParticipantWrapupcodes calls the GET /api/v2/conversations/messages/{conversationId}/participants/{participantId}/wrapupcodes endpoint.
+// Get list of wrapup codes for this conversation participant
 func GetConversationsMessageParticipantWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -1649,7 +1731,8 @@ func GetConversationsMessageParticipantWrapupcodes(
 	return out, nil
 }
 
-// GetConversationsMessages: Get the logged-in user's active conversations and their Message participants state.
+// GetConversationsMessages calls the GET /api/v2/conversations/messages endpoint.
+// Get the logged-in user's active conversations and their Message participants state.
 //
 // This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include Messages?  - Is the user directly participating in a Message within that conversation?
 func GetConversationsMessages(
@@ -1672,7 +1755,8 @@ type GetConversationsMessagesCachedmediaOptions struct {
 	Url        *string
 }
 
-// GetConversationsMessagesCachedmedia: Get a list of cached media items
+// GetConversationsMessagesCachedmedia calls the GET /api/v2/conversations/messages/cachedmedia endpoint.
+// Get a list of cached media items
 func GetConversationsMessagesCachedmedia(
 	ctx context.Context,
 	c *client.Client,
@@ -1699,7 +1783,8 @@ func GetConversationsMessagesCachedmedia(
 	return out, nil
 }
 
-// GetConversationsMessagesCachedmediaCachedMediaItemId: Get a cached media item
+// GetConversationsMessagesCachedmediaCachedMediaItemId calls the GET /api/v2/conversations/messages/cachedmedia/{cachedMediaItemId} endpoint.
+// Get a cached media item
 func GetConversationsMessagesCachedmediaCachedMediaItemId(
 	ctx context.Context,
 	c *client.Client,
@@ -1716,7 +1801,8 @@ func GetConversationsMessagesCachedmediaCachedMediaItemId(
 	return out, nil
 }
 
-// GetConversationsMessagingFacebookApp: Get Genesys Facebook App Id
+// GetConversationsMessagingFacebookApp calls the GET /api/v2/conversations/messaging/facebook/app endpoint.
+// Get Genesys Facebook App Id
 func GetConversationsMessagingFacebookApp(
 	ctx context.Context,
 	c *client.Client,
@@ -1731,7 +1817,8 @@ func GetConversationsMessagingFacebookApp(
 	return out, nil
 }
 
-// GetConversationsMessagingFacebookPermissions: Get a list of Facebook Permissions
+// GetConversationsMessagingFacebookPermissions calls the GET /api/v2/conversations/messaging/facebook/permissions endpoint.
+// Get a list of Facebook Permissions
 func GetConversationsMessagingFacebookPermissions(
 	ctx context.Context,
 	c *client.Client,
@@ -1746,7 +1833,8 @@ func GetConversationsMessagingFacebookPermissions(
 	return out, nil
 }
 
-// GetConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId: Get Apple messaging integration identity resolution settings
+// GetConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId calls the GET /api/v2/conversations/messaging/identityresolution/integrations/apple/{integrationId} endpoint.
+// Get Apple messaging integration identity resolution settings
 func GetConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1763,7 +1851,8 @@ func GetConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId(
 	return out, nil
 }
 
-// GetConversationsMessagingIdentityresolutionIntegrationsFacebookIntegrationId: Get Facebook messaging integration identity resolution settings
+// GetConversationsMessagingIdentityresolutionIntegrationsFacebookIntegrationId calls the GET /api/v2/conversations/messaging/identityresolution/integrations/facebook/{integrationId} endpoint.
+// Get Facebook messaging integration identity resolution settings
 func GetConversationsMessagingIdentityresolutionIntegrationsFacebookIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1780,7 +1869,8 @@ func GetConversationsMessagingIdentityresolutionIntegrationsFacebookIntegrationI
 	return out, nil
 }
 
-// GetConversationsMessagingIdentityresolutionIntegrationsInstagramIntegrationId: Get an Instagram integration identity resolution settings
+// GetConversationsMessagingIdentityresolutionIntegrationsInstagramIntegrationId calls the GET /api/v2/conversations/messaging/identityresolution/integrations/instagram/{integrationId} endpoint.
+// Get an Instagram integration identity resolution settings
 func GetConversationsMessagingIdentityresolutionIntegrationsInstagramIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1797,7 +1887,8 @@ func GetConversationsMessagingIdentityresolutionIntegrationsInstagramIntegration
 	return out, nil
 }
 
-// GetConversationsMessagingIdentityresolutionIntegrationsOpenIntegrationId: Get an open messaging integration Identity Resolution settings
+// GetConversationsMessagingIdentityresolutionIntegrationsOpenIntegrationId calls the GET /api/v2/conversations/messaging/identityresolution/integrations/open/{integrationId} endpoint.
+// Get an open messaging integration Identity Resolution settings
 func GetConversationsMessagingIdentityresolutionIntegrationsOpenIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1814,7 +1905,8 @@ func GetConversationsMessagingIdentityresolutionIntegrationsOpenIntegrationId(
 	return out, nil
 }
 
-// GetConversationsMessagingIdentityresolutionIntegrationsTwitterIntegrationId: Get X (Formally Twitter) messaging integration identity resolution settings
+// GetConversationsMessagingIdentityresolutionIntegrationsTwitterIntegrationId calls the GET /api/v2/conversations/messaging/identityresolution/integrations/twitter/{integrationId} endpoint.
+// Get X (Formally Twitter) messaging integration identity resolution settings
 func GetConversationsMessagingIdentityresolutionIntegrationsTwitterIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1831,7 +1923,8 @@ func GetConversationsMessagingIdentityresolutionIntegrationsTwitterIntegrationId
 	return out, nil
 }
 
-// GetConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationId: Get a whatsApp integration Identity Resolution settings
+// GetConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationId calls the GET /api/v2/conversations/messaging/identityresolution/integrations/whatsapp/{integrationId} endpoint.
+// Get a whatsApp integration Identity Resolution settings
 func GetConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1848,7 +1941,8 @@ func GetConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationI
 	return out, nil
 }
 
-// GetConversationsMessagingIntegrationTwitterOauthSettings: Get twitter oauth settings to patch an integration
+// GetConversationsMessagingIntegrationTwitterOauthSettings calls the GET /api/v2/conversations/messaging/integrations/{integrationId}/twitter/oauth/settings endpoint.
+// Get twitter oauth settings to patch an integration
 func GetConversationsMessagingIntegrationTwitterOauthSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1873,7 +1967,8 @@ type GetConversationsMessagingIntegrationsOptions struct {
 	MessagingSettingId *string
 }
 
-// GetConversationsMessagingIntegrations: Get a list of Integrations
+// GetConversationsMessagingIntegrations calls the GET /api/v2/conversations/messaging/integrations endpoint.
+// Get a list of Integrations
 func GetConversationsMessagingIntegrations(
 	ctx context.Context,
 	c *client.Client,
@@ -1916,7 +2011,8 @@ type GetConversationsMessagingIntegrationsAppleOptions struct {
 	MessagingSettingId *string
 }
 
-// GetConversationsMessagingIntegrationsApple: Get a list of Apple Integrations
+// GetConversationsMessagingIntegrationsApple calls the GET /api/v2/conversations/messaging/integrations/apple endpoint.
+// Get a list of Apple Integrations
 func GetConversationsMessagingIntegrationsApple(
 	ctx context.Context,
 	c *client.Client,
@@ -1953,7 +2049,8 @@ type GetConversationsMessagingIntegrationsAppleIntegrationIdOptions struct {
 	Expand *string
 }
 
-// GetConversationsMessagingIntegrationsAppleIntegrationId: Get an Apple messaging integration
+// GetConversationsMessagingIntegrationsAppleIntegrationId calls the GET /api/v2/conversations/messaging/integrations/apple/{integrationId} endpoint.
+// Get an Apple messaging integration
 func GetConversationsMessagingIntegrationsAppleIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -1984,7 +2081,8 @@ type GetConversationsMessagingIntegrationsFacebookOptions struct {
 	MessagingSettingId *string
 }
 
-// GetConversationsMessagingIntegrationsFacebook: Get a list of Facebook Integrations
+// GetConversationsMessagingIntegrationsFacebook calls the GET /api/v2/conversations/messaging/integrations/facebook endpoint.
+// Get a list of Facebook Integrations
 func GetConversationsMessagingIntegrationsFacebook(
 	ctx context.Context,
 	c *client.Client,
@@ -2021,7 +2119,8 @@ type GetConversationsMessagingIntegrationsFacebookIntegrationIdOptions struct {
 	Expand *string
 }
 
-// GetConversationsMessagingIntegrationsFacebookIntegrationId: Get a Facebook messaging integration
+// GetConversationsMessagingIntegrationsFacebookIntegrationId calls the GET /api/v2/conversations/messaging/integrations/facebook/{integrationId} endpoint.
+// Get a Facebook messaging integration
 func GetConversationsMessagingIntegrationsFacebookIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -2052,7 +2151,8 @@ type GetConversationsMessagingIntegrationsInstagramOptions struct {
 	MessagingSettingId *string
 }
 
-// GetConversationsMessagingIntegrationsInstagram: Get a list of Instagram Integrations
+// GetConversationsMessagingIntegrationsInstagram calls the GET /api/v2/conversations/messaging/integrations/instagram endpoint.
+// Get a list of Instagram Integrations
 func GetConversationsMessagingIntegrationsInstagram(
 	ctx context.Context,
 	c *client.Client,
@@ -2089,7 +2189,8 @@ type GetConversationsMessagingIntegrationsInstagramIntegrationIdOptions struct {
 	Expand *string
 }
 
-// GetConversationsMessagingIntegrationsInstagramIntegrationId: Get Instagram messaging integration
+// GetConversationsMessagingIntegrationsInstagramIntegrationId calls the GET /api/v2/conversations/messaging/integrations/instagram/{integrationId} endpoint.
+// Get Instagram messaging integration
 func GetConversationsMessagingIntegrationsInstagramIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -2120,7 +2221,8 @@ type GetConversationsMessagingIntegrationsOpenOptions struct {
 	MessagingSettingId *string
 }
 
-// GetConversationsMessagingIntegrationsOpen: Get a list of Open messaging integrations
+// GetConversationsMessagingIntegrationsOpen calls the GET /api/v2/conversations/messaging/integrations/open endpoint.
+// Get a list of Open messaging integrations
 //
 // See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func GetConversationsMessagingIntegrationsOpen(
@@ -2159,7 +2261,8 @@ type GetConversationsMessagingIntegrationsOpenIntegrationIdOptions struct {
 	Expand *string
 }
 
-// GetConversationsMessagingIntegrationsOpenIntegrationId: Get an Open messaging integration
+// GetConversationsMessagingIntegrationsOpenIntegrationId calls the GET /api/v2/conversations/messaging/integrations/open/{integrationId} endpoint.
+// Get an Open messaging integration
 //
 // See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func GetConversationsMessagingIntegrationsOpenIntegrationId(
@@ -2192,7 +2295,8 @@ type GetConversationsMessagingIntegrationsTwitterOptions struct {
 	MessagingSettingId *string
 }
 
-// GetConversationsMessagingIntegrationsTwitter: Get a list of Twitter Integrations
+// GetConversationsMessagingIntegrationsTwitter calls the GET /api/v2/conversations/messaging/integrations/twitter endpoint.
+// Get a list of Twitter Integrations
 func GetConversationsMessagingIntegrationsTwitter(
 	ctx context.Context,
 	c *client.Client,
@@ -2229,7 +2333,8 @@ type GetConversationsMessagingIntegrationsTwitterIntegrationIdOptions struct {
 	Expand *string
 }
 
-// GetConversationsMessagingIntegrationsTwitterIntegrationId: Get Twitter messaging integration
+// GetConversationsMessagingIntegrationsTwitterIntegrationId calls the GET /api/v2/conversations/messaging/integrations/twitter/{integrationId} endpoint.
+// Get Twitter messaging integration
 func GetConversationsMessagingIntegrationsTwitterIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -2252,7 +2357,8 @@ func GetConversationsMessagingIntegrationsTwitterIntegrationId(
 	return out, nil
 }
 
-// GetConversationsMessagingIntegrationsTwitterOauthSettings: Get twitter oauth settings
+// GetConversationsMessagingIntegrationsTwitterOauthSettings calls the GET /api/v2/conversations/messaging/integrations/twitter/oauth/settings endpoint.
+// Get twitter oauth settings
 func GetConversationsMessagingIntegrationsTwitterOauthSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2275,7 +2381,8 @@ type GetConversationsMessagingIntegrationsWhatsappOptions struct {
 	MessagingSettingId *string
 }
 
-// GetConversationsMessagingIntegrationsWhatsapp: Get a list of WhatsApp Integrations
+// GetConversationsMessagingIntegrationsWhatsapp calls the GET /api/v2/conversations/messaging/integrations/whatsapp endpoint.
+// Get a list of WhatsApp Integrations
 func GetConversationsMessagingIntegrationsWhatsapp(
 	ctx context.Context,
 	c *client.Client,
@@ -2312,7 +2419,8 @@ type GetConversationsMessagingIntegrationsWhatsappIntegrationIdOptions struct {
 	Expand *string
 }
 
-// GetConversationsMessagingIntegrationsWhatsappIntegrationId: Get a WhatsApp messaging integration
+// GetConversationsMessagingIntegrationsWhatsappIntegrationId calls the GET /api/v2/conversations/messaging/integrations/whatsapp/{integrationId} endpoint.
+// Get a WhatsApp messaging integration
 func GetConversationsMessagingIntegrationsWhatsappIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -2339,7 +2447,8 @@ type GetConversationsMessagingOauthAppleCallbackOptions struct {
 	Error *string
 }
 
-// GetConversationsMessagingOauthAppleCallback: Call Authentication provider callback to validate state and code
+// GetConversationsMessagingOauthAppleCallback calls the GET /api/v2/conversations/messaging/oauth/apple/callback endpoint.
+// Call Authentication provider callback to validate state and code
 func GetConversationsMessagingOauthAppleCallback(
 	ctx context.Context,
 	c *client.Client,
@@ -2368,7 +2477,8 @@ func GetConversationsMessagingOauthAppleCallback(
 	return out, nil
 }
 
-// GetConversationsMessagingSetting: Get a messaging setting
+// GetConversationsMessagingSetting calls the GET /api/v2/conversations/messaging/settings/{messageSettingId} endpoint.
+// Get a messaging setting
 func GetConversationsMessagingSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -2390,7 +2500,8 @@ type GetConversationsMessagingSettingsOptions struct {
 	PageNumber *int
 }
 
-// GetConversationsMessagingSettings: Get a list of messaging settings
+// GetConversationsMessagingSettings calls the GET /api/v2/conversations/messaging/settings endpoint.
+// Get a list of messaging settings
 func GetConversationsMessagingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2414,7 +2525,8 @@ func GetConversationsMessagingSettings(
 	return out, nil
 }
 
-// GetConversationsMessagingSettingsDefault: Get the organization's default settings that will be used as the default when creating an integration.
+// GetConversationsMessagingSettingsDefault calls the GET /api/v2/conversations/messaging/settings/default endpoint.
+// Get the organization's default settings that will be used as the default when creating an integration.
 //
 // When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be assigned to it.
 func GetConversationsMessagingSettingsDefault(
@@ -2436,7 +2548,8 @@ type GetConversationsMessagingSupportedcontentOptions struct {
 	PageNumber *int
 }
 
-// GetConversationsMessagingSupportedcontent: Get a list of Supported Content profiles
+// GetConversationsMessagingSupportedcontent calls the GET /api/v2/conversations/messaging/supportedcontent endpoint.
+// Get a list of Supported Content profiles
 func GetConversationsMessagingSupportedcontent(
 	ctx context.Context,
 	c *client.Client,
@@ -2460,7 +2573,8 @@ func GetConversationsMessagingSupportedcontent(
 	return out, nil
 }
 
-// GetConversationsMessagingSupportedcontentDefault: Get the organization's default supported content profile that will be used as the default when creating an integration.
+// GetConversationsMessagingSupportedcontentDefault calls the GET /api/v2/conversations/messaging/supportedcontent/default endpoint.
+// Get the organization's default supported content profile that will be used as the default when creating an integration.
 //
 // When an integration is created a supported content ID may be assigned to it. If the supported content ID is not supplied, the default supported content profile will be assigned to it.
 func GetConversationsMessagingSupportedcontentDefault(
@@ -2477,7 +2591,8 @@ func GetConversationsMessagingSupportedcontentDefault(
 	return out, nil
 }
 
-// GetConversationsMessagingSupportedcontentSupportedContentId: Get a supported content profile
+// GetConversationsMessagingSupportedcontentSupportedContentId calls the GET /api/v2/conversations/messaging/supportedcontent/{supportedContentId} endpoint.
+// Get a supported content profile
 func GetConversationsMessagingSupportedcontentSupportedContentId(
 	ctx context.Context,
 	c *client.Client,
@@ -2494,7 +2609,8 @@ func GetConversationsMessagingSupportedcontentSupportedContentId(
 	return out, nil
 }
 
-// GetConversationsMessagingThreadingtimeline: Get conversation threading window timeline for each messaging type
+// GetConversationsMessagingThreadingtimeline calls the GET /api/v2/conversations/messaging/threadingtimeline endpoint.
+// Get conversation threading window timeline for each messaging type
 //
 // Conversation messaging threading timeline is a setting defined for each messenger type in your organization. This setting will dictate whether a new message is added to the most recent existing conversation, or creates a new Conversation. If the existing Conversation is still in a connected state the threading timeline setting will never play a role. After the conversation is disconnected, if an inbound message is received or an outbound message is sent after the setting for threading timeline expires, a new conversation is created.
 func GetConversationsMessagingThreadingtimeline(
@@ -2511,7 +2627,8 @@ func GetConversationsMessagingThreadingtimeline(
 	return out, nil
 }
 
-// GetConversationsScreenmonitor: Get screen monitoring conversation
+// GetConversationsScreenmonitor calls the GET /api/v2/conversations/screenmonitors/{conversationId} endpoint.
+// Get screen monitoring conversation
 func GetConversationsScreenmonitor(
 	ctx context.Context,
 	c *client.Client,
@@ -2528,7 +2645,8 @@ func GetConversationsScreenmonitor(
 	return out, nil
 }
 
-// GetConversationsScreenmonitors: Get active screen monitoring conversations for the logged in user
+// GetConversationsScreenmonitors calls the GET /api/v2/conversations/screenmonitors endpoint.
+// Get active screen monitoring conversations for the logged in user
 func GetConversationsScreenmonitors(
 	ctx context.Context,
 	c *client.Client,
@@ -2547,7 +2665,8 @@ type GetConversationsScreenshareParticipantCommunicationWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsScreenshareParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+// GetConversationsScreenshareParticipantCommunicationWrapup calls the GET /api/v2/conversations/screenshares/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Get the wrap-up for this conversation communication.
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -2578,7 +2697,8 @@ func GetConversationsScreenshareParticipantCommunicationWrapup(
 	return out, nil
 }
 
-// GetConversationsSettings: Get Settings
+// GetConversationsSettings calls the GET /api/v2/conversations/settings endpoint.
+// Get Settings
 func GetConversationsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2597,7 +2717,8 @@ type GetConversationsSocialParticipantCommunicationWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsSocialParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+// GetConversationsSocialParticipantCommunicationWrapup calls the GET /api/v2/conversations/socials/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Get the wrap-up for this conversation communication.
 func GetConversationsSocialParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -2628,7 +2749,8 @@ type GetConversationsVideoParticipantCommunicationWrapupOptions struct {
 	Provisional *bool
 }
 
-// GetConversationsVideoParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+// GetConversationsVideoParticipantCommunicationWrapup calls the GET /api/v2/conversations/videos/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Get the wrap-up for this conversation communication.
 func GetConversationsVideoParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -2655,7 +2777,8 @@ func GetConversationsVideoParticipantCommunicationWrapup(
 	return out, nil
 }
 
-// GetConversationsVideosMeeting: Gets a record for a given meetingId
+// GetConversationsVideosMeeting calls the GET /api/v2/conversations/videos/meetings/{meetingId} endpoint.
+// Gets a record for a given meetingId
 func GetConversationsVideosMeeting(
 	ctx context.Context,
 	c *client.Client,
@@ -2672,7 +2795,8 @@ func GetConversationsVideosMeeting(
 	return out, nil
 }
 
-// PatchConversationCustomattributes: Update a single custom attributes record by amending the data with only the provided fields.
+// PatchConversationCustomattributes calls the PATCH /api/v2/conversations/{conversationId}/customattributes endpoint.
+// Update a single custom attributes record by amending the data with only the provided fields.
 func PatchConversationCustomattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -2686,7 +2810,8 @@ func PatchConversationCustomattributes(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationCustomattributesBulk: Update a list of custom attributes record by amending the data with only the provided fields.
+// PatchConversationCustomattributesBulk calls the PATCH /api/v2/conversations/{conversationId}/customattributes/bulk endpoint.
+// Update a list of custom attributes record by amending the data with only the provided fields.
 func PatchConversationCustomattributesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -2704,7 +2829,8 @@ func PatchConversationCustomattributesBulk(
 	return out, nil
 }
 
-// PatchConversationParticipant: Update a participant.
+// PatchConversationParticipant calls the PATCH /api/v2/conversations/{conversationId}/participants/{participantId} endpoint.
+// Update a participant.
 //
 // Update conversation participant.
 func PatchConversationParticipant(
@@ -2722,7 +2848,8 @@ func PatchConversationParticipant(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationParticipantAttributes: Update the attributes on a conversation participant.
+// PatchConversationParticipantAttributes calls the PATCH /api/v2/conversations/{conversationId}/participants/{participantId}/attributes endpoint.
+// Update the attributes on a conversation participant.
 func PatchConversationParticipantAttributes(
 	ctx context.Context,
 	c *client.Client,
@@ -2738,7 +2865,8 @@ func PatchConversationParticipantAttributes(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationRecordingstate: Update a conversation by setting its recording state
+// PatchConversationRecordingstate calls the PATCH /api/v2/conversations/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 func PatchConversationRecordingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -2752,7 +2880,8 @@ func PatchConversationRecordingstate(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationSecureattributes: Update the secure attributes on a conversation.
+// PatchConversationSecureattributes calls the PATCH /api/v2/conversations/{conversationId}/secureattributes endpoint.
+// Update the secure attributes on a conversation.
 func PatchConversationSecureattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -2770,7 +2899,8 @@ func PatchConversationSecureattributes(
 	return out, nil
 }
 
-// PatchConversationSuggestion: Update a suggestion.
+// PatchConversationSuggestion calls the PATCH /api/v2/conversations/{conversationId}/suggestions/{suggestionId} endpoint.
+// Update a suggestion.
 func PatchConversationSuggestion(
 	ctx context.Context,
 	c *client.Client,
@@ -2790,7 +2920,8 @@ func PatchConversationSuggestion(
 	return out, nil
 }
 
-// PatchConversationSummaryEngagements: Update agent's engagement for the summary.
+// PatchConversationSummaryEngagements calls the PATCH /api/v2/conversations/{conversationId}/summaries/{summaryId}/engagements endpoint.
+// Update agent's engagement for the summary.
 func PatchConversationSummaryEngagements(
 	ctx context.Context,
 	c *client.Client,
@@ -2806,7 +2937,8 @@ func PatchConversationSummaryEngagements(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationSummaryFeedback: Update the feedback for the summary.
+// PatchConversationSummaryFeedback calls the PATCH /api/v2/conversations/{conversationId}/summaries/{summaryId}/feedback endpoint.
+// Update the feedback for the summary.
 func PatchConversationSummaryFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -2822,7 +2954,8 @@ func PatchConversationSummaryFeedback(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationUtilizationlabel: Update the utilization label on a conversation. When there is no value provided, the system default label is applied
+// PatchConversationUtilizationlabel calls the PATCH /api/v2/conversations/{conversationId}/utilizationlabel endpoint.
+// Update the utilization label on a conversation. When there is no value provided, the system default label is applied
 func PatchConversationUtilizationlabel(
 	ctx context.Context,
 	c *client.Client,
@@ -2840,7 +2973,8 @@ func PatchConversationUtilizationlabel(
 	return out, nil
 }
 
-// PatchConversationsAftercallworkConversationIdParticipantCommunication: Update after-call work for this conversation communication.
+// PatchConversationsAftercallworkConversationIdParticipantCommunication calls the PATCH /api/v2/conversations/aftercallwork/{conversationId}/participants/{participantId}/communications/{communicationId} endpoint.
+// Update after-call work for this conversation communication.
 func PatchConversationsAftercallworkConversationIdParticipantCommunication(
 	ctx context.Context,
 	c *client.Client,
@@ -2862,7 +2996,8 @@ func PatchConversationsAftercallworkConversationIdParticipantCommunication(
 	return out, nil
 }
 
-// PatchConversationsCall: Update a conversation by setting its recording state, merging in other conversations to create a conference, or disconnecting all of the participants
+// PatchConversationsCall calls the PATCH /api/v2/conversations/calls/{conversationId} endpoint.
+// Update a conversation by setting its recording state, merging in other conversations to create a conference, or disconnecting all of the participants
 func PatchConversationsCall(
 	ctx context.Context,
 	c *client.Client,
@@ -2880,7 +3015,8 @@ func PatchConversationsCall(
 	return out, nil
 }
 
-// PatchConversationsCallConference: Update a conversation by merging in other conversations to create a conference
+// PatchConversationsCallConference calls the PATCH /api/v2/conversations/calls/{conversationId}/conference endpoint.
+// Update a conversation by merging in other conversations to create a conference
 func PatchConversationsCallConference(
 	ctx context.Context,
 	c *client.Client,
@@ -2894,7 +3030,8 @@ func PatchConversationsCallConference(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsCallParticipant: Update conversation participant
+// PatchConversationsCallParticipant calls the PATCH /api/v2/conversations/calls/{conversationId}/participants/{participantId} endpoint.
+// Update conversation participant
 func PatchConversationsCallParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -2910,7 +3047,8 @@ func PatchConversationsCallParticipant(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsCallParticipantAttributes: Update the attributes on a conversation participant.
+// PatchConversationsCallParticipantAttributes calls the PATCH /api/v2/conversations/calls/{conversationId}/participants/{participantId}/attributes endpoint.
+// Update the attributes on a conversation participant.
 func PatchConversationsCallParticipantAttributes(
 	ctx context.Context,
 	c *client.Client,
@@ -2930,7 +3068,8 @@ func PatchConversationsCallParticipantAttributes(
 	return out, nil
 }
 
-// PatchConversationsCallParticipantCommunication: Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
+// PatchConversationsCallParticipantCommunication calls the PATCH /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId} endpoint.
+// Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
 func PatchConversationsCallParticipantCommunication(
 	ctx context.Context,
 	c *client.Client,
@@ -2952,7 +3091,8 @@ func PatchConversationsCallParticipantCommunication(
 	return out, nil
 }
 
-// PatchConversationsCallParticipantCommunicationPostflowaction: Set mandatory post call actions.  If both values are null or blank error will occur.
+// PatchConversationsCallParticipantCommunicationPostflowaction calls the PATCH /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/postflowaction endpoint.
+// Set mandatory post call actions.  If both values are null or blank error will occur.
 func PatchConversationsCallParticipantCommunicationPostflowaction(
 	ctx context.Context,
 	c *client.Client,
@@ -2970,7 +3110,8 @@ func PatchConversationsCallParticipantCommunicationPostflowaction(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsCallParticipantConsult: Change who can speak
+// PatchConversationsCallParticipantConsult calls the PATCH /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult endpoint.
+// Change who can speak
 func PatchConversationsCallParticipantConsult(
 	ctx context.Context,
 	c *client.Client,
@@ -2990,7 +3131,8 @@ func PatchConversationsCallParticipantConsult(
 	return out, nil
 }
 
-// PatchConversationsCallParticipantUserUserId: Update conversation participant on behalf of a user
+// PatchConversationsCallParticipantUserUserId calls the PATCH /api/v2/conversations/calls/{conversationId}/participants/{participantId}/user/{userId} endpoint.
+// Update conversation participant on behalf of a user
 func PatchConversationsCallParticipantUserUserId(
 	ctx context.Context,
 	c *client.Client,
@@ -3008,7 +3150,8 @@ func PatchConversationsCallParticipantUserUserId(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsCallback: Update a conversation by disconnecting all of the participants
+// PatchConversationsCallback calls the PATCH /api/v2/conversations/callbacks/{conversationId} endpoint.
+// Update a conversation by disconnecting all of the participants
 func PatchConversationsCallback(
 	ctx context.Context,
 	c *client.Client,
@@ -3026,7 +3169,8 @@ func PatchConversationsCallback(
 	return out, nil
 }
 
-// PatchConversationsCallbackParticipant: Update conversation participant
+// PatchConversationsCallbackParticipant calls the PATCH /api/v2/conversations/callbacks/{conversationId}/participants/{participantId} endpoint.
+// Update conversation participant
 func PatchConversationsCallbackParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -3042,7 +3186,8 @@ func PatchConversationsCallbackParticipant(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsCallbackParticipantAttributes: Update the attributes on a conversation participant.
+// PatchConversationsCallbackParticipantAttributes calls the PATCH /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/attributes endpoint.
+// Update the attributes on a conversation participant.
 func PatchConversationsCallbackParticipantAttributes(
 	ctx context.Context,
 	c *client.Client,
@@ -3062,7 +3207,8 @@ func PatchConversationsCallbackParticipantAttributes(
 	return out, nil
 }
 
-// PatchConversationsCallbackParticipantCommunication: Update conversation participant's communication by disconnecting it.
+// PatchConversationsCallbackParticipantCommunication calls the PATCH /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/communications/{communicationId} endpoint.
+// Update conversation participant's communication by disconnecting it.
 func PatchConversationsCallbackParticipantCommunication(
 	ctx context.Context,
 	c *client.Client,
@@ -3084,7 +3230,8 @@ func PatchConversationsCallbackParticipantCommunication(
 	return out, nil
 }
 
-// PatchConversationsCallbacks: Update a scheduled callback
+// PatchConversationsCallbacks calls the PATCH /api/v2/conversations/callbacks endpoint.
+// Update a scheduled callback
 func PatchConversationsCallbacks(
 	ctx context.Context,
 	c *client.Client,
@@ -3100,7 +3247,8 @@ func PatchConversationsCallbacks(
 	return out, nil
 }
 
-// PatchConversationsCobrowsesession: Update a conversation by disconnecting all of the participants
+// PatchConversationsCobrowsesession calls the PATCH /api/v2/conversations/cobrowsesessions/{conversationId} endpoint.
+// Update a conversation by disconnecting all of the participants
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -3122,7 +3270,8 @@ func PatchConversationsCobrowsesession(
 	return out, nil
 }
 
-// PatchConversationsCobrowsesessionParticipant: Update conversation participant
+// PatchConversationsCobrowsesessionParticipant calls the PATCH /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId} endpoint.
+// Update conversation participant
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -3142,7 +3291,8 @@ func PatchConversationsCobrowsesessionParticipant(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsCobrowsesessionParticipantAttributes: Update the attributes on a conversation participant.
+// PatchConversationsCobrowsesessionParticipantAttributes calls the PATCH /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/attributes endpoint.
+// Update the attributes on a conversation participant.
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -3166,7 +3316,8 @@ func PatchConversationsCobrowsesessionParticipantAttributes(
 	return out, nil
 }
 
-// PatchConversationsCobrowsesessionParticipantCommunication: Update conversation participant's communication by disconnecting it.
+// PatchConversationsCobrowsesessionParticipantCommunication calls the PATCH /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/communications/{communicationId} endpoint.
+// Update conversation participant's communication by disconnecting it.
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -3192,7 +3343,8 @@ func PatchConversationsCobrowsesessionParticipantCommunication(
 	return out, nil
 }
 
-// PatchConversationsEmail: Update a conversation by disconnecting all of the participants
+// PatchConversationsEmail calls the PATCH /api/v2/conversations/emails/{conversationId} endpoint.
+// Update a conversation by disconnecting all of the participants
 func PatchConversationsEmail(
 	ctx context.Context,
 	c *client.Client,
@@ -3210,7 +3362,8 @@ func PatchConversationsEmail(
 	return out, nil
 }
 
-// PatchConversationsEmailDraft: Update email draft headers or include message history
+// PatchConversationsEmailDraft calls the PATCH /api/v2/conversations/emails/{conversationId}/draft endpoint.
+// Update email draft headers or include message history
 //
 // Update email draft recipients (To, CC, BCC), subject, or custom override headers and include message history in the draft. Supports both user context and non-user context (OAuth client credentials). With user context: all operations are supported and the user must be an active participant on the conversation. Without user context: historyIncluded cannot be used.
 func PatchConversationsEmailDraft(
@@ -3235,7 +3388,8 @@ type PatchConversationsEmailMessagesDraftOptions struct {
 	Discard  *bool
 }
 
-// PatchConversationsEmailMessagesDraft: Reset conversation draft to its initial state and/or auto-fill draft content
+// PatchConversationsEmailMessagesDraft calls the PATCH /api/v2/conversations/emails/{conversationId}/messages/draft endpoint.
+// Reset conversation draft to its initial state and/or auto-fill draft content
 func PatchConversationsEmailMessagesDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -3262,7 +3416,8 @@ func PatchConversationsEmailMessagesDraft(
 	return out, nil
 }
 
-// PatchConversationsEmailParticipant: Update conversation participant
+// PatchConversationsEmailParticipant calls the PATCH /api/v2/conversations/emails/{conversationId}/participants/{participantId} endpoint.
+// Update conversation participant
 func PatchConversationsEmailParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -3278,7 +3433,8 @@ func PatchConversationsEmailParticipant(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsEmailParticipantAttributes: Update the attributes on a conversation participant.
+// PatchConversationsEmailParticipantAttributes calls the PATCH /api/v2/conversations/emails/{conversationId}/participants/{participantId}/attributes endpoint.
+// Update the attributes on a conversation participant.
 func PatchConversationsEmailParticipantAttributes(
 	ctx context.Context,
 	c *client.Client,
@@ -3298,7 +3454,8 @@ func PatchConversationsEmailParticipantAttributes(
 	return out, nil
 }
 
-// PatchConversationsEmailParticipantCommunication: Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
+// PatchConversationsEmailParticipantCommunication calls the PATCH /api/v2/conversations/emails/{conversationId}/participants/{participantId}/communications/{communicationId} endpoint.
+// Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
 func PatchConversationsEmailParticipantCommunication(
 	ctx context.Context,
 	c *client.Client,
@@ -3320,7 +3477,8 @@ func PatchConversationsEmailParticipantCommunication(
 	return out, nil
 }
 
-// PatchConversationsEmailParticipantParkingstate: Update conversation by setting its parking state
+// PatchConversationsEmailParticipantParkingstate calls the PATCH /api/v2/conversations/emails/{conversationId}/participants/{participantId}/parkingstate endpoint.
+// Update conversation by setting its parking state
 func PatchConversationsEmailParticipantParkingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -3336,7 +3494,8 @@ func PatchConversationsEmailParticipantParkingstate(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsMessage: Update a conversation by disconnecting all of the participants
+// PatchConversationsMessage calls the PATCH /api/v2/conversations/messages/{conversationId} endpoint.
+// Update a conversation by disconnecting all of the participants
 func PatchConversationsMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -3354,7 +3513,8 @@ func PatchConversationsMessage(
 	return out, nil
 }
 
-// PatchConversationsMessageParticipant: Update conversation participant
+// PatchConversationsMessageParticipant calls the PATCH /api/v2/conversations/messages/{conversationId}/participants/{participantId} endpoint.
+// Update conversation participant
 func PatchConversationsMessageParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -3370,7 +3530,8 @@ func PatchConversationsMessageParticipant(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsMessageParticipantAttributes: Update the attributes on a conversation participant.
+// PatchConversationsMessageParticipantAttributes calls the PATCH /api/v2/conversations/messages/{conversationId}/participants/{participantId}/attributes endpoint.
+// Update the attributes on a conversation participant.
 func PatchConversationsMessageParticipantAttributes(
 	ctx context.Context,
 	c *client.Client,
@@ -3390,7 +3551,8 @@ func PatchConversationsMessageParticipantAttributes(
 	return out, nil
 }
 
-// PatchConversationsMessageParticipantCommunication: Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
+// PatchConversationsMessageParticipantCommunication calls the PATCH /api/v2/conversations/messages/{conversationId}/participants/{participantId}/communications/{communicationId} endpoint.
+// Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
 func PatchConversationsMessageParticipantCommunication(
 	ctx context.Context,
 	c *client.Client,
@@ -3412,7 +3574,8 @@ func PatchConversationsMessageParticipantCommunication(
 	return out, nil
 }
 
-// PatchConversationsMessageParticipantParkingstate: Update conversation by setting its parking state
+// PatchConversationsMessageParticipantParkingstate calls the PATCH /api/v2/conversations/messages/{conversationId}/participants/{participantId}/parkingstate endpoint.
+// Update conversation by setting its parking state
 func PatchConversationsMessageParticipantParkingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -3428,7 +3591,8 @@ func PatchConversationsMessageParticipantParkingstate(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchConversationsMessagingIntegrationsAppleIntegrationId: Update an Apple messaging integration
+// PatchConversationsMessagingIntegrationsAppleIntegrationId calls the PATCH /api/v2/conversations/messaging/integrations/apple/{integrationId} endpoint.
+// Update an Apple messaging integration
 func PatchConversationsMessagingIntegrationsAppleIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -3446,7 +3610,8 @@ func PatchConversationsMessagingIntegrationsAppleIntegrationId(
 	return out, nil
 }
 
-// PatchConversationsMessagingIntegrationsFacebookIntegrationId: Update Facebook messaging integration
+// PatchConversationsMessagingIntegrationsFacebookIntegrationId calls the PATCH /api/v2/conversations/messaging/integrations/facebook/{integrationId} endpoint.
+// Update Facebook messaging integration
 func PatchConversationsMessagingIntegrationsFacebookIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -3464,7 +3629,8 @@ func PatchConversationsMessagingIntegrationsFacebookIntegrationId(
 	return out, nil
 }
 
-// PatchConversationsMessagingIntegrationsInstagramIntegrationId: Update Instagram messaging integration
+// PatchConversationsMessagingIntegrationsInstagramIntegrationId calls the PATCH /api/v2/conversations/messaging/integrations/instagram/{integrationId} endpoint.
+// Update Instagram messaging integration
 func PatchConversationsMessagingIntegrationsInstagramIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -3482,7 +3648,8 @@ func PatchConversationsMessagingIntegrationsInstagramIntegrationId(
 	return out, nil
 }
 
-// PatchConversationsMessagingIntegrationsOpenIntegrationId: Update an Open messaging integration
+// PatchConversationsMessagingIntegrationsOpenIntegrationId calls the PATCH /api/v2/conversations/messaging/integrations/open/{integrationId} endpoint.
+// Update an Open messaging integration
 //
 // See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func PatchConversationsMessagingIntegrationsOpenIntegrationId(
@@ -3502,7 +3669,8 @@ func PatchConversationsMessagingIntegrationsOpenIntegrationId(
 	return out, nil
 }
 
-// PatchConversationsMessagingIntegrationsTwitterIntegrationId: Update a Twitter messaging integration
+// PatchConversationsMessagingIntegrationsTwitterIntegrationId calls the PATCH /api/v2/conversations/messaging/integrations/twitter/{integrationId} endpoint.
+// Update a Twitter messaging integration
 func PatchConversationsMessagingIntegrationsTwitterIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -3520,7 +3688,8 @@ func PatchConversationsMessagingIntegrationsTwitterIntegrationId(
 	return out, nil
 }
 
-// PatchConversationsMessagingIntegrationsWhatsappEmbeddedsignupIntegrationId: Activate a WhatsApp messaging integration created using the WhatsApp embedded signup flow
+// PatchConversationsMessagingIntegrationsWhatsappEmbeddedsignupIntegrationId calls the PATCH /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup/{integrationId} endpoint.
+// Activate a WhatsApp messaging integration created using the WhatsApp embedded signup flow
 //
 // Supply the two-step verification PIN. Embedded Signup v2: phoneNumber (E.164 from availablePhoneNumbers) and pin. Embedded Signup v4: pin and name are required; the name replaces the temporary name the backend assigned at creation with the desired integration name. Poll GET until status is Active.
 func PatchConversationsMessagingIntegrationsWhatsappEmbeddedsignupIntegrationId(
@@ -3540,7 +3709,8 @@ func PatchConversationsMessagingIntegrationsWhatsappEmbeddedsignupIntegrationId(
 	return out, nil
 }
 
-// PatchConversationsMessagingIntegrationsWhatsappIntegrationId: Update a WhatsApp messaging integration
+// PatchConversationsMessagingIntegrationsWhatsappIntegrationId calls the PATCH /api/v2/conversations/messaging/integrations/whatsapp/{integrationId} endpoint.
+// Update a WhatsApp messaging integration
 func PatchConversationsMessagingIntegrationsWhatsappIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -3558,7 +3728,8 @@ func PatchConversationsMessagingIntegrationsWhatsappIntegrationId(
 	return out, nil
 }
 
-// PatchConversationsMessagingSetting: Update a messaging setting
+// PatchConversationsMessagingSetting calls the PATCH /api/v2/conversations/messaging/settings/{messageSettingId} endpoint.
+// Update a messaging setting
 func PatchConversationsMessagingSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -3576,7 +3747,8 @@ func PatchConversationsMessagingSetting(
 	return out, nil
 }
 
-// PatchConversationsMessagingSupportedcontentSupportedContentId: Update a supported content profile
+// PatchConversationsMessagingSupportedcontentSupportedContentId calls the PATCH /api/v2/conversations/messaging/supportedcontent/{supportedContentId} endpoint.
+// Update a supported content profile
 func PatchConversationsMessagingSupportedcontentSupportedContentId(
 	ctx context.Context,
 	c *client.Client,
@@ -3594,7 +3766,8 @@ func PatchConversationsMessagingSupportedcontentSupportedContentId(
 	return out, nil
 }
 
-// PatchConversationsSettings: Update Settings
+// PatchConversationsSettings calls the PATCH /api/v2/conversations/settings endpoint.
+// Update Settings
 func PatchConversationsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -3606,7 +3779,8 @@ func PatchConversationsSettings(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PostConversationAssign: Attempts to manually assign a specified conversation to a specified user.  Ignores bullseye ring, PAR score, skills, and languages.
+// PostConversationAssign calls the POST /api/v2/conversations/{conversationId}/assign endpoint.
+// Attempts to manually assign a specified conversation to a specified user.  Ignores bullseye ring, PAR score, skills, and languages.
 func PostConversationAssign(
 	ctx context.Context,
 	c *client.Client,
@@ -3624,7 +3798,8 @@ func PostConversationAssign(
 	return out, nil
 }
 
-// PostConversationBarge: Barge a conversation creating a barged in conference of connected participants.
+// PostConversationBarge calls the POST /api/v2/conversations/{conversationId}/barge endpoint.
+// Barge a conversation creating a barged in conference of connected participants.
 func PostConversationBarge(
 	ctx context.Context,
 	c *client.Client,
@@ -3637,7 +3812,8 @@ func PostConversationBarge(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostConversationCobrowse: Creates a cobrowse session. Requires "conversation:cobrowse:add" (for web messaging) or "conversation:cobrowsevoice:add" permission.
+// PostConversationCobrowse calls the POST /api/v2/conversations/{conversationId}/cobrowse endpoint.
+// Creates a cobrowse session. Requires "conversation:cobrowse:add" (for web messaging) or "conversation:cobrowsevoice:add" permission.
 func PostConversationCobrowse(
 	ctx context.Context,
 	c *client.Client,
@@ -3654,7 +3830,8 @@ func PostConversationCobrowse(
 	return out, nil
 }
 
-// PostConversationCommunicationAgentchecklist: Agent Checklist activation API
+// PostConversationCommunicationAgentchecklist calls the POST /api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId} endpoint.
+// Agent Checklist activation API
 func PostConversationCommunicationAgentchecklist(
 	ctx context.Context,
 	c *client.Client,
@@ -3676,7 +3853,8 @@ func PostConversationCommunicationAgentchecklist(
 	return out, nil
 }
 
-// PostConversationCommunicationAgentchecklistAgentaction: API invoked to capture an agent action.
+// PostConversationCommunicationAgentchecklistAgentaction calls the POST /api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId}/agentaction endpoint.
+// API invoked to capture an agent action.
 func PostConversationCommunicationAgentchecklistAgentaction(
 	ctx context.Context,
 	c *client.Client,
@@ -3698,7 +3876,8 @@ func PostConversationCommunicationAgentchecklistAgentaction(
 	return out, nil
 }
 
-// PostConversationCommunicationAgentchecklistJobs: Create inference job
+// PostConversationCommunicationAgentchecklistJobs calls the POST /api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/{agentChecklistId}/jobs endpoint.
+// Create inference job
 func PostConversationCommunicationAgentchecklistJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -3720,7 +3899,8 @@ func PostConversationCommunicationAgentchecklistJobs(
 	return out, nil
 }
 
-// PostConversationCommunicationAgentchecklistsFinalize: API invoked to finalize agent checklist evaluation.
+// PostConversationCommunicationAgentchecklistsFinalize calls the POST /api/v2/conversations/{conversationId}/communications/{communicationId}/agentchecklists/finalize endpoint.
+// API invoked to finalize agent checklist evaluation.
 func PostConversationCommunicationAgentchecklistsFinalize(
 	ctx context.Context,
 	c *client.Client,
@@ -3740,7 +3920,8 @@ func PostConversationCommunicationAgentchecklistsFinalize(
 	return out, nil
 }
 
-// PostConversationCommunicationInternalmessages: Send internal message
+// PostConversationCommunicationInternalmessages calls the POST /api/v2/conversations/{conversationId}/communications/{communicationId}/internalmessages endpoint.
+// Send internal message
 //
 // Send a new internal message for an existing communication.
 func PostConversationCommunicationInternalmessages(
@@ -3762,7 +3943,8 @@ func PostConversationCommunicationInternalmessages(
 	return out, nil
 }
 
-// PostConversationDisconnect: Performs a full conversation teardown. Issues disconnect requests for any connected media. Applies a system wrap-up code to any participants that are pending wrap-up. This is not intended to be the normal way of ending interactions but is available in the event of problems with the application to allow a resynchronization of state across all components. It is recommended that users submit a support case if they are relying on this endpoint systematically as there is likely something that needs investigation.
+// PostConversationDisconnect calls the POST /api/v2/conversations/{conversationId}/disconnect endpoint.
+// Performs a full conversation teardown. Issues disconnect requests for any connected media. Applies a system wrap-up code to any participants that are pending wrap-up. This is not intended to be the normal way of ending interactions but is available in the event of problems with the application to allow a resynchronization of state across all components. It is recommended that users submit a support case if they are relying on this endpoint systematically as there is likely something that needs investigation.
 func PostConversationDisconnect(
 	ctx context.Context,
 	c *client.Client,
@@ -3779,7 +3961,8 @@ func PostConversationDisconnect(
 	return out, nil
 }
 
-// PostConversationParticipantCallbacks: Create a new callback for the specified participant on the conversation.
+// PostConversationParticipantCallbacks calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/callbacks endpoint.
+// Create a new callback for the specified participant on the conversation.
 func PostConversationParticipantCallbacks(
 	ctx context.Context,
 	c *client.Client,
@@ -3795,7 +3978,8 @@ func PostConversationParticipantCallbacks(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationParticipantDigits: Sends DTMF to the participant
+// PostConversationParticipantDigits calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/digits endpoint.
+// Sends DTMF to the participant
 func PostConversationParticipantDigits(
 	ctx context.Context,
 	c *client.Client,
@@ -3811,7 +3995,8 @@ func PostConversationParticipantDigits(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationParticipantInternalmessagesUsersCommunications: Setup internal message communication with user
+// PostConversationParticipantInternalmessagesUsersCommunications calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/internalmessages/users/communications endpoint.
+// Setup internal message communication with user
 //
 // The target user of the digital consultation must have the `conversation:internalMessaging:accept` permission.
 func PostConversationParticipantInternalmessagesUsersCommunications(
@@ -3833,7 +4018,8 @@ func PostConversationParticipantInternalmessagesUsersCommunications(
 	return out, nil
 }
 
-// PostConversationParticipantReplace: Replace this participant (Deprecated)
+// PostConversationParticipantReplace calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/replace endpoint.
+// Replace this participant (Deprecated)
 //
 // This endpoint is deprecated. Use one of the following endpoints instead: /transfer, /replace/agent, /replace/queue, or /replace/contact/external.
 //
@@ -3853,7 +4039,8 @@ func PostConversationParticipantReplace(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationParticipantReplaceAgent: Replace this participant with the specified agent
+// PostConversationParticipantReplaceAgent calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/replace/agent endpoint.
+// Replace this participant with the specified agent
 func PostConversationParticipantReplaceAgent(
 	ctx context.Context,
 	c *client.Client,
@@ -3869,7 +4056,8 @@ func PostConversationParticipantReplaceAgent(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationParticipantReplaceContactExternal: Replace this participant with the an external contact
+// PostConversationParticipantReplaceContactExternal calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/replace/contact/external endpoint.
+// Replace this participant with the an external contact
 func PostConversationParticipantReplaceContactExternal(
 	ctx context.Context,
 	c *client.Client,
@@ -3885,7 +4073,8 @@ func PostConversationParticipantReplaceContactExternal(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationParticipantReplaceExternal: Replace this participant with the an external contact (Deprecated)
+// PostConversationParticipantReplaceExternal calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/replace/external endpoint.
+// Replace this participant with the an external contact (Deprecated)
 //
 // This endpoint is deprecated. Use /replace/contact/external endpoint instead.
 //
@@ -3905,7 +4094,8 @@ func PostConversationParticipantReplaceExternal(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationParticipantReplaceQueue: Replace this participant with the specified queue
+// PostConversationParticipantReplaceQueue calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/replace/queue endpoint.
+// Replace this participant with the specified queue
 func PostConversationParticipantReplaceQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -3921,7 +4111,8 @@ func PostConversationParticipantReplaceQueue(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationParticipantSecureivrsessions: Create secure IVR session. Only a participant in the conversation can invoke a secure IVR.
+// PostConversationParticipantSecureivrsessions calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/secureivrsessions endpoint.
+// Create secure IVR session. Only a participant in the conversation can invoke a secure IVR.
 func PostConversationParticipantSecureivrsessions(
 	ctx context.Context,
 	c *client.Client,
@@ -3941,7 +4132,8 @@ func PostConversationParticipantSecureivrsessions(
 	return out, nil
 }
 
-// PostConversationParticipantTransfer: Replace this participant by another one using the address of the destination.
+// PostConversationParticipantTransfer calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/transfer endpoint.
+// Replace this participant by another one using the address of the destination.
 func PostConversationParticipantTransfer(
 	ctx context.Context,
 	c *client.Client,
@@ -3957,7 +4149,8 @@ func PostConversationParticipantTransfer(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationSuggestionEngagement: Save an engagement on the suggestion.
+// PostConversationSuggestionEngagement calls the POST /api/v2/conversations/{conversationId}/suggestions/{suggestionId}/engagement endpoint.
+// Save an engagement on the suggestion.
 func PostConversationSuggestionEngagement(
 	ctx context.Context,
 	c *client.Client,
@@ -3977,7 +4170,8 @@ func PostConversationSuggestionEngagement(
 	return out, nil
 }
 
-// PostConversationSuggestionsFeedback: Suggestion feedback.
+// PostConversationSuggestionsFeedback calls the POST /api/v2/conversations/{conversationId}/suggestions/feedback endpoint.
+// Suggestion feedback.
 //
 // # Google Agent Assist offering within Genesys will no longer be supported
 //
@@ -3995,7 +4189,8 @@ func PostConversationSuggestionsFeedback(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationSummaryFeedback: Submit feedback for the summary.
+// PostConversationSummaryFeedback calls the POST /api/v2/conversations/{conversationId}/summaries/{summaryId}/feedback endpoint.
+// Submit feedback for the summary.
 func PostConversationSummaryFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -4011,7 +4206,8 @@ func PostConversationSummaryFeedback(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsCall: Place a new call as part of a callback conversation.
+// PostConversationsCall calls the POST /api/v2/conversations/calls/{conversationId} endpoint.
+// Place a new call as part of a callback conversation.
 func PostConversationsCall(
 	ctx context.Context,
 	c *client.Client,
@@ -4029,7 +4225,8 @@ func PostConversationsCall(
 	return out, nil
 }
 
-// PostConversationsCallParticipantBarge: Barge a given participant's call creating a barged in conference of connected participants.
+// PostConversationsCallParticipantBarge calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/barge endpoint.
+// Barge a given participant's call creating a barged in conference of connected participants.
 func PostConversationsCallParticipantBarge(
 	ctx context.Context,
 	c *client.Client,
@@ -4044,7 +4241,8 @@ func PostConversationsCallParticipantBarge(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostConversationsCallParticipantCoach: Listen in on the conversation from the point of view of a given participant while speaking to just the given participant.
+// PostConversationsCallParticipantCoach calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/coach endpoint.
+// Listen in on the conversation from the point of view of a given participant while speaking to just the given participant.
 func PostConversationsCallParticipantCoach(
 	ctx context.Context,
 	c *client.Client,
@@ -4059,7 +4257,8 @@ func PostConversationsCallParticipantCoach(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostConversationsCallParticipantCommunicationSummaries: Request an on-demand summary for a call communication.
+// PostConversationsCallParticipantCommunicationSummaries calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/summaries endpoint.
+// Request an on-demand summary for a call communication.
 func PostConversationsCallParticipantCommunicationSummaries(
 	ctx context.Context,
 	c *client.Client,
@@ -4081,7 +4280,8 @@ func PostConversationsCallParticipantCommunicationSummaries(
 	return out, nil
 }
 
-// PostConversationsCallParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+// PostConversationsCallParticipantCommunicationWrapup calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Apply wrap-up for this conversation communication
 func PostConversationsCallParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -4099,7 +4299,8 @@ func PostConversationsCallParticipantCommunicationWrapup(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsCallParticipantConsult: Initiate and update consult transfer (Deprecated)
+// PostConversationsCallParticipantConsult calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult endpoint.
+// Initiate and update consult transfer (Deprecated)
 //
 // This endpoint is deprecated. Use one of the following endpoints instead: /voice/consult, /consult/agent, /consult/queue, or /consult/contact/external.
 //
@@ -4123,7 +4324,8 @@ func PostConversationsCallParticipantConsult(
 	return out, nil
 }
 
-// PostConversationsCallParticipantConsultAgent: Initiate a consult transfer to an agent
+// PostConversationsCallParticipantConsultAgent calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult/agent endpoint.
+// Initiate a consult transfer to an agent
 func PostConversationsCallParticipantConsultAgent(
 	ctx context.Context,
 	c *client.Client,
@@ -4143,7 +4345,8 @@ func PostConversationsCallParticipantConsultAgent(
 	return out, nil
 }
 
-// PostConversationsCallParticipantConsultContactExternal: Initiate a consult transfer to an external contact
+// PostConversationsCallParticipantConsultContactExternal calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult/contact/external endpoint.
+// Initiate a consult transfer to an external contact
 func PostConversationsCallParticipantConsultContactExternal(
 	ctx context.Context,
 	c *client.Client,
@@ -4163,7 +4366,8 @@ func PostConversationsCallParticipantConsultContactExternal(
 	return out, nil
 }
 
-// PostConversationsCallParticipantConsultExternal: Initiate a consult transfer to an external contact (Deprecated)
+// PostConversationsCallParticipantConsultExternal calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult/external endpoint.
+// Initiate a consult transfer to an external contact (Deprecated)
 //
 // This endpoint is deprecated. Use /consult/contact/external endpoints instead.
 //
@@ -4187,7 +4391,8 @@ func PostConversationsCallParticipantConsultExternal(
 	return out, nil
 }
 
-// PostConversationsCallParticipantConsultQueue: Initiate a consult transfer to a queue
+// PostConversationsCallParticipantConsultQueue calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult/queue endpoint.
+// Initiate a consult transfer to a queue
 func PostConversationsCallParticipantConsultQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -4207,7 +4412,8 @@ func PostConversationsCallParticipantConsultQueue(
 	return out, nil
 }
 
-// PostConversationsCallParticipantMonitor: Listen in on the conversation from the point of view of a given participant.
+// PostConversationsCallParticipantMonitor calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/monitor endpoint.
+// Listen in on the conversation from the point of view of a given participant.
 func PostConversationsCallParticipantMonitor(
 	ctx context.Context,
 	c *client.Client,
@@ -4222,7 +4428,8 @@ func PostConversationsCallParticipantMonitor(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostConversationsCallParticipantReplace: Replace this participant with the specified user and/or address
+// PostConversationsCallParticipantReplace calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/replace endpoint.
+// Replace this participant with the specified user and/or address
 func PostConversationsCallParticipantReplace(
 	ctx context.Context,
 	c *client.Client,
@@ -4238,7 +4445,8 @@ func PostConversationsCallParticipantReplace(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsCallParticipantSnippetRecord: Start/stop the snippet recording for a participant
+// PostConversationsCallParticipantSnippetRecord calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/snippet/record endpoint.
+// Start/stop the snippet recording for a participant
 func PostConversationsCallParticipantSnippetRecord(
 	ctx context.Context,
 	c *client.Client,
@@ -4258,7 +4466,8 @@ func PostConversationsCallParticipantSnippetRecord(
 	return out, nil
 }
 
-// PostConversationsCallParticipantVoiceConsult: Initiate voice consult transfer
+// PostConversationsCallParticipantVoiceConsult calls the POST /api/v2/conversations/calls/{conversationId}/participants/{participantId}/voice/consult endpoint.
+// Initiate voice consult transfer
 func PostConversationsCallParticipantVoiceConsult(
 	ctx context.Context,
 	c *client.Client,
@@ -4278,7 +4487,8 @@ func PostConversationsCallParticipantVoiceConsult(
 	return out, nil
 }
 
-// PostConversationsCallParticipants: Add participants to a conversation
+// PostConversationsCallParticipants calls the POST /api/v2/conversations/calls/{conversationId}/participants endpoint.
+// Add participants to a conversation
 func PostConversationsCallParticipants(
 	ctx context.Context,
 	c *client.Client,
@@ -4296,7 +4506,8 @@ func PostConversationsCallParticipants(
 	return out, nil
 }
 
-// PostConversationsCallParticipantsUserUserId: Add participants to a conversation on behalf of a user
+// PostConversationsCallParticipantsUserUserId calls the POST /api/v2/conversations/calls/{conversationId}/participants/user/{userId} endpoint.
+// Add participants to a conversation on behalf of a user
 func PostConversationsCallParticipantsUserUserId(
 	ctx context.Context,
 	c *client.Client,
@@ -4316,7 +4527,8 @@ func PostConversationsCallParticipantsUserUserId(
 	return out, nil
 }
 
-// PostConversationsCallbackParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+// PostConversationsCallbackParticipantCommunicationWrapup calls the POST /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Apply wrap-up for this conversation communication
 func PostConversationsCallbackParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -4334,7 +4546,8 @@ func PostConversationsCallbackParticipantCommunicationWrapup(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsCallbackParticipantReplace: Replace this participant with the specified user and/or address
+// PostConversationsCallbackParticipantReplace calls the POST /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/replace endpoint.
+// Replace this participant with the specified user and/or address
 func PostConversationsCallbackParticipantReplace(
 	ctx context.Context,
 	c *client.Client,
@@ -4350,7 +4563,8 @@ func PostConversationsCallbackParticipantReplace(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsCallbacks: Create a Callback
+// PostConversationsCallbacks calls the POST /api/v2/conversations/callbacks endpoint.
+// Create a Callback
 func PostConversationsCallbacks(
 	ctx context.Context,
 	c *client.Client,
@@ -4366,7 +4580,8 @@ func PostConversationsCallbacks(
 	return out, nil
 }
 
-// PostConversationsCallbacksBulkDisconnect: Disconnect multiple scheduled callbacks
+// PostConversationsCallbacksBulkDisconnect calls the POST /api/v2/conversations/callbacks/bulk/disconnect endpoint.
+// Disconnect multiple scheduled callbacks
 func PostConversationsCallbacksBulkDisconnect(
 	ctx context.Context,
 	c *client.Client,
@@ -4378,7 +4593,8 @@ func PostConversationsCallbacksBulkDisconnect(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsCallbacksBulkUpdate: Update multiple scheduled callbacks
+// PostConversationsCallbacksBulkUpdate calls the POST /api/v2/conversations/callbacks/bulk/update endpoint.
+// Update multiple scheduled callbacks
 func PostConversationsCallbacksBulkUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -4394,7 +4610,8 @@ func PostConversationsCallbacksBulkUpdate(
 	return out, nil
 }
 
-// PostConversationsCalls: Create a call conversation
+// PostConversationsCalls calls the POST /api/v2/conversations/calls endpoint.
+// Create a call conversation
 func PostConversationsCalls(
 	ctx context.Context,
 	c *client.Client,
@@ -4410,7 +4627,8 @@ func PostConversationsCalls(
 	return out, nil
 }
 
-// PostConversationsCallsUserUserId: Create a call conversation on behalf of a user
+// PostConversationsCallsUserUserId calls the POST /api/v2/conversations/calls/user/{userId} endpoint.
+// Create a call conversation on behalf of a user
 func PostConversationsCallsUserUserId(
 	ctx context.Context,
 	c *client.Client,
@@ -4428,7 +4646,8 @@ func PostConversationsCallsUserUserId(
 	return out, nil
 }
 
-// PostConversationsCobrowsesessionParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+// PostConversationsCobrowsesessionParticipantCommunicationWrapup calls the POST /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Apply wrap-up for this conversation communication
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -4450,7 +4669,8 @@ func PostConversationsCobrowsesessionParticipantCommunicationWrapup(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsCobrowsesessionParticipantReplace: Replace this participant with the specified user and/or address
+// PostConversationsCobrowsesessionParticipantReplace calls the POST /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/replace endpoint.
+// Replace this participant with the specified user and/or address
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -4470,7 +4690,8 @@ func PostConversationsCobrowsesessionParticipantReplace(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsCustomattributesSchemas: Create a schema
+// PostConversationsCustomattributesSchemas calls the POST /api/v2/conversations/customattributes/schemas endpoint.
+// Create a schema
 func PostConversationsCustomattributesSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -4486,7 +4707,8 @@ func PostConversationsCustomattributesSchemas(
 	return out, nil
 }
 
-// PostConversationsCustomattributesSearch: Search resources.
+// PostConversationsCustomattributesSearch calls the POST /api/v2/conversations/customattributes/search endpoint.
+// Search resources.
 func PostConversationsCustomattributesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -4502,7 +4724,8 @@ func PostConversationsCustomattributesSearch(
 	return out, nil
 }
 
-// PostConversationsEmailDraft: Create and initialize an email draft
+// PostConversationsEmailDraft calls the POST /api/v2/conversations/emails/{conversationId}/draft endpoint.
+// Create and initialize an email draft
 func PostConversationsEmailDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -4520,7 +4743,8 @@ func PostConversationsEmailDraft(
 	return out, nil
 }
 
-// PostConversationsEmailInboundmessages: Send an email to an external conversation. An external conversation is one where the provider is not PureCloud based. This endpoint allows the sender of the external email to reply or send a new message to the existing conversation. The new message will be treated as part of the existing conversation and chained to it.
+// PostConversationsEmailInboundmessages calls the POST /api/v2/conversations/emails/{conversationId}/inboundmessages endpoint.
+// Send an email to an external conversation. An external conversation is one where the provider is not PureCloud based. This endpoint allows the sender of the external email to reply or send a new message to the existing conversation. The new message will be treated as part of the existing conversation and chained to it.
 func PostConversationsEmailInboundmessages(
 	ctx context.Context,
 	c *client.Client,
@@ -4538,7 +4762,8 @@ func PostConversationsEmailInboundmessages(
 	return out, nil
 }
 
-// PostConversationsEmailMessages: Send an email reply
+// PostConversationsEmailMessages calls the POST /api/v2/conversations/emails/{conversationId}/messages endpoint.
+// Send an email reply
 func PostConversationsEmailMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -4556,7 +4781,8 @@ func PostConversationsEmailMessages(
 	return out, nil
 }
 
-// PostConversationsEmailMessagesDraftAttachmentsCopy: Copy attachments from an email message to the current draft.
+// PostConversationsEmailMessagesDraftAttachmentsCopy calls the POST /api/v2/conversations/emails/{conversationId}/messages/draft/attachments/copy endpoint.
+// Copy attachments from an email message to the current draft.
 func PostConversationsEmailMessagesDraftAttachmentsCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -4574,7 +4800,8 @@ func PostConversationsEmailMessagesDraftAttachmentsCopy(
 	return out, nil
 }
 
-// PostConversationsEmailMessagesDraftAttachmentsUploads: Create a URL to upload a message attachment file
+// PostConversationsEmailMessagesDraftAttachmentsUploads calls the POST /api/v2/conversations/emails/{conversationId}/messages/draft/attachments/uploads endpoint.
+// Create a URL to upload a message attachment file
 //
 // See https://developer.genesys.cloud/analyticsdatamanagement/uploads/upload-email-attachment-files for example usage.
 func PostConversationsEmailMessagesDraftAttachmentsUploads(
@@ -4594,7 +4821,8 @@ func PostConversationsEmailMessagesDraftAttachmentsUploads(
 	return out, nil
 }
 
-// PostConversationsEmailParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+// PostConversationsEmailParticipantCommunicationWrapup calls the POST /api/v2/conversations/emails/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Apply wrap-up for this conversation communication
 func PostConversationsEmailParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -4612,7 +4840,8 @@ func PostConversationsEmailParticipantCommunicationWrapup(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsEmailParticipantReplace: Replace this participant with the specified user and/or address
+// PostConversationsEmailParticipantReplace calls the POST /api/v2/conversations/emails/{conversationId}/participants/{participantId}/replace endpoint.
+// Replace this participant with the specified user and/or address
 func PostConversationsEmailParticipantReplace(
 	ctx context.Context,
 	c *client.Client,
@@ -4628,7 +4857,8 @@ func PostConversationsEmailParticipantReplace(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsEmailReconnect: Reconnect the user to the most recently disconnected customer on a fully disconnected email conversation
+// PostConversationsEmailReconnect calls the POST /api/v2/conversations/emails/{conversationId}/reconnect endpoint.
+// Reconnect the user to the most recently disconnected customer on a fully disconnected email conversation
 //
 // This request is not valid when using the Client Credentials OAuth grant.
 func PostConversationsEmailReconnect(
@@ -4643,7 +4873,8 @@ func PostConversationsEmailReconnect(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostConversationsEmailSummaries: Request an on-demand summary for an email conversation.
+// PostConversationsEmailSummaries calls the POST /api/v2/conversations/emails/{conversationId}/summaries endpoint.
+// Request an on-demand summary for an email conversation.
 func PostConversationsEmailSummaries(
 	ctx context.Context,
 	c *client.Client,
@@ -4661,7 +4892,8 @@ func PostConversationsEmailSummaries(
 	return out, nil
 }
 
-// PostConversationsEmails: Create an email conversation
+// PostConversationsEmails calls the POST /api/v2/conversations/emails endpoint.
+// Create an email conversation
 //
 // If the direction of the request is INBOUND, this will create an external conversation with a third party provider. If the direction of the the request is OUTBOUND, this will create a conversation to send outbound emails on behalf of a queue.
 func PostConversationsEmails(
@@ -4679,7 +4911,8 @@ func PostConversationsEmails(
 	return out, nil
 }
 
-// PostConversationsEmailsAgentless: Create an email conversation, per API
+// PostConversationsEmailsAgentless calls the POST /api/v2/conversations/emails/agentless endpoint.
+// Create an email conversation, per API
 func PostConversationsEmailsAgentless(
 	ctx context.Context,
 	c *client.Client,
@@ -4695,7 +4928,8 @@ func PostConversationsEmailsAgentless(
 	return out, nil
 }
 
-// PostConversationsFaxes: Create Fax Conversation
+// PostConversationsFaxes calls the POST /api/v2/conversations/faxes endpoint.
+// Create Fax Conversation
 func PostConversationsFaxes(
 	ctx context.Context,
 	c *client.Client,
@@ -4711,7 +4945,8 @@ func PostConversationsFaxes(
 	return out, nil
 }
 
-// PostConversationsKeyconfigurations: Setup configurations for encryption key creation
+// PostConversationsKeyconfigurations calls the POST /api/v2/conversations/keyconfigurations endpoint.
+// Setup configurations for encryption key creation
 func PostConversationsKeyconfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -4727,7 +4962,8 @@ func PostConversationsKeyconfigurations(
 	return out, nil
 }
 
-// PostConversationsKeyconfigurationsValidate: Validate encryption key configurations without saving it
+// PostConversationsKeyconfigurationsValidate calls the POST /api/v2/conversations/keyconfigurations/validate endpoint.
+// Validate encryption key configurations without saving it
 func PostConversationsKeyconfigurationsValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -4743,7 +4979,8 @@ func PostConversationsKeyconfigurationsValidate(
 	return out, nil
 }
 
-// PostConversationsMessageCommunicationMessages: Send message on existing conversation/communication. Only one message body field can be accepted, per request. Example: 1 textBody, 1 mediaId, or 1 messageTemplate.
+// PostConversationsMessageCommunicationMessages calls the POST /api/v2/conversations/messages/{conversationId}/communications/{communicationId}/messages endpoint.
+// Send message on existing conversation/communication. Only one message body field can be accepted, per request. Example: 1 textBody, 1 mediaId, or 1 messageTemplate.
 func PostConversationsMessageCommunicationMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -4763,7 +5000,8 @@ func PostConversationsMessageCommunicationMessages(
 	return out, nil
 }
 
-// PostConversationsMessageCommunicationMessagesMediaUploads: Create a URL to upload a message media file
+// PostConversationsMessageCommunicationMessagesMediaUploads calls the POST /api/v2/conversations/messages/{conversationId}/communications/{communicationId}/messages/media/uploads endpoint.
+// Create a URL to upload a message media file
 //
 // See https://developer.genesys.cloud/commdigital/digital/messagemediaupload/ for example usage.
 func PostConversationsMessageCommunicationMessagesMediaUploads(
@@ -4785,7 +5023,8 @@ func PostConversationsMessageCommunicationMessagesMediaUploads(
 	return out, nil
 }
 
-// PostConversationsMessageCommunicationSocialmediaMessages: Send a social media message on existing conversation/communication.
+// PostConversationsMessageCommunicationSocialmediaMessages calls the POST /api/v2/conversations/messages/{conversationId}/communications/{communicationId}/socialmedia/messages endpoint.
+// Send a social media message on existing conversation/communication.
 func PostConversationsMessageCommunicationSocialmediaMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -4805,7 +5044,8 @@ func PostConversationsMessageCommunicationSocialmediaMessages(
 	return out, nil
 }
 
-// PostConversationsMessageCommunicationTyping: Send message typing event for existing conversation/communication.
+// PostConversationsMessageCommunicationTyping calls the POST /api/v2/conversations/messages/{conversationId}/communications/{communicationId}/typing endpoint.
+// Send message typing event for existing conversation/communication.
 func PostConversationsMessageCommunicationTyping(
 	ctx context.Context,
 	c *client.Client,
@@ -4821,7 +5061,8 @@ func PostConversationsMessageCommunicationTyping(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsMessageInboundOpenEvent: Send an inbound Open Event Message
+// PostConversationsMessageInboundOpenEvent calls the POST /api/v2/conversations/messages/{integrationId}/inbound/open/event endpoint.
+// Send an inbound Open Event Message
 //
 // Send an inbound event message to an Open Messaging integration. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will either generate a new Conversation, or be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 func PostConversationsMessageInboundOpenEvent(
@@ -4845,7 +5086,8 @@ type PostConversationsMessageInboundOpenMessageOptions struct {
 	PrefetchConversationId *bool
 }
 
-// PostConversationsMessageInboundOpenMessage: Send inbound Open Message
+// PostConversationsMessageInboundOpenMessage calls the POST /api/v2/conversations/messages/{integrationId}/inbound/open/message endpoint.
+// Send inbound Open Message
 //
 // Send an inbound message to an Open Messaging integration. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will either generate a new Conversation, or be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 func PostConversationsMessageInboundOpenMessage(
@@ -4871,7 +5113,8 @@ func PostConversationsMessageInboundOpenMessage(
 	return out, nil
 }
 
-// PostConversationsMessageInboundOpenReceipt: Send an inbound Open Receipt Message
+// PostConversationsMessageInboundOpenReceipt calls the POST /api/v2/conversations/messages/{integrationId}/inbound/open/receipt endpoint.
+// Send an inbound Open Receipt Message
 //
 // Send an inbound open Receipt to an Open Messaging integration. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will either generate a new Conversation, or be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 func PostConversationsMessageInboundOpenReceipt(
@@ -4891,7 +5134,8 @@ func PostConversationsMessageInboundOpenReceipt(
 	return out, nil
 }
 
-// PostConversationsMessageInboundOpenStructuredResponse: Send inbound Open Response
+// PostConversationsMessageInboundOpenStructuredResponse calls the POST /api/v2/conversations/messages/{integrationId}/inbound/open/structured/response endpoint.
+// Send inbound Open Response
 //
 // Send an inbound response for a structured message to an Open Messaging integration. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 func PostConversationsMessageInboundOpenStructuredResponse(
@@ -4911,7 +5155,8 @@ func PostConversationsMessageInboundOpenStructuredResponse(
 	return out, nil
 }
 
-// PostConversationsMessageMessagesBulk: Get messages in batch
+// PostConversationsMessageMessagesBulk calls the POST /api/v2/conversations/messages/{conversationId}/messages/bulk endpoint.
+// Get messages in batch
 //
 // The path parameter [conversationId] should contain the conversationId of the conversation being filtered. The body should contain the messageId(s) of messages being requested. For example: ["a3069a33b-bbb1-4703-9d68-061d9e9db96e", "55bc6be3-078c-4a49-a4e6-1e05776ed7e8"]. The max messages you can request in the body is 1,000. Best practice is to limit to only the messages you need in each request, rather than request large batches by default.
 func PostConversationsMessageMessagesBulk(
@@ -4931,7 +5176,8 @@ func PostConversationsMessageMessagesBulk(
 	return out, nil
 }
 
-// PostConversationsMessageParticipantCommunicationSummaries: Request an on-demand summary for a message communication.
+// PostConversationsMessageParticipantCommunicationSummaries calls the POST /api/v2/conversations/messages/{conversationId}/participants/{participantId}/communications/{communicationId}/summaries endpoint.
+// Request an on-demand summary for a message communication.
 func PostConversationsMessageParticipantCommunicationSummaries(
 	ctx context.Context,
 	c *client.Client,
@@ -4953,7 +5199,8 @@ func PostConversationsMessageParticipantCommunicationSummaries(
 	return out, nil
 }
 
-// PostConversationsMessageParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+// PostConversationsMessageParticipantCommunicationWrapup calls the POST /api/v2/conversations/messages/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Apply wrap-up for this conversation communication
 func PostConversationsMessageParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -4971,7 +5218,8 @@ func PostConversationsMessageParticipantCommunicationWrapup(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsMessageParticipantMonitor: Listen in on the conversation from the point of view of a given participant.
+// PostConversationsMessageParticipantMonitor calls the POST /api/v2/conversations/messages/{conversationId}/participants/{participantId}/monitor endpoint.
+// Listen in on the conversation from the point of view of a given participant.
 func PostConversationsMessageParticipantMonitor(
 	ctx context.Context,
 	c *client.Client,
@@ -4986,7 +5234,8 @@ func PostConversationsMessageParticipantMonitor(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostConversationsMessageParticipantReplace: Replace this participant with the specified user and/or address
+// PostConversationsMessageParticipantReplace calls the POST /api/v2/conversations/messages/{conversationId}/participants/{participantId}/replace endpoint.
+// Replace this participant with the specified user and/or address
 func PostConversationsMessageParticipantReplace(
 	ctx context.Context,
 	c *client.Client,
@@ -5002,7 +5251,8 @@ func PostConversationsMessageParticipantReplace(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsMessageParticipantTakeover: The User performing this action will takeover the conversation from the participant specified.
+// PostConversationsMessageParticipantTakeover calls the POST /api/v2/conversations/messages/{conversationId}/participants/{participantId}/takeover endpoint.
+// The User performing this action will takeover the conversation from the participant specified.
 //
 // This operation allows a user performing the action to take over a conversation from the participant specified. The user must be monitoring the participant and must have the necessary permissions to perform the takeover action.
 func PostConversationsMessageParticipantTakeover(
@@ -5019,7 +5269,8 @@ func PostConversationsMessageParticipantTakeover(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostConversationsMessages: Create an outbound messaging conversation.
+// PostConversationsMessages calls the POST /api/v2/conversations/messages endpoint.
+// Create an outbound messaging conversation.
 //
 // If there is an existing conversation between the remote address and the address associated with the queue specified in createOutboundRequest then the result of this request depends on the state of that conversation and the useExistingConversation field of createOutboundRequest. If the existing conversation is in alerting or connected state, then the request will fail. If the existing conversation is disconnected but still within the conversation window then the request will fail unless useExistingConversation is set to true.
 func PostConversationsMessages(
@@ -5037,7 +5288,8 @@ func PostConversationsMessages(
 	return out, nil
 }
 
-// PostConversationsMessagesAgentless: Send an agentless outbound message
+// PostConversationsMessagesAgentless calls the POST /api/v2/conversations/messages/agentless endpoint.
+// Send an agentless outbound message
 //
 // Send an agentless (api participant) outbound message using a client credential grant. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. If there is already a connected conversation between the 'fromAddress' and recipient specified, the 'useExistingActiveConversation' param can be used to barge in to the ongoing conversation.
 func PostConversationsMessagesAgentless(
@@ -5055,7 +5307,8 @@ func PostConversationsMessagesAgentless(
 	return out, nil
 }
 
-// PostConversationsMessagesInboundOpen: Send an inbound Open Message
+// PostConversationsMessagesInboundOpen calls the POST /api/v2/conversations/messages/inbound/open endpoint.
+// Send an inbound Open Message
 //
 // [This API is deprecated. Instead, use 1. POST /api/v2/conversations/messages/{integrationId}/inbound/open/event, if you want to send an inbound Open Event Message 2. POST /api/v2/conversations/messages/{integrationId}/inbound/open/message, if you want to send an inbound Open Message 3. POST /api/v2/conversations/messages/{integrationId}/inbound/open/receipt, to send an inbound Open Receipt Message]  In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will either generate a new Conversation, or be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 //
@@ -5075,7 +5328,8 @@ func PostConversationsMessagesInboundOpen(
 	return out, nil
 }
 
-// PostConversationsMessagingIntegrationsApple: Create Apple Integration
+// PostConversationsMessagingIntegrationsApple calls the POST /api/v2/conversations/messaging/integrations/apple endpoint.
+// Create Apple Integration
 func PostConversationsMessagingIntegrationsApple(
 	ctx context.Context,
 	c *client.Client,
@@ -5091,7 +5345,8 @@ func PostConversationsMessagingIntegrationsApple(
 	return out, nil
 }
 
-// PostConversationsMessagingIntegrationsFacebook: Create a Facebook Integration
+// PostConversationsMessagingIntegrationsFacebook calls the POST /api/v2/conversations/messaging/integrations/facebook endpoint.
+// Create a Facebook Integration
 func PostConversationsMessagingIntegrationsFacebook(
 	ctx context.Context,
 	c *client.Client,
@@ -5107,7 +5362,8 @@ func PostConversationsMessagingIntegrationsFacebook(
 	return out, nil
 }
 
-// PostConversationsMessagingIntegrationsInstagram: Create Instagram Integration
+// PostConversationsMessagingIntegrationsInstagram calls the POST /api/v2/conversations/messaging/integrations/instagram endpoint.
+// Create Instagram Integration
 func PostConversationsMessagingIntegrationsInstagram(
 	ctx context.Context,
 	c *client.Client,
@@ -5123,7 +5379,8 @@ func PostConversationsMessagingIntegrationsInstagram(
 	return out, nil
 }
 
-// PostConversationsMessagingIntegrationsOpen: Create an Open messaging integration
+// PostConversationsMessagingIntegrationsOpen calls the POST /api/v2/conversations/messaging/integrations/open endpoint.
+// Create an Open messaging integration
 //
 // See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func PostConversationsMessagingIntegrationsOpen(
@@ -5141,7 +5398,8 @@ func PostConversationsMessagingIntegrationsOpen(
 	return out, nil
 }
 
-// PostConversationsMessagingIntegrationsTwitter: Create Twitter Integration
+// PostConversationsMessagingIntegrationsTwitter calls the POST /api/v2/conversations/messaging/integrations/twitter endpoint.
+// Create Twitter Integration
 func PostConversationsMessagingIntegrationsTwitter(
 	ctx context.Context,
 	c *client.Client,
@@ -5157,7 +5415,8 @@ func PostConversationsMessagingIntegrationsTwitter(
 	return out, nil
 }
 
-// PostConversationsMessagingIntegrationsWhatsapp: [This API is deprecated. Use POST /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup instead] Create a WhatsApp Integration
+// PostConversationsMessagingIntegrationsWhatsapp calls the POST /api/v2/conversations/messaging/integrations/whatsapp endpoint.
+// [This API is deprecated. Use POST /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup instead] Create a WhatsApp Integration
 //
 // [This API is deprecated. Use POST /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup instead] You must be approved by WhatsApp to use this feature. Your approved e164-formatted phone number and valid WhatsApp certificate for your number are required. Your WhatsApp certificate must have valid base64 encoding. Please paste carefully and do not add any leading or trailing spaces. Do not alter any characters. An integration must be activated within 7 days of certificate generation. If you cannot complete the addition and activation of the number within 7 days, please obtain a new certificate before creating the integration. Integrations created with an invalid number or certificate may immediately incur additional integration fees. Please carefully enter your number and certificate as described.
 //
@@ -5177,7 +5436,8 @@ func PostConversationsMessagingIntegrationsWhatsapp(
 	return out, nil
 }
 
-// PostConversationsMessagingIntegrationsWhatsappEmbeddedsignup: Create a WhatsApp Integration using the WhatsApp embedded signup flow
+// PostConversationsMessagingIntegrationsWhatsappEmbeddedsignup calls the POST /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup endpoint.
+// Create a WhatsApp Integration using the WhatsApp embedded signup flow
 //
 // Use the access token (Embedded Signup v2) or the OAuth code and session_info IDs (Embedded Signup v4) from the embedded signup flow. Creation is asynchronous; poll GET until createStatus is Completed. Embedded Signup v2: name is required; select an E.164 number from availablePhoneNumbers and pass it to PATCH. Embedded Signup v4: name is optional; activate with pin only.
 func PostConversationsMessagingIntegrationsWhatsappEmbeddedsignup(
@@ -5195,7 +5455,8 @@ func PostConversationsMessagingIntegrationsWhatsappEmbeddedsignup(
 	return out, nil
 }
 
-// PostConversationsMessagingSettings: Create a messaging setting
+// PostConversationsMessagingSettings calls the POST /api/v2/conversations/messaging/settings endpoint.
+// Create a messaging setting
 func PostConversationsMessagingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -5211,7 +5472,8 @@ func PostConversationsMessagingSettings(
 	return out, nil
 }
 
-// PostConversationsMessagingSupportedcontent: Create a Supported Content profile
+// PostConversationsMessagingSupportedcontent calls the POST /api/v2/conversations/messaging/supportedcontent endpoint.
+// Create a Supported Content profile
 func PostConversationsMessagingSupportedcontent(
 	ctx context.Context,
 	c *client.Client,
@@ -5227,7 +5489,8 @@ func PostConversationsMessagingSupportedcontent(
 	return out, nil
 }
 
-// PostConversationsParticipantsAttributesSearch: Search conversations
+// PostConversationsParticipantsAttributesSearch calls the POST /api/v2/conversations/participants/attributes/search endpoint.
+// Search conversations
 func PostConversationsParticipantsAttributesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -5243,7 +5506,8 @@ func PostConversationsParticipantsAttributesSearch(
 	return out, nil
 }
 
-// PostConversationsScreenshareParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+// PostConversationsScreenshareParticipantCommunicationWrapup calls the POST /api/v2/conversations/screenshares/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Apply wrap-up for this conversation communication
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -5265,7 +5529,8 @@ func PostConversationsScreenshareParticipantCommunicationWrapup(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsSocialParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+// PostConversationsSocialParticipantCommunicationWrapup calls the POST /api/v2/conversations/socials/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Apply wrap-up for this conversation communication
 func PostConversationsSocialParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -5283,7 +5548,8 @@ func PostConversationsSocialParticipantCommunicationWrapup(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsVideoParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+// PostConversationsVideoParticipantCommunicationWrapup calls the POST /api/v2/conversations/videos/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup endpoint.
+// Apply wrap-up for this conversation communication
 func PostConversationsVideoParticipantCommunicationWrapup(
 	ctx context.Context,
 	c *client.Client,
@@ -5301,7 +5567,8 @@ func PostConversationsVideoParticipantCommunicationWrapup(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsVideosMeetings: Generate a meetingId for a given conferenceId
+// PostConversationsVideosMeetings calls the POST /api/v2/conversations/videos/meetings endpoint.
+// Generate a meetingId for a given conferenceId
 func PostConversationsVideosMeetings(
 	ctx context.Context,
 	c *client.Client,
@@ -5317,7 +5584,8 @@ func PostConversationsVideosMeetings(
 	return out, nil
 }
 
-// PutConversationAccessattributes: Set the access attributes on a conversation.
+// PutConversationAccessattributes calls the PUT /api/v2/conversations/{conversationId}/accessattributes endpoint.
+// Set the access attributes on a conversation.
 func PutConversationAccessattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -5335,7 +5603,8 @@ func PutConversationAccessattributes(
 	return out, nil
 }
 
-// PutConversationCustomattributes: Create or update a single custom attributes record. Updating replaces all data with the provided fields.
+// PutConversationCustomattributes calls the PUT /api/v2/conversations/{conversationId}/customattributes endpoint.
+// Create or update a single custom attributes record. Updating replaces all data with the provided fields.
 func PutConversationCustomattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -5353,7 +5622,8 @@ func PutConversationCustomattributes(
 	return out, nil
 }
 
-// PutConversationCustomattributesBulk: Create or update a list of custom attributes records. Updating replaces all data with the provided fields.
+// PutConversationCustomattributesBulk calls the PUT /api/v2/conversations/{conversationId}/customattributes/bulk endpoint.
+// Create or update a list of custom attributes records. Updating replaces all data with the provided fields.
 func PutConversationCustomattributesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -5371,7 +5641,8 @@ func PutConversationCustomattributesBulk(
 	return out, nil
 }
 
-// PutConversationParticipantFlaggedreason: Set flagged reason on conversation participant to indicate bad conversation quality.
+// PutConversationParticipantFlaggedreason calls the PUT /api/v2/conversations/{conversationId}/participants/{participantId}/flaggedreason endpoint.
+// Set flagged reason on conversation participant to indicate bad conversation quality.
 func PutConversationParticipantFlaggedreason(
 	ctx context.Context,
 	c *client.Client,
@@ -5386,7 +5657,8 @@ func PutConversationParticipantFlaggedreason(
 	return c.DoJSON(ctx, "PUT", path, query, nil, nil)
 }
 
-// PutConversationSecureattributes: Set the secure attributes on a conversation.
+// PutConversationSecureattributes calls the PUT /api/v2/conversations/{conversationId}/secureattributes endpoint.
+// Set the secure attributes on a conversation.
 func PutConversationSecureattributes(
 	ctx context.Context,
 	c *client.Client,
@@ -5404,7 +5676,8 @@ func PutConversationSecureattributes(
 	return out, nil
 }
 
-// PutConversationTags: Update the tags on a conversation.
+// PutConversationTags calls the PUT /api/v2/conversations/{conversationId}/tags endpoint.
+// Update the tags on a conversation.
 func PutConversationTags(
 	ctx context.Context,
 	c *client.Client,
@@ -5422,7 +5695,8 @@ func PutConversationTags(
 	return out, nil
 }
 
-// PutConversationsCallParticipantCommunicationUuidata: Set uuiData to be sent on future commands.
+// PutConversationsCallParticipantCommunicationUuidata calls the PUT /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/uuidata endpoint.
+// Set uuiData to be sent on future commands.
 func PutConversationsCallParticipantCommunicationUuidata(
 	ctx context.Context,
 	c *client.Client,
@@ -5444,7 +5718,8 @@ func PutConversationsCallParticipantCommunicationUuidata(
 	return out, nil
 }
 
-// PutConversationsCallRecordingstate: Update a conversation by setting its recording state
+// PutConversationsCallRecordingstate calls the PUT /api/v2/conversations/calls/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 func PutConversationsCallRecordingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -5462,7 +5737,8 @@ func PutConversationsCallRecordingstate(
 	return out, nil
 }
 
-// PutConversationsCallbackRecordingstate: Update a conversation by setting its recording state
+// PutConversationsCallbackRecordingstate calls the PUT /api/v2/conversations/callbacks/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 func PutConversationsCallbackRecordingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -5480,7 +5756,8 @@ func PutConversationsCallbackRecordingstate(
 	return out, nil
 }
 
-// PutConversationsCobrowsesessionRecordingstate: Update a conversation by setting its recording state
+// PutConversationsCobrowsesessionRecordingstate calls the PUT /api/v2/conversations/cobrowsesessions/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -5502,7 +5779,8 @@ func PutConversationsCobrowsesessionRecordingstate(
 	return out, nil
 }
 
-// PutConversationsCustomattributesSchema: Update a schema
+// PutConversationsCustomattributesSchema calls the PUT /api/v2/conversations/customattributes/schemas/{schemaId} endpoint.
+// Update a schema
 func PutConversationsCustomattributesSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -5520,7 +5798,8 @@ func PutConversationsCustomattributesSchema(
 	return out, nil
 }
 
-// PutConversationsEmailMessagesDraft: Update conversation draft reply
+// PutConversationsEmailMessagesDraft calls the PUT /api/v2/conversations/emails/{conversationId}/messages/draft endpoint.
+// Update conversation draft reply
 func PutConversationsEmailMessagesDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -5538,7 +5817,8 @@ func PutConversationsEmailMessagesDraft(
 	return out, nil
 }
 
-// PutConversationsEmailRecordingstate: Update a conversation by setting its recording state
+// PutConversationsEmailRecordingstate calls the PUT /api/v2/conversations/emails/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 func PutConversationsEmailRecordingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -5556,7 +5836,8 @@ func PutConversationsEmailRecordingstate(
 	return out, nil
 }
 
-// PutConversationsKeyconfiguration: Update the encryption key configurations
+// PutConversationsKeyconfiguration calls the PUT /api/v2/conversations/keyconfigurations/{keyconfigurationsId} endpoint.
+// Update the encryption key configurations
 func PutConversationsKeyconfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -5574,7 +5855,8 @@ func PutConversationsKeyconfiguration(
 	return out, nil
 }
 
-// PutConversationsMessageRecordingstate: Update a conversation by setting its recording state
+// PutConversationsMessageRecordingstate calls the PUT /api/v2/conversations/messages/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 func PutConversationsMessageRecordingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -5592,7 +5874,8 @@ func PutConversationsMessageRecordingstate(
 	return out, nil
 }
 
-// PutConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId: Create an identity resolution settings for a Apple messaging integration
+// PutConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId calls the PUT /api/v2/conversations/messaging/identityresolution/integrations/apple/{integrationId} endpoint.
+// Create an identity resolution settings for a Apple messaging integration
 func PutConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -5610,7 +5893,8 @@ func PutConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId(
 	return out, nil
 }
 
-// PutConversationsMessagingIdentityresolutionIntegrationsFacebookIntegrationId: Create an identity resolution settings for a Facebook messaging integration
+// PutConversationsMessagingIdentityresolutionIntegrationsFacebookIntegrationId calls the PUT /api/v2/conversations/messaging/identityresolution/integrations/facebook/{integrationId} endpoint.
+// Create an identity resolution settings for a Facebook messaging integration
 func PutConversationsMessagingIdentityresolutionIntegrationsFacebookIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -5628,7 +5912,8 @@ func PutConversationsMessagingIdentityresolutionIntegrationsFacebookIntegrationI
 	return out, nil
 }
 
-// PutConversationsMessagingIdentityresolutionIntegrationsInstagramIntegrationId: Create identity resolution settings for an Instagram messaging integration
+// PutConversationsMessagingIdentityresolutionIntegrationsInstagramIntegrationId calls the PUT /api/v2/conversations/messaging/identityresolution/integrations/instagram/{integrationId} endpoint.
+// Create identity resolution settings for an Instagram messaging integration
 func PutConversationsMessagingIdentityresolutionIntegrationsInstagramIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -5646,7 +5931,8 @@ func PutConversationsMessagingIdentityresolutionIntegrationsInstagramIntegration
 	return out, nil
 }
 
-// PutConversationsMessagingIdentityresolutionIntegrationsOpenIntegrationId: Update an open messaging integration Identity Resolution settings
+// PutConversationsMessagingIdentityresolutionIntegrationsOpenIntegrationId calls the PUT /api/v2/conversations/messaging/identityresolution/integrations/open/{integrationId} endpoint.
+// Update an open messaging integration Identity Resolution settings
 func PutConversationsMessagingIdentityresolutionIntegrationsOpenIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -5664,7 +5950,8 @@ func PutConversationsMessagingIdentityresolutionIntegrationsOpenIntegrationId(
 	return out, nil
 }
 
-// PutConversationsMessagingIdentityresolutionIntegrationsTwitterIntegrationId: Create an identity resolution settings for an X (Formally Twitter) messaging integration
+// PutConversationsMessagingIdentityresolutionIntegrationsTwitterIntegrationId calls the PUT /api/v2/conversations/messaging/identityresolution/integrations/twitter/{integrationId} endpoint.
+// Create an identity resolution settings for an X (Formally Twitter) messaging integration
 func PutConversationsMessagingIdentityresolutionIntegrationsTwitterIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -5682,7 +5969,8 @@ func PutConversationsMessagingIdentityresolutionIntegrationsTwitterIntegrationId
 	return out, nil
 }
 
-// PutConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationId: Update a whatsApp integration Identity Resolution settings
+// PutConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationId calls the PUT /api/v2/conversations/messaging/identityresolution/integrations/whatsapp/{integrationId} endpoint.
+// Update a whatsApp integration Identity Resolution settings
 func PutConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -5700,7 +5988,8 @@ func PutConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationI
 	return out, nil
 }
 
-// PutConversationsMessagingSettingsDefault: Set the organization's default setting that may be applied to to integrations without settings
+// PutConversationsMessagingSettingsDefault calls the PUT /api/v2/conversations/messaging/settings/default endpoint.
+// Set the organization's default setting that may be applied to to integrations without settings
 //
 // When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be assigned to it.
 func PutConversationsMessagingSettingsDefault(
@@ -5718,7 +6007,8 @@ func PutConversationsMessagingSettingsDefault(
 	return out, nil
 }
 
-// PutConversationsMessagingSupportedcontentDefault: Set the organization's default supported content profile that may be assigned to an integration when it is created.
+// PutConversationsMessagingSupportedcontentDefault calls the PUT /api/v2/conversations/messaging/supportedcontent/default endpoint.
+// Set the organization's default supported content profile that may be assigned to an integration when it is created.
 //
 // When an integration is created a supported content ID may be assigned to it. If the supported content ID is not supplied, the default supported content profile will be assigned to it.
 func PutConversationsMessagingSupportedcontentDefault(
@@ -5736,7 +6026,8 @@ func PutConversationsMessagingSupportedcontentDefault(
 	return out, nil
 }
 
-// PutConversationsMessagingThreadingtimeline: Update conversation threading window timeline for each messaging type
+// PutConversationsMessagingThreadingtimeline calls the PUT /api/v2/conversations/messaging/threadingtimeline endpoint.
+// Update conversation threading window timeline for each messaging type
 //
 // PUT Conversation messaging threading timeline is intended to set the conversation threading settings for ALL messengerTypes. If you omit a messengerType in the request body then the setting for that messengerType will use the platform default value. The PUT replaces the existing setting(s) that were previously set for each messengerType.
 func PutConversationsMessagingThreadingtimeline(
@@ -5754,7 +6045,8 @@ func PutConversationsMessagingThreadingtimeline(
 	return out, nil
 }
 
-// PutConversationsScreenshareRecordingstate: Update a conversation by setting its recording state
+// PutConversationsScreenshareRecordingstate calls the PUT /api/v2/conversations/screenshares/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 //
 // This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
@@ -5776,7 +6068,8 @@ func PutConversationsScreenshareRecordingstate(
 	return out, nil
 }
 
-// PutConversationsSocialRecordingstate: Update a conversation by setting its recording state
+// PutConversationsSocialRecordingstate calls the PUT /api/v2/conversations/socials/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 func PutConversationsSocialRecordingstate(
 	ctx context.Context,
 	c *client.Client,
@@ -5794,7 +6087,8 @@ func PutConversationsSocialRecordingstate(
 	return out, nil
 }
 
-// PutConversationsVideoRecordingstate: Update a conversation by setting its recording state
+// PutConversationsVideoRecordingstate calls the PUT /api/v2/conversations/videos/{conversationId}/recordingstate endpoint.
+// Update a conversation by setting its recording state
 func PutConversationsVideoRecordingstate(
 	ctx context.Context,
 	c *client.Client,

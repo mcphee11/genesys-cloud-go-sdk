@@ -13,7 +13,8 @@ type DeleteBusinessrulesDecisiontableOptions struct {
 	ForceDelete *bool
 }
 
-// DeleteBusinessrulesDecisiontable: Delete a decision table
+// DeleteBusinessrulesDecisiontable calls the DELETE /api/v2/businessrules/decisiontables/{tableId} endpoint.
+// Delete a decision table
 func DeleteBusinessrulesDecisiontable(
 	ctx context.Context,
 	c *client.Client,
@@ -32,7 +33,8 @@ func DeleteBusinessrulesDecisiontable(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteBusinessrulesDecisiontableExport: Delete an export job for a decision table
+// DeleteBusinessrulesDecisiontableExport calls the DELETE /api/v2/businessrules/decisiontables/{tableId}/exports/{exportJobId} endpoint.
+// Delete an export job for a decision table
 func DeleteBusinessrulesDecisiontableExport(
 	ctx context.Context,
 	c *client.Client,
@@ -47,7 +49,8 @@ func DeleteBusinessrulesDecisiontableExport(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteBusinessrulesDecisiontableImport: Delete decision table row import job
+// DeleteBusinessrulesDecisiontableImport calls the DELETE /api/v2/businessrules/decisiontables/{tableId}/imports/{importJobId} endpoint.
+// Delete decision table row import job
 func DeleteBusinessrulesDecisiontableImport(
 	ctx context.Context,
 	c *client.Client,
@@ -62,7 +65,8 @@ func DeleteBusinessrulesDecisiontableImport(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteBusinessrulesDecisiontableVersion: Delete a decision table version
+// DeleteBusinessrulesDecisiontableVersion calls the DELETE /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion} endpoint.
+// Delete a decision table version
 func DeleteBusinessrulesDecisiontableVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -77,7 +81,8 @@ func DeleteBusinessrulesDecisiontableVersion(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteBusinessrulesDecisiontableVersionRow: Delete a decision table row
+// DeleteBusinessrulesDecisiontableVersionRow calls the DELETE /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/{rowId} endpoint.
+// Delete a decision table row
 //
 // Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func DeleteBusinessrulesDecisiontableVersionRow(
@@ -96,7 +101,8 @@ func DeleteBusinessrulesDecisiontableVersionRow(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteBusinessrulesDecisiontableVersionSnapshot: Deletes a decision table version snapshot
+// DeleteBusinessrulesDecisiontableVersionSnapshot calls the DELETE /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/snapshot endpoint.
+// Deletes a decision table version snapshot
 func DeleteBusinessrulesDecisiontableVersionSnapshot(
 	ctx context.Context,
 	c *client.Client,
@@ -111,7 +117,8 @@ func DeleteBusinessrulesDecisiontableVersionSnapshot(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteBusinessrulesSchema: Delete a schema
+// DeleteBusinessrulesSchema calls the DELETE /api/v2/businessrules/schemas/{schemaId} endpoint.
+// Delete a schema
 func DeleteBusinessrulesSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -124,7 +131,8 @@ func DeleteBusinessrulesSchema(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetBusinessrulesDecisiontable: Get a decision table
+// GetBusinessrulesDecisiontable calls the GET /api/v2/businessrules/decisiontables/{tableId} endpoint.
+// Get a decision table
 func GetBusinessrulesDecisiontable(
 	ctx context.Context,
 	c *client.Client,
@@ -141,7 +149,8 @@ func GetBusinessrulesDecisiontable(
 	return out, nil
 }
 
-// GetBusinessrulesDecisiontableExport: Get an export job for a decision table
+// GetBusinessrulesDecisiontableExport calls the GET /api/v2/businessrules/decisiontables/{tableId}/exports/{exportJobId} endpoint.
+// Get an export job for a decision table
 func GetBusinessrulesDecisiontableExport(
 	ctx context.Context,
 	c *client.Client,
@@ -165,7 +174,8 @@ type GetBusinessrulesDecisiontableExportsOptions struct {
 	PageSize *string
 }
 
-// GetBusinessrulesDecisiontableExports: List export jobs for a decision table
+// GetBusinessrulesDecisiontableExports calls the GET /api/v2/businessrules/decisiontables/{tableId}/exports endpoint.
+// List export jobs for a decision table
 func GetBusinessrulesDecisiontableExports(
 	ctx context.Context,
 	c *client.Client,
@@ -191,7 +201,8 @@ func GetBusinessrulesDecisiontableExports(
 	return out, nil
 }
 
-// GetBusinessrulesDecisiontableImport: Get decision table row import job
+// GetBusinessrulesDecisiontableImport calls the GET /api/v2/businessrules/decisiontables/{tableId}/imports/{importJobId} endpoint.
+// Get decision table row import job
 func GetBusinessrulesDecisiontableImport(
 	ctx context.Context,
 	c *client.Client,
@@ -215,7 +226,8 @@ type GetBusinessrulesDecisiontableImportsOptions struct {
 	PageSize *string
 }
 
-// GetBusinessrulesDecisiontableImports: List decision table row import jobs
+// GetBusinessrulesDecisiontableImports calls the GET /api/v2/businessrules/decisiontables/{tableId}/imports endpoint.
+// List decision table row import jobs
 func GetBusinessrulesDecisiontableImports(
 	ctx context.Context,
 	c *client.Client,
@@ -241,7 +253,8 @@ func GetBusinessrulesDecisiontableImports(
 	return out, nil
 }
 
-// GetBusinessrulesDecisiontableVersion: Get a decision table version
+// GetBusinessrulesDecisiontableVersion calls the GET /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion} endpoint.
+// Get a decision table version
 func GetBusinessrulesDecisiontableVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -260,7 +273,8 @@ func GetBusinessrulesDecisiontableVersion(
 	return out, nil
 }
 
-// GetBusinessrulesDecisiontableVersionRow: Get a decision table row
+// GetBusinessrulesDecisiontableVersionRow calls the GET /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/{rowId} endpoint.
+// Get a decision table row
 func GetBusinessrulesDecisiontableVersionRow(
 	ctx context.Context,
 	c *client.Client,
@@ -286,7 +300,8 @@ type GetBusinessrulesDecisiontableVersionRowsOptions struct {
 	PageSize   *string
 }
 
-// GetBusinessrulesDecisiontableVersionRows: Get a list of decision table rows.
+// GetBusinessrulesDecisiontableVersionRows calls the GET /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows endpoint.
+// Get a list of decision table rows.
 func GetBusinessrulesDecisiontableVersionRows(
 	ctx context.Context,
 	c *client.Client,
@@ -321,7 +336,8 @@ type GetBusinessrulesDecisiontableVersionsOptions struct {
 	HasSnapshot *bool
 }
 
-// GetBusinessrulesDecisiontableVersions: Get a list of decision table versions
+// GetBusinessrulesDecisiontableVersions calls the GET /api/v2/businessrules/decisiontables/{tableId}/versions endpoint.
+// Get a list of decision table versions
 func GetBusinessrulesDecisiontableVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -362,7 +378,8 @@ type GetBusinessrulesDecisiontablesOptions struct {
 	Name        *string
 }
 
-// GetBusinessrulesDecisiontables: Get a list of decision tables.
+// GetBusinessrulesDecisiontables calls the GET /api/v2/businessrules/decisiontables endpoint.
+// Get a list of decision tables.
 func GetBusinessrulesDecisiontables(
 	ctx context.Context,
 	c *client.Client,
@@ -404,7 +421,8 @@ type GetBusinessrulesDecisiontablesSearchOptions struct {
 	Ids                  []string
 }
 
-// GetBusinessrulesDecisiontablesSearch: Search for decision tables.
+// GetBusinessrulesDecisiontablesSearch calls the GET /api/v2/businessrules/decisiontables/search endpoint.
+// Search for decision tables.
 func GetBusinessrulesDecisiontablesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -447,7 +465,8 @@ func GetBusinessrulesDecisiontablesSearch(
 	return out, nil
 }
 
-// GetBusinessrulesSchema: Get a schema
+// GetBusinessrulesSchema calls the GET /api/v2/businessrules/schemas/{schemaId} endpoint.
+// Get a schema
 func GetBusinessrulesSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -464,7 +483,8 @@ func GetBusinessrulesSchema(
 	return out, nil
 }
 
-// GetBusinessrulesSchemaVersion: Get a schema version
+// GetBusinessrulesSchemaVersion calls the GET /api/v2/businessrules/schemas/{schemaId}/versions/{schemaVersion} endpoint.
+// Get a schema version
 func GetBusinessrulesSchemaVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -489,7 +509,8 @@ type GetBusinessrulesSchemaVersionsOptions struct {
 	PageSize *string
 }
 
-// GetBusinessrulesSchemaVersions: List schema versions
+// GetBusinessrulesSchemaVersions calls the GET /api/v2/businessrules/schemas/{schemaId}/versions endpoint.
+// List schema versions
 func GetBusinessrulesSchemaVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -518,7 +539,8 @@ func GetBusinessrulesSchemaVersions(
 	return out, nil
 }
 
-// GetBusinessrulesSchemas: Get a list of schemas.
+// GetBusinessrulesSchemas calls the GET /api/v2/businessrules/schemas endpoint.
+// Get a list of schemas.
 func GetBusinessrulesSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -533,7 +555,8 @@ func GetBusinessrulesSchemas(
 	return out, nil
 }
 
-// GetBusinessrulesSchemasCoretype: Get a specific named core type.
+// GetBusinessrulesSchemasCoretype calls the GET /api/v2/businessrules/schemas/coretypes/{coreTypeName} endpoint.
+// Get a specific named core type.
 func GetBusinessrulesSchemasCoretype(
 	ctx context.Context,
 	c *client.Client,
@@ -550,7 +573,8 @@ func GetBusinessrulesSchemasCoretype(
 	return out, nil
 }
 
-// GetBusinessrulesSchemasCoretypes: Get the core types from which all schemas are built.
+// GetBusinessrulesSchemasCoretypes calls the GET /api/v2/businessrules/schemas/coretypes endpoint.
+// Get the core types from which all schemas are built.
 func GetBusinessrulesSchemasCoretypes(
 	ctx context.Context,
 	c *client.Client,
@@ -565,7 +589,8 @@ func GetBusinessrulesSchemasCoretypes(
 	return out, nil
 }
 
-// PatchBusinessrulesDecisiontable: Update a decision table
+// PatchBusinessrulesDecisiontable calls the PATCH /api/v2/businessrules/decisiontables/{tableId} endpoint.
+// Update a decision table
 //
 // Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PatchBusinessrulesDecisiontable(
@@ -585,7 +610,8 @@ func PatchBusinessrulesDecisiontable(
 	return out, nil
 }
 
-// PatchBusinessrulesDecisiontableImport: Update decision table row import job
+// PatchBusinessrulesDecisiontableImport calls the PATCH /api/v2/businessrules/decisiontables/{tableId}/imports/{importJobId} endpoint.
+// Update decision table row import job
 //
 // Cancels an in-progress import job by supplying a status of Cancelled. Cancellation is idempotent: cancelling a job that is already Cancelled returns 200 with the cancelled job. Cancelling a job that is still Uploading or Processing returns 200. A job that has already finished (Complete or Failed) can no longer be cancelled.
 func PatchBusinessrulesDecisiontableImport(
@@ -607,7 +633,8 @@ func PatchBusinessrulesDecisiontableImport(
 	return out, nil
 }
 
-// PatchBusinessrulesDecisiontableVersion: Update a decision table version
+// PatchBusinessrulesDecisiontableVersion calls the PATCH /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion} endpoint.
+// Update a decision table version
 func PatchBusinessrulesDecisiontableVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -627,7 +654,8 @@ func PatchBusinessrulesDecisiontableVersion(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableExecute: Execute a published decision table
+// PostBusinessrulesDecisiontableExecute calls the POST /api/v2/businessrules/decisiontables/{tableId}/execute endpoint.
+// Execute a published decision table
 //
 // Example request payload: {"inputs":{"schemaPropertykey1":"inputValue1","schemaPropertykey2":"inputValue2"}}
 func PostBusinessrulesDecisiontableExecute(
@@ -647,7 +675,8 @@ func PostBusinessrulesDecisiontableExecute(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableExports: Create an export job for a decision table version
+// PostBusinessrulesDecisiontableExports calls the POST /api/v2/businessrules/decisiontables/{tableId}/exports endpoint.
+// Create an export job for a decision table version
 func PostBusinessrulesDecisiontableExports(
 	ctx context.Context,
 	c *client.Client,
@@ -665,7 +694,8 @@ func PostBusinessrulesDecisiontableExports(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableImports: Create a decision table row import job
+// PostBusinessrulesDecisiontableImports calls the POST /api/v2/businessrules/decisiontables/{tableId}/imports endpoint.
+// Create a decision table row import job
 func PostBusinessrulesDecisiontableImports(
 	ctx context.Context,
 	c *client.Client,
@@ -683,7 +713,8 @@ func PostBusinessrulesDecisiontableImports(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersionCopy: Copy a decision table version
+// PostBusinessrulesDecisiontableVersionCopy calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/copy endpoint.
+// Copy a decision table version
 func PostBusinessrulesDecisiontableVersionCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -703,7 +734,8 @@ func PostBusinessrulesDecisiontableVersionCopy(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersionExecute: Execute a decision table version
+// PostBusinessrulesDecisiontableVersionExecute calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/execute endpoint.
+// Execute a decision table version
 //
 // Example request payload: {"inputs":{"schemaPropertykey1":"inputValue1","schemaPropertykey2":"inputValue2"}}
 func PostBusinessrulesDecisiontableVersionExecute(
@@ -725,7 +757,8 @@ func PostBusinessrulesDecisiontableVersionExecute(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersionRollback: Re-publish a superseded decision table version as the current published version
+// PostBusinessrulesDecisiontableVersionRollback calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rollback endpoint.
+// Re-publish a superseded decision table version as the current published version
 func PostBusinessrulesDecisiontableVersionRollback(
 	ctx context.Context,
 	c *client.Client,
@@ -745,7 +778,8 @@ func PostBusinessrulesDecisiontableVersionRollback(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersionRows: Create a decision table row
+// PostBusinessrulesDecisiontableVersionRows calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows endpoint.
+// Create a decision table row
 //
 // Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontableVersionRows(
@@ -767,7 +801,8 @@ func PostBusinessrulesDecisiontableVersionRows(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersionRowsBulkAdd: Bulk add decision table rows
+// PostBusinessrulesDecisiontableVersionRowsBulkAdd calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/bulk/add endpoint.
+// Bulk add decision table rows
 //
 // Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontableVersionRowsBulkAdd(
@@ -789,7 +824,8 @@ func PostBusinessrulesDecisiontableVersionRowsBulkAdd(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersionRowsBulkRemove: Bulk delete decision table rows
+// PostBusinessrulesDecisiontableVersionRowsBulkRemove calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/bulk/remove endpoint.
+// Bulk delete decision table rows
 //
 // Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontableVersionRowsBulkRemove(
@@ -807,7 +843,8 @@ func PostBusinessrulesDecisiontableVersionRowsBulkRemove(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostBusinessrulesDecisiontableVersionRowsBulkUpdate: Bulk update decision table rows
+// PostBusinessrulesDecisiontableVersionRowsBulkUpdate calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/bulk/update endpoint.
+// Bulk update decision table rows
 //
 // Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontableVersionRowsBulkUpdate(
@@ -834,7 +871,8 @@ type PostBusinessrulesDecisiontableVersionRowsSearchOptions struct {
 	PageSize   *string
 }
 
-// PostBusinessrulesDecisiontableVersionRowsSearch: Search for decision table rows
+// PostBusinessrulesDecisiontableVersionRowsSearch calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/search endpoint.
+// Search for decision table rows
 func PostBusinessrulesDecisiontableVersionRowsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -863,7 +901,8 @@ func PostBusinessrulesDecisiontableVersionRowsSearch(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersionSnapshot: Creates a decision table version snapshot
+// PostBusinessrulesDecisiontableVersionSnapshot calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/snapshot endpoint.
+// Creates a decision table version snapshot
 func PostBusinessrulesDecisiontableVersionSnapshot(
 	ctx context.Context,
 	c *client.Client,
@@ -883,7 +922,8 @@ func PostBusinessrulesDecisiontableVersionSnapshot(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersionSync: Update the Business Rules Schema to the latest version for a given decision table version
+// PostBusinessrulesDecisiontableVersionSync calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/sync endpoint.
+// Update the Business Rules Schema to the latest version for a given decision table version
 func PostBusinessrulesDecisiontableVersionSync(
 	ctx context.Context,
 	c *client.Client,
@@ -902,7 +942,8 @@ func PostBusinessrulesDecisiontableVersionSync(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontableVersions: Create a new decision table version. When sourceVersion is not provided, the draft is created from the published version.
+// PostBusinessrulesDecisiontableVersions calls the POST /api/v2/businessrules/decisiontables/{tableId}/versions endpoint.
+// Create a new decision table version. When sourceVersion is not provided, the draft is created from the published version.
 func PostBusinessrulesDecisiontableVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -920,7 +961,8 @@ func PostBusinessrulesDecisiontableVersions(
 	return out, nil
 }
 
-// PostBusinessrulesDecisiontables: Create a decision table
+// PostBusinessrulesDecisiontables calls the POST /api/v2/businessrules/decisiontables endpoint.
+// Create a decision table
 //
 // Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontables(
@@ -938,7 +980,8 @@ func PostBusinessrulesDecisiontables(
 	return out, nil
 }
 
-// PostBusinessrulesSchemas: Create a schema
+// PostBusinessrulesSchemas calls the POST /api/v2/businessrules/schemas endpoint.
+// Create a schema
 func PostBusinessrulesSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -954,7 +997,8 @@ func PostBusinessrulesSchemas(
 	return out, nil
 }
 
-// PutBusinessrulesDecisiontableVersionPublish: Publish a decision table version
+// PutBusinessrulesDecisiontableVersionPublish calls the PUT /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/publish endpoint.
+// Publish a decision table version
 func PutBusinessrulesDecisiontableVersionPublish(
 	ctx context.Context,
 	c *client.Client,
@@ -973,7 +1017,8 @@ func PutBusinessrulesDecisiontableVersionPublish(
 	return out, nil
 }
 
-// PutBusinessrulesDecisiontableVersionRow: Full update a decision table row
+// PutBusinessrulesDecisiontableVersionRow calls the PUT /api/v2/businessrules/decisiontables/{tableId}/versions/{tableVersion}/rows/{rowId} endpoint.
+// Full update a decision table row
 //
 // Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PutBusinessrulesDecisiontableVersionRow(
@@ -997,7 +1042,8 @@ func PutBusinessrulesDecisiontableVersionRow(
 	return out, nil
 }
 
-// PutBusinessrulesSchema: Update a schema
+// PutBusinessrulesSchema calls the PUT /api/v2/businessrules/schemas/{schemaId} endpoint.
+// Update a schema
 func PutBusinessrulesSchema(
 	ctx context.Context,
 	c *client.Client,

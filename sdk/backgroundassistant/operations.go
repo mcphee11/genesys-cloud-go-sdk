@@ -7,7 +7,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// PostScreenrecordingToken: Sign identifying information for screen recording
+// PostScreenrecordingToken calls the POST /api/v2/screenrecording/token endpoint.
+// Sign identifying information for screen recording
 func PostScreenrecordingToken(
 	ctx context.Context,
 	c *client.Client,

@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteLocation: Delete a location
+// DeleteLocation calls the DELETE /api/v2/locations/{locationId} endpoint.
+// Delete a location
 func DeleteLocation(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ type GetLocationOptions struct {
 	Expand []string
 }
 
-// GetLocation: Get Location by ID.
+// GetLocation calls the GET /api/v2/locations/{locationId} endpoint.
+// Get Location by ID.
 func GetLocation(
 	ctx context.Context,
 	c *client.Client,
@@ -51,7 +53,8 @@ func GetLocation(
 	return out, nil
 }
 
-// GetLocationSublocations: Get sublocations for location ID.
+// GetLocationSublocations calls the GET /api/v2/locations/{locationId}/sublocations endpoint.
+// Get sublocations for location ID.
 func GetLocationSublocations(
 	ctx context.Context,
 	c *client.Client,
@@ -75,7 +78,8 @@ type GetLocationsOptions struct {
 	SortOrder  *string
 }
 
-// GetLocations: Get a list of all locations.
+// GetLocations calls the GET /api/v2/locations endpoint.
+// Get a list of all locations.
 func GetLocations(
 	ctx context.Context,
 	c *client.Client,
@@ -111,7 +115,8 @@ type GetLocationsSearchOptions struct {
 	Expand []string
 }
 
-// GetLocationsSearch: Search locations using the q64 value returned from a previous search
+// GetLocationsSearch calls the GET /api/v2/locations/search endpoint.
+// Search locations using the q64 value returned from a previous search
 func GetLocationsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -138,7 +143,8 @@ func GetLocationsSearch(
 	return out, nil
 }
 
-// PatchLocation: Update a location
+// PatchLocation calls the PATCH /api/v2/locations/{locationId} endpoint.
+// Update a location
 func PatchLocation(
 	ctx context.Context,
 	c *client.Client,
@@ -156,7 +162,8 @@ func PatchLocation(
 	return out, nil
 }
 
-// PostLocations: Create a location
+// PostLocations calls the POST /api/v2/locations endpoint.
+// Create a location
 func PostLocations(
 	ctx context.Context,
 	c *client.Client,
@@ -172,7 +179,8 @@ func PostLocations(
 	return out, nil
 }
 
-// PostLocationsSearch: Search locations
+// PostLocationsSearch calls the POST /api/v2/locations/search endpoint.
+// Search locations
 func PostLocationsSearch(
 	ctx context.Context,
 	c *client.Client,

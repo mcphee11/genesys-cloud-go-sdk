@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetGdprRequest: Get an existing GDPR request
+// GetGdprRequest calls the GET /api/v2/gdpr/requests/{requestId} endpoint.
+// Get an existing GDPR request
 func GetGdprRequest(
 	ctx context.Context,
 	c *client.Client,
@@ -31,7 +32,8 @@ type GetGdprRequestsOptions struct {
 	PageNumber *int
 }
 
-// GetGdprRequests: Get all GDPR requests
+// GetGdprRequests calls the GET /api/v2/gdpr/requests endpoint.
+// Get all GDPR requests
 func GetGdprRequests(
 	ctx context.Context,
 	c *client.Client,
@@ -55,7 +57,8 @@ func GetGdprRequests(
 	return out, nil
 }
 
-// GetGdprSubjects: Get GDPR subjects
+// GetGdprSubjects calls the GET /api/v2/gdpr/subjects endpoint.
+// Get GDPR subjects
 func GetGdprSubjects(
 	ctx context.Context,
 	c *client.Client,
@@ -82,7 +85,8 @@ type PostGdprRequestsOptions struct {
 	DeleteConfirmed *bool
 }
 
-// PostGdprRequests: Submit a new GDPR request
+// PostGdprRequests calls the POST /api/v2/gdpr/requests endpoint.
+// Submit a new GDPR request
 func PostGdprRequests(
 	ctx context.Context,
 	c *client.Client,

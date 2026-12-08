@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteIdentityprovider: Delete Identity Provider
+// DeleteIdentityprovider calls the DELETE /api/v2/identityproviders/{providerId} endpoint.
+// Delete Identity Provider
 func DeleteIdentityprovider(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteIdentityprovider(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteIdentityprovidersAdfs: Delete ADFS Identity Provider
+// DeleteIdentityprovidersAdfs calls the DELETE /api/v2/identityproviders/adfs endpoint.
+// Delete ADFS Identity Provider
 func DeleteIdentityprovidersAdfs(
 	ctx context.Context,
 	c *client.Client,
@@ -37,7 +39,8 @@ func DeleteIdentityprovidersAdfs(
 	return out, nil
 }
 
-// DeleteIdentityprovidersCic: Delete Customer Interaction Center (CIC) Identity Provider
+// DeleteIdentityprovidersCic calls the DELETE /api/v2/identityproviders/cic endpoint.
+// Delete Customer Interaction Center (CIC) Identity Provider
 func DeleteIdentityprovidersCic(
 	ctx context.Context,
 	c *client.Client,
@@ -52,7 +55,8 @@ func DeleteIdentityprovidersCic(
 	return out, nil
 }
 
-// DeleteIdentityprovidersGeneric: Delete Generic SAML Identity Provider
+// DeleteIdentityprovidersGeneric calls the DELETE /api/v2/identityproviders/generic endpoint.
+// Delete Generic SAML Identity Provider
 func DeleteIdentityprovidersGeneric(
 	ctx context.Context,
 	c *client.Client,
@@ -67,7 +71,8 @@ func DeleteIdentityprovidersGeneric(
 	return out, nil
 }
 
-// DeleteIdentityprovidersGsuite: Delete G Suite Identity Provider
+// DeleteIdentityprovidersGsuite calls the DELETE /api/v2/identityproviders/gsuite endpoint.
+// Delete G Suite Identity Provider
 func DeleteIdentityprovidersGsuite(
 	ctx context.Context,
 	c *client.Client,
@@ -82,7 +87,8 @@ func DeleteIdentityprovidersGsuite(
 	return out, nil
 }
 
-// DeleteIdentityprovidersIdentitynow: Delete IdentityNow Provider
+// DeleteIdentityprovidersIdentitynow calls the DELETE /api/v2/identityproviders/identitynow endpoint.
+// Delete IdentityNow Provider
 func DeleteIdentityprovidersIdentitynow(
 	ctx context.Context,
 	c *client.Client,
@@ -97,7 +103,8 @@ func DeleteIdentityprovidersIdentitynow(
 	return out, nil
 }
 
-// DeleteIdentityprovidersOkta: Delete Okta Identity Provider
+// DeleteIdentityprovidersOkta calls the DELETE /api/v2/identityproviders/okta endpoint.
+// Delete Okta Identity Provider
 func DeleteIdentityprovidersOkta(
 	ctx context.Context,
 	c *client.Client,
@@ -112,7 +119,8 @@ func DeleteIdentityprovidersOkta(
 	return out, nil
 }
 
-// DeleteIdentityprovidersOnelogin: Delete OneLogin Identity Provider
+// DeleteIdentityprovidersOnelogin calls the DELETE /api/v2/identityproviders/onelogin endpoint.
+// Delete OneLogin Identity Provider
 func DeleteIdentityprovidersOnelogin(
 	ctx context.Context,
 	c *client.Client,
@@ -127,7 +135,8 @@ func DeleteIdentityprovidersOnelogin(
 	return out, nil
 }
 
-// DeleteIdentityprovidersPing: Delete Ping Identity Provider
+// DeleteIdentityprovidersPing calls the DELETE /api/v2/identityproviders/ping endpoint.
+// Delete Ping Identity Provider
 func DeleteIdentityprovidersPing(
 	ctx context.Context,
 	c *client.Client,
@@ -142,7 +151,8 @@ func DeleteIdentityprovidersPing(
 	return out, nil
 }
 
-// DeleteIdentityprovidersPurecloud: Delete PureCloud Identity Provider
+// DeleteIdentityprovidersPurecloud calls the DELETE /api/v2/identityproviders/purecloud endpoint.
+// Delete PureCloud Identity Provider
 func DeleteIdentityprovidersPurecloud(
 	ctx context.Context,
 	c *client.Client,
@@ -157,7 +167,8 @@ func DeleteIdentityprovidersPurecloud(
 	return out, nil
 }
 
-// DeleteIdentityprovidersPureengage: Delete PureEngage Identity Provider
+// DeleteIdentityprovidersPureengage calls the DELETE /api/v2/identityproviders/pureengage endpoint.
+// Delete PureEngage Identity Provider
 func DeleteIdentityprovidersPureengage(
 	ctx context.Context,
 	c *client.Client,
@@ -172,7 +183,8 @@ func DeleteIdentityprovidersPureengage(
 	return out, nil
 }
 
-// DeleteIdentityprovidersSalesforce: Delete Salesforce Identity Provider
+// DeleteIdentityprovidersSalesforce calls the DELETE /api/v2/identityproviders/salesforce endpoint.
+// Delete Salesforce Identity Provider
 func DeleteIdentityprovidersSalesforce(
 	ctx context.Context,
 	c *client.Client,
@@ -187,7 +199,8 @@ func DeleteIdentityprovidersSalesforce(
 	return out, nil
 }
 
-// GetIdentityprovider: Get Identity Provider
+// GetIdentityprovider calls the GET /api/v2/identityproviders/{providerId} endpoint.
+// Get Identity Provider
 func GetIdentityprovider(
 	ctx context.Context,
 	c *client.Client,
@@ -204,7 +217,8 @@ func GetIdentityprovider(
 	return out, nil
 }
 
-// GetIdentityproviders: The list of identity providers
+// GetIdentityproviders calls the GET /api/v2/identityproviders endpoint.
+// The list of identity providers
 func GetIdentityproviders(
 	ctx context.Context,
 	c *client.Client,
@@ -219,7 +233,8 @@ func GetIdentityproviders(
 	return out, nil
 }
 
-// GetIdentityprovidersAdfs: Get ADFS Identity Provider
+// GetIdentityprovidersAdfs calls the GET /api/v2/identityproviders/adfs endpoint.
+// Get ADFS Identity Provider
 func GetIdentityprovidersAdfs(
 	ctx context.Context,
 	c *client.Client,
@@ -234,7 +249,8 @@ func GetIdentityprovidersAdfs(
 	return out, nil
 }
 
-// GetIdentityprovidersCic: Get Customer Interaction Center (CIC) Identity Provider
+// GetIdentityprovidersCic calls the GET /api/v2/identityproviders/cic endpoint.
+// Get Customer Interaction Center (CIC) Identity Provider
 func GetIdentityprovidersCic(
 	ctx context.Context,
 	c *client.Client,
@@ -249,7 +265,8 @@ func GetIdentityprovidersCic(
 	return out, nil
 }
 
-// GetIdentityprovidersGeneric: Get Generic SAML Identity Provider
+// GetIdentityprovidersGeneric calls the GET /api/v2/identityproviders/generic endpoint.
+// Get Generic SAML Identity Provider
 func GetIdentityprovidersGeneric(
 	ctx context.Context,
 	c *client.Client,
@@ -264,7 +281,8 @@ func GetIdentityprovidersGeneric(
 	return out, nil
 }
 
-// GetIdentityprovidersGsuite: Get G Suite Identity Provider
+// GetIdentityprovidersGsuite calls the GET /api/v2/identityproviders/gsuite endpoint.
+// Get G Suite Identity Provider
 func GetIdentityprovidersGsuite(
 	ctx context.Context,
 	c *client.Client,
@@ -279,7 +297,8 @@ func GetIdentityprovidersGsuite(
 	return out, nil
 }
 
-// GetIdentityprovidersIdentitynow: Get IdentityNow Provider
+// GetIdentityprovidersIdentitynow calls the GET /api/v2/identityproviders/identitynow endpoint.
+// Get IdentityNow Provider
 func GetIdentityprovidersIdentitynow(
 	ctx context.Context,
 	c *client.Client,
@@ -294,7 +313,8 @@ func GetIdentityprovidersIdentitynow(
 	return out, nil
 }
 
-// GetIdentityprovidersOkta: Get Okta Identity Provider
+// GetIdentityprovidersOkta calls the GET /api/v2/identityproviders/okta endpoint.
+// Get Okta Identity Provider
 func GetIdentityprovidersOkta(
 	ctx context.Context,
 	c *client.Client,
@@ -309,7 +329,8 @@ func GetIdentityprovidersOkta(
 	return out, nil
 }
 
-// GetIdentityprovidersOnelogin: Get OneLogin Identity Provider
+// GetIdentityprovidersOnelogin calls the GET /api/v2/identityproviders/onelogin endpoint.
+// Get OneLogin Identity Provider
 func GetIdentityprovidersOnelogin(
 	ctx context.Context,
 	c *client.Client,
@@ -324,7 +345,8 @@ func GetIdentityprovidersOnelogin(
 	return out, nil
 }
 
-// GetIdentityprovidersPing: Get Ping Identity Provider
+// GetIdentityprovidersPing calls the GET /api/v2/identityproviders/ping endpoint.
+// Get Ping Identity Provider
 func GetIdentityprovidersPing(
 	ctx context.Context,
 	c *client.Client,
@@ -339,7 +361,8 @@ func GetIdentityprovidersPing(
 	return out, nil
 }
 
-// GetIdentityprovidersPurecloud: Get PureCloud Identity Provider
+// GetIdentityprovidersPurecloud calls the GET /api/v2/identityproviders/purecloud endpoint.
+// Get PureCloud Identity Provider
 func GetIdentityprovidersPurecloud(
 	ctx context.Context,
 	c *client.Client,
@@ -354,7 +377,8 @@ func GetIdentityprovidersPurecloud(
 	return out, nil
 }
 
-// GetIdentityprovidersPureengage: Get PureEngage Identity Provider
+// GetIdentityprovidersPureengage calls the GET /api/v2/identityproviders/pureengage endpoint.
+// Get PureEngage Identity Provider
 func GetIdentityprovidersPureengage(
 	ctx context.Context,
 	c *client.Client,
@@ -369,7 +393,8 @@ func GetIdentityprovidersPureengage(
 	return out, nil
 }
 
-// GetIdentityprovidersSalesforce: Get Salesforce Identity Provider
+// GetIdentityprovidersSalesforce calls the GET /api/v2/identityproviders/salesforce endpoint.
+// Get Salesforce Identity Provider
 func GetIdentityprovidersSalesforce(
 	ctx context.Context,
 	c *client.Client,
@@ -384,7 +409,8 @@ func GetIdentityprovidersSalesforce(
 	return out, nil
 }
 
-// PostIdentityproviders: Create Identity Provider
+// PostIdentityproviders calls the POST /api/v2/identityproviders endpoint.
+// Create Identity Provider
 func PostIdentityproviders(
 	ctx context.Context,
 	c *client.Client,
@@ -400,7 +426,8 @@ func PostIdentityproviders(
 	return out, nil
 }
 
-// PutIdentityprovider: Update Identity Provider
+// PutIdentityprovider calls the PUT /api/v2/identityproviders/{providerId} endpoint.
+// Update Identity Provider
 func PutIdentityprovider(
 	ctx context.Context,
 	c *client.Client,
@@ -418,7 +445,8 @@ func PutIdentityprovider(
 	return out, nil
 }
 
-// PutIdentityprovidersAdfs: Update/Create ADFS Identity Provider
+// PutIdentityprovidersAdfs calls the PUT /api/v2/identityproviders/adfs endpoint.
+// Update/Create ADFS Identity Provider
 func PutIdentityprovidersAdfs(
 	ctx context.Context,
 	c *client.Client,
@@ -434,7 +462,8 @@ func PutIdentityprovidersAdfs(
 	return out, nil
 }
 
-// PutIdentityprovidersCic: Update/Create Customer Interaction Center (CIC) Identity Provider
+// PutIdentityprovidersCic calls the PUT /api/v2/identityproviders/cic endpoint.
+// Update/Create Customer Interaction Center (CIC) Identity Provider
 func PutIdentityprovidersCic(
 	ctx context.Context,
 	c *client.Client,
@@ -450,7 +479,8 @@ func PutIdentityprovidersCic(
 	return out, nil
 }
 
-// PutIdentityprovidersGeneric: Update/Create Generic SAML Identity Provider
+// PutIdentityprovidersGeneric calls the PUT /api/v2/identityproviders/generic endpoint.
+// Update/Create Generic SAML Identity Provider
 func PutIdentityprovidersGeneric(
 	ctx context.Context,
 	c *client.Client,
@@ -466,7 +496,8 @@ func PutIdentityprovidersGeneric(
 	return out, nil
 }
 
-// PutIdentityprovidersGsuite: Update/Create G Suite Identity Provider
+// PutIdentityprovidersGsuite calls the PUT /api/v2/identityproviders/gsuite endpoint.
+// Update/Create G Suite Identity Provider
 func PutIdentityprovidersGsuite(
 	ctx context.Context,
 	c *client.Client,
@@ -482,7 +513,8 @@ func PutIdentityprovidersGsuite(
 	return out, nil
 }
 
-// PutIdentityprovidersIdentitynow: Update/Create IdentityNow Provider
+// PutIdentityprovidersIdentitynow calls the PUT /api/v2/identityproviders/identitynow endpoint.
+// Update/Create IdentityNow Provider
 func PutIdentityprovidersIdentitynow(
 	ctx context.Context,
 	c *client.Client,
@@ -498,7 +530,8 @@ func PutIdentityprovidersIdentitynow(
 	return out, nil
 }
 
-// PutIdentityprovidersOkta: Update/Create Okta Identity Provider
+// PutIdentityprovidersOkta calls the PUT /api/v2/identityproviders/okta endpoint.
+// Update/Create Okta Identity Provider
 func PutIdentityprovidersOkta(
 	ctx context.Context,
 	c *client.Client,
@@ -514,7 +547,8 @@ func PutIdentityprovidersOkta(
 	return out, nil
 }
 
-// PutIdentityprovidersOnelogin: Update/Create OneLogin Identity Provider
+// PutIdentityprovidersOnelogin calls the PUT /api/v2/identityproviders/onelogin endpoint.
+// Update/Create OneLogin Identity Provider
 func PutIdentityprovidersOnelogin(
 	ctx context.Context,
 	c *client.Client,
@@ -530,7 +564,8 @@ func PutIdentityprovidersOnelogin(
 	return out, nil
 }
 
-// PutIdentityprovidersPing: Update/Create Ping Identity Provider
+// PutIdentityprovidersPing calls the PUT /api/v2/identityproviders/ping endpoint.
+// Update/Create Ping Identity Provider
 func PutIdentityprovidersPing(
 	ctx context.Context,
 	c *client.Client,
@@ -546,7 +581,8 @@ func PutIdentityprovidersPing(
 	return out, nil
 }
 
-// PutIdentityprovidersPurecloud: Update/Create PureCloud Identity Provider
+// PutIdentityprovidersPurecloud calls the PUT /api/v2/identityproviders/purecloud endpoint.
+// Update/Create PureCloud Identity Provider
 func PutIdentityprovidersPurecloud(
 	ctx context.Context,
 	c *client.Client,
@@ -562,7 +598,8 @@ func PutIdentityprovidersPurecloud(
 	return out, nil
 }
 
-// PutIdentityprovidersPureengage: Update/Create PureEngage Identity Provider
+// PutIdentityprovidersPureengage calls the PUT /api/v2/identityproviders/pureengage endpoint.
+// Update/Create PureEngage Identity Provider
 func PutIdentityprovidersPureengage(
 	ctx context.Context,
 	c *client.Client,
@@ -578,7 +615,8 @@ func PutIdentityprovidersPureengage(
 	return out, nil
 }
 
-// PutIdentityprovidersSalesforce: Update/Create Salesforce Identity Provider
+// PutIdentityprovidersSalesforce calls the PUT /api/v2/identityproviders/salesforce endpoint.
+// Update/Create Salesforce Identity Provider
 func PutIdentityprovidersSalesforce(
 	ctx context.Context,
 	c *client.Client,

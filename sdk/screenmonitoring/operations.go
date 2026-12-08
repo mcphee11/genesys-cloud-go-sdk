@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteConversationParticipantScreenmonitorsSession: Stop a conversation-level screen monitoring session.
+// DeleteConversationParticipantScreenmonitorsSession calls the DELETE /api/v2/conversations/{conversationId}/participants/{participantId}/screenmonitors/sessions/{screenMonitoringId} endpoint.
+// Stop a conversation-level screen monitoring session.
 func DeleteConversationParticipantScreenmonitorsSession(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func DeleteConversationParticipantScreenmonitorsSession(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteUserScreenmonitorsSession: Stop an agent-level screen monitoring session.
+// DeleteUserScreenmonitorsSession calls the DELETE /api/v2/users/{userId}/screenmonitors/sessions/{screenMonitoringId} endpoint.
+// Stop an agent-level screen monitoring session.
 func DeleteUserScreenmonitorsSession(
 	ctx context.Context,
 	c *client.Client,
@@ -41,7 +43,8 @@ func DeleteUserScreenmonitorsSession(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetConversationParticipantScreenmonitorsSession: Get a conversation-level screen monitoring session object using the supplied screenMonitoringId.
+// GetConversationParticipantScreenmonitorsSession calls the GET /api/v2/conversations/{conversationId}/participants/{participantId}/screenmonitors/sessions/{screenMonitoringId} endpoint.
+// Get a conversation-level screen monitoring session object using the supplied screenMonitoringId.
 func GetConversationParticipantScreenmonitorsSession(
 	ctx context.Context,
 	c *client.Client,
@@ -62,7 +65,8 @@ func GetConversationParticipantScreenmonitorsSession(
 	return out, nil
 }
 
-// GetScreenmonitorsSessionsDetails: Get the details of all screen monitoring sessions for the current organization.
+// GetScreenmonitorsSessionsDetails calls the GET /api/v2/screenmonitors/sessions/details endpoint.
+// Get the details of all screen monitoring sessions for the current organization.
 func GetScreenmonitorsSessionsDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -77,7 +81,8 @@ func GetScreenmonitorsSessionsDetails(
 	return out, nil
 }
 
-// GetScreenmonitorsSettings: Get the Screen Monitor Settings for the Organization
+// GetScreenmonitorsSettings calls the GET /api/v2/screenmonitors/settings endpoint.
+// Get the Screen Monitor Settings for the Organization
 func GetScreenmonitorsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -92,7 +97,8 @@ func GetScreenmonitorsSettings(
 	return out, nil
 }
 
-// GetScreenmonitorsUserSessions: Get all screen monitoring sessions for the supplied userId.
+// GetScreenmonitorsUserSessions calls the GET /api/v2/screenmonitors/users/{userId}/sessions endpoint.
+// Get all screen monitoring sessions for the supplied userId.
 func GetScreenmonitorsUserSessions(
 	ctx context.Context,
 	c *client.Client,
@@ -109,7 +115,8 @@ func GetScreenmonitorsUserSessions(
 	return out, nil
 }
 
-// GetUserScreenmonitorsSession: Get an agent-level screen monitoring session object using the supplied screenMonitoringId.
+// GetUserScreenmonitorsSession calls the GET /api/v2/users/{userId}/screenmonitors/sessions/{screenMonitoringId} endpoint.
+// Get an agent-level screen monitoring session object using the supplied screenMonitoringId.
 func GetUserScreenmonitorsSession(
 	ctx context.Context,
 	c *client.Client,
@@ -128,7 +135,8 @@ func GetUserScreenmonitorsSession(
 	return out, nil
 }
 
-// PostConversationParticipantScreenmonitorsSessions: Start a conversation-level screen monitoring session.
+// PostConversationParticipantScreenmonitorsSessions calls the POST /api/v2/conversations/{conversationId}/participants/{participantId}/screenmonitors/sessions endpoint.
+// Start a conversation-level screen monitoring session.
 func PostConversationParticipantScreenmonitorsSessions(
 	ctx context.Context,
 	c *client.Client,
@@ -147,7 +155,8 @@ func PostConversationParticipantScreenmonitorsSessions(
 	return out, nil
 }
 
-// PostScreenmonitorsSessionsUsersDetails: Get screen monitor session details for one or more users.
+// PostScreenmonitorsSessionsUsersDetails calls the POST /api/v2/screenmonitors/sessions/users/details endpoint.
+// Get screen monitor session details for one or more users.
 func PostScreenmonitorsSessionsUsersDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -163,7 +172,8 @@ func PostScreenmonitorsSessionsUsersDetails(
 	return out, nil
 }
 
-// PostUserScreenmonitorsSessions: Start an agent-level screen monitoring session.
+// PostUserScreenmonitorsSessions calls the POST /api/v2/users/{userId}/screenmonitors/sessions endpoint.
+// Start an agent-level screen monitoring session.
 func PostUserScreenmonitorsSessions(
 	ctx context.Context,
 	c *client.Client,
@@ -180,7 +190,8 @@ func PostUserScreenmonitorsSessions(
 	return out, nil
 }
 
-// PutScreenmonitorsSettings: Update the Screen Monitor Settings for the Organization
+// PutScreenmonitorsSettings calls the PUT /api/v2/screenmonitors/settings endpoint.
+// Update the Screen Monitor Settings for the Organization
 func PutScreenmonitorsSettings(
 	ctx context.Context,
 	c *client.Client,

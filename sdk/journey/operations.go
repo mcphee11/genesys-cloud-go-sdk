@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteJourneyActionmap: Delete single action map.
+// DeleteJourneyActionmap calls the DELETE /api/v2/journey/actionmaps/{actionMapId} endpoint.
+// Delete single action map.
 func DeleteJourneyActionmap(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ type DeleteJourneyActiontemplateOptions struct {
 	HardDelete *bool
 }
 
-// DeleteJourneyActiontemplate: Delete a single action template.
+// DeleteJourneyActiontemplate calls the DELETE /api/v2/journey/actiontemplates/{actionTemplateId} endpoint.
+// Delete a single action template.
 func DeleteJourneyActiontemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -45,7 +47,8 @@ func DeleteJourneyActiontemplate(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneyExternaleventsConfiguration: Delete an external events configuration.
+// DeleteJourneyExternaleventsConfiguration calls the DELETE /api/v2/journey/externalevents/configurations/{configId} endpoint.
+// Delete an external events configuration.
 func DeleteJourneyExternaleventsConfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -58,7 +61,8 @@ func DeleteJourneyExternaleventsConfiguration(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneyExternaleventsSchema: Delete a schema
+// DeleteJourneyExternaleventsSchema calls the DELETE /api/v2/journey/externalevents/schemas/{schemaId} endpoint.
+// Delete a schema
 func DeleteJourneyExternaleventsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -71,7 +75,8 @@ func DeleteJourneyExternaleventsSchema(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneyOutcomesPredictor: Deprecated. Delete an outcome predictor.
+// DeleteJourneyOutcomesPredictor calls the DELETE /api/v2/journey/outcomes/predictors/{predictorId} endpoint.
+// Deprecated. Delete an outcome predictor.
 //
 // Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
@@ -88,7 +93,8 @@ func DeleteJourneyOutcomesPredictor(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneySegment: Delete a segment.
+// DeleteJourneySegment calls the DELETE /api/v2/journey/segments/{segmentId} endpoint.
+// Delete a segment.
 func DeleteJourneySegment(
 	ctx context.Context,
 	c *client.Client,
@@ -101,7 +107,8 @@ func DeleteJourneySegment(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneyView: Delete a Journey View by ID
+// DeleteJourneyView calls the DELETE /api/v2/journey/views/{viewId} endpoint.
+// Delete a Journey View by ID
 //
 // deletes all versions
 func DeleteJourneyView(
@@ -116,7 +123,8 @@ func DeleteJourneyView(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneyViewSchedules: Delete the Schedule of a JourneyView
+// DeleteJourneyViewSchedules calls the DELETE /api/v2/journey/views/{viewId}/schedules endpoint.
+// Delete the Schedule of a JourneyView
 func DeleteJourneyViewSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -133,7 +141,8 @@ func DeleteJourneyViewSchedules(
 	return out, nil
 }
 
-// GetJourneyActionmap: Retrieve a single action map.
+// GetJourneyActionmap calls the GET /api/v2/journey/actionmaps/{actionMapId} endpoint.
+// Retrieve a single action map.
 func GetJourneyActionmap(
 	ctx context.Context,
 	c *client.Client,
@@ -161,7 +170,8 @@ type GetJourneyActionmapsOptions struct {
 	QueryValue   *string
 }
 
-// GetJourneyActionmaps: Retrieve all action maps.
+// GetJourneyActionmaps calls the GET /api/v2/journey/actionmaps endpoint.
+// Retrieve all action maps.
 func GetJourneyActionmaps(
 	ctx context.Context,
 	c *client.Client,
@@ -207,7 +217,8 @@ func GetJourneyActionmaps(
 	return out, nil
 }
 
-// GetJourneyActionmapsEstimatesJob: Deprecated. Get status of job.
+// GetJourneyActionmapsEstimatesJob calls the GET /api/v2/journey/actionmaps/estimates/jobs/{jobId} endpoint.
+// Deprecated. Get status of job.
 //
 // Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
@@ -228,7 +239,8 @@ func GetJourneyActionmapsEstimatesJob(
 	return out, nil
 }
 
-// GetJourneyActionmapsEstimatesJobResults: Deprecated. Get estimates from completed job.
+// GetJourneyActionmapsEstimatesJobResults calls the GET /api/v2/journey/actionmaps/estimates/jobs/{jobId}/results endpoint.
+// Deprecated. Get estimates from completed job.
 //
 // Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
@@ -249,7 +261,8 @@ func GetJourneyActionmapsEstimatesJobResults(
 	return out, nil
 }
 
-// GetJourneyActiontarget: Deprecated. Retrieve a single action target.
+// GetJourneyActiontarget calls the GET /api/v2/journey/actiontargets/{actionTargetId} endpoint.
+// Deprecated. Retrieve a single action target.
 //
 // ACD Chat v2.0 in Genesys Predictive Engagement is deprecated and being removed. See https://community.genesys.com/discussion/deprecation-acd-chat-v20-support-in-genesys-predictive-engagement
 //
@@ -275,7 +288,8 @@ type GetJourneyActiontargetsOptions struct {
 	PageSize   *int
 }
 
-// GetJourneyActiontargets: Deprecated. Retrieve all action targets.
+// GetJourneyActiontargets calls the GET /api/v2/journey/actiontargets endpoint.
+// Deprecated. Retrieve all action targets.
 //
 // ACD Chat v2.0 in Genesys Predictive Engagement is deprecated and being removed. See https://community.genesys.com/discussion/deprecation-acd-chat-v20-support-in-genesys-predictive-engagement
 //
@@ -303,7 +317,8 @@ func GetJourneyActiontargets(
 	return out, nil
 }
 
-// GetJourneyActiontemplate: Retrieve a single action template.
+// GetJourneyActiontemplate calls the GET /api/v2/journey/actiontemplates/{actionTemplateId} endpoint.
+// Retrieve a single action template.
 func GetJourneyActiontemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -330,7 +345,8 @@ type GetJourneyActiontemplatesOptions struct {
 	QueryValue  *string
 }
 
-// GetJourneyActiontemplates: Retrieve all action templates.
+// GetJourneyActiontemplates calls the GET /api/v2/journey/actiontemplates endpoint.
+// Retrieve all action templates.
 func GetJourneyActiontemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -379,7 +395,8 @@ type GetJourneyDeploymentCustomerPingOptions struct {
 	SinceLastBeaconMilliseconds *int64
 }
 
-// GetJourneyDeploymentCustomerPing: Send a ping.
+// GetJourneyDeploymentCustomerPing calls the GET /api/v2/journey/deployments/{deploymentId}/customers/{customerCookieId}/ping endpoint.
+// Send a ping.
 func GetJourneyDeploymentCustomerPing(
 	ctx context.Context,
 	c *client.Client,
@@ -416,7 +433,8 @@ func GetJourneyDeploymentCustomerPing(
 	return out, nil
 }
 
-// GetJourneyExternaleventsConfiguration: Get an external events configuration
+// GetJourneyExternaleventsConfiguration calls the GET /api/v2/journey/externalevents/configurations/{configId} endpoint.
+// Get an external events configuration
 func GetJourneyExternaleventsConfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -438,7 +456,8 @@ type GetJourneyExternaleventsConfigurationsOptions struct {
 	PageNumber *int
 }
 
-// GetJourneyExternaleventsConfigurations: Get all external event configurations.
+// GetJourneyExternaleventsConfigurations calls the GET /api/v2/journey/externalevents/configurations endpoint.
+// Get all external event configurations.
 func GetJourneyExternaleventsConfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -462,7 +481,8 @@ func GetJourneyExternaleventsConfigurations(
 	return out, nil
 }
 
-// GetJourneyExternaleventsSchema: Get a schema
+// GetJourneyExternaleventsSchema calls the GET /api/v2/journey/externalevents/schemas/{schemaId} endpoint.
+// Get a schema
 func GetJourneyExternaleventsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -479,7 +499,8 @@ func GetJourneyExternaleventsSchema(
 	return out, nil
 }
 
-// GetJourneyExternaleventsSchemaVersion: Get a specific version of a schema
+// GetJourneyExternaleventsSchemaVersion calls the GET /api/v2/journey/externalevents/schemas/{schemaId}/versions/{versionId} endpoint.
+// Get a specific version of a schema
 func GetJourneyExternaleventsSchemaVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -498,7 +519,8 @@ func GetJourneyExternaleventsSchemaVersion(
 	return out, nil
 }
 
-// GetJourneyExternaleventsSchemaVersions: Get all versions of a External Events schema
+// GetJourneyExternaleventsSchemaVersions calls the GET /api/v2/journey/externalevents/schemas/{schemaId}/versions endpoint.
+// Get all versions of a External Events schema
 func GetJourneyExternaleventsSchemaVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -515,7 +537,8 @@ func GetJourneyExternaleventsSchemaVersions(
 	return out, nil
 }
 
-// GetJourneyExternaleventsSchemas: Get a list of schemas.
+// GetJourneyExternaleventsSchemas calls the GET /api/v2/journey/externalevents/schemas endpoint.
+// Get a list of schemas.
 func GetJourneyExternaleventsSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -530,7 +553,8 @@ func GetJourneyExternaleventsSchemas(
 	return out, nil
 }
 
-// GetJourneyExternaleventsSchemasCoretype: Get a core type from which all schemas are built
+// GetJourneyExternaleventsSchemasCoretype calls the GET /api/v2/journey/externalevents/schemas/coretypes/{coreTypeName} endpoint.
+// Get a core type from which all schemas are built
 func GetJourneyExternaleventsSchemasCoretype(
 	ctx context.Context,
 	c *client.Client,
@@ -547,7 +571,8 @@ func GetJourneyExternaleventsSchemasCoretype(
 	return out, nil
 }
 
-// GetJourneyExternaleventsSchemasCoretypes: Get the list of core types enabled for a specific namespace.
+// GetJourneyExternaleventsSchemasCoretypes calls the GET /api/v2/journey/externalevents/schemas/coretypes endpoint.
+// Get the list of core types enabled for a specific namespace.
 func GetJourneyExternaleventsSchemasCoretypes(
 	ctx context.Context,
 	c *client.Client,
@@ -562,7 +587,8 @@ func GetJourneyExternaleventsSchemasCoretypes(
 	return out, nil
 }
 
-// GetJourneyExternaleventsSchemasLimits: Get quantitative limits on schemas
+// GetJourneyExternaleventsSchemasLimits calls the GET /api/v2/journey/externalevents/schemas/limits endpoint.
+// Get quantitative limits on schemas
 func GetJourneyExternaleventsSchemasLimits(
 	ctx context.Context,
 	c *client.Client,
@@ -577,7 +603,8 @@ func GetJourneyExternaleventsSchemasLimits(
 	return out, nil
 }
 
-// GetJourneyOutcomesPredictor: Deprecated. Retrieve a single outcome predictor.
+// GetJourneyOutcomesPredictor calls the GET /api/v2/journey/outcomes/predictors/{predictorId} endpoint.
+// Deprecated. Retrieve a single outcome predictor.
 //
 // Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
@@ -598,7 +625,8 @@ func GetJourneyOutcomesPredictor(
 	return out, nil
 }
 
-// GetJourneyOutcomesPredictors: Deprecated. Retrieve all outcome predictors.
+// GetJourneyOutcomesPredictors calls the GET /api/v2/journey/outcomes/predictors endpoint.
+// Deprecated. Retrieve all outcome predictors.
 //
 // Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
@@ -617,7 +645,8 @@ func GetJourneyOutcomesPredictors(
 	return out, nil
 }
 
-// GetJourneySegment: Retrieve a single segment.
+// GetJourneySegment calls the GET /api/v2/journey/segments/{segmentId} endpoint.
+// Retrieve a single segment.
 func GetJourneySegment(
 	ctx context.Context,
 	c *client.Client,
@@ -645,7 +674,8 @@ type GetJourneySegmentsOptions struct {
 	DisplayNames []string
 }
 
-// GetJourneySegments: Retrieve all segments.
+// GetJourneySegments calls the GET /api/v2/journey/segments endpoint.
+// Retrieve all segments.
 func GetJourneySegments(
 	ctx context.Context,
 	c *client.Client,
@@ -693,7 +723,8 @@ func GetJourneySegments(
 	return out, nil
 }
 
-// GetJourneySession: Retrieve a single session.
+// GetJourneySession calls the GET /api/v2/journey/sessions/{sessionId} endpoint.
+// Retrieve a single session.
 func GetJourneySession(
 	ctx context.Context,
 	c *client.Client,
@@ -716,7 +747,8 @@ type GetJourneySessionEventsOptions struct {
 	EventType *string
 }
 
-// GetJourneySessionEvents: Retrieve all events for a given session.
+// GetJourneySessionEvents calls the GET /api/v2/journey/sessions/{sessionId}/events endpoint.
+// Retrieve all events for a given session.
 func GetJourneySessionEvents(
 	ctx context.Context,
 	c *client.Client,
@@ -745,7 +777,8 @@ func GetJourneySessionEvents(
 	return out, nil
 }
 
-// GetJourneySessionOutcomescores: Deprecated. Retrieve latest outcome score associated with a session for all outcomes.
+// GetJourneySessionOutcomescores calls the GET /api/v2/journey/sessions/{sessionId}/outcomescores endpoint.
+// Deprecated. Retrieve latest outcome score associated with a session for all outcomes.
 //
 // Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
@@ -766,7 +799,8 @@ func GetJourneySessionOutcomescores(
 	return out, nil
 }
 
-// GetJourneyView: Get a Journey View by ID
+// GetJourneyView calls the GET /api/v2/journey/views/{viewId} endpoint.
+// Get a Journey View by ID
 //
 // returns the latest version
 func GetJourneyView(
@@ -785,7 +819,8 @@ func GetJourneyView(
 	return out, nil
 }
 
-// GetJourneyViewSchedules: Get the Schedule for a JourneyView
+// GetJourneyViewSchedules calls the GET /api/v2/journey/views/{viewId}/schedules endpoint.
+// Get the Schedule for a JourneyView
 func GetJourneyViewSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -802,7 +837,8 @@ func GetJourneyViewSchedules(
 	return out, nil
 }
 
-// GetJourneyViewVersion: Get a Journey View by ID and version
+// GetJourneyViewVersion calls the GET /api/v2/journey/views/{viewId}/versions/{versionId} endpoint.
+// Get a Journey View by ID and version
 func GetJourneyViewVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -821,7 +857,8 @@ func GetJourneyViewVersion(
 	return out, nil
 }
 
-// GetJourneyViewVersionChart: Get a Chart by ID
+// GetJourneyViewVersionChart calls the GET /api/v2/journey/views/{viewId}/versions/{journeyViewVersion}/charts/{chartId} endpoint.
+// Get a Chart by ID
 //
 // returns the latest version
 func GetJourneyViewVersionChart(
@@ -844,7 +881,8 @@ func GetJourneyViewVersionChart(
 	return out, nil
 }
 
-// GetJourneyViewVersionChartVersion: Get a Chart by ID and version
+// GetJourneyViewVersionChartVersion calls the GET /api/v2/journey/views/{viewId}/versions/{journeyViewVersion}/charts/{chartId}/versions/{chartVersion} endpoint.
+// Get a Chart by ID and version
 func GetJourneyViewVersionChartVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -867,7 +905,8 @@ func GetJourneyViewVersionChartVersion(
 	return out, nil
 }
 
-// GetJourneyViewVersionJob: Get the job for a journey view version.
+// GetJourneyViewVersionJob calls the GET /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/{jobId} endpoint.
+// Get the job for a journey view version.
 func GetJourneyViewVersionJob(
 	ctx context.Context,
 	c *client.Client,
@@ -888,7 +927,8 @@ func GetJourneyViewVersionJob(
 	return out, nil
 }
 
-// GetJourneyViewVersionJobResults: Get the result of a job for a journey view version.
+// GetJourneyViewVersionJobResults calls the GET /api/v2/journey/views/{viewId}/versions/{journeyViewVersion}/jobs/{jobId}/results endpoint.
+// Get the result of a job for a journey view version.
 func GetJourneyViewVersionJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -909,7 +949,8 @@ func GetJourneyViewVersionJobResults(
 	return out, nil
 }
 
-// GetJourneyViewVersionJobResultsChart: Get the chart result associated with a journey view job.
+// GetJourneyViewVersionJobResultsChart calls the GET /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/{jobId}/results/charts/{chartId} endpoint.
+// Get the chart result associated with a journey view job.
 func GetJourneyViewVersionJobResultsChart(
 	ctx context.Context,
 	c *client.Client,
@@ -932,7 +973,8 @@ func GetJourneyViewVersionJobResultsChart(
 	return out, nil
 }
 
-// GetJourneyViewVersionJobsLatest: Get the latest job of a journey view version.
+// GetJourneyViewVersionJobsLatest calls the GET /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/latest endpoint.
+// Get the latest job of a journey view version.
 func GetJourneyViewVersionJobsLatest(
 	ctx context.Context,
 	c *client.Client,
@@ -959,7 +1001,8 @@ type GetJourneyViewsOptions struct {
 	Id              *string
 }
 
-// GetJourneyViews: Get a list of Journey Views
+// GetJourneyViews calls the GET /api/v2/journey/views endpoint.
+// Get a list of Journey Views
 func GetJourneyViews(
 	ctx context.Context,
 	c *client.Client,
@@ -992,7 +1035,8 @@ func GetJourneyViews(
 	return out, nil
 }
 
-// GetJourneyViewsDataDetails: Get details about the data available for journey queries including oldest and newest event dates
+// GetJourneyViewsDataDetails calls the GET /api/v2/journey/views/data/details endpoint.
+// Get details about the data available for journey queries including oldest and newest event dates
 func GetJourneyViewsDataDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -1012,7 +1056,8 @@ type GetJourneyViewsEffortScoresOptions struct {
 	Band *string
 }
 
-// GetJourneyViewsEffortScores: Get effort score data
+// GetJourneyViewsEffortScores calls the GET /api/v2/journey/views/effort/scores endpoint.
+// Get effort score data
 func GetJourneyViewsEffortScores(
 	ctx context.Context,
 	c *client.Client,
@@ -1036,7 +1081,8 @@ func GetJourneyViewsEffortScores(
 	return out, nil
 }
 
-// GetJourneyViewsEventdefinition: Get an Event Definition
+// GetJourneyViewsEventdefinition calls the GET /api/v2/journey/views/eventdefinitions/{eventDefinitionId} endpoint.
+// Get an Event Definition
 func GetJourneyViewsEventdefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -1053,7 +1099,8 @@ func GetJourneyViewsEventdefinition(
 	return out, nil
 }
 
-// GetJourneyViewsEventdefinitions: Get a list of Event Definitions
+// GetJourneyViewsEventdefinitions calls the GET /api/v2/journey/views/eventdefinitions endpoint.
+// Get a list of Event Definitions
 func GetJourneyViewsEventdefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -1068,7 +1115,8 @@ func GetJourneyViewsEventdefinitions(
 	return out, nil
 }
 
-// GetJourneyViewsEventdefinitionsExternal: Get external events for journey views
+// GetJourneyViewsEventdefinitionsExternal calls the GET /api/v2/journey/views/eventdefinitions/external endpoint.
+// Get external events for journey views
 func GetJourneyViewsEventdefinitionsExternal(
 	ctx context.Context,
 	c *client.Client,
@@ -1083,7 +1131,8 @@ func GetJourneyViewsEventdefinitionsExternal(
 	return out, nil
 }
 
-// GetJourneyViewsEventdefinitionsExternalChanges: Get changes in external event definitions
+// GetJourneyViewsEventdefinitionsExternalChanges calls the GET /api/v2/journey/views/eventdefinitions/external/changes endpoint.
+// Get changes in external event definitions
 func GetJourneyViewsEventdefinitionsExternalChanges(
 	ctx context.Context,
 	c *client.Client,
@@ -1105,7 +1154,8 @@ type GetJourneyViewsJobsOptions struct {
 	Statuses   *string
 }
 
-// GetJourneyViewsJobs: Get the jobs for an organization.
+// GetJourneyViewsJobs calls the GET /api/v2/journey/views/jobs endpoint.
+// Get the jobs for an organization.
 func GetJourneyViewsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1142,7 +1192,8 @@ type GetJourneyViewsJobsMeOptions struct {
 	Statuses   *string
 }
 
-// GetJourneyViewsJobsMe: Get my jobs
+// GetJourneyViewsJobsMe calls the GET /api/v2/journey/views/jobs/me endpoint.
+// Get my jobs
 func GetJourneyViewsJobsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -1177,7 +1228,8 @@ type GetJourneyViewsSchedulesOptions struct {
 	PageSize   *int
 }
 
-// GetJourneyViewsSchedules: Get the journey schedules for an organization.
+// GetJourneyViewsSchedules calls the GET /api/v2/journey/views/schedules endpoint.
+// Get the journey schedules for an organization.
 func GetJourneyViewsSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -1201,7 +1253,8 @@ func GetJourneyViewsSchedules(
 	return out, nil
 }
 
-// PatchJourneyActionmap: Update single action map.
+// PatchJourneyActionmap calls the PATCH /api/v2/journey/actionmaps/{actionMapId} endpoint.
+// Update single action map.
 func PatchJourneyActionmap(
 	ctx context.Context,
 	c *client.Client,
@@ -1219,7 +1272,8 @@ func PatchJourneyActionmap(
 	return out, nil
 }
 
-// PatchJourneyActiontemplate: Update a single action template.
+// PatchJourneyActiontemplate calls the PATCH /api/v2/journey/actiontemplates/{actionTemplateId} endpoint.
+// Update a single action template.
 func PatchJourneyActiontemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -1237,7 +1291,8 @@ func PatchJourneyActiontemplate(
 	return out, nil
 }
 
-// PatchJourneyExternaleventsConfiguration: Update an external events configuration.
+// PatchJourneyExternaleventsConfiguration calls the PATCH /api/v2/journey/externalevents/configurations/{configId} endpoint.
+// Update an external events configuration.
 func PatchJourneyExternaleventsConfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -1255,7 +1310,8 @@ func PatchJourneyExternaleventsConfiguration(
 	return out, nil
 }
 
-// PatchJourneySegment: Update a segment.
+// PatchJourneySegment calls the PATCH /api/v2/journey/segments/{segmentId} endpoint.
+// Update a segment.
 func PatchJourneySegment(
 	ctx context.Context,
 	c *client.Client,
@@ -1273,7 +1329,8 @@ func PatchJourneySegment(
 	return out, nil
 }
 
-// PatchJourneyViewVersionJob: Update the job for a journey view version. Only the status can be changed and only to Cancelled
+// PatchJourneyViewVersionJob calls the PATCH /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/{jobId} endpoint.
+// Update the job for a journey view version. Only the status can be changed and only to Cancelled
 func PatchJourneyViewVersionJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1295,7 +1352,8 @@ func PatchJourneyViewVersionJob(
 	return out, nil
 }
 
-// PostJourneyActionmaps: Create an action map.
+// PostJourneyActionmaps calls the POST /api/v2/journey/actionmaps endpoint.
+// Create an action map.
 func PostJourneyActionmaps(
 	ctx context.Context,
 	c *client.Client,
@@ -1311,7 +1369,8 @@ func PostJourneyActionmaps(
 	return out, nil
 }
 
-// PostJourneyActionmapsEstimatesJobs: Deprecated. Query for estimates
+// PostJourneyActionmapsEstimatesJobs calls the POST /api/v2/journey/actionmaps/estimates/jobs endpoint.
+// Deprecated. Query for estimates
 //
 // Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
@@ -1331,7 +1390,8 @@ func PostJourneyActionmapsEstimatesJobs(
 	return out, nil
 }
 
-// PostJourneyActiontemplates: Create a single action template.
+// PostJourneyActiontemplates calls the POST /api/v2/journey/actiontemplates endpoint.
+// Create a single action template.
 func PostJourneyActiontemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -1347,7 +1407,8 @@ func PostJourneyActiontemplates(
 	return out, nil
 }
 
-// PostJourneyDeploymentActionevent: Sends an action event, which is used for changing the state of actions that have been offered to the user.
+// PostJourneyDeploymentActionevent calls the POST /api/v2/journey/deployments/{deploymentId}/actionevent endpoint.
+// Sends an action event, which is used for changing the state of actions that have been offered to the user.
 func PostJourneyDeploymentActionevent(
 	ctx context.Context,
 	c *client.Client,
@@ -1361,7 +1422,8 @@ func PostJourneyDeploymentActionevent(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostJourneyDeploymentAppevents: Send a journey app event, used for tracking customer activity on an application.
+// PostJourneyDeploymentAppevents calls the POST /api/v2/journey/deployments/{deploymentId}/appevents endpoint.
+// Send a journey app event, used for tracking customer activity on an application.
 func PostJourneyDeploymentAppevents(
 	ctx context.Context,
 	c *client.Client,
@@ -1379,7 +1441,8 @@ func PostJourneyDeploymentAppevents(
 	return out, nil
 }
 
-// PostJourneyDeploymentWebevents: Send a journey web event, used for tracking customer activity on a website.
+// PostJourneyDeploymentWebevents calls the POST /api/v2/journey/deployments/{deploymentId}/webevents endpoint.
+// Send a journey web event, used for tracking customer activity on a website.
 func PostJourneyDeploymentWebevents(
 	ctx context.Context,
 	c *client.Client,
@@ -1397,7 +1460,8 @@ func PostJourneyDeploymentWebevents(
 	return out, nil
 }
 
-// PostJourneyExternaleventsConfigurationEvents: Create external events
+// PostJourneyExternaleventsConfigurationEvents calls the POST /api/v2/journey/externalevents/configurations/{configurationId}/events endpoint.
+// Create external events
 func PostJourneyExternaleventsConfigurationEvents(
 	ctx context.Context,
 	c *client.Client,
@@ -1415,7 +1479,8 @@ func PostJourneyExternaleventsConfigurationEvents(
 	return out, nil
 }
 
-// PostJourneyExternaleventsConfigurations: Create an external events configuration.
+// PostJourneyExternaleventsConfigurations calls the POST /api/v2/journey/externalevents/configurations endpoint.
+// Create an external events configuration.
 func PostJourneyExternaleventsConfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -1431,7 +1496,8 @@ func PostJourneyExternaleventsConfigurations(
 	return out, nil
 }
 
-// PostJourneyExternaleventsSchemas: Create a schema
+// PostJourneyExternaleventsSchemas calls the POST /api/v2/journey/externalevents/schemas endpoint.
+// Create a schema
 func PostJourneyExternaleventsSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -1447,7 +1513,8 @@ func PostJourneyExternaleventsSchemas(
 	return out, nil
 }
 
-// PostJourneyFlowsPathsQuery: Query for flow paths.
+// PostJourneyFlowsPathsQuery calls the POST /api/v2/journey/flows/paths/query endpoint.
+// Query for flow paths.
 func PostJourneyFlowsPathsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1463,7 +1530,8 @@ func PostJourneyFlowsPathsQuery(
 	return out, nil
 }
 
-// PostJourneyOutcomesPredictors: Deprecated. Create an outcome predictor.
+// PostJourneyOutcomesPredictors calls the POST /api/v2/journey/outcomes/predictors endpoint.
+// Deprecated. Create an outcome predictor.
 //
 // Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
@@ -1483,7 +1551,8 @@ func PostJourneyOutcomesPredictors(
 	return out, nil
 }
 
-// PostJourneySegments: Create a segment.
+// PostJourneySegments calls the POST /api/v2/journey/segments endpoint.
+// Create a segment.
 func PostJourneySegments(
 	ctx context.Context,
 	c *client.Client,
@@ -1499,7 +1568,8 @@ func PostJourneySegments(
 	return out, nil
 }
 
-// PostJourneyViewSchedules: Add a new Schedule to a JourneyView
+// PostJourneyViewSchedules calls the POST /api/v2/journey/views/{viewId}/schedules endpoint.
+// Add a new Schedule to a JourneyView
 func PostJourneyViewSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -1517,7 +1587,8 @@ func PostJourneyViewSchedules(
 	return out, nil
 }
 
-// PostJourneyViewVersionJobs: Submit a job request for a journey view version.
+// PostJourneyViewVersionJobs calls the POST /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs endpoint.
+// Submit a job request for a journey view version.
 func PostJourneyViewVersionJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1536,7 +1607,8 @@ func PostJourneyViewVersionJobs(
 	return out, nil
 }
 
-// PostJourneyViewVersions: Update a Journey View by ID
+// PostJourneyViewVersions calls the POST /api/v2/journey/views/{viewId}/versions endpoint.
+// Update a Journey View by ID
 //
 // creates a new version
 func PostJourneyViewVersions(
@@ -1556,7 +1628,8 @@ func PostJourneyViewVersions(
 	return out, nil
 }
 
-// PostJourneyViews: Create a new Journey View
+// PostJourneyViews calls the POST /api/v2/journey/views endpoint.
+// Create a new Journey View
 func PostJourneyViews(
 	ctx context.Context,
 	c *client.Client,
@@ -1572,7 +1645,8 @@ func PostJourneyViews(
 	return out, nil
 }
 
-// PostJourneyViewsEncodingsValidate: Validate whether an encoding exist for a label/value combination.
+// PostJourneyViewsEncodingsValidate calls the POST /api/v2/journey/views/encodings/validate endpoint.
+// Validate whether an encoding exist for a label/value combination.
 //
 // True indicates a valid encoding
 func PostJourneyViewsEncodingsValidate(
@@ -1590,7 +1664,8 @@ func PostJourneyViewsEncodingsValidate(
 	return out, nil
 }
 
-// PutJourneyExternaleventsSchema: Update a schema
+// PutJourneyExternaleventsSchema calls the PUT /api/v2/journey/externalevents/schemas/{schemaId} endpoint.
+// Update a schema
 func PutJourneyExternaleventsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -1608,7 +1683,8 @@ func PutJourneyExternaleventsSchema(
 	return out, nil
 }
 
-// PutJourneyViewSchedules: Update the Schedule for a JourneyView
+// PutJourneyViewSchedules calls the PUT /api/v2/journey/views/{viewId}/schedules endpoint.
+// Update the Schedule for a JourneyView
 func PutJourneyViewSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -1626,7 +1702,8 @@ func PutJourneyViewSchedules(
 	return out, nil
 }
 
-// PutJourneyViewVersion: Update a Journey View by ID and version
+// PutJourneyViewVersion calls the PUT /api/v2/journey/views/{viewId}/versions/{versionId} endpoint.
+// Update a Journey View by ID and version
 //
 // does not create a new version
 func PutJourneyViewVersion(
@@ -1648,7 +1725,8 @@ func PutJourneyViewVersion(
 	return out, nil
 }
 
-// PutJourneyViewsEventdefinition: Update external event for journey views
+// PutJourneyViewsEventdefinition calls the PUT /api/v2/journey/views/eventdefinitions/{eventDefinitionId} endpoint.
+// Update external event for journey views
 func PutJourneyViewsEventdefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -1666,7 +1744,8 @@ func PutJourneyViewsEventdefinition(
 	return out, nil
 }
 
-// PutJourneyViewsEventdefinitionActivate: Activate external event for journey views
+// PutJourneyViewsEventdefinitionActivate calls the PUT /api/v2/journey/views/eventdefinitions/{eventDefinitionId}/activate endpoint.
+// Activate external event for journey views
 func PutJourneyViewsEventdefinitionActivate(
 	ctx context.Context,
 	c *client.Client,

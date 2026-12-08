@@ -10,7 +10,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteQualityCalibration: Delete a calibration by id.
+// DeleteQualityCalibration calls the DELETE /api/v2/quality/calibrations/{calibrationId} endpoint.
+// Delete a calibration by id.
 func DeleteQualityCalibration(
 	ctx context.Context,
 	c *client.Client,
@@ -35,7 +36,8 @@ type DeleteQualityConversationEvaluationOptions struct {
 	Expand *string
 }
 
-// DeleteQualityConversationEvaluation: Delete an evaluation
+// DeleteQualityConversationEvaluation calls the DELETE /api/v2/quality/conversations/{conversationId}/evaluations/{evaluationId} endpoint.
+// Delete an evaluation
 func DeleteQualityConversationEvaluation(
 	ctx context.Context,
 	c *client.Client,
@@ -60,7 +62,8 @@ func DeleteQualityConversationEvaluation(
 	return out, nil
 }
 
-// DeleteQualityForm: Delete an evaluation form.
+// DeleteQualityForm calls the DELETE /api/v2/quality/forms/{formId} endpoint.
+// Delete an evaluation form.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteQualityForm(
@@ -75,7 +78,8 @@ func DeleteQualityForm(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteQualityFormsEvaluation: Delete an evaluation form.
+// DeleteQualityFormsEvaluation calls the DELETE /api/v2/quality/forms/evaluations/{formId} endpoint.
+// Delete an evaluation form.
 func DeleteQualityFormsEvaluation(
 	ctx context.Context,
 	c *client.Client,
@@ -88,7 +92,8 @@ func DeleteQualityFormsEvaluation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteQualityFormsSurvey: Delete a survey form.
+// DeleteQualityFormsSurvey calls the DELETE /api/v2/quality/forms/surveys/{formId} endpoint.
+// Delete a survey form.
 func DeleteQualityFormsSurvey(
 	ctx context.Context,
 	c *client.Client,
@@ -101,7 +106,8 @@ func DeleteQualityFormsSurvey(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteQualityProgramAgentscoringrule: Delete an Agent Scoring Rule
+// DeleteQualityProgramAgentscoringrule calls the DELETE /api/v2/quality/programs/{programId}/agentscoringrules/{ruleId} endpoint.
+// Delete an Agent Scoring Rule
 func DeleteQualityProgramAgentscoringrule(
 	ctx context.Context,
 	c *client.Client,
@@ -134,7 +140,8 @@ type GetQualityAgentsActivityOptions struct {
 	UserState       *string
 }
 
-// GetQualityAgentsActivity: Gets a list of Agent Activities
+// GetQualityAgentsActivity calls the GET /api/v2/quality/agents/activity endpoint.
+// Gets a list of Agent Activities
 //
 // Each item on the list shows one agent's evaluation activity comprised of the number of evaluations and the highest, average, and lowest standard and critical scores, as well as a sub list showing the number and average score of evaluations for each evaluator for that agent.  evaluatorUserId, startTime, and endTime are all filtering criteria. If specified, the only evaluations used to compile the agent activity response will be ones that match the filtering criteria. agentUserId, name, group, and agentTeamId are all agent selection criteria. criteria.  If one or more agent selection criteria are specified, then the returned activity will include users that match the criteria even if those users did not have any agent activity or evaluations that do not match any filtering criteria.  If no agent selection criteria are specified but an evaluatorUserId is, then the returned activity will be only for those agents that had evaluations where the evaluator is the evaluatorUserId.  If no agent selection criteria are specified and no evaluatorUserId is specified, then the returned activity will be for all users
 func GetQualityAgentsActivity(
@@ -208,7 +215,8 @@ type GetQualityCalibrationOptions struct {
 	ConversationId *string
 }
 
-// GetQualityCalibration: Get a calibration by id.  Requires either calibrator id or conversation id
+// GetQualityCalibration calls the GET /api/v2/quality/calibrations/{calibrationId} endpoint.
+// Get a calibration by id.  Requires either calibrator id or conversation id
 func GetQualityCalibration(
 	ctx context.Context,
 	c *client.Client,
@@ -246,7 +254,8 @@ type GetQualityCalibrationsOptions struct {
 	EndTime        *string
 }
 
-// GetQualityCalibrations: Get the list of calibrations
+// GetQualityCalibrations calls the GET /api/v2/quality/calibrations endpoint.
+// Get the list of calibrations
 //
 // NOTE: The count for total and pageCount might not be accurate when querying for a large number of calibrations. nextUri, if present, will indicate that there are more calibrations to fetch.
 func GetQualityCalibrations(
@@ -303,7 +312,8 @@ type GetQualityConversationEvaluationOptions struct {
 	Expand *string
 }
 
-// GetQualityConversationEvaluation: Get an evaluation
+// GetQualityConversationEvaluation calls the GET /api/v2/quality/conversations/{conversationId}/evaluations/{evaluationId} endpoint.
+// Get an evaluation
 func GetQualityConversationEvaluation(
 	ctx context.Context,
 	c *client.Client,
@@ -328,7 +338,8 @@ func GetQualityConversationEvaluation(
 	return out, nil
 }
 
-// GetQualityConversationSurveys: Get the surveys for a conversation
+// GetQualityConversationSurveys calls the GET /api/v2/quality/conversations/{conversationId}/surveys endpoint.
+// Get the surveys for a conversation
 func GetQualityConversationSurveys(
 	ctx context.Context,
 	c *client.Client,
@@ -345,7 +356,8 @@ func GetQualityConversationSurveys(
 	return out, nil
 }
 
-// GetQualityConversationsAuditsQueryTransactionId: Get status of audit query execution
+// GetQualityConversationsAuditsQueryTransactionId calls the GET /api/v2/quality/conversations/audits/query/{transactionId} endpoint.
+// Get status of audit query execution
 func GetQualityConversationsAuditsQueryTransactionId(
 	ctx context.Context,
 	c *client.Client,
@@ -368,7 +380,8 @@ type GetQualityConversationsAuditsQueryTransactionIdResultsOptions struct {
 	Expand   []string
 }
 
-// GetQualityConversationsAuditsQueryTransactionIdResults: Get results of audit query
+// GetQualityConversationsAuditsQueryTransactionIdResults calls the GET /api/v2/quality/conversations/audits/query/{transactionId}/results endpoint.
+// Get results of audit query
 func GetQualityConversationsAuditsQueryTransactionIdResults(
 	ctx context.Context,
 	c *client.Client,
@@ -422,7 +435,8 @@ type GetQualityEvaluationsQueryOptions struct {
 	IncludeDeletedUsers     *bool
 }
 
-// GetQualityEvaluationsQuery: Queries Evaluations and returns a paged list
+// GetQualityEvaluationsQuery calls the GET /api/v2/quality/evaluations/query endpoint.
+// Queries Evaluations and returns a paged list
 //
 // Query params must include one of conversationId, evaluatorUserId, agentUserId or assigneeUserId. When querying by agentUserId (and not conversationId or evaluatorUserId), the results are sorted by release date. Evaluations set to 'Never Release' are omitted in this case. When querying by evaluatorUserId or conversationId (including when combined with agentUserId), the results are sorted by assigned date. NOTE: The count for total and pageCount might not be accurate when querying for a large number of evaluations. nextUri, if present, will indicate that there are more evaluations to fetch. The evaluation entities contained in the response might only contain a subset of all the properties listed below. It is often because a given property's value has not yet been populated or is not applicable in the current state of the evaluation. It might also be because the missing property in the response was not requested by the user.
 func GetQualityEvaluationsQuery(
@@ -521,7 +535,8 @@ type GetQualityEvaluatorsActivityOptions struct {
 	AgentTeamId  *string
 }
 
-// GetQualityEvaluatorsActivity: Get an evaluator activity. To ensure optimal performance and prevent timeouts when processing large datasets, startTime and endTime fields are highly recommended for all requests.
+// GetQualityEvaluatorsActivity calls the GET /api/v2/quality/evaluators/activity endpoint.
+// Get an evaluator activity. To ensure optimal performance and prevent timeouts when processing large datasets, startTime and endTime fields are highly recommended for all requests.
 func GetQualityEvaluatorsActivity(
 	ctx context.Context,
 	c *client.Client,
@@ -579,7 +594,8 @@ func GetQualityEvaluatorsActivity(
 	return out, nil
 }
 
-// GetQualityForm: Get an evaluation form
+// GetQualityForm calls the GET /api/v2/quality/forms/{formId} endpoint.
+// Get an evaluation form
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityForm(
@@ -604,7 +620,8 @@ type GetQualityFormVersionsOptions struct {
 	SortOrder  *string
 }
 
-// GetQualityFormVersions: Gets all the revisions for a specific evaluation.
+// GetQualityFormVersions calls the GET /api/v2/quality/forms/{formId}/versions endpoint.
+// Gets all the revisions for a specific evaluation.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityFormVersions(
@@ -647,7 +664,8 @@ type GetQualityFormsOptions struct {
 	EvaluationFormType *string
 }
 
-// GetQualityForms: Get the list of evaluation forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding evaluation form.
+// GetQualityForms calls the GET /api/v2/quality/forms endpoint.
+// Get the list of evaluation forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding evaluation form.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityForms(
@@ -694,7 +712,8 @@ func GetQualityForms(
 	return out, nil
 }
 
-// GetQualityFormsEvaluation: Get an evaluation form
+// GetQualityFormsEvaluation calls the GET /api/v2/quality/forms/evaluations/{formId} endpoint.
+// Get an evaluation form
 func GetQualityFormsEvaluation(
 	ctx context.Context,
 	c *client.Client,
@@ -717,7 +736,8 @@ type GetQualityFormsEvaluationVersionsOptions struct {
 	SortOrder  *string
 }
 
-// GetQualityFormsEvaluationVersions: Gets all the revisions for a specific evaluation.
+// GetQualityFormsEvaluationVersions calls the GET /api/v2/quality/forms/evaluations/{formId}/versions endpoint.
+// Gets all the revisions for a specific evaluation.
 func GetQualityFormsEvaluationVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -758,7 +778,8 @@ type GetQualityFormsEvaluationsOptions struct {
 	EvaluationFormType *string
 }
 
-// GetQualityFormsEvaluations: Get the list of evaluation forms
+// GetQualityFormsEvaluations calls the GET /api/v2/quality/forms/evaluations endpoint.
+// Get the list of evaluation forms
 //
 // By default, "published" field is always returned as false for all evaluation forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding evaluation form.
 // In addition, "questionGroups", the detailed information about evaluation form, is not returned. We will enhance this field in a future release.
@@ -810,7 +831,8 @@ type GetQualityFormsEvaluationsBulkOptions struct {
 	IncludeLatestVersionFormName *bool
 }
 
-// GetQualityFormsEvaluationsBulk: Retrieve a list of evaluation forms by their ids
+// GetQualityFormsEvaluationsBulk calls the GET /api/v2/quality/forms/evaluations/bulk endpoint.
+// Retrieve a list of evaluation forms by their ids
 func GetQualityFormsEvaluationsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -837,7 +859,8 @@ func GetQualityFormsEvaluationsBulk(
 	return out, nil
 }
 
-// GetQualityFormsEvaluationsBulkContexts: Retrieve a list of the latest published evaluation form versions by context ids
+// GetQualityFormsEvaluationsBulkContexts calls the GET /api/v2/quality/forms/evaluations/bulk/contexts endpoint.
+// Retrieve a list of the latest published evaluation form versions by context ids
 func GetQualityFormsEvaluationsBulkContexts(
 	ctx context.Context,
 	c *client.Client,
@@ -858,7 +881,8 @@ func GetQualityFormsEvaluationsBulkContexts(
 	return out, nil
 }
 
-// GetQualityFormsSurvey: Get a survey form
+// GetQualityFormsSurvey calls the GET /api/v2/quality/forms/surveys/{formId} endpoint.
+// Get a survey form
 func GetQualityFormsSurvey(
 	ctx context.Context,
 	c *client.Client,
@@ -880,7 +904,8 @@ type GetQualityFormsSurveyVersionsOptions struct {
 	PageNumber *int
 }
 
-// GetQualityFormsSurveyVersions: Gets all the revisions for a specific survey.
+// GetQualityFormsSurveyVersions calls the GET /api/v2/quality/forms/surveys/{formId}/versions endpoint.
+// Gets all the revisions for a specific survey.
 func GetQualityFormsSurveyVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -917,7 +942,8 @@ type GetQualityFormsSurveysOptions struct {
 	SortOrder    *string
 }
 
-// GetQualityFormsSurveys: Get the list of survey forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding survey form.
+// GetQualityFormsSurveys calls the GET /api/v2/quality/forms/surveys endpoint.
+// Get the list of survey forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding survey form.
 func GetQualityFormsSurveys(
 	ctx context.Context,
 	c *client.Client,
@@ -959,7 +985,8 @@ func GetQualityFormsSurveys(
 	return out, nil
 }
 
-// GetQualityFormsSurveysBulk: Retrieve a list of survey forms by their ids
+// GetQualityFormsSurveysBulk calls the GET /api/v2/quality/forms/surveys/bulk endpoint.
+// Retrieve a list of survey forms by their ids
 func GetQualityFormsSurveysBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -984,7 +1011,8 @@ type GetQualityFormsSurveysBulkContextsOptions struct {
 	Published *bool
 }
 
-// GetQualityFormsSurveysBulkContexts: Retrieve a list of the latest form versions by context ids
+// GetQualityFormsSurveysBulkContexts calls the GET /api/v2/quality/forms/surveys/bulk/contexts endpoint.
+// Retrieve a list of the latest form versions by context ids
 func GetQualityFormsSurveysBulkContexts(
 	ctx context.Context,
 	c *client.Client,
@@ -1011,7 +1039,8 @@ func GetQualityFormsSurveysBulkContexts(
 	return out, nil
 }
 
-// GetQualityProgramAgentscoringrule: Get an Agent Scoring Rule
+// GetQualityProgramAgentscoringrule calls the GET /api/v2/quality/programs/{programId}/agentscoringrules/{ruleId} endpoint.
+// Get an Agent Scoring Rule
 func GetQualityProgramAgentscoringrule(
 	ctx context.Context,
 	c *client.Client,
@@ -1030,7 +1059,8 @@ func GetQualityProgramAgentscoringrule(
 	return out, nil
 }
 
-// GetQualityProgramAgentscoringrules: Get Agent Scoring Rules for a program
+// GetQualityProgramAgentscoringrules calls the GET /api/v2/quality/programs/{programId}/agentscoringrules endpoint.
+// Get Agent Scoring Rules for a program
 func GetQualityProgramAgentscoringrules(
 	ctx context.Context,
 	c *client.Client,
@@ -1047,7 +1077,8 @@ func GetQualityProgramAgentscoringrules(
 	return out, nil
 }
 
-// GetQualityPublishedform: Get the published evaluation forms.
+// GetQualityPublishedform calls the GET /api/v2/quality/publishedforms/{formId} endpoint.
+// Get the published evaluation forms.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityPublishedform(
@@ -1074,7 +1105,8 @@ type GetQualityPublishedformsOptions struct {
 	EvaluationFormType   *string
 }
 
-// GetQualityPublishedforms: Get the published evaluation forms.
+// GetQualityPublishedforms calls the GET /api/v2/quality/publishedforms endpoint.
+// Get the published evaluation forms.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetQualityPublishedforms(
@@ -1109,7 +1141,8 @@ func GetQualityPublishedforms(
 	return out, nil
 }
 
-// GetQualityPublishedformsEvaluation: Get the most recent published version of an evaluation form.
+// GetQualityPublishedformsEvaluation calls the GET /api/v2/quality/publishedforms/evaluations/{formId} endpoint.
+// Get the most recent published version of an evaluation form.
 func GetQualityPublishedformsEvaluation(
 	ctx context.Context,
 	c *client.Client,
@@ -1134,7 +1167,8 @@ type GetQualityPublishedformsEvaluationsOptions struct {
 	EvaluationFormType   *string
 }
 
-// GetQualityPublishedformsEvaluations: Get the published evaluation forms.
+// GetQualityPublishedformsEvaluations calls the GET /api/v2/quality/publishedforms/evaluations endpoint.
+// Get the published evaluation forms.
 func GetQualityPublishedformsEvaluations(
 	ctx context.Context,
 	c *client.Client,
@@ -1167,7 +1201,8 @@ func GetQualityPublishedformsEvaluations(
 	return out, nil
 }
 
-// GetQualityPublishedformsEvaluationsDivisionview: Get the most recent published version of an evaluation form across any division.
+// GetQualityPublishedformsEvaluationsDivisionview calls the GET /api/v2/quality/publishedforms/evaluations/divisionviews/{evaluationFormId} endpoint.
+// Get the most recent published version of an evaluation form across any division.
 func GetQualityPublishedformsEvaluationsDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -1192,7 +1227,8 @@ type GetQualityPublishedformsEvaluationsDivisionviewsOptions struct {
 	DivisionId         *string
 }
 
-// GetQualityPublishedformsEvaluationsDivisionviews: Get the published evaluation forms across any division.
+// GetQualityPublishedformsEvaluationsDivisionviews calls the GET /api/v2/quality/publishedforms/evaluations/divisionviews endpoint.
+// Get the published evaluation forms across any division.
 func GetQualityPublishedformsEvaluationsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1231,7 +1267,8 @@ func GetQualityPublishedformsEvaluationsDivisionviews(
 	return out, nil
 }
 
-// GetQualityPublishedformsSurvey: Get the most recent published version of a survey form.
+// GetQualityPublishedformsSurvey calls the GET /api/v2/quality/publishedforms/surveys/{formId} endpoint.
+// Get the most recent published version of a survey form.
 func GetQualityPublishedformsSurvey(
 	ctx context.Context,
 	c *client.Client,
@@ -1255,7 +1292,8 @@ type GetQualityPublishedformsSurveysOptions struct {
 	OnlyLatestEnabledPerContext *bool
 }
 
-// GetQualityPublishedformsSurveys: Get the published survey forms.
+// GetQualityPublishedformsSurveys calls the GET /api/v2/quality/publishedforms/surveys endpoint.
+// Get the published survey forms.
 func GetQualityPublishedformsSurveys(
 	ctx context.Context,
 	c *client.Client,
@@ -1285,7 +1323,8 @@ func GetQualityPublishedformsSurveys(
 	return out, nil
 }
 
-// GetQualityPublishedformsSurveysDivisionview: Get the most recent published version of an enabled survey form across any division.
+// GetQualityPublishedformsSurveysDivisionview calls the GET /api/v2/quality/publishedforms/surveys/divisionviews/{surveyFormId} endpoint.
+// Get the most recent published version of an enabled survey form across any division.
 func GetQualityPublishedformsSurveysDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -1309,7 +1348,8 @@ type GetQualityPublishedformsSurveysDivisionviewsOptions struct {
 	DivisionId *string
 }
 
-// GetQualityPublishedformsSurveysDivisionviews: Get the published and enabled survey forms across any division.
+// GetQualityPublishedformsSurveysDivisionviews calls the GET /api/v2/quality/publishedforms/surveys/divisionviews endpoint.
+// Get the published and enabled survey forms across any division.
 func GetQualityPublishedformsSurveysDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1345,7 +1385,8 @@ func GetQualityPublishedformsSurveysDivisionviews(
 	return out, nil
 }
 
-// GetQualitySurvey: Get a survey for a conversation
+// GetQualitySurvey calls the GET /api/v2/quality/surveys/{surveyId} endpoint.
+// Get a survey for a conversation
 func GetQualitySurvey(
 	ctx context.Context,
 	c *client.Client,
@@ -1362,7 +1403,8 @@ func GetQualitySurvey(
 	return out, nil
 }
 
-// GetQualitySurveysScorable: Get a survey as an end-customer, for the purposes of scoring it.
+// GetQualitySurveysScorable calls the GET /api/v2/quality/surveys/scorable endpoint.
+// Get a survey as an end-customer, for the purposes of scoring it.
 func GetQualitySurveysScorable(
 	ctx context.Context,
 	c *client.Client,
@@ -1381,7 +1423,8 @@ func GetQualitySurveysScorable(
 	return out, nil
 }
 
-// PatchQualityFormsSurvey: Disable a particular version of a survey form and invalidates any invitations that have already been sent to customers using this version of the form.
+// PatchQualityFormsSurvey calls the PATCH /api/v2/quality/forms/surveys/{formId} endpoint.
+// Disable a particular version of a survey form and invalidates any invitations that have already been sent to customers using this version of the form.
 func PatchQualityFormsSurvey(
 	ctx context.Context,
 	c *client.Client,
@@ -1403,7 +1446,8 @@ type PostQualityCalibrationsOptions struct {
 	Expand *string
 }
 
-// PostQualityCalibrations: Create a calibration
+// PostQualityCalibrations calls the POST /api/v2/quality/calibrations endpoint.
+// Create a calibration
 func PostQualityCalibrations(
 	ctx context.Context,
 	c *client.Client,
@@ -1430,7 +1474,8 @@ type PostQualityConversationEvaluationsOptions struct {
 	Expand         *string
 }
 
-// PostQualityConversationEvaluations: Create an evaluation
+// PostQualityConversationEvaluations calls the POST /api/v2/quality/conversations/{conversationId}/evaluations endpoint.
+// Create an evaluation
 func PostQualityConversationEvaluations(
 	ctx context.Context,
 	c *client.Client,
@@ -1461,7 +1506,8 @@ func PostQualityConversationEvaluations(
 	return out, nil
 }
 
-// PostQualityConversationsAuditsQuery: Create audit query execution
+// PostQualityConversationsAuditsQuery calls the POST /api/v2/quality/conversations/audits/query endpoint.
+// Create audit query execution
 func PostQualityConversationsAuditsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1477,7 +1523,8 @@ func PostQualityConversationsAuditsQuery(
 	return out, nil
 }
 
-// PostQualityEvaluationsAggregatesQueryMe: Query for evaluation aggregates for the current user
+// PostQualityEvaluationsAggregatesQueryMe calls the POST /api/v2/quality/evaluations/aggregates/query/me endpoint.
+// Query for evaluation aggregates for the current user
 func PostQualityEvaluationsAggregatesQueryMe(
 	ctx context.Context,
 	c *client.Client,
@@ -1493,7 +1540,8 @@ func PostQualityEvaluationsAggregatesQueryMe(
 	return out, nil
 }
 
-// PostQualityEvaluationsScoring: Score evaluation
+// PostQualityEvaluationsScoring calls the POST /api/v2/quality/evaluations/scoring endpoint.
+// Score evaluation
 func PostQualityEvaluationsScoring(
 	ctx context.Context,
 	c *client.Client,
@@ -1509,7 +1557,8 @@ func PostQualityEvaluationsScoring(
 	return out, nil
 }
 
-// PostQualityEvaluationsSearch: Search evaluations based along specified criteria
+// PostQualityEvaluationsSearch calls the POST /api/v2/quality/evaluations/search endpoint.
+// Search evaluations based along specified criteria
 //
 // Search Rules:
 // 1. Time Range
@@ -1541,7 +1590,8 @@ func PostQualityEvaluationsSearch(
 	return out, nil
 }
 
-// PostQualityForms: Create an evaluation form.
+// PostQualityForms calls the POST /api/v2/quality/forms endpoint.
+// Create an evaluation form.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostQualityForms(
@@ -1559,7 +1609,8 @@ func PostQualityForms(
 	return out, nil
 }
 
-// PostQualityFormsEvaluations: Create an evaluation form.
+// PostQualityFormsEvaluations calls the POST /api/v2/quality/forms/evaluations endpoint.
+// Create an evaluation form.
 func PostQualityFormsEvaluations(
 	ctx context.Context,
 	c *client.Client,
@@ -1575,7 +1626,8 @@ func PostQualityFormsEvaluations(
 	return out, nil
 }
 
-// PostQualityFormsSurveys: Create a survey form.
+// PostQualityFormsSurveys calls the POST /api/v2/quality/forms/surveys endpoint.
+// Create a survey form.
 func PostQualityFormsSurveys(
 	ctx context.Context,
 	c *client.Client,
@@ -1591,7 +1643,8 @@ func PostQualityFormsSurveys(
 	return out, nil
 }
 
-// PostQualityProgramAgentscoringrules: Create an Agent Scoring Rule
+// PostQualityProgramAgentscoringrules calls the POST /api/v2/quality/programs/{programId}/agentscoringrules endpoint.
+// Create an Agent Scoring Rule
 //
 // Creates a new Agent Scoring Rule for AI-powered automated evaluation of agent interactions. The rule defines how interactions should be selected and evaluated using the specified evaluation form.
 func PostQualityProgramAgentscoringrules(
@@ -1611,7 +1664,8 @@ func PostQualityProgramAgentscoringrules(
 	return out, nil
 }
 
-// PostQualityPublishedforms: Publish an evaluation form.
+// PostQualityPublishedforms calls the POST /api/v2/quality/publishedforms endpoint.
+// Publish an evaluation form.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostQualityPublishedforms(
@@ -1629,7 +1683,8 @@ func PostQualityPublishedforms(
 	return out, nil
 }
 
-// PostQualityPublishedformsEvaluations: Publish an evaluation form.
+// PostQualityPublishedformsEvaluations calls the POST /api/v2/quality/publishedforms/evaluations endpoint.
+// Publish an evaluation form.
 func PostQualityPublishedformsEvaluations(
 	ctx context.Context,
 	c *client.Client,
@@ -1645,7 +1700,8 @@ func PostQualityPublishedformsEvaluations(
 	return out, nil
 }
 
-// PostQualityPublishedformsSurveys: Publish a survey form.
+// PostQualityPublishedformsSurveys calls the POST /api/v2/quality/publishedforms/surveys endpoint.
+// Publish a survey form.
 func PostQualityPublishedformsSurveys(
 	ctx context.Context,
 	c *client.Client,
@@ -1661,7 +1717,8 @@ func PostQualityPublishedformsSurveys(
 	return out, nil
 }
 
-// PostQualitySurveys: Create a survey for a conversation
+// PostQualitySurveys calls the POST /api/v2/quality/surveys endpoint.
+// Create a survey for a conversation
 func PostQualitySurveys(
 	ctx context.Context,
 	c *client.Client,
@@ -1677,7 +1734,8 @@ func PostQualitySurveys(
 	return out, nil
 }
 
-// PostQualitySurveysScoring: Score survey
+// PostQualitySurveysScoring calls the POST /api/v2/quality/surveys/scoring endpoint.
+// Score survey
 func PostQualitySurveysScoring(
 	ctx context.Context,
 	c *client.Client,
@@ -1693,7 +1751,8 @@ func PostQualitySurveysScoring(
 	return out, nil
 }
 
-// PutQualityCalibration: Update a calibration to the specified calibration via PUT.  Editable fields include: evaluators, expertEvaluator, and scoringIndex
+// PutQualityCalibration calls the PUT /api/v2/quality/calibrations/{calibrationId} endpoint.
+// Update a calibration to the specified calibration via PUT.  Editable fields include: evaluators, expertEvaluator, and scoringIndex
 func PutQualityCalibration(
 	ctx context.Context,
 	c *client.Client,
@@ -1715,7 +1774,8 @@ type PutQualityConversationEvaluationOptions struct {
 	Expand *string
 }
 
-// PutQualityConversationEvaluation: Update an evaluation
+// PutQualityConversationEvaluation calls the PUT /api/v2/quality/conversations/{conversationId}/evaluations/{evaluationId} endpoint.
+// Update an evaluation
 //
 // The quality:evaluation:edit permission allows modification of most fields, while the quality:evaluation:editScore permission allows an evaluator to change just the question scores, and the quality:evaluation:editAgentSignoff permission allows an agent to change the agent comments and sign off on the evaluation. authorizedActions is not returned for this PUT request, and is only returned for GET requests to this endpoint.
 func PutQualityConversationEvaluation(
@@ -1743,7 +1803,8 @@ func PutQualityConversationEvaluation(
 	return out, nil
 }
 
-// PutQualityForm: Update an evaluation form.
+// PutQualityForm calls the PUT /api/v2/quality/forms/{formId} endpoint.
+// Update an evaluation form.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutQualityForm(
@@ -1763,7 +1824,8 @@ func PutQualityForm(
 	return out, nil
 }
 
-// PutQualityFormsEvaluation: Update an evaluation form.
+// PutQualityFormsEvaluation calls the PUT /api/v2/quality/forms/evaluations/{formId} endpoint.
+// Update an evaluation form.
 func PutQualityFormsEvaluation(
 	ctx context.Context,
 	c *client.Client,
@@ -1781,7 +1843,8 @@ func PutQualityFormsEvaluation(
 	return out, nil
 }
 
-// PutQualityFormsEvaluationAiscoringSettings: Update the AI Scoring settings of an evaluation form.
+// PutQualityFormsEvaluationAiscoringSettings calls the PUT /api/v2/quality/forms/evaluations/{formId}/aiscoring/settings endpoint.
+// Update the AI Scoring settings of an evaluation form.
 func PutQualityFormsEvaluationAiscoringSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1799,7 +1862,8 @@ func PutQualityFormsEvaluationAiscoringSettings(
 	return out, nil
 }
 
-// PutQualityFormsSurvey: Update a survey form.
+// PutQualityFormsSurvey calls the PUT /api/v2/quality/forms/surveys/{formId} endpoint.
+// Update a survey form.
 func PutQualityFormsSurvey(
 	ctx context.Context,
 	c *client.Client,
@@ -1817,7 +1881,8 @@ func PutQualityFormsSurvey(
 	return out, nil
 }
 
-// PutQualityProgramAgentscoringrule: Update an Agent Scoring Rule
+// PutQualityProgramAgentscoringrule calls the PUT /api/v2/quality/programs/{programId}/agentscoringrules/{ruleId} endpoint.
+// Update an Agent Scoring Rule
 func PutQualityProgramAgentscoringrule(
 	ctx context.Context,
 	c *client.Client,
@@ -1837,7 +1902,8 @@ func PutQualityProgramAgentscoringrule(
 	return out, nil
 }
 
-// PutQualitySurveysScorable: Update a survey as an end-customer, for the purposes of scoring it.
+// PutQualitySurveysScorable calls the PUT /api/v2/quality/surveys/scorable endpoint.
+// Update a survey as an end-customer, for the purposes of scoring it.
 func PutQualitySurveysScorable(
 	ctx context.Context,
 	c *client.Client,

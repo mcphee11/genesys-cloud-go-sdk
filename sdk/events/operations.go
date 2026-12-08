@@ -7,7 +7,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// PostEventsConversations: Publish Conversation Batch Events
+// PostEventsConversations calls the POST /api/v2/events/conversations endpoint.
+// Publish Conversation Batch Events
 func PostEventsConversations(
 	ctx context.Context,
 	c *client.Client,
@@ -23,7 +24,8 @@ func PostEventsConversations(
 	return out, nil
 }
 
-// PostEventsRoutingCustomkpiattributions: Publish Predictive Routing Custom Kpi Attribution Batch Events
+// PostEventsRoutingCustomkpiattributions calls the POST /api/v2/events/routing/customkpiattributions endpoint.
+// Publish Predictive Routing Custom Kpi Attribution Batch Events
 func PostEventsRoutingCustomkpiattributions(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func PostEventsRoutingCustomkpiattributions(
 	return out, nil
 }
 
-// PostEventsUsersPresence: Publish User Presence Status Batch Events
+// PostEventsUsersPresence calls the POST /api/v2/events/users/presence endpoint.
+// Publish User Presence Status Batch Events
 func PostEventsUsersPresence(
 	ctx context.Context,
 	c *client.Client,
@@ -55,7 +58,8 @@ func PostEventsUsersPresence(
 	return out, nil
 }
 
-// PostEventsUsersRoutingstatus: Publish Agent Routing Status Batch Events
+// PostEventsUsersRoutingstatus calls the POST /api/v2/events/users/routingstatus endpoint.
+// Publish Agent Routing Status Batch Events
 func PostEventsUsersRoutingstatus(
 	ctx context.Context,
 	c *client.Client,

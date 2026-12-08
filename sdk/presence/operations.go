@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeletePresenceDefinition: Delete a Presence Definition
+// DeletePresenceDefinition calls the DELETE /api/v2/presence/definitions/{definitionId} endpoint.
+// Delete a Presence Definition
 func DeletePresenceDefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeletePresenceDefinition(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeletePresenceSource: Delete a Presence Source
+// DeletePresenceSource calls the DELETE /api/v2/presence/sources/{sourceId} endpoint.
+// Delete a Presence Source
 func DeletePresenceSource(
 	ctx context.Context,
 	c *client.Client,
@@ -35,7 +37,8 @@ func DeletePresenceSource(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeletePresencedefinition: Delete a Presence Definition. Apps should migrate to use DELETE /api/v2/presence/definitions/{definitionId} instead
+// DeletePresencedefinition calls the DELETE /api/v2/presencedefinitions/{presenceId} endpoint.
+// Delete a Presence Definition. Apps should migrate to use DELETE /api/v2/presence/definitions/{definitionId} instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeletePresencedefinition(
@@ -54,7 +57,8 @@ type GetPresenceDefinitionOptions struct {
 	LocaleCode *string
 }
 
-// GetPresenceDefinition: Get a Presence Definition
+// GetPresenceDefinition calls the GET /api/v2/presence/definitions/{definitionId} endpoint.
+// Get a Presence Definition
 func GetPresenceDefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -83,7 +87,8 @@ type GetPresenceDefinitionsOptions struct {
 	LocaleCode  *string
 }
 
-// GetPresenceDefinitions: Get a list of Presence Definitions. View permission enforcement only applies to presence definitions assigned to a division
+// GetPresenceDefinitions calls the GET /api/v2/presence/definitions endpoint.
+// Get a list of Presence Definitions. View permission enforcement only applies to presence definitions assigned to a division
 func GetPresenceDefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -112,7 +117,8 @@ func GetPresenceDefinitions(
 	return out, nil
 }
 
-// GetPresenceSettings: Get the presence settings
+// GetPresenceSettings calls the GET /api/v2/presence/settings endpoint.
+// Get the presence settings
 func GetPresenceSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -127,7 +133,8 @@ func GetPresenceSettings(
 	return out, nil
 }
 
-// GetPresenceSource: Get a Presence Source
+// GetPresenceSource calls the GET /api/v2/presence/sources/{sourceId} endpoint.
+// Get a Presence Source
 func GetPresenceSource(
 	ctx context.Context,
 	c *client.Client,
@@ -148,7 +155,8 @@ type GetPresenceSourcesOptions struct {
 	Deactivated *string
 }
 
-// GetPresenceSources: Get a list of Presence Sources
+// GetPresenceSources calls the GET /api/v2/presence/sources endpoint.
+// Get a list of Presence Sources
 func GetPresenceSources(
 	ctx context.Context,
 	c *client.Client,
@@ -169,7 +177,8 @@ func GetPresenceSources(
 	return out, nil
 }
 
-// GetPresenceUserPrimarysource: Get a user's Primary Presence Source
+// GetPresenceUserPrimarysource calls the GET /api/v2/presence/users/{userId}/primarysource endpoint.
+// Get a user's Primary Presence Source
 func GetPresenceUserPrimarysource(
 	ctx context.Context,
 	c *client.Client,
@@ -190,7 +199,8 @@ type GetPresencedefinitionOptions struct {
 	LocaleCode *string
 }
 
-// GetPresencedefinition: Get a Presence Definition. Apps should migrate to use GET /api/v2/presence/definitions/{definitionId} instead
+// GetPresencedefinition calls the GET /api/v2/presencedefinitions/{presenceId} endpoint.
+// Get a Presence Definition. Apps should migrate to use GET /api/v2/presence/definitions/{definitionId} instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetPresencedefinition(
@@ -222,7 +232,8 @@ type GetPresencedefinitionsOptions struct {
 	LocaleCode *string
 }
 
-// GetPresencedefinitions: Get an Organization's list of Presence Definitions. Apps should migrate to use GET /api/v2/presence/definitions instead
+// GetPresencedefinitions calls the GET /api/v2/presencedefinitions endpoint.
+// Get an Organization's list of Presence Definitions. Apps should migrate to use GET /api/v2/presence/definitions instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetPresencedefinitions(
@@ -254,7 +265,8 @@ func GetPresencedefinitions(
 	return out, nil
 }
 
-// GetSystempresences: Get the list of SystemPresences
+// GetSystempresences calls the GET /api/v2/systempresences endpoint.
+// Get the list of SystemPresences
 func GetSystempresences(
 	ctx context.Context,
 	c *client.Client,
@@ -269,7 +281,8 @@ func GetSystempresences(
 	return out, nil
 }
 
-// GetUserPresence: Get a user's Presence
+// GetUserPresence calls the GET /api/v2/users/{userId}/presences/{sourceId} endpoint.
+// Get a user's Presence
 //
 // Get a user's presence for the specified source that is not specifically listed.  Used to support custom presence sources. This endpoint does not support registered presence sources.
 func GetUserPresence(
@@ -290,7 +303,8 @@ func GetUserPresence(
 	return out, nil
 }
 
-// GetUserPresencesPurecloud: Get a user's Genesys Cloud presence.
+// GetUserPresencesPurecloud calls the GET /api/v2/users/{userId}/presences/purecloud endpoint.
+// Get a user's Genesys Cloud presence.
 //
 // Get the default Genesys Cloud user presence source PURECLOUD
 func GetUserPresencesPurecloud(
@@ -313,7 +327,8 @@ type GetUsersPresenceBulkOptions struct {
 	Id []string
 }
 
-// GetUsersPresenceBulk: Get bulk user presences for a single presence source
+// GetUsersPresenceBulk calls the GET /api/v2/users/presences/{sourceId}/bulk endpoint.
+// Get bulk user presences for a single presence source
 func GetUsersPresenceBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -342,7 +357,8 @@ type GetUsersPresencesPurecloudBulkOptions struct {
 	Id []string
 }
 
-// GetUsersPresencesPurecloudBulk: Get bulk user presences for a Genesys Cloud (PURECLOUD) presence source
+// GetUsersPresencesPurecloudBulk calls the GET /api/v2/users/presences/purecloud/bulk endpoint.
+// Get bulk user presences for a Genesys Cloud (PURECLOUD) presence source
 func GetUsersPresencesPurecloudBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -365,7 +381,8 @@ func GetUsersPresencesPurecloudBulk(
 	return out, nil
 }
 
-// PatchUserPresence: Patch a user's Presence
+// PatchUserPresence calls the PATCH /api/v2/users/{userId}/presences/{sourceId} endpoint.
+// Patch a user's Presence
 //
 // Patch a user's presence for the specified source that is not specifically listed. This endpoint does not support registered presence sources. The presence object can be patched one of three ways. Option 1: Set the 'primary' property to true. This will set the 'source' defined in the path as the user's primary presence source. Option 2: Provide the presenceDefinition value. The 'id' is the only value required within the presenceDefinition. Option 3: Provide the message value. Option 1 can be combined with Option 2 and/or Option 3.
 func PatchUserPresence(
@@ -387,7 +404,8 @@ func PatchUserPresence(
 	return out, nil
 }
 
-// PatchUserPresencesPurecloud: Patch a Genesys Cloud user's presence
+// PatchUserPresencesPurecloud calls the PATCH /api/v2/users/{userId}/presences/purecloud endpoint.
+// Patch a Genesys Cloud user's presence
 //
 // The presence object can be patched one of three ways. Option 1: Set the 'primary' property to true. This will set the PURECLOUD source as the user's primary presence source. Option 2: Provide the presenceDefinition value. The 'id' is the only value required within the presenceDefinition. Option 3: Provide the message value. Option 1 can be combined with Option 2 and/or Option 3.
 func PatchUserPresencesPurecloud(
@@ -407,7 +425,8 @@ func PatchUserPresencesPurecloud(
 	return out, nil
 }
 
-// PostPresenceDefinitions: Create a Presence Definition
+// PostPresenceDefinitions calls the POST /api/v2/presence/definitions endpoint.
+// Create a Presence Definition
 func PostPresenceDefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -423,7 +442,8 @@ func PostPresenceDefinitions(
 	return out, nil
 }
 
-// PostPresenceSources: Create a Presence Source
+// PostPresenceSources calls the POST /api/v2/presence/sources endpoint.
+// Create a Presence Source
 func PostPresenceSources(
 	ctx context.Context,
 	c *client.Client,
@@ -439,7 +459,8 @@ func PostPresenceSources(
 	return out, nil
 }
 
-// PostPresencedefinitions: Create a Presence Definition. Apps should migrate to use POST /api/v2/presence/definitions instead
+// PostPresencedefinitions calls the POST /api/v2/presencedefinitions endpoint.
+// Create a Presence Definition. Apps should migrate to use POST /api/v2/presence/definitions instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostPresencedefinitions(
@@ -457,7 +478,8 @@ func PostPresencedefinitions(
 	return out, nil
 }
 
-// PutPresenceDefinition: Update a Presence Definition
+// PutPresenceDefinition calls the PUT /api/v2/presence/definitions/{definitionId} endpoint.
+// Update a Presence Definition
 func PutPresenceDefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -475,7 +497,8 @@ func PutPresenceDefinition(
 	return out, nil
 }
 
-// PutPresenceSettings: Update the presence settings
+// PutPresenceSettings calls the PUT /api/v2/presence/settings endpoint.
+// Update the presence settings
 func PutPresenceSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -491,7 +514,8 @@ func PutPresenceSettings(
 	return out, nil
 }
 
-// PutPresenceSource: Update a Presence Source
+// PutPresenceSource calls the PUT /api/v2/presence/sources/{sourceId} endpoint.
+// Update a Presence Source
 func PutPresenceSource(
 	ctx context.Context,
 	c *client.Client,
@@ -509,7 +533,8 @@ func PutPresenceSource(
 	return out, nil
 }
 
-// PutPresenceUserPrimarysource: Update a user's Primary Presence Source
+// PutPresenceUserPrimarysource calls the PUT /api/v2/presence/users/{userId}/primarysource endpoint.
+// Update a user's Primary Presence Source
 func PutPresenceUserPrimarysource(
 	ctx context.Context,
 	c *client.Client,
@@ -527,7 +552,8 @@ func PutPresenceUserPrimarysource(
 	return out, nil
 }
 
-// PutPresencedefinition: Update a Presence Definition. Apps should migrate to use PUT /api/v2/presence/definitions/{definitionId} instead)
+// PutPresencedefinition calls the PUT /api/v2/presencedefinitions/{presenceId} endpoint.
+// Update a Presence Definition. Apps should migrate to use PUT /api/v2/presence/definitions/{definitionId} instead)
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutPresencedefinition(
@@ -547,7 +573,8 @@ func PutPresencedefinition(
 	return out, nil
 }
 
-// PutUsersPresencesBulk: Update bulk user Presences
+// PutUsersPresencesBulk calls the PUT /api/v2/users/presences/bulk endpoint.
+// Update bulk user Presences
 func PutUsersPresencesBulk(
 	ctx context.Context,
 	c *client.Client,

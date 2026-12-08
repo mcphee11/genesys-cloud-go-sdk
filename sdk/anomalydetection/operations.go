@@ -16,7 +16,8 @@ type GetSignalsAnomalydetectionQueueAnalysisOptions struct {
 	EndTime    *string
 }
 
-// GetSignalsAnomalydetectionQueueAnalysis: Get forecasted bounds and analysis for the specified queue
+// GetSignalsAnomalydetectionQueueAnalysis calls the GET /api/v2/signals/anomalydetection/queues/{queueId}/analysis endpoint.
+// Get forecasted bounds and analysis for the specified queue
 func GetSignalsAnomalydetectionQueueAnalysis(
 	ctx context.Context,
 	c *client.Client,
@@ -52,7 +53,8 @@ func GetSignalsAnomalydetectionQueueAnalysis(
 	return out, nil
 }
 
-// GetSignalsAnomalydetectionQueueAnomaliesExportsJob: Get status of the queue anomaly export job
+// GetSignalsAnomalydetectionQueueAnomaliesExportsJob calls the GET /api/v2/signals/anomalydetection/queue/anomalies/exports/jobs/{jobId} endpoint.
+// Get status of the queue anomaly export job
 func GetSignalsAnomalydetectionQueueAnomaliesExportsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -69,7 +71,8 @@ func GetSignalsAnomalydetectionQueueAnomaliesExportsJob(
 	return out, nil
 }
 
-// GetSignalsAnomalydetectionQueueAnomaly: Get a queue anomaly by ID
+// GetSignalsAnomalydetectionQueueAnomaly calls the GET /api/v2/signals/anomalydetection/queue/anomalies/{anomalyId} endpoint.
+// Get a queue anomaly by ID
 func GetSignalsAnomalydetectionQueueAnomaly(
 	ctx context.Context,
 	c *client.Client,
@@ -91,7 +94,8 @@ type GetSignalsAnomalydetectionQueuesAvailableOptions struct {
 	PageSize   *int
 }
 
-// GetSignalsAnomalydetectionQueuesAvailable: Get queues available for anomaly detection monitoring
+// GetSignalsAnomalydetectionQueuesAvailable calls the GET /api/v2/signals/anomalydetection/queues/available endpoint.
+// Get queues available for anomaly detection monitoring
 func GetSignalsAnomalydetectionQueuesAvailable(
 	ctx context.Context,
 	c *client.Client,
@@ -115,7 +119,8 @@ func GetSignalsAnomalydetectionQueuesAvailable(
 	return out, nil
 }
 
-// GetSignalsAnomalydetectionQueuesMonitored: Get the list of queues currently enabled for anomaly detection monitoring
+// GetSignalsAnomalydetectionQueuesMonitored calls the GET /api/v2/signals/anomalydetection/queues/monitored endpoint.
+// Get the list of queues currently enabled for anomaly detection monitoring
 func GetSignalsAnomalydetectionQueuesMonitored(
 	ctx context.Context,
 	c *client.Client,
@@ -130,7 +135,8 @@ func GetSignalsAnomalydetectionQueuesMonitored(
 	return out, nil
 }
 
-// GetSignalsAnomalydetectionSettings: Get organization specific anomaly settings
+// GetSignalsAnomalydetectionSettings calls the GET /api/v2/signals/anomalydetection/settings endpoint.
+// Get organization specific anomaly settings
 func GetSignalsAnomalydetectionSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -145,7 +151,8 @@ func GetSignalsAnomalydetectionSettings(
 	return out, nil
 }
 
-// PatchSignalsAnomalydetectionQueueAnomaly: Update a queue anomaly by ID
+// PatchSignalsAnomalydetectionQueueAnomaly calls the PATCH /api/v2/signals/anomalydetection/queue/anomalies/{anomalyId} endpoint.
+// Update a queue anomaly by ID
 func PatchSignalsAnomalydetectionQueueAnomaly(
 	ctx context.Context,
 	c *client.Client,
@@ -163,7 +170,8 @@ func PatchSignalsAnomalydetectionQueueAnomaly(
 	return out, nil
 }
 
-// PatchSignalsAnomalydetectionQueuesMonitored: Add or remove queues from anomaly detection monitoring
+// PatchSignalsAnomalydetectionQueuesMonitored calls the PATCH /api/v2/signals/anomalydetection/queues/monitored endpoint.
+// Add or remove queues from anomaly detection monitoring
 func PatchSignalsAnomalydetectionQueuesMonitored(
 	ctx context.Context,
 	c *client.Client,
@@ -179,7 +187,8 @@ func PatchSignalsAnomalydetectionQueuesMonitored(
 	return out, nil
 }
 
-// PostSignalsAnomalydetectionQueueAnomaliesExportsJobs: Create a queue anomaly export job
+// PostSignalsAnomalydetectionQueueAnomaliesExportsJobs calls the POST /api/v2/signals/anomalydetection/queue/anomalies/exports/jobs endpoint.
+// Create a queue anomaly export job
 func PostSignalsAnomalydetectionQueueAnomaliesExportsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -195,7 +204,8 @@ func PostSignalsAnomalydetectionQueueAnomaliesExportsJobs(
 	return out, nil
 }
 
-// PostSignalsAnomalydetectionQueueAnomaliesQuery: Query for queue anomalies
+// PostSignalsAnomalydetectionQueueAnomaliesQuery calls the POST /api/v2/signals/anomalydetection/queue/anomalies/query endpoint.
+// Query for queue anomalies
 func PostSignalsAnomalydetectionQueueAnomaliesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -211,7 +221,8 @@ func PostSignalsAnomalydetectionQueueAnomaliesQuery(
 	return out, nil
 }
 
-// PostSignalsAnomalydetectionQueueAnomaliesSummary: Get summary of queue anomalies
+// PostSignalsAnomalydetectionQueueAnomaliesSummary calls the POST /api/v2/signals/anomalydetection/queue/anomalies/summary endpoint.
+// Get summary of queue anomalies
 func PostSignalsAnomalydetectionQueueAnomaliesSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -227,7 +238,8 @@ func PostSignalsAnomalydetectionQueueAnomaliesSummary(
 	return out, nil
 }
 
-// PutSignalsAnomalydetectionSettings: Update organization specific anomaly settings
+// PutSignalsAnomalydetectionSettings calls the PUT /api/v2/signals/anomalydetection/settings endpoint.
+// Update organization specific anomaly settings
 func PutSignalsAnomalydetectionSettings(
 	ctx context.Context,
 	c *client.Client,

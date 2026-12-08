@@ -8,7 +8,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetDate: Get the current system date/time
+// GetDate calls the GET /api/v2/date endpoint.
+// Get the current system date/time
 func GetDate(
 	ctx context.Context,
 	c *client.Client,
@@ -23,7 +24,8 @@ func GetDate(
 	return out, nil
 }
 
-// GetIpranges: Get public ip address ranges for Genesys Cloud
+// GetIpranges calls the GET /api/v2/ipranges endpoint.
+// Get public ip address ranges for Genesys Cloud
 func GetIpranges(
 	ctx context.Context,
 	c *client.Client,
@@ -43,7 +45,8 @@ type GetTimezonesOptions struct {
 	PageNumber *int
 }
 
-// GetTimezones: Get time zones list
+// GetTimezones calls the GET /api/v2/timezones endpoint.
+// Get time zones list
 func GetTimezones(
 	ctx context.Context,
 	c *client.Client,
@@ -67,7 +70,8 @@ func GetTimezones(
 	return out, nil
 }
 
-// PostCertificateDetails: Returns the information about an X509 PEM encoded certificate or certificate chain.
+// PostCertificateDetails calls the POST /api/v2/certificate/details endpoint.
+// Returns the information about an X509 PEM encoded certificate or certificate chain.
 func PostCertificateDetails(
 	ctx context.Context,
 	c *client.Client,

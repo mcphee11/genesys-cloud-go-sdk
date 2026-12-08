@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteToken: Delete all auth tokens for the specified user.
+// DeleteToken calls the DELETE /api/v2/tokens/{userId} endpoint.
+// Delete all auth tokens for the specified user.
 func DeleteToken(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteToken(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTokensMe: Delete auth token used to make the request.
+// DeleteTokensMe calls the DELETE /api/v2/tokens/me endpoint.
+// Delete auth token used to make the request.
 func DeleteTokensMe(
 	ctx context.Context,
 	c *client.Client,
@@ -37,7 +39,8 @@ type GetTokensMeOptions struct {
 	PreserveIdleTTL *bool
 }
 
-// GetTokensMe: Fetch information about the current token
+// GetTokensMe calls the GET /api/v2/tokens/me endpoint.
+// Fetch information about the current token
 func GetTokensMe(
 	ctx context.Context,
 	c *client.Client,
@@ -58,7 +61,8 @@ func GetTokensMe(
 	return out, nil
 }
 
-// GetTokensTimeout: Get the current Idle Token Timeout Value
+// GetTokensTimeout calls the GET /api/v2/tokens/timeout endpoint.
+// Get the current Idle Token Timeout Value
 func GetTokensTimeout(
 	ctx context.Context,
 	c *client.Client,
@@ -73,7 +77,8 @@ func GetTokensTimeout(
 	return out, nil
 }
 
-// PutTokensTimeout: Update or Enable/Disable the Idle Token Timeout
+// PutTokensTimeout calls the PUT /api/v2/tokens/timeout endpoint.
+// Update or Enable/Disable the Idle Token Timeout
 func PutTokensTimeout(
 	ctx context.Context,
 	c *client.Client,

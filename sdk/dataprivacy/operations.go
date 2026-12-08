@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteDataprivacyMaskingrule: Delete a masking rule.
+// DeleteDataprivacyMaskingrule calls the DELETE /api/v2/dataprivacy/maskingrules/{ruleId} endpoint.
+// Delete a masking rule.
 func DeleteDataprivacyMaskingrule(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteDataprivacyMaskingrule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetDataprivacyMaskingrule: Fetch details about a masking rule.
+// GetDataprivacyMaskingrule calls the GET /api/v2/dataprivacy/maskingrules/{ruleId} endpoint.
+// Fetch details about a masking rule.
 func GetDataprivacyMaskingrule(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func GetDataprivacyMaskingrule(
 	return out, nil
 }
 
-// GetDataprivacyMaskingrules: Retrieve the list of masking rules.
+// GetDataprivacyMaskingrules calls the GET /api/v2/dataprivacy/maskingrules endpoint.
+// Retrieve the list of masking rules.
 func GetDataprivacyMaskingrules(
 	ctx context.Context,
 	c *client.Client,
@@ -54,7 +57,8 @@ func GetDataprivacyMaskingrules(
 	return out, nil
 }
 
-// PatchDataprivacyMaskingrule: Update information about a masking rule.
+// PatchDataprivacyMaskingrule calls the PATCH /api/v2/dataprivacy/maskingrules/{ruleId} endpoint.
+// Update information about a masking rule.
 func PatchDataprivacyMaskingrule(
 	ctx context.Context,
 	c *client.Client,
@@ -72,7 +76,8 @@ func PatchDataprivacyMaskingrule(
 	return out, nil
 }
 
-// PostDataprivacyMaskingrules: Create a new masking rule resource.
+// PostDataprivacyMaskingrules calls the POST /api/v2/dataprivacy/maskingrules endpoint.
+// Create a new masking rule resource.
 func PostDataprivacyMaskingrules(
 	ctx context.Context,
 	c *client.Client,
@@ -88,7 +93,8 @@ func PostDataprivacyMaskingrules(
 	return out, nil
 }
 
-// PostDataprivacyMaskingrulesValidate: Validate masking before creating.
+// PostDataprivacyMaskingrulesValidate calls the POST /api/v2/dataprivacy/maskingrules/validate endpoint.
+// Validate masking before creating.
 func PostDataprivacyMaskingrulesValidate(
 	ctx context.Context,
 	c *client.Client,

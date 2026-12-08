@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteAssistantVariation: Delete assistant copilot variation by id
+// DeleteAssistantVariation calls the DELETE /api/v2/assistants/{assistantId}/variations/{variationId} endpoint.
+// Delete assistant copilot variation by id
 func DeleteAssistantVariation(
 	ctx context.Context,
 	c *client.Client,
@@ -24,7 +25,8 @@ func DeleteAssistantVariation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetAssistantVariation: Get assistant copilot variation by id
+// GetAssistantVariation calls the GET /api/v2/assistants/{assistantId}/variations/{variationId} endpoint.
+// Get assistant copilot variation by id
 func GetAssistantVariation(
 	ctx context.Context,
 	c *client.Client,
@@ -43,7 +45,8 @@ func GetAssistantVariation(
 	return out, nil
 }
 
-// GetAssistantVariations: Get variations of an assistant copilot
+// GetAssistantVariations calls the GET /api/v2/assistants/{assistantId}/variations endpoint.
+// Get variations of an assistant copilot
 func GetAssistantVariations(
 	ctx context.Context,
 	c *client.Client,
@@ -60,7 +63,8 @@ func GetAssistantVariations(
 	return out, nil
 }
 
-// PostAssistantVariations: Create assistant copilot variation
+// PostAssistantVariations calls the POST /api/v2/assistants/{assistantId}/variations endpoint.
+// Create assistant copilot variation
 func PostAssistantVariations(
 	ctx context.Context,
 	c *client.Client,
@@ -78,7 +82,8 @@ func PostAssistantVariations(
 	return out, nil
 }
 
-// PutAssistantVariation: Update assistant copilot variation by id
+// PutAssistantVariation calls the PUT /api/v2/assistants/{assistantId}/variations/{variationId} endpoint.
+// Update assistant copilot variation by id
 func PutAssistantVariation(
 	ctx context.Context,
 	c *client.Client,

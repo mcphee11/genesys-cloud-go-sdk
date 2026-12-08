@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteConversationRecordingAnnotation: Delete annotation
+// DeleteConversationRecordingAnnotation calls the DELETE /api/v2/conversations/{conversationId}/recordings/{recordingId}/annotations/{annotationId} endpoint.
+// Delete annotation
 func DeleteConversationRecordingAnnotation(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func DeleteConversationRecordingAnnotation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOrphanrecording: Deletes a single orphan recording
+// DeleteOrphanrecording calls the DELETE /api/v2/orphanrecordings/{orphanId} endpoint.
+// Deletes a single orphan recording
 func DeleteOrphanrecording(
 	ctx context.Context,
 	c *client.Client,
@@ -43,7 +45,8 @@ func DeleteOrphanrecording(
 	return out, nil
 }
 
-// DeleteRecordingCrossplatformMediaretentionpolicies: Delete media retention policies
+// DeleteRecordingCrossplatformMediaretentionpolicies calls the DELETE /api/v2/recording/crossplatform/mediaretentionpolicies endpoint.
+// Delete media retention policies
 //
 // Bulk delete of media retention policies, this will only delete the polices that match the ids specified in the query param.
 func DeleteRecordingCrossplatformMediaretentionpolicies(
@@ -60,7 +63,8 @@ func DeleteRecordingCrossplatformMediaretentionpolicies(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRecordingCrossplatformMediaretentionpolicy: Delete a media retention policy
+// DeleteRecordingCrossplatformMediaretentionpolicy calls the DELETE /api/v2/recording/crossplatform/mediaretentionpolicies/{policyId} endpoint.
+// Delete a media retention policy
 func DeleteRecordingCrossplatformMediaretentionpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -73,7 +77,8 @@ func DeleteRecordingCrossplatformMediaretentionpolicy(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRecordingJob: Delete the recording bulk job
+// DeleteRecordingJob calls the DELETE /api/v2/recording/jobs/{jobId} endpoint.
+// Delete the recording bulk job
 func DeleteRecordingJob(
 	ctx context.Context,
 	c *client.Client,
@@ -86,7 +91,8 @@ func DeleteRecordingJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRecordingMediaretentionpolicies: Delete media retention policies
+// DeleteRecordingMediaretentionpolicies calls the DELETE /api/v2/recording/mediaretentionpolicies endpoint.
+// Delete media retention policies
 //
 // Bulk delete of media retention policies, this will only delete the polices that match the ids specified in the query param.
 func DeleteRecordingMediaretentionpolicies(
@@ -103,7 +109,8 @@ func DeleteRecordingMediaretentionpolicies(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRecordingMediaretentionpolicy: Delete a media retention policy
+// DeleteRecordingMediaretentionpolicy calls the DELETE /api/v2/recording/mediaretentionpolicies/{policyId} endpoint.
+// Delete a media retention policy
 func DeleteRecordingMediaretentionpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -127,7 +134,8 @@ type GetConversationRecordingOptions struct {
 	MediaFormats    []string
 }
 
-// GetConversationRecording: Gets a specific recording.
+// GetConversationRecording calls the GET /api/v2/conversations/{conversationId}/recordings/{recordingId} endpoint.
+// Gets a specific recording.
 //
 // Bookmark annotations will be excluded if recording:annotation:view permission is missing. If the recording:recording:viewSensitiveData permission is missing and the organization has sensitive data redaction enabled, recordings with sensitive data will be redacted.
 func GetConversationRecording(
@@ -177,7 +185,8 @@ func GetConversationRecording(
 	return out, nil
 }
 
-// GetConversationRecordingAnnotation: Get annotation
+// GetConversationRecordingAnnotation calls the GET /api/v2/conversations/{conversationId}/recordings/{recordingId}/annotations/{annotationId} endpoint.
+// Get annotation
 func GetConversationRecordingAnnotation(
 	ctx context.Context,
 	c *client.Client,
@@ -198,7 +207,8 @@ func GetConversationRecordingAnnotation(
 	return out, nil
 }
 
-// GetConversationRecordingAnnotations: Get annotations for recording
+// GetConversationRecordingAnnotations calls the GET /api/v2/conversations/{conversationId}/recordings/{recordingId}/annotations endpoint.
+// Get annotations for recording
 func GetConversationRecordingAnnotations(
 	ctx context.Context,
 	c *client.Client,
@@ -217,7 +227,8 @@ func GetConversationRecordingAnnotations(
 	return out, nil
 }
 
-// GetConversationRecordingmetadata: Get recording metadata for a conversation. Does not return playable media nor system annotations. Bookmark annotations will be excluded if either recording:recording:view or recording:annotation:view permission is missing.
+// GetConversationRecordingmetadata calls the GET /api/v2/conversations/{conversationId}/recordingmetadata endpoint.
+// Get recording metadata for a conversation. Does not return playable media nor system annotations. Bookmark annotations will be excluded if either recording:recording:view or recording:annotation:view permission is missing.
 func GetConversationRecordingmetadata(
 	ctx context.Context,
 	c *client.Client,
@@ -234,7 +245,8 @@ func GetConversationRecordingmetadata(
 	return out, nil
 }
 
-// GetConversationRecordingmetadataRecordingId: Get metadata for a specific recording. Does not return playable media. Bookmark annotations will be excluded if either recording:recording:view or recording:annotation:view permission is missing.
+// GetConversationRecordingmetadataRecordingId calls the GET /api/v2/conversations/{conversationId}/recordingmetadata/{recordingId} endpoint.
+// Get metadata for a specific recording. Does not return playable media. Bookmark annotations will be excluded if either recording:recording:view or recording:annotation:view permission is missing.
 func GetConversationRecordingmetadataRecordingId(
 	ctx context.Context,
 	c *client.Client,
@@ -261,7 +273,8 @@ type GetConversationRecordingsOptions struct {
 	IncludePauseAnnotationsForScreenRecordings *bool
 }
 
-// GetConversationRecordings: Get all of a Conversation's Recordings.
+// GetConversationRecordings calls the GET /api/v2/conversations/{conversationId}/recordings endpoint.
+// Get all of a Conversation's Recordings.
 //
 // Bookmark annotations will be excluded if recording:annotation:view permission is missing. If the recording:recording:viewSensitiveData permission is missing and the organization has sensitive data redaction enabled, recordings with sensitive data will be redacted.
 func GetConversationRecordings(
@@ -300,7 +313,8 @@ func GetConversationRecordings(
 	return out, nil
 }
 
-// GetOrphanrecording: Gets a single orphan recording
+// GetOrphanrecording calls the GET /api/v2/orphanrecordings/{orphanId} endpoint.
+// Gets a single orphan recording
 func GetOrphanrecording(
 	ctx context.Context,
 	c *client.Client,
@@ -328,7 +342,8 @@ type GetOrphanrecordingMediaOptions struct {
 	MediaFormats    []string
 }
 
-// GetOrphanrecordingMedia: Gets the media of a single orphan recording
+// GetOrphanrecordingMedia calls the GET /api/v2/orphanrecordings/{orphanId}/media endpoint.
+// Gets the media of a single orphan recording
 //
 // A 202 response means the orphaned media is currently transcoding and will be available shortly.A 200 response denotes the transcoded orphan media is available now and is contained in the response body.
 func GetOrphanrecordingMedia(
@@ -387,7 +402,8 @@ type GetOrphanrecordingsOptions struct {
 	Media           *string
 }
 
-// GetOrphanrecordings: Gets all orphan recordings. When querying without 'hasConversation = true', the results are capped at 500 orphan recordings
+// GetOrphanrecordings calls the GET /api/v2/orphanrecordings endpoint.
+// Gets all orphan recordings. When querying without 'hasConversation = true', the results are capped at 500 orphan recordings
 func GetOrphanrecordings(
 	ctx context.Context,
 	c *client.Client,
@@ -431,7 +447,8 @@ func GetOrphanrecordings(
 	return out, nil
 }
 
-// GetRecordingBatchrequest: Get the status and results for a batch request job, only the user that submitted the job may retrieve results. Each result may contain either a URL to a recording or an error; additionally, a recording could be associated with multiple results.
+// GetRecordingBatchrequest calls the GET /api/v2/recording/batchrequests/{jobId} endpoint.
+// Get the status and results for a batch request job, only the user that submitted the job may retrieve results. Each result may contain either a URL to a recording or an error; additionally, a recording could be associated with multiple results.
 func GetRecordingBatchrequest(
 	ctx context.Context,
 	c *client.Client,
@@ -462,7 +479,8 @@ type GetRecordingCrossplatformMediaretentionpoliciesOptions struct {
 	DeleteDaysThreshold *int
 }
 
-// GetRecordingCrossplatformMediaretentionpolicies: Gets media retention policy list with query options to filter on name and enabled.
+// GetRecordingCrossplatformMediaretentionpolicies calls the GET /api/v2/recording/crossplatform/mediaretentionpolicies endpoint.
+// Gets media retention policy list with query options to filter on name and enabled.
 //
 // for a less verbose response, add summary=true to this endpoint
 func GetRecordingCrossplatformMediaretentionpolicies(
@@ -517,7 +535,8 @@ func GetRecordingCrossplatformMediaretentionpolicies(
 	return out, nil
 }
 
-// GetRecordingCrossplatformMediaretentionpolicy: Get a media retention policy
+// GetRecordingCrossplatformMediaretentionpolicy calls the GET /api/v2/recording/crossplatform/mediaretentionpolicies/{policyId} endpoint.
+// Get a media retention policy
 func GetRecordingCrossplatformMediaretentionpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -534,7 +553,8 @@ func GetRecordingCrossplatformMediaretentionpolicy(
 	return out, nil
 }
 
-// GetRecordingJob: Get the status of the job associated with the job id.
+// GetRecordingJob calls the GET /api/v2/recording/jobs/{jobId} endpoint.
+// Get the status of the job associated with the job id.
 func GetRecordingJob(
 	ctx context.Context,
 	c *client.Client,
@@ -558,7 +578,8 @@ type GetRecordingJobFailedrecordingsOptions struct {
 	Cursor       *string
 }
 
-// GetRecordingJobFailedrecordings: Get IDs of recordings that the bulk job failed for
+// GetRecordingJobFailedrecordings calls the GET /api/v2/recording/jobs/{jobId}/failedrecordings endpoint.
+// Get IDs of recordings that the bulk job failed for
 func GetRecordingJobFailedrecordings(
 	ctx context.Context,
 	c *client.Client,
@@ -601,7 +622,8 @@ type GetRecordingJobsOptions struct {
 	Cursor         *string
 }
 
-// GetRecordingJobs: Get the status of all jobs within the user's organization
+// GetRecordingJobs calls the GET /api/v2/recording/jobs endpoint.
+// Get the status of all jobs within the user's organization
 func GetRecordingJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -643,7 +665,8 @@ func GetRecordingJobs(
 	return out, nil
 }
 
-// GetRecordingKeyconfiguration: Get the encryption key configurations
+// GetRecordingKeyconfiguration calls the GET /api/v2/recording/keyconfigurations/{keyConfigurationId} endpoint.
+// Get the encryption key configurations
 func GetRecordingKeyconfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -660,7 +683,8 @@ func GetRecordingKeyconfiguration(
 	return out, nil
 }
 
-// GetRecordingKeyconfigurations: Get a list of key configurations data
+// GetRecordingKeyconfigurations calls the GET /api/v2/recording/keyconfigurations endpoint.
+// Get a list of key configurations data
 func GetRecordingKeyconfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -689,7 +713,8 @@ type GetRecordingMediaretentionpoliciesOptions struct {
 	DeleteDaysThreshold *int
 }
 
-// GetRecordingMediaretentionpolicies: Gets media retention policy list with query options to filter on name and enabled.
+// GetRecordingMediaretentionpolicies calls the GET /api/v2/recording/mediaretentionpolicies endpoint.
+// Gets media retention policy list with query options to filter on name and enabled.
 //
 // for a less verbose response, add summary=true to this endpoint
 func GetRecordingMediaretentionpolicies(
@@ -744,7 +769,8 @@ func GetRecordingMediaretentionpolicies(
 	return out, nil
 }
 
-// GetRecordingMediaretentionpolicy: Get a media retention policy
+// GetRecordingMediaretentionpolicy calls the GET /api/v2/recording/mediaretentionpolicies/{policyId} endpoint.
+// Get a media retention policy
 func GetRecordingMediaretentionpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -766,7 +792,8 @@ type GetRecordingRecordingkeysOptions struct {
 	PageNumber *int
 }
 
-// GetRecordingRecordingkeys: Get encryption key list
+// GetRecordingRecordingkeys calls the GET /api/v2/recording/recordingkeys endpoint.
+// Get encryption key list
 func GetRecordingRecordingkeys(
 	ctx context.Context,
 	c *client.Client,
@@ -790,7 +817,8 @@ func GetRecordingRecordingkeys(
 	return out, nil
 }
 
-// GetRecordingRecordingkeysRotationschedule: Get key rotation schedule
+// GetRecordingRecordingkeysRotationschedule calls the GET /api/v2/recording/recordingkeys/rotationschedule endpoint.
+// Get key rotation schedule
 func GetRecordingRecordingkeysRotationschedule(
 	ctx context.Context,
 	c *client.Client,
@@ -809,7 +837,8 @@ type GetRecordingSettingsOptions struct {
 	CreateDefault *bool
 }
 
-// GetRecordingSettings: Get the Recording Settings for the Organization
+// GetRecordingSettings calls the GET /api/v2/recording/settings endpoint.
+// Get the Recording Settings for the Organization
 func GetRecordingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -830,7 +859,8 @@ func GetRecordingSettings(
 	return out, nil
 }
 
-// GetRecordingSnippetsSettings: Get the Snippet Recording Settings for the Organization
+// GetRecordingSnippetsSettings calls the GET /api/v2/recording/snippets/settings endpoint.
+// Get the Snippet Recording Settings for the Organization
 func GetRecordingSnippetsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -845,7 +875,8 @@ func GetRecordingSnippetsSettings(
 	return out, nil
 }
 
-// GetRecordingUploadsReport: Get the status of a recording upload status report
+// GetRecordingUploadsReport calls the GET /api/v2/recording/uploads/reports/{reportId} endpoint.
+// Get the status of a recording upload status report
 func GetRecordingUploadsReport(
 	ctx context.Context,
 	c *client.Client,
@@ -867,7 +898,8 @@ type GetRecordingsRetentionQueryOptions struct {
 	PageSize *int
 }
 
-// GetRecordingsRetentionQuery: Query for recording retention data
+// GetRecordingsRetentionQuery calls the GET /api/v2/recordings/retention/query endpoint.
+// Query for recording retention data
 func GetRecordingsRetentionQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -893,7 +925,8 @@ func GetRecordingsRetentionQuery(
 	return out, nil
 }
 
-// GetRecordingsScreensessionsDetails: Retrieves an object containing the total number of concurrent active screen recordings
+// GetRecordingsScreensessionsDetails calls the GET /api/v2/recordings/screensessions/details endpoint.
+// Retrieves an object containing the total number of concurrent active screen recordings
 func GetRecordingsScreensessionsDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -908,7 +941,8 @@ func GetRecordingsScreensessionsDetails(
 	return out, nil
 }
 
-// PatchRecordingCrossplatformMediaretentionpolicy: Patch a media retention policy
+// PatchRecordingCrossplatformMediaretentionpolicy calls the PATCH /api/v2/recording/crossplatform/mediaretentionpolicies/{policyId} endpoint.
+// Patch a media retention policy
 func PatchRecordingCrossplatformMediaretentionpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -926,7 +960,8 @@ func PatchRecordingCrossplatformMediaretentionpolicy(
 	return out, nil
 }
 
-// PatchRecordingMediaretentionpolicy: Patch a media retention policy
+// PatchRecordingMediaretentionpolicy calls the PATCH /api/v2/recording/mediaretentionpolicies/{policyId} endpoint.
+// Patch a media retention policy
 func PatchRecordingMediaretentionpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -944,7 +979,8 @@ func PatchRecordingMediaretentionpolicy(
 	return out, nil
 }
 
-// PostConversationRecordingAnnotations: Create annotation
+// PostConversationRecordingAnnotations calls the POST /api/v2/conversations/{conversationId}/recordings/{recordingId}/annotations endpoint.
+// Create annotation
 //
 // If the annotation does not exist on the recording, it is created. If it already exists, it is updated. The recording:annotation:add permission is required for creates, and recording:annotation:edit is required for updates.
 func PostConversationRecordingAnnotations(
@@ -966,7 +1002,8 @@ func PostConversationRecordingAnnotations(
 	return out, nil
 }
 
-// PostRecordingBatchrequests: Submit a batch download request for recordings. Recordings in response will be in their original format/codec - configured in the Trunk configuration. If the recording:recording:viewSensitiveData permission is missing and the organization has sensitive data redaction enabled, recordings with sensitive data will be excluded from the batch download.
+// PostRecordingBatchrequests calls the POST /api/v2/recording/batchrequests endpoint.
+// Submit a batch download request for recordings. Recordings in response will be in their original format/codec - configured in the Trunk configuration. If the recording:recording:viewSensitiveData permission is missing and the organization has sensitive data redaction enabled, recordings with sensitive data will be excluded from the batch download.
 func PostRecordingBatchrequests(
 	ctx context.Context,
 	c *client.Client,
@@ -982,7 +1019,8 @@ func PostRecordingBatchrequests(
 	return out, nil
 }
 
-// PostRecordingCrossplatformMediaretentionpolicies: Create media retention policy
+// PostRecordingCrossplatformMediaretentionpolicies calls the POST /api/v2/recording/crossplatform/mediaretentionpolicies endpoint.
+// Create media retention policy
 //
 // Policy does not work retroactively
 func PostRecordingCrossplatformMediaretentionpolicies(
@@ -1000,7 +1038,8 @@ func PostRecordingCrossplatformMediaretentionpolicies(
 	return out, nil
 }
 
-// PostRecordingJobs: Create a recording bulk job.
+// PostRecordingJobs calls the POST /api/v2/recording/jobs endpoint.
+// Create a recording bulk job.
 //
 // Each organization can run up to a maximum of two concurrent jobs that are either in pending or processing state. Furthermore, the recording:recording:viewSensitiveData permission is required to access recordings with PCI DSS and/or PII data when redaction is enabled for their organization. If the requester does not have that permission and includeRecordingsWithSensitiveData is set to true, then their request will be rejected. It is recommended to query over smaller time periods so your request does not time out.
 func PostRecordingJobs(
@@ -1018,7 +1057,8 @@ func PostRecordingJobs(
 	return out, nil
 }
 
-// PostRecordingKeyconfigurations: Setup configurations for encryption key creation
+// PostRecordingKeyconfigurations calls the POST /api/v2/recording/keyconfigurations endpoint.
+// Setup configurations for encryption key creation
 func PostRecordingKeyconfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -1034,7 +1074,8 @@ func PostRecordingKeyconfigurations(
 	return out, nil
 }
 
-// PostRecordingKeyconfigurationsValidate: Validate encryption key configurations without saving it
+// PostRecordingKeyconfigurationsValidate calls the POST /api/v2/recording/keyconfigurations/validate endpoint.
+// Validate encryption key configurations without saving it
 func PostRecordingKeyconfigurationsValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -1050,7 +1091,8 @@ func PostRecordingKeyconfigurationsValidate(
 	return out, nil
 }
 
-// PostRecordingLocalkeys: create a local key management recording key
+// PostRecordingLocalkeys calls the POST /api/v2/recording/localkeys endpoint.
+// create a local key management recording key
 func PostRecordingLocalkeys(
 	ctx context.Context,
 	c *client.Client,
@@ -1066,7 +1108,8 @@ func PostRecordingLocalkeys(
 	return out, nil
 }
 
-// PostRecordingMediaretentionpolicies: Create media retention policy
+// PostRecordingMediaretentionpolicies calls the POST /api/v2/recording/mediaretentionpolicies endpoint.
+// Create media retention policy
 //
 // Policy does not work retroactively
 func PostRecordingMediaretentionpolicies(
@@ -1084,7 +1127,8 @@ func PostRecordingMediaretentionpolicies(
 	return out, nil
 }
 
-// PostRecordingRecordingkeys: Create encryption key
+// PostRecordingRecordingkeys calls the POST /api/v2/recording/recordingkeys endpoint.
+// Create encryption key
 func PostRecordingRecordingkeys(
 	ctx context.Context,
 	c *client.Client,
@@ -1099,7 +1143,8 @@ func PostRecordingRecordingkeys(
 	return out, nil
 }
 
-// PostRecordingUploadsReports: Creates a recording upload status report
+// PostRecordingUploadsReports calls the POST /api/v2/recording/uploads/reports endpoint.
+// Creates a recording upload status report
 func PostRecordingUploadsReports(
 	ctx context.Context,
 	c *client.Client,
@@ -1115,7 +1160,8 @@ func PostRecordingUploadsReports(
 	return out, nil
 }
 
-// PostRecordingsDeletionprotection: Get a list of conversations with protected recordings
+// PostRecordingsDeletionprotection calls the POST /api/v2/recordings/deletionprotection endpoint.
+// Get a list of conversations with protected recordings
 func PostRecordingsDeletionprotection(
 	ctx context.Context,
 	c *client.Client,
@@ -1131,7 +1177,8 @@ func PostRecordingsDeletionprotection(
 	return out, nil
 }
 
-// PostRecordingsScreensessionsAcknowledge: Acknowledge a screen recording.
+// PostRecordingsScreensessionsAcknowledge calls the POST /api/v2/recordings/screensessions/acknowledge endpoint.
+// Acknowledge a screen recording.
 func PostRecordingsScreensessionsAcknowledge(
 	ctx context.Context,
 	c *client.Client,
@@ -1143,7 +1190,8 @@ func PostRecordingsScreensessionsAcknowledge(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostRecordingsScreensessionsMetadata: Provide meta-data a screen recording.
+// PostRecordingsScreensessionsMetadata calls the POST /api/v2/recordings/screensessions/metadata endpoint.
+// Provide meta-data a screen recording.
 func PostRecordingsScreensessionsMetadata(
 	ctx context.Context,
 	c *client.Client,
@@ -1159,7 +1207,8 @@ type PutConversationRecordingOptions struct {
 	ClearExport *bool
 }
 
-// PutConversationRecording: Updates the retention records on a recording.
+// PutConversationRecording calls the PUT /api/v2/conversations/{conversationId}/recordings/{recordingId} endpoint.
+// Updates the retention records on a recording.
 //
 // Currently supports updating and removing both archive and delete dates for eligible recordings. A request to change the archival date of an archived recording will result in a restoration of the recording until the new date set. Required permissions depend on the operation: view (recording, screenRecording, or snippetRecording) is always required; editRetention is required when updating retention dates except for restoration; restore is required when restoring an archived recording.
 func PutConversationRecording(
@@ -1187,7 +1236,8 @@ func PutConversationRecording(
 	return out, nil
 }
 
-// PutConversationRecordingAnnotation: Update annotation
+// PutConversationRecordingAnnotation calls the PUT /api/v2/conversations/{conversationId}/recordings/{recordingId}/annotations/{annotationId} endpoint.
+// Update annotation
 //
 // If the annotation does not exist on the recording, it is created. If it already exists, it is updated. The recording:annotation:add permission is required for creates, and recording:annotation:edit is required for updates.
 func PutConversationRecordingAnnotation(
@@ -1211,7 +1261,8 @@ func PutConversationRecordingAnnotation(
 	return out, nil
 }
 
-// PutOrphanrecording: Updates an orphan recording to a regular recording with retention values
+// PutOrphanrecording calls the PUT /api/v2/orphanrecordings/{orphanId} endpoint.
+// Updates an orphan recording to a regular recording with retention values
 //
 // If this operation is successful the orphan will no longer exist. It will be replaced by the resulting recording in the response. This replacement recording is accessible by the normal Recording api.
 func PutOrphanrecording(
@@ -1231,7 +1282,8 @@ func PutOrphanrecording(
 	return out, nil
 }
 
-// PutRecordingCrossplatformMediaretentionpolicy: Update a media retention policy
+// PutRecordingCrossplatformMediaretentionpolicy calls the PUT /api/v2/recording/crossplatform/mediaretentionpolicies/{policyId} endpoint.
+// Update a media retention policy
 //
 // Policy does not work retroactively
 func PutRecordingCrossplatformMediaretentionpolicy(
@@ -1251,7 +1303,8 @@ func PutRecordingCrossplatformMediaretentionpolicy(
 	return out, nil
 }
 
-// PutRecordingJob: Execute the recording bulk job.
+// PutRecordingJob calls the PUT /api/v2/recording/jobs/{jobId} endpoint.
+// Execute the recording bulk job.
 //
 // Each organization can run up to a maximum of two concurrent jobs that are either in pending or processing state. A job must be executed by the same user whom originally created the job.  In addition, the user must have permission to update the recording's retention.
 func PutRecordingJob(
@@ -1271,7 +1324,8 @@ func PutRecordingJob(
 	return out, nil
 }
 
-// PutRecordingKeyconfiguration: Update the encryption key configurations
+// PutRecordingKeyconfiguration calls the PUT /api/v2/recording/keyconfigurations/{keyConfigurationId} endpoint.
+// Update the encryption key configurations
 func PutRecordingKeyconfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -1289,7 +1343,8 @@ func PutRecordingKeyconfiguration(
 	return out, nil
 }
 
-// PutRecordingMediaretentionpolicy: Update a media retention policy
+// PutRecordingMediaretentionpolicy calls the PUT /api/v2/recording/mediaretentionpolicies/{policyId} endpoint.
+// Update a media retention policy
 //
 // Policy does not work retroactively. In the conditions.forUsers section, each user object can include the 'id' field containing the user's unique identifier. Example: [{"id":"<userId>"}].
 func PutRecordingMediaretentionpolicy(
@@ -1309,7 +1364,8 @@ func PutRecordingMediaretentionpolicy(
 	return out, nil
 }
 
-// PutRecordingRecordingkeysRotationschedule: Update key rotation schedule
+// PutRecordingRecordingkeysRotationschedule calls the PUT /api/v2/recording/recordingkeys/rotationschedule endpoint.
+// Update key rotation schedule
 func PutRecordingRecordingkeysRotationschedule(
 	ctx context.Context,
 	c *client.Client,
@@ -1325,7 +1381,8 @@ func PutRecordingRecordingkeysRotationschedule(
 	return out, nil
 }
 
-// PutRecordingSettings: Update the Recording Settings for the Organization
+// PutRecordingSettings calls the PUT /api/v2/recording/settings endpoint.
+// Update the Recording Settings for the Organization
 func PutRecordingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1341,7 +1398,8 @@ func PutRecordingSettings(
 	return out, nil
 }
 
-// PutRecordingSnippetsSettings: Update the Snippet Recording Settings for the Organization
+// PutRecordingSnippetsSettings calls the PUT /api/v2/recording/snippets/settings endpoint.
+// Update the Snippet Recording Settings for the Organization
 func PutRecordingSnippetsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1361,7 +1419,8 @@ type PutRecordingsDeletionprotectionOptions struct {
 	Protect *bool
 }
 
-// PutRecordingsDeletionprotection: Apply or revoke recording protection for conversations
+// PutRecordingsDeletionprotection calls the PUT /api/v2/recordings/deletionprotection endpoint.
+// Apply or revoke recording protection for conversations
 func PutRecordingsDeletionprotection(
 	ctx context.Context,
 	c *client.Client,

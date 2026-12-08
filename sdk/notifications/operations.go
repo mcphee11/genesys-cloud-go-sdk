@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteNotificationsChannelSubscriptions: Remove all subscriptions
+// DeleteNotificationsChannelSubscriptions calls the DELETE /api/v2/notifications/channels/{channelId}/subscriptions endpoint.
+// Remove all subscriptions
 func DeleteNotificationsChannelSubscriptions(
 	ctx context.Context,
 	c *client.Client,
@@ -27,7 +28,8 @@ type GetNotificationsAvailabletopicsOptions struct {
 	IncludePreview *bool
 }
 
-// GetNotificationsAvailabletopics: Get available notification topics.
+// GetNotificationsAvailabletopics calls the GET /api/v2/notifications/availabletopics endpoint.
+// Get available notification topics.
 func GetNotificationsAvailabletopics(
 	ctx context.Context,
 	c *client.Client,
@@ -53,7 +55,8 @@ func GetNotificationsAvailabletopics(
 	return out, nil
 }
 
-// GetNotificationsChannelSubscriptions: The list of all subscriptions for this channel
+// GetNotificationsChannelSubscriptions calls the GET /api/v2/notifications/channels/{channelId}/subscriptions endpoint.
+// The list of all subscriptions for this channel
 func GetNotificationsChannelSubscriptions(
 	ctx context.Context,
 	c *client.Client,
@@ -74,7 +77,8 @@ type GetNotificationsChannelsOptions struct {
 	Includechannels *string
 }
 
-// GetNotificationsChannels: The list of existing channels
+// GetNotificationsChannels calls the GET /api/v2/notifications/channels endpoint.
+// The list of existing channels
 func GetNotificationsChannels(
 	ctx context.Context,
 	c *client.Client,
@@ -99,7 +103,8 @@ type PostNotificationsChannelSubscriptionsOptions struct {
 	IgnoreErrors *bool
 }
 
-// PostNotificationsChannelSubscriptions: Add a list of subscriptions to the existing list of subscriptions
+// PostNotificationsChannelSubscriptions calls the POST /api/v2/notifications/channels/{channelId}/subscriptions endpoint.
+// Add a list of subscriptions to the existing list of subscriptions
 func PostNotificationsChannelSubscriptions(
 	ctx context.Context,
 	c *client.Client,
@@ -123,7 +128,8 @@ func PostNotificationsChannelSubscriptions(
 	return out, nil
 }
 
-// PostNotificationsChannels: Create a new channel
+// PostNotificationsChannels calls the POST /api/v2/notifications/channels endpoint.
+// Create a new channel
 //
 // There is a limit of 20 channels per user/app combination. Creating a 21st channel will remove the channel with oldest last used date. Channels without an active connection will be removed first.
 func PostNotificationsChannels(
@@ -144,7 +150,8 @@ type PutNotificationsChannelSubscriptionsOptions struct {
 	IgnoreErrors *bool
 }
 
-// PutNotificationsChannelSubscriptions: Replace the current list of subscriptions with a new list.
+// PutNotificationsChannelSubscriptions calls the PUT /api/v2/notifications/channels/{channelId}/subscriptions endpoint.
+// Replace the current list of subscriptions with a new list.
 func PutNotificationsChannelSubscriptions(
 	ctx context.Context,
 	c *client.Client,

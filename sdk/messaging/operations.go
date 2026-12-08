@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteMessagingSetting: Delete a messaging setting
+// DeleteMessagingSetting calls the DELETE /api/v2/messaging/settings/{messageSettingId} endpoint.
+// Delete a messaging setting
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteMessagingSetting(
@@ -24,7 +25,8 @@ func DeleteMessagingSetting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteMessagingSettingsDefault: Delete the organization's default setting, a global default will be applied to integrations without settings
+// DeleteMessagingSettingsDefault calls the DELETE /api/v2/messaging/settings/default endpoint.
+// Delete the organization's default setting, a global default will be applied to integrations without settings
 //
 // When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be applied to it.
 //
@@ -39,7 +41,8 @@ func DeleteMessagingSettingsDefault(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteMessagingSupportedcontentSupportedContentId: Delete a supported content profile
+// DeleteMessagingSupportedcontentSupportedContentId calls the DELETE /api/v2/messaging/supportedcontent/{supportedContentId} endpoint.
+// Delete a supported content profile
 //
 // Deprecated - use DELETE /api/v2/conversations/messaging/supportedcontent/{supportedContentId} as replacement
 //
@@ -56,7 +59,8 @@ func DeleteMessagingSupportedcontentSupportedContentId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetMessagingSetting: Get a messaging setting
+// GetMessagingSetting calls the GET /api/v2/messaging/settings/{messageSettingId} endpoint.
+// Get a messaging setting
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetMessagingSetting(
@@ -80,7 +84,8 @@ type GetMessagingSettingsOptions struct {
 	PageNumber *int
 }
 
-// GetMessagingSettings: Get a list of messaging settings
+// GetMessagingSettings calls the GET /api/v2/messaging/settings endpoint.
+// Get a list of messaging settings
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetMessagingSettings(
@@ -106,7 +111,8 @@ func GetMessagingSettings(
 	return out, nil
 }
 
-// GetMessagingSettingsDefault: Get the organization's default settings that will be used as the default when creating an integration.
+// GetMessagingSettingsDefault calls the GET /api/v2/messaging/settings/default endpoint.
+// Get the organization's default settings that will be used as the default when creating an integration.
 //
 // When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be applied to it.
 //
@@ -130,7 +136,8 @@ type GetMessagingSupportedcontentOptions struct {
 	PageNumber *int
 }
 
-// GetMessagingSupportedcontent: Get a list of Supported Content profiles
+// GetMessagingSupportedcontent calls the GET /api/v2/messaging/supportedcontent endpoint.
+// Get a list of Supported Content profiles
 //
 // Deprecated - use GET /api/v2/conversations/messaging/supportedcontent as replacement
 //
@@ -158,7 +165,8 @@ func GetMessagingSupportedcontent(
 	return out, nil
 }
 
-// GetMessagingSupportedcontentSupportedContentId: Get a supported content profile
+// GetMessagingSupportedcontentSupportedContentId calls the GET /api/v2/messaging/supportedcontent/{supportedContentId} endpoint.
+// Get a supported content profile
 //
 // Deprecated - use GET /api/v2/conversations/messaging/supportedcontent/{supportedContentId} as replacement
 //
@@ -179,7 +187,8 @@ func GetMessagingSupportedcontentSupportedContentId(
 	return out, nil
 }
 
-// PatchMessagingSetting: Update a messaging setting
+// PatchMessagingSetting calls the PATCH /api/v2/messaging/settings/{messageSettingId} endpoint.
+// Update a messaging setting
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchMessagingSetting(
@@ -199,7 +208,8 @@ func PatchMessagingSetting(
 	return out, nil
 }
 
-// PatchMessagingSupportedcontentSupportedContentId: Update a supported content profile
+// PatchMessagingSupportedcontentSupportedContentId calls the PATCH /api/v2/messaging/supportedcontent/{supportedContentId} endpoint.
+// Update a supported content profile
 //
 // Deprecated - use PATCH /api/v2/conversations/messaging/supportedcontent/{supportedContentId} as replacement
 //
@@ -221,7 +231,8 @@ func PatchMessagingSupportedcontentSupportedContentId(
 	return out, nil
 }
 
-// PostMessagingSettings: Create a messaging setting
+// PostMessagingSettings calls the POST /api/v2/messaging/settings endpoint.
+// Create a messaging setting
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostMessagingSettings(
@@ -239,7 +250,8 @@ func PostMessagingSettings(
 	return out, nil
 }
 
-// PostMessagingSupportedcontent: Create a Supported Content profile
+// PostMessagingSupportedcontent calls the POST /api/v2/messaging/supportedcontent endpoint.
+// Create a Supported Content profile
 //
 // Deprecated - use POST /api/v2/conversations/messaging/supportedcontent as replacement
 //
@@ -259,7 +271,8 @@ func PostMessagingSupportedcontent(
 	return out, nil
 }
 
-// PutMessagingSettingsDefault: Set the organization's default settings that may be applied to an integration when it is created.
+// PutMessagingSettingsDefault calls the PUT /api/v2/messaging/settings/default endpoint.
+// Set the organization's default settings that may be applied to an integration when it is created.
 //
 // When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be applied to it.
 //

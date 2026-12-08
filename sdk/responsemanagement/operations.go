@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteResponsemanagementLibrary: Delete an existing response library.
+// DeleteResponsemanagementLibrary calls the DELETE /api/v2/responsemanagement/libraries/{libraryId} endpoint.
+// Delete an existing response library.
 //
 // This will remove any responses associated with the library.
 func DeleteResponsemanagementLibrary(
@@ -24,7 +25,8 @@ func DeleteResponsemanagementLibrary(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteResponsemanagementResponse: Delete an existing response.
+// DeleteResponsemanagementResponse calls the DELETE /api/v2/responsemanagement/responses/{responseId} endpoint.
+// Delete an existing response.
 //
 // This will remove the response from any libraries associated with it.
 func DeleteResponsemanagementResponse(
@@ -39,7 +41,8 @@ func DeleteResponsemanagementResponse(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteResponsemanagementResponseasset: Delete response asset
+// DeleteResponsemanagementResponseasset calls the DELETE /api/v2/responsemanagement/responseassets/{responseAssetId} endpoint.
+// Delete response asset
 func DeleteResponsemanagementResponseasset(
 	ctx context.Context,
 	c *client.Client,
@@ -59,7 +62,8 @@ type GetResponsemanagementLibrariesOptions struct {
 	LibraryPrefix           *string
 }
 
-// GetResponsemanagementLibraries: Gets a list of existing response libraries.
+// GetResponsemanagementLibraries calls the GET /api/v2/responsemanagement/libraries endpoint.
+// Gets a list of existing response libraries.
 func GetResponsemanagementLibraries(
 	ctx context.Context,
 	c *client.Client,
@@ -89,7 +93,8 @@ func GetResponsemanagementLibraries(
 	return out, nil
 }
 
-// GetResponsemanagementLibrariesDivisionview: Get details about an existing response library.
+// GetResponsemanagementLibrariesDivisionview calls the GET /api/v2/responsemanagement/libraries/divisionviews/{libraryId} endpoint.
+// Get details about an existing response library.
 func GetResponsemanagementLibrariesDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -113,7 +118,8 @@ type GetResponsemanagementLibrariesDivisionviewsOptions struct {
 	LibraryPrefix           *string
 }
 
-// GetResponsemanagementLibrariesDivisionviews: Gets a list of existing response libraries.
+// GetResponsemanagementLibrariesDivisionviews calls the GET /api/v2/responsemanagement/libraries/divisionviews endpoint.
+// Gets a list of existing response libraries.
 func GetResponsemanagementLibrariesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -143,7 +149,8 @@ func GetResponsemanagementLibrariesDivisionviews(
 	return out, nil
 }
 
-// GetResponsemanagementLibrary: Get details about an existing response library.
+// GetResponsemanagementLibrary calls the GET /api/v2/responsemanagement/libraries/{libraryId} endpoint.
+// Get details about an existing response library.
 func GetResponsemanagementLibrary(
 	ctx context.Context,
 	c *client.Client,
@@ -164,7 +171,8 @@ type GetResponsemanagementResponseOptions struct {
 	Expand *string
 }
 
-// GetResponsemanagementResponse: Get details about an existing response.
+// GetResponsemanagementResponse calls the GET /api/v2/responsemanagement/responses/{responseId} endpoint.
+// Get details about an existing response.
 func GetResponsemanagementResponse(
 	ctx context.Context,
 	c *client.Client,
@@ -187,7 +195,8 @@ func GetResponsemanagementResponse(
 	return out, nil
 }
 
-// GetResponsemanagementResponseasset: Get response asset information
+// GetResponsemanagementResponseasset calls the GET /api/v2/responsemanagement/responseassets/{responseAssetId} endpoint.
+// Get response asset information
 func GetResponsemanagementResponseasset(
 	ctx context.Context,
 	c *client.Client,
@@ -204,7 +213,8 @@ func GetResponsemanagementResponseasset(
 	return out, nil
 }
 
-// GetResponsemanagementResponseassetsStatusStatusId: Get response asset upload status
+// GetResponsemanagementResponseassetsStatusStatusId calls the GET /api/v2/responsemanagement/responseassets/status/{statusId} endpoint.
+// Get response asset upload status
 func GetResponsemanagementResponseassetsStatusStatusId(
 	ctx context.Context,
 	c *client.Client,
@@ -227,7 +237,8 @@ type GetResponsemanagementResponsesOptions struct {
 	Expand     *string
 }
 
-// GetResponsemanagementResponses: Gets a list of existing responses.
+// GetResponsemanagementResponses calls the GET /api/v2/responsemanagement/responses endpoint.
+// Gets a list of existing responses.
 func GetResponsemanagementResponses(
 	ctx context.Context,
 	c *client.Client,
@@ -258,7 +269,8 @@ func GetResponsemanagementResponses(
 	return out, nil
 }
 
-// GetResponsemanagementResponsesDivisionview: Get details about an existing response.
+// GetResponsemanagementResponsesDivisionview calls the GET /api/v2/responsemanagement/responses/divisionviews/{responseId} endpoint.
+// Get details about an existing response.
 func GetResponsemanagementResponsesDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -275,7 +287,8 @@ func GetResponsemanagementResponsesDivisionview(
 	return out, nil
 }
 
-// PostResponsemanagementLibraries: Create a response library.
+// PostResponsemanagementLibraries calls the POST /api/v2/responsemanagement/libraries endpoint.
+// Create a response library.
 func PostResponsemanagementLibraries(
 	ctx context.Context,
 	c *client.Client,
@@ -291,7 +304,8 @@ func PostResponsemanagementLibraries(
 	return out, nil
 }
 
-// PostResponsemanagementLibrariesBulk: Get response libraries.
+// PostResponsemanagementLibrariesBulk calls the POST /api/v2/responsemanagement/libraries/bulk endpoint.
+// Get response libraries.
 func PostResponsemanagementLibrariesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -312,7 +326,8 @@ type PostResponsemanagementLibrariesQueryOptions struct {
 	PageSize   *int
 }
 
-// PostResponsemanagementLibrariesQuery: Query libraries using criteria. Users can set DivisionId parameter as '*' to fetch libraries that aren't associated with any divisions.
+// PostResponsemanagementLibrariesQuery calls the POST /api/v2/responsemanagement/libraries/query endpoint.
+// Query libraries using criteria. Users can set DivisionId parameter as '*' to fetch libraries that aren't associated with any divisions.
 func PostResponsemanagementLibrariesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -337,7 +352,8 @@ func PostResponsemanagementLibrariesQuery(
 	return out, nil
 }
 
-// PostResponsemanagementResponseassetsBulk: Get response assets.
+// PostResponsemanagementResponseassetsBulk calls the POST /api/v2/responsemanagement/responseassets/bulk endpoint.
+// Get response assets.
 func PostResponsemanagementResponseassetsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -357,7 +373,8 @@ type PostResponsemanagementResponseassetsSearchOptions struct {
 	Expand []string
 }
 
-// PostResponsemanagementResponseassetsSearch: Search response assets
+// PostResponsemanagementResponseassetsSearch calls the POST /api/v2/responsemanagement/responseassets/search endpoint.
+// Search response assets
 func PostResponsemanagementResponseassetsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -381,7 +398,8 @@ func PostResponsemanagementResponseassetsSearch(
 	return out, nil
 }
 
-// PostResponsemanagementResponseassetsUploads: Creates pre-signed url for uploading response asset
+// PostResponsemanagementResponseassetsUploads calls the POST /api/v2/responsemanagement/responseassets/uploads endpoint.
+// Creates pre-signed url for uploading response asset
 func PostResponsemanagementResponseassetsUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -401,7 +419,8 @@ type PostResponsemanagementResponsesOptions struct {
 	Expand *string
 }
 
-// PostResponsemanagementResponses: Create a response.
+// PostResponsemanagementResponses calls the POST /api/v2/responsemanagement/responses endpoint.
+// Create a response.
 func PostResponsemanagementResponses(
 	ctx context.Context,
 	c *client.Client,
@@ -423,7 +442,8 @@ func PostResponsemanagementResponses(
 	return out, nil
 }
 
-// PostResponsemanagementResponsesDivisionviewsQuery: Query responses
+// PostResponsemanagementResponsesDivisionviewsQuery calls the POST /api/v2/responsemanagement/responses/divisionviews/query endpoint.
+// Query responses
 func PostResponsemanagementResponsesDivisionviewsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -439,7 +459,8 @@ func PostResponsemanagementResponsesDivisionviewsQuery(
 	return out, nil
 }
 
-// PostResponsemanagementResponsesQuery: Query responses
+// PostResponsemanagementResponsesQuery calls the POST /api/v2/responsemanagement/responses/query endpoint.
+// Query responses
 func PostResponsemanagementResponsesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -455,7 +476,8 @@ func PostResponsemanagementResponsesQuery(
 	return out, nil
 }
 
-// PutResponsemanagementLibrary: Update an existing response library.
+// PutResponsemanagementLibrary calls the PUT /api/v2/responsemanagement/libraries/{libraryId} endpoint.
+// Update an existing response library.
 //
 // Fields that can be updated: name. The most recent version is required for updates.
 func PutResponsemanagementLibrary(
@@ -479,7 +501,8 @@ type PutResponsemanagementResponseOptions struct {
 	Expand *string
 }
 
-// PutResponsemanagementResponse: Update an existing response.
+// PutResponsemanagementResponse calls the PUT /api/v2/responsemanagement/responses/{responseId} endpoint.
+// Update an existing response.
 //
 // Fields that can be updated: name, libraries, and texts. The most recent version is required for updates.
 func PutResponsemanagementResponse(
@@ -505,7 +528,8 @@ func PutResponsemanagementResponse(
 	return out, nil
 }
 
-// PutResponsemanagementResponseasset: Update response asset
+// PutResponsemanagementResponseasset calls the PUT /api/v2/responsemanagement/responseassets/{responseAssetId} endpoint.
+// Update response asset
 func PutResponsemanagementResponseasset(
 	ctx context.Context,
 	c *client.Client,

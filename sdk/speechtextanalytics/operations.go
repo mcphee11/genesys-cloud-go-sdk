@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteSpeechandtextanalyticsCategory: Delete a Speech & Text Analytics category by ID
+// DeleteSpeechandtextanalyticsCategory calls the DELETE /api/v2/speechandtextanalytics/categories/{categoryId} endpoint.
+// Delete a Speech & Text Analytics category by ID
 func DeleteSpeechandtextanalyticsCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteSpeechandtextanalyticsCategory(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId: Delete a Speech & Text Analytics DictionaryFeedback by Id
+// DeleteSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId calls the DELETE /api/v2/speechandtextanalytics/dictionaryfeedback/{dictionaryFeedbackId} endpoint.
+// Delete a Speech & Text Analytics DictionaryFeedback by Id
 func DeleteSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ type DeleteSpeechandtextanalyticsProgramOptions struct {
 	ForceDelete *bool
 }
 
-// DeleteSpeechandtextanalyticsProgram: Delete a Speech & Text Analytics program by id
+// DeleteSpeechandtextanalyticsProgram calls the DELETE /api/v2/speechandtextanalytics/programs/{programId} endpoint.
+// Delete a Speech & Text Analytics program by id
 func DeleteSpeechandtextanalyticsProgram(
 	ctx context.Context,
 	c *client.Client,
@@ -62,7 +65,8 @@ func DeleteSpeechandtextanalyticsProgram(
 	return out, nil
 }
 
-// DeleteSpeechandtextanalyticsReprocessingJob: Delete a Speech & Text Analytics Reprocessing job by Id
+// DeleteSpeechandtextanalyticsReprocessingJob calls the DELETE /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId} endpoint.
+// Delete a Speech & Text Analytics Reprocessing job by Id
 func DeleteSpeechandtextanalyticsReprocessingJob(
 	ctx context.Context,
 	c *client.Client,
@@ -75,7 +79,8 @@ func DeleteSpeechandtextanalyticsReprocessingJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteSpeechandtextanalyticsSentimentfeedback: Delete All Speech & Text Analytics SentimentFeedback
+// DeleteSpeechandtextanalyticsSentimentfeedback calls the DELETE /api/v2/speechandtextanalytics/sentimentfeedback endpoint.
+// Delete All Speech & Text Analytics SentimentFeedback
 func DeleteSpeechandtextanalyticsSentimentfeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -86,7 +91,8 @@ func DeleteSpeechandtextanalyticsSentimentfeedback(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteSpeechandtextanalyticsSentimentfeedbackSentimentFeedbackId: Delete a Speech & Text Analytics SentimentFeedback by Id
+// DeleteSpeechandtextanalyticsSentimentfeedbackSentimentFeedbackId calls the DELETE /api/v2/speechandtextanalytics/sentimentfeedback/{sentimentFeedbackId} endpoint.
+// Delete a Speech & Text Analytics SentimentFeedback by Id
 func DeleteSpeechandtextanalyticsSentimentfeedbackSentimentFeedbackId(
 	ctx context.Context,
 	c *client.Client,
@@ -99,7 +105,8 @@ func DeleteSpeechandtextanalyticsSentimentfeedbackSentimentFeedbackId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteSpeechandtextanalyticsTopic: Delete a Speech & Text Analytics topic by id
+// DeleteSpeechandtextanalyticsTopic calls the DELETE /api/v2/speechandtextanalytics/topics/{topicId} endpoint.
+// Delete a Speech & Text Analytics topic by id
 func DeleteSpeechandtextanalyticsTopic(
 	ctx context.Context,
 	c *client.Client,
@@ -121,7 +128,8 @@ type GetSpeechandtextanalyticsCategoriesOptions struct {
 	Ids        []string
 }
 
-// GetSpeechandtextanalyticsCategories: Get the list of Speech and Text Analytics categories
+// GetSpeechandtextanalyticsCategories calls the GET /api/v2/speechandtextanalytics/categories endpoint.
+// Get the list of Speech and Text Analytics categories
 func GetSpeechandtextanalyticsCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -159,7 +167,8 @@ func GetSpeechandtextanalyticsCategories(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsCategory: Get a Speech & Text Analytics Category by ID
+// GetSpeechandtextanalyticsCategory calls the GET /api/v2/speechandtextanalytics/categories/{categoryId} endpoint.
+// Get a Speech & Text Analytics Category by ID
 func GetSpeechandtextanalyticsCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -176,7 +185,8 @@ func GetSpeechandtextanalyticsCategory(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsConversation: Get Speech and Text Analytics for a specific conversation
+// GetSpeechandtextanalyticsConversation calls the GET /api/v2/speechandtextanalytics/conversations/{conversationId} endpoint.
+// Get Speech and Text Analytics for a specific conversation
 func GetSpeechandtextanalyticsConversation(
 	ctx context.Context,
 	c *client.Client,
@@ -198,7 +208,8 @@ type GetSpeechandtextanalyticsConversationCategoriesOptions struct {
 	PageNumber *int
 }
 
-// GetSpeechandtextanalyticsConversationCategories: Get the list of detected Speech and Text Analytics categories of conversation
+// GetSpeechandtextanalyticsConversationCategories calls the GET /api/v2/speechandtextanalytics/conversations/{conversationId}/categories endpoint.
+// Get the list of detected Speech and Text Analytics categories of conversation
 func GetSpeechandtextanalyticsConversationCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -224,7 +235,8 @@ func GetSpeechandtextanalyticsConversationCategories(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline: Get the transcript outline for a specific conversation and communication.
+// GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline calls the GET /api/v2/speechandtextanalytics/conversations/{conversationId}/communications/{communicationId}/transcriptoutline endpoint.
+// Get the transcript outline for a specific conversation and communication.
 func GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline(
 	ctx context.Context,
 	c *client.Client,
@@ -243,7 +255,8 @@ func GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsConversationCommunicationTranscripturl: Get the pre-signed S3 URL for the transcript of a specific communication of a conversation
+// GetSpeechandtextanalyticsConversationCommunicationTranscripturl calls the GET /api/v2/speechandtextanalytics/conversations/{conversationId}/communications/{communicationId}/transcripturl endpoint.
+// Get the pre-signed S3 URL for the transcript of a specific communication of a conversation
 func GetSpeechandtextanalyticsConversationCommunicationTranscripturl(
 	ctx context.Context,
 	c *client.Client,
@@ -262,7 +275,8 @@ func GetSpeechandtextanalyticsConversationCommunicationTranscripturl(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsConversationCommunicationTranscripturls: Get the list of pre-signed S3 URL for the transcripts of a specific communication of a conversation
+// GetSpeechandtextanalyticsConversationCommunicationTranscripturls calls the GET /api/v2/speechandtextanalytics/conversations/{conversationId}/communications/{communicationId}/transcripturls endpoint.
+// Get the list of pre-signed S3 URL for the transcripts of a specific communication of a conversation
 func GetSpeechandtextanalyticsConversationCommunicationTranscripturls(
 	ctx context.Context,
 	c *client.Client,
@@ -281,7 +295,8 @@ func GetSpeechandtextanalyticsConversationCommunicationTranscripturls(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsConversationSentiments: Get sentiment data
+// GetSpeechandtextanalyticsConversationSentiments calls the GET /api/v2/speechandtextanalytics/conversations/{conversationId}/sentiments endpoint.
+// Get sentiment data
 func GetSpeechandtextanalyticsConversationSentiments(
 	ctx context.Context,
 	c *client.Client,
@@ -298,7 +313,8 @@ func GetSpeechandtextanalyticsConversationSentiments(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsConversationSummaries: Get conversation summaries by conversation id.
+// GetSpeechandtextanalyticsConversationSummaries calls the GET /api/v2/speechandtextanalytics/conversations/{conversationId}/summaries endpoint.
+// Get conversation summaries by conversation id.
 func GetSpeechandtextanalyticsConversationSummaries(
 	ctx context.Context,
 	c *client.Client,
@@ -322,7 +338,8 @@ type GetSpeechandtextanalyticsDictionaryfeedbackOptions struct {
 	PageSize            *int
 }
 
-// GetSpeechandtextanalyticsDictionaryfeedback: Get the list of Speech & Text Analytics dictionary feedbacks
+// GetSpeechandtextanalyticsDictionaryfeedback calls the GET /api/v2/speechandtextanalytics/dictionaryfeedback endpoint.
+// Get the list of Speech & Text Analytics dictionary feedbacks
 func GetSpeechandtextanalyticsDictionaryfeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -352,7 +369,8 @@ func GetSpeechandtextanalyticsDictionaryfeedback(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId: Get a Speech & Text Analytics dictionary feedback by id
+// GetSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId calls the GET /api/v2/speechandtextanalytics/dictionaryfeedback/{dictionaryFeedbackId} endpoint.
+// Get a Speech & Text Analytics dictionary feedback by id
 func GetSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId(
 	ctx context.Context,
 	c *client.Client,
@@ -369,7 +387,8 @@ func GetSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgram: Get a Speech & Text Analytics program by id
+// GetSpeechandtextanalyticsProgram calls the GET /api/v2/speechandtextanalytics/programs/{programId} endpoint.
+// Get a Speech & Text Analytics program by id
 func GetSpeechandtextanalyticsProgram(
 	ctx context.Context,
 	c *client.Client,
@@ -386,7 +405,8 @@ func GetSpeechandtextanalyticsProgram(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgramMappings: Get Speech & Text Analytics program mappings to queues and flows by id
+// GetSpeechandtextanalyticsProgramMappings calls the GET /api/v2/speechandtextanalytics/programs/{programId}/mappings endpoint.
+// Get Speech & Text Analytics program mappings to queues and flows by id
 func GetSpeechandtextanalyticsProgramMappings(
 	ctx context.Context,
 	c *client.Client,
@@ -403,7 +423,8 @@ func GetSpeechandtextanalyticsProgramMappings(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgramSettingsInsights: Get AI Insights settings of a program
+// GetSpeechandtextanalyticsProgramSettingsInsights calls the GET /api/v2/speechandtextanalytics/programs/{programId}/settings/insights endpoint.
+// Get AI Insights settings of a program
 func GetSpeechandtextanalyticsProgramSettingsInsights(
 	ctx context.Context,
 	c *client.Client,
@@ -420,7 +441,8 @@ func GetSpeechandtextanalyticsProgramSettingsInsights(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgramSettingsProcessing: Get program processing settings
+// GetSpeechandtextanalyticsProgramSettingsProcessing calls the GET /api/v2/speechandtextanalytics/programs/{programId}/settings/processing endpoint.
+// Get program processing settings
 func GetSpeechandtextanalyticsProgramSettingsProcessing(
 	ctx context.Context,
 	c *client.Client,
@@ -437,7 +459,8 @@ func GetSpeechandtextanalyticsProgramSettingsProcessing(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgramTranscriptionengines: Get transcription engine settings of a program
+// GetSpeechandtextanalyticsProgramTranscriptionengines calls the GET /api/v2/speechandtextanalytics/programs/{programId}/transcriptionengines endpoint.
+// Get transcription engine settings of a program
 func GetSpeechandtextanalyticsProgramTranscriptionengines(
 	ctx context.Context,
 	c *client.Client,
@@ -464,7 +487,8 @@ type GetSpeechandtextanalyticsProgramsOptions struct {
 	SortOrder *string
 }
 
-// GetSpeechandtextanalyticsPrograms: Get the list of Speech & Text Analytics programs
+// GetSpeechandtextanalyticsPrograms calls the GET /api/v2/speechandtextanalytics/programs endpoint.
+// Get the list of Speech & Text Analytics programs
 func GetSpeechandtextanalyticsPrograms(
 	ctx context.Context,
 	c *client.Client,
@@ -505,7 +529,8 @@ func GetSpeechandtextanalyticsPrograms(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgramsGeneralJob: Get a Speech & Text Analytics general program job by id
+// GetSpeechandtextanalyticsProgramsGeneralJob calls the GET /api/v2/speechandtextanalytics/programs/general/jobs/{jobId} endpoint.
+// Get a Speech & Text Analytics general program job by id
 func GetSpeechandtextanalyticsProgramsGeneralJob(
 	ctx context.Context,
 	c *client.Client,
@@ -527,7 +552,8 @@ type GetSpeechandtextanalyticsProgramsMappingsOptions struct {
 	PageSize *int
 }
 
-// GetSpeechandtextanalyticsProgramsMappings: Get the list of Speech & Text Analytics programs mappings to queues and flows
+// GetSpeechandtextanalyticsProgramsMappings calls the GET /api/v2/speechandtextanalytics/programs/mappings endpoint.
+// Get the list of Speech & Text Analytics programs mappings to queues and flows
 func GetSpeechandtextanalyticsProgramsMappings(
 	ctx context.Context,
 	c *client.Client,
@@ -551,7 +577,8 @@ func GetSpeechandtextanalyticsProgramsMappings(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgramsPublishjob: Get a Speech & Text Analytics publish programs job by id
+// GetSpeechandtextanalyticsProgramsPublishjob calls the GET /api/v2/speechandtextanalytics/programs/publishjobs/{jobId} endpoint.
+// Get a Speech & Text Analytics publish programs job by id
 func GetSpeechandtextanalyticsProgramsPublishjob(
 	ctx context.Context,
 	c *client.Client,
@@ -574,7 +601,8 @@ type GetSpeechandtextanalyticsProgramsSettingsInsightsOptions struct {
 	ProgramIds []string
 }
 
-// GetSpeechandtextanalyticsProgramsSettingsInsights: Get the list of program AI Insights settings for the organization
+// GetSpeechandtextanalyticsProgramsSettingsInsights calls the GET /api/v2/speechandtextanalytics/programs/settings/insights endpoint.
+// Get the list of program AI Insights settings for the organization
 func GetSpeechandtextanalyticsProgramsSettingsInsights(
 	ctx context.Context,
 	c *client.Client,
@@ -609,7 +637,8 @@ type GetSpeechandtextanalyticsProgramsSettingsProcessingOptions struct {
 	ProgramIds []string
 }
 
-// GetSpeechandtextanalyticsProgramsSettingsProcessing: Get the list of program processing settings for the organization
+// GetSpeechandtextanalyticsProgramsSettingsProcessing calls the GET /api/v2/speechandtextanalytics/programs/settings/processing endpoint.
+// Get the list of program processing settings for the organization
 func GetSpeechandtextanalyticsProgramsSettingsProcessing(
 	ctx context.Context,
 	c *client.Client,
@@ -638,7 +667,8 @@ func GetSpeechandtextanalyticsProgramsSettingsProcessing(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgramsTopiclinksJob: Get a Speech & Text Analytics program-topic links job by id
+// GetSpeechandtextanalyticsProgramsTopiclinksJob calls the GET /api/v2/speechandtextanalytics/programs/topiclinks/jobs/{jobId} endpoint.
+// Get a Speech & Text Analytics program-topic links job by id
 func GetSpeechandtextanalyticsProgramsTopiclinksJob(
 	ctx context.Context,
 	c *client.Client,
@@ -655,7 +685,8 @@ func GetSpeechandtextanalyticsProgramsTopiclinksJob(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsProgramsTranscriptionenginesDialects: Get supported dialects for each transcription engine
+// GetSpeechandtextanalyticsProgramsTranscriptionenginesDialects calls the GET /api/v2/speechandtextanalytics/programs/transcriptionengines/dialects endpoint.
+// Get supported dialects for each transcription engine
 func GetSpeechandtextanalyticsProgramsTranscriptionenginesDialects(
 	ctx context.Context,
 	c *client.Client,
@@ -675,7 +706,8 @@ type GetSpeechandtextanalyticsProgramsUnpublishedOptions struct {
 	PageSize *int
 }
 
-// GetSpeechandtextanalyticsProgramsUnpublished: Get the list of Speech & Text Analytics unpublished programs
+// GetSpeechandtextanalyticsProgramsUnpublished calls the GET /api/v2/speechandtextanalytics/programs/unpublished endpoint.
+// Get the list of Speech & Text Analytics unpublished programs
 func GetSpeechandtextanalyticsProgramsUnpublished(
 	ctx context.Context,
 	c *client.Client,
@@ -699,7 +731,8 @@ func GetSpeechandtextanalyticsProgramsUnpublished(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsReprocessingJob: Get a Speech & Text Analytics reprocess job by id
+// GetSpeechandtextanalyticsReprocessingJob calls the GET /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId} endpoint.
+// Get a Speech & Text Analytics reprocess job by id
 func GetSpeechandtextanalyticsReprocessingJob(
 	ctx context.Context,
 	c *client.Client,
@@ -716,7 +749,8 @@ func GetSpeechandtextanalyticsReprocessingJob(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsReprocessingJobInteractions: Get a Speech & Text Analytics Reprocessing interactions statuses by job id
+// GetSpeechandtextanalyticsReprocessingJobInteractions calls the GET /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}/interactions endpoint.
+// Get a Speech & Text Analytics Reprocessing interactions statuses by job id
 func GetSpeechandtextanalyticsReprocessingJobInteractions(
 	ctx context.Context,
 	c *client.Client,
@@ -740,7 +774,8 @@ type GetSpeechandtextanalyticsReprocessingJobsOptions struct {
 	Name       *string
 }
 
-// GetSpeechandtextanalyticsReprocessingJobs: Get the list of Speech & Text Analytics reprocess jobs
+// GetSpeechandtextanalyticsReprocessingJobs calls the GET /api/v2/speechandtextanalytics/reprocessing/jobs endpoint.
+// Get the list of Speech & Text Analytics reprocess jobs
 func GetSpeechandtextanalyticsReprocessingJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -770,7 +805,8 @@ func GetSpeechandtextanalyticsReprocessingJobs(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsSentimentDialects: Get the list of Speech & Text Analytics sentiment supported dialects
+// GetSpeechandtextanalyticsSentimentDialects calls the GET /api/v2/speechandtextanalytics/sentiment/dialects endpoint.
+// Get the list of Speech & Text Analytics sentiment supported dialects
 func GetSpeechandtextanalyticsSentimentDialects(
 	ctx context.Context,
 	c *client.Client,
@@ -789,7 +825,8 @@ type GetSpeechandtextanalyticsSentimentfeedbackOptions struct {
 	Dialect *string
 }
 
-// GetSpeechandtextanalyticsSentimentfeedback: Get the list of Speech & Text Analytics SentimentFeedback
+// GetSpeechandtextanalyticsSentimentfeedback calls the GET /api/v2/speechandtextanalytics/sentimentfeedback endpoint.
+// Get the list of Speech & Text Analytics SentimentFeedback
 func GetSpeechandtextanalyticsSentimentfeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -810,7 +847,8 @@ func GetSpeechandtextanalyticsSentimentfeedback(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsSettings: Get Speech And Text Analytics Settings
+// GetSpeechandtextanalyticsSettings calls the GET /api/v2/speechandtextanalytics/settings endpoint.
+// Get Speech And Text Analytics Settings
 func GetSpeechandtextanalyticsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -825,7 +863,8 @@ func GetSpeechandtextanalyticsSettings(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsTopic: Get a Speech & Text Analytics topic by id
+// GetSpeechandtextanalyticsTopic calls the GET /api/v2/speechandtextanalytics/topics/{topicId} endpoint.
+// Get a Speech & Text Analytics topic by id
 func GetSpeechandtextanalyticsTopic(
 	ctx context.Context,
 	c *client.Client,
@@ -854,7 +893,8 @@ type GetSpeechandtextanalyticsTopicsOptions struct {
 	SortOrder  *string
 }
 
-// GetSpeechandtextanalyticsTopics: Get the list of Speech & Text Analytics topics
+// GetSpeechandtextanalyticsTopics calls the GET /api/v2/speechandtextanalytics/topics endpoint.
+// Get the list of Speech & Text Analytics topics
 func GetSpeechandtextanalyticsTopics(
 	ctx context.Context,
 	c *client.Client,
@@ -903,7 +943,8 @@ func GetSpeechandtextanalyticsTopics(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsTopicsDialects: Get list of supported Speech & Text Analytics topics dialects
+// GetSpeechandtextanalyticsTopicsDialects calls the GET /api/v2/speechandtextanalytics/topics/dialects endpoint.
+// Get list of supported Speech & Text Analytics topics dialects
 func GetSpeechandtextanalyticsTopicsDialects(
 	ctx context.Context,
 	c *client.Client,
@@ -922,7 +963,8 @@ type GetSpeechandtextanalyticsTopicsGeneralOptions struct {
 	Dialect *string
 }
 
-// GetSpeechandtextanalyticsTopicsGeneral: Get the Speech & Text Analytics general topics for a given dialect
+// GetSpeechandtextanalyticsTopicsGeneral calls the GET /api/v2/speechandtextanalytics/topics/general endpoint.
+// Get the Speech & Text Analytics general topics for a given dialect
 func GetSpeechandtextanalyticsTopicsGeneral(
 	ctx context.Context,
 	c *client.Client,
@@ -947,7 +989,8 @@ type GetSpeechandtextanalyticsTopicsGeneralStatusOptions struct {
 	Dialect *string
 }
 
-// GetSpeechandtextanalyticsTopicsGeneralStatus: Get the list of general topics from the org and the system with their current status
+// GetSpeechandtextanalyticsTopicsGeneralStatus calls the GET /api/v2/speechandtextanalytics/topics/general/status endpoint.
+// Get the list of general topics from the org and the system with their current status
 func GetSpeechandtextanalyticsTopicsGeneralStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -968,7 +1011,8 @@ func GetSpeechandtextanalyticsTopicsGeneralStatus(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsTopicsGeneratedphrasesJob: Get a Speech & Text Analytics GenAI phrases job by id
+// GetSpeechandtextanalyticsTopicsGeneratedphrasesJob calls the GET /api/v2/speechandtextanalytics/topics/generatedphrases/jobs/{jobId} endpoint.
+// Get a Speech & Text Analytics GenAI phrases job by id
 func GetSpeechandtextanalyticsTopicsGeneratedphrasesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -985,7 +1029,8 @@ func GetSpeechandtextanalyticsTopicsGeneratedphrasesJob(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsTopicsPublishjob: Get a Speech & Text Analytics publish topics job by id
+// GetSpeechandtextanalyticsTopicsPublishjob calls the GET /api/v2/speechandtextanalytics/topics/publishjobs/{jobId} endpoint.
+// Get a Speech & Text Analytics publish topics job by id
 func GetSpeechandtextanalyticsTopicsPublishjob(
 	ctx context.Context,
 	c *client.Client,
@@ -1002,7 +1047,8 @@ func GetSpeechandtextanalyticsTopicsPublishjob(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsTopicsTestphraseJob: Get a Speech & Text Analytics test topics phrase job by id
+// GetSpeechandtextanalyticsTopicsTestphraseJob calls the GET /api/v2/speechandtextanalytics/topics/testphrase/jobs/{jobId} endpoint.
+// Get a Speech & Text Analytics test topics phrase job by id
 func GetSpeechandtextanalyticsTopicsTestphraseJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1024,7 +1070,8 @@ type GetSpeechandtextanalyticsTranslationsLanguageConversationOptions struct {
 	RecordingId     *string
 }
 
-// GetSpeechandtextanalyticsTranslationsLanguageConversation: Translate a single interaction recording (or an email conversation)
+// GetSpeechandtextanalyticsTranslationsLanguageConversation calls the GET /api/v2/speechandtextanalytics/translations/languages/{languageId}/conversations/{conversationId} endpoint.
+// Translate a single interaction recording (or an email conversation)
 func GetSpeechandtextanalyticsTranslationsLanguageConversation(
 	ctx context.Context,
 	c *client.Client,
@@ -1052,7 +1099,8 @@ func GetSpeechandtextanalyticsTranslationsLanguageConversation(
 	return out, nil
 }
 
-// GetSpeechandtextanalyticsTranslationsLanguages: Get supported translation languages
+// GetSpeechandtextanalyticsTranslationsLanguages calls the GET /api/v2/speechandtextanalytics/translations/languages endpoint.
+// Get supported translation languages
 func GetSpeechandtextanalyticsTranslationsLanguages(
 	ctx context.Context,
 	c *client.Client,
@@ -1067,7 +1115,8 @@ func GetSpeechandtextanalyticsTranslationsLanguages(
 	return out, nil
 }
 
-// PatchSpeechandtextanalyticsProgramSettingsProcessing: Update program processing settings
+// PatchSpeechandtextanalyticsProgramSettingsProcessing calls the PATCH /api/v2/speechandtextanalytics/programs/{programId}/settings/processing endpoint.
+// Update program processing settings
 func PatchSpeechandtextanalyticsProgramSettingsProcessing(
 	ctx context.Context,
 	c *client.Client,
@@ -1085,7 +1134,8 @@ func PatchSpeechandtextanalyticsProgramSettingsProcessing(
 	return out, nil
 }
 
-// PatchSpeechandtextanalyticsSettings: Patch Speech And Text Analytics Settings
+// PatchSpeechandtextanalyticsSettings calls the PATCH /api/v2/speechandtextanalytics/settings endpoint.
+// Patch Speech And Text Analytics Settings
 func PatchSpeechandtextanalyticsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1101,7 +1151,8 @@ func PatchSpeechandtextanalyticsSettings(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsCategories: Create new Speech & Text Analytics category
+// PostSpeechandtextanalyticsCategories calls the POST /api/v2/speechandtextanalytics/categories endpoint.
+// Create new Speech & Text Analytics category
 func PostSpeechandtextanalyticsCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -1117,7 +1168,8 @@ func PostSpeechandtextanalyticsCategories(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsDictionaryfeedback: Create a Speech & Text Analytics DictionaryFeedback
+// PostSpeechandtextanalyticsDictionaryfeedback calls the POST /api/v2/speechandtextanalytics/dictionaryfeedback endpoint.
+// Create a Speech & Text Analytics DictionaryFeedback
 func PostSpeechandtextanalyticsDictionaryfeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -1133,7 +1185,8 @@ func PostSpeechandtextanalyticsDictionaryfeedback(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsPrograms: Create new Speech & Text Analytics program
+// PostSpeechandtextanalyticsPrograms calls the POST /api/v2/speechandtextanalytics/programs endpoint.
+// Create new Speech & Text Analytics program
 func PostSpeechandtextanalyticsPrograms(
 	ctx context.Context,
 	c *client.Client,
@@ -1149,7 +1202,8 @@ func PostSpeechandtextanalyticsPrograms(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsProgramsGeneralJobs: Create new Speech & Text Analytics general program job
+// PostSpeechandtextanalyticsProgramsGeneralJobs calls the POST /api/v2/speechandtextanalytics/programs/general/jobs endpoint.
+// Create new Speech & Text Analytics general program job
 func PostSpeechandtextanalyticsProgramsGeneralJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1165,7 +1219,8 @@ func PostSpeechandtextanalyticsProgramsGeneralJobs(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsProgramsPublishjobs: Create new Speech & Text Analytics publish programs job
+// PostSpeechandtextanalyticsProgramsPublishjobs calls the POST /api/v2/speechandtextanalytics/programs/publishjobs endpoint.
+// Create new Speech & Text Analytics publish programs job
 func PostSpeechandtextanalyticsProgramsPublishjobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1181,7 +1236,8 @@ func PostSpeechandtextanalyticsProgramsPublishjobs(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsReprocessingJobs: Create a Speech & Text Analytics reprocess job.
+// PostSpeechandtextanalyticsReprocessingJobs calls the POST /api/v2/speechandtextanalytics/reprocessing/jobs endpoint.
+// Create a Speech & Text Analytics reprocess job.
 func PostSpeechandtextanalyticsReprocessingJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1197,7 +1253,8 @@ func PostSpeechandtextanalyticsReprocessingJobs(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsSentimentfeedback: Create a Speech & Text Analytics SentimentFeedback
+// PostSpeechandtextanalyticsSentimentfeedback calls the POST /api/v2/speechandtextanalytics/sentimentfeedback endpoint.
+// Create a Speech & Text Analytics SentimentFeedback
 func PostSpeechandtextanalyticsSentimentfeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -1213,7 +1270,8 @@ func PostSpeechandtextanalyticsSentimentfeedback(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsTopics: Create new Speech & Text Analytics topic
+// PostSpeechandtextanalyticsTopics calls the POST /api/v2/speechandtextanalytics/topics endpoint.
+// Create new Speech & Text Analytics topic
 func PostSpeechandtextanalyticsTopics(
 	ctx context.Context,
 	c *client.Client,
@@ -1229,7 +1287,8 @@ func PostSpeechandtextanalyticsTopics(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs: Create new Speech & Text Analytics GenAI topic phrases generation job
+// PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs calls the POST /api/v2/speechandtextanalytics/topics/generatedphrases/jobs endpoint.
+// Create new Speech & Text Analytics GenAI topic phrases generation job
 func PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1245,7 +1304,8 @@ func PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsTopicsPublishjobs: Create new Speech & Text Analytics publish topics job
+// PostSpeechandtextanalyticsTopicsPublishjobs calls the POST /api/v2/speechandtextanalytics/topics/publishjobs endpoint.
+// Create new Speech & Text Analytics publish topics job
 func PostSpeechandtextanalyticsTopicsPublishjobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1261,7 +1321,8 @@ func PostSpeechandtextanalyticsTopicsPublishjobs(
 	return out, nil
 }
 
-// PostSpeechandtextanalyticsTopicsTestphraseJobs: Create new Speech & Text Analytics test topic phrase job
+// PostSpeechandtextanalyticsTopicsTestphraseJobs calls the POST /api/v2/speechandtextanalytics/topics/testphrase/jobs endpoint.
+// Create new Speech & Text Analytics test topic phrase job
 func PostSpeechandtextanalyticsTopicsTestphraseJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1277,7 +1338,8 @@ func PostSpeechandtextanalyticsTopicsTestphraseJobs(
 	return out, nil
 }
 
-// PutSpeechandtextanalyticsCategory: Update a Speech & Text Analytics category by ID
+// PutSpeechandtextanalyticsCategory calls the PUT /api/v2/speechandtextanalytics/categories/{categoryId} endpoint.
+// Update a Speech & Text Analytics category by ID
 func PutSpeechandtextanalyticsCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -1295,7 +1357,8 @@ func PutSpeechandtextanalyticsCategory(
 	return out, nil
 }
 
-// PutSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId: Update existing Speech & Text Analytics dictionary feedback by id
+// PutSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId calls the PUT /api/v2/speechandtextanalytics/dictionaryfeedback/{dictionaryFeedbackId} endpoint.
+// Update existing Speech & Text Analytics dictionary feedback by id
 func PutSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId(
 	ctx context.Context,
 	c *client.Client,
@@ -1313,7 +1376,8 @@ func PutSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId(
 	return out, nil
 }
 
-// PutSpeechandtextanalyticsProgram: Update existing Speech & Text Analytics program
+// PutSpeechandtextanalyticsProgram calls the PUT /api/v2/speechandtextanalytics/programs/{programId} endpoint.
+// Update existing Speech & Text Analytics program
 func PutSpeechandtextanalyticsProgram(
 	ctx context.Context,
 	c *client.Client,
@@ -1331,7 +1395,8 @@ func PutSpeechandtextanalyticsProgram(
 	return out, nil
 }
 
-// PutSpeechandtextanalyticsProgramMappings: Set Speech & Text Analytics program mappings to queues and flows
+// PutSpeechandtextanalyticsProgramMappings calls the PUT /api/v2/speechandtextanalytics/programs/{programId}/mappings endpoint.
+// Set Speech & Text Analytics program mappings to queues and flows
 func PutSpeechandtextanalyticsProgramMappings(
 	ctx context.Context,
 	c *client.Client,
@@ -1349,7 +1414,8 @@ func PutSpeechandtextanalyticsProgramMappings(
 	return out, nil
 }
 
-// PutSpeechandtextanalyticsProgramSettingsInsights: Update AI Insights settings of a program
+// PutSpeechandtextanalyticsProgramSettingsInsights calls the PUT /api/v2/speechandtextanalytics/programs/{programId}/settings/insights endpoint.
+// Update AI Insights settings of a program
 func PutSpeechandtextanalyticsProgramSettingsInsights(
 	ctx context.Context,
 	c *client.Client,
@@ -1367,7 +1433,8 @@ func PutSpeechandtextanalyticsProgramSettingsInsights(
 	return out, nil
 }
 
-// PutSpeechandtextanalyticsProgramTranscriptionengines: Update transcription engine settings of a program
+// PutSpeechandtextanalyticsProgramTranscriptionengines calls the PUT /api/v2/speechandtextanalytics/programs/{programId}/transcriptionengines endpoint.
+// Update transcription engine settings of a program
 func PutSpeechandtextanalyticsProgramTranscriptionengines(
 	ctx context.Context,
 	c *client.Client,
@@ -1385,7 +1452,8 @@ func PutSpeechandtextanalyticsProgramTranscriptionengines(
 	return out, nil
 }
 
-// PutSpeechandtextanalyticsSettings: Update Speech And Text Analytics Settings
+// PutSpeechandtextanalyticsSettings calls the PUT /api/v2/speechandtextanalytics/settings endpoint.
+// Update Speech And Text Analytics Settings
 func PutSpeechandtextanalyticsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1401,7 +1469,8 @@ func PutSpeechandtextanalyticsSettings(
 	return out, nil
 }
 
-// PutSpeechandtextanalyticsTopic: Update existing Speech & Text Analytics topic
+// PutSpeechandtextanalyticsTopic calls the PUT /api/v2/speechandtextanalytics/topics/{topicId} endpoint.
+// Update existing Speech & Text Analytics topic
 func PutSpeechandtextanalyticsTopic(
 	ctx context.Context,
 	c *client.Client,

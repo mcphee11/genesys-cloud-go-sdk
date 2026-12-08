@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteSocialmediaEscalationrule: Delete an escalation rule.
+// DeleteSocialmediaEscalationrule calls the DELETE /api/v2/socialmedia/escalationrules/{escalationRuleId} endpoint.
+// Delete an escalation rule.
 func DeleteSocialmediaEscalationrule(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ type DeleteSocialmediaTopicOptions struct {
 	HardDelete *bool
 }
 
-// DeleteSocialmediaTopic: Delete a social topic.
+// DeleteSocialmediaTopic calls the DELETE /api/v2/socialmedia/topics/{topicId} endpoint.
+// Delete a social topic.
 func DeleteSocialmediaTopic(
 	ctx context.Context,
 	c *client.Client,
@@ -49,7 +51,8 @@ type DeleteSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdOpti
 	HardDelete *bool
 }
 
-// DeleteSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId: Delete a Facebook data ingestion rule.
+// DeleteSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId calls the DELETE /api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId} endpoint.
+// Delete a Facebook data ingestion rule.
 func DeleteSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -74,7 +77,8 @@ type DeleteSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdOp
 	HardDelete *bool
 }
 
-// DeleteSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId: Delete a Instagram data ingestion rule.
+// DeleteSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId calls the DELETE /api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId} endpoint.
+// Delete a Instagram data ingestion rule.
 func DeleteSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -99,7 +103,8 @@ type DeleteSocialmediaTopicDataingestionrulesOpenOpenIdOptions struct {
 	HardDelete *bool
 }
 
-// DeleteSocialmediaTopicDataingestionrulesOpenOpenId: Delete a open data ingestion rule.
+// DeleteSocialmediaTopicDataingestionrulesOpenOpenId calls the DELETE /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId} endpoint.
+// Delete a open data ingestion rule.
 func DeleteSocialmediaTopicDataingestionrulesOpenOpenId(
 	ctx context.Context,
 	c *client.Client,
@@ -124,7 +129,8 @@ type DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdOption
 	HardDelete *bool
 }
 
-// DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId: Delete a X (formally Twitter) data ingestion rule.
+// DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId calls the DELETE /api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId} endpoint.
+// Delete a X (formally Twitter) data ingestion rule.
 func DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -145,7 +151,8 @@ func DeleteSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetSocialmediaAnalyticsAggregatesJob: Get status for async query for social media aggregates
+// GetSocialmediaAnalyticsAggregatesJob calls the GET /api/v2/socialmedia/analytics/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for social media aggregates
 func GetSocialmediaAnalyticsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -166,7 +173,8 @@ type GetSocialmediaAnalyticsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetSocialmediaAnalyticsAggregatesJobResults: Fetch a page of results for an async social media query
+// GetSocialmediaAnalyticsAggregatesJobResults calls the GET /api/v2/socialmedia/analytics/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async social media query
 func GetSocialmediaAnalyticsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -189,7 +197,8 @@ func GetSocialmediaAnalyticsAggregatesJobResults(
 	return out, nil
 }
 
-// GetSocialmediaAnalyticsMessagesJob: Get status for async query for social media messages job
+// GetSocialmediaAnalyticsMessagesJob calls the GET /api/v2/socialmedia/analytics/messages/jobs/{jobId} endpoint.
+// Get status for async query for social media messages job
 func GetSocialmediaAnalyticsMessagesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -210,7 +219,8 @@ type GetSocialmediaAnalyticsMessagesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetSocialmediaAnalyticsMessagesJobResults: Fetch a page of results for an async social media messages query
+// GetSocialmediaAnalyticsMessagesJobResults calls the GET /api/v2/socialmedia/analytics/messages/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async social media messages query
 func GetSocialmediaAnalyticsMessagesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -237,7 +247,8 @@ type GetSocialmediaEscalationruleOptions struct {
 	Expand *string
 }
 
-// GetSocialmediaEscalationrule: Get a single escalation rule.
+// GetSocialmediaEscalationrule calls the GET /api/v2/socialmedia/escalationrules/{escalationRuleId} endpoint.
+// Get a single escalation rule.
 func GetSocialmediaEscalationrule(
 	ctx context.Context,
 	c *client.Client,
@@ -265,7 +276,8 @@ type GetSocialmediaEscalationrulesOptions struct {
 	PageSize   *int
 }
 
-// GetSocialmediaEscalationrules: Retrieve all escalation rules for a division.
+// GetSocialmediaEscalationrules calls the GET /api/v2/socialmedia/escalationrules endpoint.
+// Retrieve all escalation rules for a division.
 func GetSocialmediaEscalationrules(
 	ctx context.Context,
 	c *client.Client,
@@ -297,7 +309,8 @@ type GetSocialmediaTopicOptions struct {
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopic: Get a single social topic.
+// GetSocialmediaTopic calls the GET /api/v2/socialmedia/topics/{topicId} endpoint.
+// Get a single social topic.
 func GetSocialmediaTopic(
 	ctx context.Context,
 	c *client.Client,
@@ -326,7 +339,8 @@ type GetSocialmediaTopicDataingestionrulesOptions struct {
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrules: Retrieve all social topic data ingestion rules with pagination.
+// GetSocialmediaTopicDataingestionrules calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules endpoint.
+// Retrieve all social topic data ingestion rules with pagination.
 func GetSocialmediaTopicDataingestionrules(
 	ctx context.Context,
 	c *client.Client,
@@ -359,7 +373,8 @@ type GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdOptions
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId: Get a single Facebook data ingestion rule.
+// GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId} endpoint.
+// Get a single Facebook data ingestion rule.
 func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -388,7 +403,8 @@ type GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion: Get a single Facebook data ingestion rule version.
+// GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId}/versions/{dataIngestionRuleVersion} endpoint.
+// Get a single Facebook data ingestion rule version.
 func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -421,7 +437,8 @@ type GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersion
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersions: Get the Facebook data ingestion rule versions.
+// GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersions calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId}/versions endpoint.
+// Get the Facebook data ingestion rule versions.
 func GetSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleIdVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -456,7 +473,8 @@ type GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdOptio
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId: Get a single Instagram data ingestion rule.
+// GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId} endpoint.
+// Get a single Instagram data ingestion rule.
 func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -485,7 +503,8 @@ type GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersi
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersion: Get a single Instagram data ingestion rule version.
+// GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersion calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId}/versions/{dataIngestionRuleVersion} endpoint.
+// Get a single Instagram data ingestion rule version.
 func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -518,7 +537,8 @@ type GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersi
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersions: Get the Instagram data ingestion rule versions.
+// GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersions calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId}/versions endpoint.
+// Get the Instagram data ingestion rule versions.
 func GetSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleIdVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -553,7 +573,8 @@ type GetSocialmediaTopicDataingestionrulesOpenOpenIdOptions struct {
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesOpenOpenId: Get a single open data ingestion rule.
+// GetSocialmediaTopicDataingestionrulesOpenOpenId calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId} endpoint.
+// Get a single open data ingestion rule.
 func GetSocialmediaTopicDataingestionrulesOpenOpenId(
 	ctx context.Context,
 	c *client.Client,
@@ -582,7 +603,8 @@ type GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionOptions struct {
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesOpenOpenIdVersion: Get a single Open data ingestion rule version.
+// GetSocialmediaTopicDataingestionrulesOpenOpenIdVersion calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId}/versions/{dataIngestionRuleVersion} endpoint.
+// Get a single Open data ingestion rule version.
 func GetSocialmediaTopicDataingestionrulesOpenOpenIdVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -615,7 +637,8 @@ type GetSocialmediaTopicDataingestionrulesOpenOpenIdVersionsOptions struct {
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions: Get the Open data ingestion rule versions.
+// GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId}/versions endpoint.
+// Get the Open data ingestion rule versions.
 func GetSocialmediaTopicDataingestionrulesOpenOpenIdVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -650,7 +673,8 @@ type GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdOptions s
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId: Get a single X (formally Twitter) data ingestion rule.
+// GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId} endpoint.
+// Get a single X (formally Twitter) data ingestion rule.
 func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -679,7 +703,8 @@ type GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionOp
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersion: Get a single X (formally Twitter) data ingestion rule version.
+// GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersion calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId}/versions/{dataIngestionRuleVersion} endpoint.
+// Get a single X (formally Twitter) data ingestion rule version.
 func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -712,7 +737,8 @@ type GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersionsO
 	IncludeDeleted *bool
 }
 
-// GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions: Get the Open data ingestion rule versions.
+// GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions calls the GET /api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId}/versions endpoint.
+// Get the Open data ingestion rule versions.
 func GetSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleIdVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -752,7 +778,8 @@ type GetSocialmediaTopicsOptions struct {
 	Ids            []string
 }
 
-// GetSocialmediaTopics: Retrieve all social topics.
+// GetSocialmediaTopics calls the GET /api/v2/socialmedia/topics endpoint.
+// Retrieve all social topics.
 func GetSocialmediaTopics(
 	ctx context.Context,
 	c *client.Client,
@@ -792,7 +819,8 @@ func GetSocialmediaTopics(
 	return out, nil
 }
 
-// PatchSocialmediaTopic: Update a social topic.
+// PatchSocialmediaTopic calls the PATCH /api/v2/socialmedia/topics/{topicId} endpoint.
+// Update a social topic.
 func PatchSocialmediaTopic(
 	ctx context.Context,
 	c *client.Client,
@@ -810,7 +838,8 @@ func PatchSocialmediaTopic(
 	return out, nil
 }
 
-// PatchSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId: Update the status of a Facebook data ingestion rule.
+// PatchSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId calls the PATCH /api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId} endpoint.
+// Update the status of a Facebook data ingestion rule.
 func PatchSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -830,7 +859,8 @@ func PatchSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	return out, nil
 }
 
-// PatchSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId: Update the status of a Instagram data ingestion rule.
+// PatchSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId calls the PATCH /api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId} endpoint.
+// Update the status of a Instagram data ingestion rule.
 func PatchSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -850,7 +880,8 @@ func PatchSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	return out, nil
 }
 
-// PatchSocialmediaTopicDataingestionrulesOpenOpenId: Update the status of a open data ingestion rule.
+// PatchSocialmediaTopicDataingestionrulesOpenOpenId calls the PATCH /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId} endpoint.
+// Update the status of a open data ingestion rule.
 func PatchSocialmediaTopicDataingestionrulesOpenOpenId(
 	ctx context.Context,
 	c *client.Client,
@@ -870,7 +901,8 @@ func PatchSocialmediaTopicDataingestionrulesOpenOpenId(
 	return out, nil
 }
 
-// PatchSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId: Update the status of a X (formally Twitter) data ingestion rule.
+// PatchSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId calls the PATCH /api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId} endpoint.
+// Update the status of a X (formally Twitter) data ingestion rule.
 func PatchSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -890,7 +922,8 @@ func PatchSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	return out, nil
 }
 
-// PostSocialmediaAnalyticsAggregatesJobs: Query for social media aggregates asynchronously
+// PostSocialmediaAnalyticsAggregatesJobs calls the POST /api/v2/socialmedia/analytics/aggregates/jobs endpoint.
+// Query for social media aggregates asynchronously
 func PostSocialmediaAnalyticsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -906,7 +939,8 @@ func PostSocialmediaAnalyticsAggregatesJobs(
 	return out, nil
 }
 
-// PostSocialmediaAnalyticsMessagesJobs: Query for social media messages asynchronously
+// PostSocialmediaAnalyticsMessagesJobs calls the POST /api/v2/socialmedia/analytics/messages/jobs endpoint.
+// Query for social media messages asynchronously
 func PostSocialmediaAnalyticsMessagesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -922,7 +956,8 @@ func PostSocialmediaAnalyticsMessagesJobs(
 	return out, nil
 }
 
-// PostSocialmediaEscalationrules: Create an escalation rule.
+// PostSocialmediaEscalationrules calls the POST /api/v2/socialmedia/escalationrules endpoint.
+// Create an escalation rule.
 func PostSocialmediaEscalationrules(
 	ctx context.Context,
 	c *client.Client,
@@ -938,7 +973,8 @@ func PostSocialmediaEscalationrules(
 	return out, nil
 }
 
-// PostSocialmediaEscalationsMessages: Escalate message to a conversation manually
+// PostSocialmediaEscalationsMessages calls the POST /api/v2/socialmedia/escalations/messages endpoint.
+// Escalate message to a conversation manually
 func PostSocialmediaEscalationsMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -958,7 +994,8 @@ func PostSocialmediaEscalationsMessages(
 	return out, nil
 }
 
-// PostSocialmediaTopicDataingestionrulesFacebook: Create an Facebook data ingestion rule.
+// PostSocialmediaTopicDataingestionrulesFacebook calls the POST /api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook endpoint.
+// Create an Facebook data ingestion rule.
 func PostSocialmediaTopicDataingestionrulesFacebook(
 	ctx context.Context,
 	c *client.Client,
@@ -976,7 +1013,8 @@ func PostSocialmediaTopicDataingestionrulesFacebook(
 	return out, nil
 }
 
-// PostSocialmediaTopicDataingestionrulesInstagram: Create an Instagram data ingestion rule.
+// PostSocialmediaTopicDataingestionrulesInstagram calls the POST /api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram endpoint.
+// Create an Instagram data ingestion rule.
 func PostSocialmediaTopicDataingestionrulesInstagram(
 	ctx context.Context,
 	c *client.Client,
@@ -994,7 +1032,8 @@ func PostSocialmediaTopicDataingestionrulesInstagram(
 	return out, nil
 }
 
-// PostSocialmediaTopicDataingestionrulesOpen: Create an open data ingestion rule.
+// PostSocialmediaTopicDataingestionrulesOpen calls the POST /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open endpoint.
+// Create an open data ingestion rule.
 func PostSocialmediaTopicDataingestionrulesOpen(
 	ctx context.Context,
 	c *client.Client,
@@ -1012,7 +1051,8 @@ func PostSocialmediaTopicDataingestionrulesOpen(
 	return out, nil
 }
 
-// PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk: Ingest a list of Open Social Messages
+// PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk calls the POST /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{ruleId}/messages/bulk endpoint.
+// Ingest a list of Open Social Messages
 //
 // Ingest a list of open social messages to an ingestion rule on a topic. This endpoint will ingest and enrich these messages.  In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least social scope.
 func PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk(
@@ -1034,7 +1074,8 @@ func PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk(
 	return out, nil
 }
 
-// PostSocialmediaTopicDataingestionrulesOpenRuleIdReactionsBulk: Ingest a list of Open Social Reactions
+// PostSocialmediaTopicDataingestionrulesOpenRuleIdReactionsBulk calls the POST /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{ruleId}/reactions/bulk endpoint.
+// Ingest a list of Open Social Reactions
 //
 // Ingest a list of open social reactions to an ingestion rule on a topic. This endpoint will ingest these reactions.  In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least social scope.
 func PostSocialmediaTopicDataingestionrulesOpenRuleIdReactionsBulk(
@@ -1056,7 +1097,8 @@ func PostSocialmediaTopicDataingestionrulesOpenRuleIdReactionsBulk(
 	return out, nil
 }
 
-// PostSocialmediaTopicDataingestionrulesTwitter: Create an twitter data ingestion rule.
+// PostSocialmediaTopicDataingestionrulesTwitter calls the POST /api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter endpoint.
+// Create an twitter data ingestion rule.
 func PostSocialmediaTopicDataingestionrulesTwitter(
 	ctx context.Context,
 	c *client.Client,
@@ -1074,7 +1116,8 @@ func PostSocialmediaTopicDataingestionrulesTwitter(
 	return out, nil
 }
 
-// PostSocialmediaTopics: Create a social topic.
+// PostSocialmediaTopics calls the POST /api/v2/socialmedia/topics endpoint.
+// Create a social topic.
 func PostSocialmediaTopics(
 	ctx context.Context,
 	c *client.Client,
@@ -1090,7 +1133,8 @@ func PostSocialmediaTopics(
 	return out, nil
 }
 
-// PostSocialmediaTwitterHistoricalTweets: Retrieves historical tweet count for search terms, optional countries list and the current limit and usage for the organization.
+// PostSocialmediaTwitterHistoricalTweets calls the POST /api/v2/socialmedia/twitter/historical/tweets endpoint.
+// Retrieves historical tweet count for search terms, optional countries list and the current limit and usage for the organization.
 func PostSocialmediaTwitterHistoricalTweets(
 	ctx context.Context,
 	c *client.Client,
@@ -1106,7 +1150,8 @@ func PostSocialmediaTwitterHistoricalTweets(
 	return out, nil
 }
 
-// PutSocialmediaEscalationrule: Update the escalation rule.
+// PutSocialmediaEscalationrule calls the PUT /api/v2/socialmedia/escalationrules/{escalationRuleId} endpoint.
+// Update the escalation rule.
 func PutSocialmediaEscalationrule(
 	ctx context.Context,
 	c *client.Client,
@@ -1124,7 +1169,8 @@ func PutSocialmediaEscalationrule(
 	return out, nil
 }
 
-// PutSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId: Update the Facebook data ingestion rule.
+// PutSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId calls the PUT /api/v2/socialmedia/topics/{topicId}/dataingestionrules/facebook/{facebookIngestionRuleId} endpoint.
+// Update the Facebook data ingestion rule.
 func PutSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -1144,7 +1190,8 @@ func PutSocialmediaTopicDataingestionrulesFacebookFacebookIngestionRuleId(
 	return out, nil
 }
 
-// PutSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId: Update the Instagram data ingestion rule.
+// PutSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId calls the PUT /api/v2/socialmedia/topics/{topicId}/dataingestionrules/instagram/{instagramIngestionRuleId} endpoint.
+// Update the Instagram data ingestion rule.
 func PutSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,
@@ -1164,7 +1211,8 @@ func PutSocialmediaTopicDataingestionrulesInstagramInstagramIngestionRuleId(
 	return out, nil
 }
 
-// PutSocialmediaTopicDataingestionrulesOpenOpenId: Update the open data ingestion rule.
+// PutSocialmediaTopicDataingestionrulesOpenOpenId calls the PUT /api/v2/socialmedia/topics/{topicId}/dataingestionrules/open/{openId} endpoint.
+// Update the open data ingestion rule.
 func PutSocialmediaTopicDataingestionrulesOpenOpenId(
 	ctx context.Context,
 	c *client.Client,
@@ -1184,7 +1232,8 @@ func PutSocialmediaTopicDataingestionrulesOpenOpenId(
 	return out, nil
 }
 
-// PutSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId: Update the X (formally Twitter) data ingestion rule.
+// PutSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId calls the PUT /api/v2/socialmedia/topics/{topicId}/dataingestionrules/twitter/{twitterIngestionRuleId} endpoint.
+// Update the X (formally Twitter) data ingestion rule.
 func PutSocialmediaTopicDataingestionrulesTwitterTwitterIngestionRuleId(
 	ctx context.Context,
 	c *client.Client,

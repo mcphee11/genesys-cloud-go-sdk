@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteGroup: Delete group
+// DeleteGroup calls the DELETE /api/v2/groups/{groupId} endpoint.
+// Delete group
 func DeleteGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteGroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteGroupMembers: Remove members
+// DeleteGroupMembers calls the DELETE /api/v2/groups/{groupId}/members endpoint.
+// Remove members
 func DeleteGroupMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -43,7 +45,8 @@ func DeleteGroupMembers(
 	return out, nil
 }
 
-// GetGroup: Get group
+// GetGroup calls the GET /api/v2/groups/{groupId} endpoint.
+// Get group
 func GetGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -60,7 +63,8 @@ func GetGroup(
 	return out, nil
 }
 
-// GetGroupIndividuals: Get all individuals associated with the group
+// GetGroupIndividuals calls the GET /api/v2/groups/{groupId}/individuals endpoint.
+// Get all individuals associated with the group
 func GetGroupIndividuals(
 	ctx context.Context,
 	c *client.Client,
@@ -84,7 +88,8 @@ type GetGroupMembersOptions struct {
 	Expand     []string
 }
 
-// GetGroupMembers: Get group members, includes individuals, owners, and dynamically included people
+// GetGroupMembers calls the GET /api/v2/groups/{groupId}/members endpoint.
+// Get group members, includes individuals, owners, and dynamically included people
 func GetGroupMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -122,7 +127,8 @@ type GetGroupProfileOptions struct {
 	Fields *string
 }
 
-// GetGroupProfile: Get group profile
+// GetGroupProfile calls the GET /api/v2/groups/{groupId}/profile endpoint.
+// Get group profile
 //
 // This api is deprecated. Use /api/v2/groups instead
 //
@@ -157,7 +163,8 @@ type GetGroupsOptions struct {
 	SortOrder  *string
 }
 
-// GetGroups: Get a group list
+// GetGroups calls the GET /api/v2/groups endpoint.
+// Get a group list
 func GetGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -198,7 +205,8 @@ type GetGroupsSearchOptions struct {
 	Expand []string
 }
 
-// GetGroupsSearch: Search groups using the q64 value returned from a previous search
+// GetGroupsSearch calls the GET /api/v2/groups/search endpoint.
+// Search groups using the q64 value returned from a previous search
 func GetGroupsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -233,7 +241,8 @@ type GetProfilesGroupsOptions struct {
 	SortOrder  *string
 }
 
-// GetProfilesGroups: Get group profile listing
+// GetProfilesGroups calls the GET /api/v2/profiles/groups endpoint.
+// Get group profile listing
 //
 // This api is deprecated. Use /api/v2/groups instead.
 //
@@ -274,7 +283,8 @@ func GetProfilesGroups(
 	return out, nil
 }
 
-// PostGroupMembers: Add members
+// PostGroupMembers calls the POST /api/v2/groups/{groupId}/members endpoint.
+// Add members
 func PostGroupMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -292,7 +302,8 @@ func PostGroupMembers(
 	return out, nil
 }
 
-// PostGroups: Create a group
+// PostGroups calls the POST /api/v2/groups endpoint.
+// Create a group
 func PostGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -308,7 +319,8 @@ func PostGroups(
 	return out, nil
 }
 
-// PostGroupsSearch: Search groups
+// PostGroupsSearch calls the POST /api/v2/groups/search endpoint.
+// Search groups
 func PostGroupsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -324,7 +336,8 @@ func PostGroupsSearch(
 	return out, nil
 }
 
-// PutGroup: Update group
+// PutGroup calls the PUT /api/v2/groups/{groupId} endpoint.
+// Update group
 func PutGroup(
 	ctx context.Context,
 	c *client.Client,

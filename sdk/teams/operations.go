@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteTeam: Delete team
+// DeleteTeam calls the DELETE /api/v2/teams/{teamId} endpoint.
+// Delete team
 func DeleteTeam(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteTeam(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTeamMembers: Delete team members
+// DeleteTeamMembers calls the DELETE /api/v2/teams/{teamId}/members endpoint.
+// Delete team members
 func DeleteTeamMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -43,7 +45,8 @@ type GetTeamOptions struct {
 	Expand *string
 }
 
-// GetTeam: Get team
+// GetTeam calls the GET /api/v2/teams/{teamId} endpoint.
+// Get team
 func GetTeam(
 	ctx context.Context,
 	c *client.Client,
@@ -73,7 +76,8 @@ type GetTeamMembersOptions struct {
 	Expand   *string
 }
 
-// GetTeamMembers: Get team membership
+// GetTeamMembers calls the GET /api/v2/teams/{teamId}/members endpoint.
+// Get team membership
 func GetTeamMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -113,7 +117,8 @@ type GetTeamsOptions struct {
 	Expand   *string
 }
 
-// GetTeams: Get Team listing
+// GetTeams calls the GET /api/v2/teams endpoint.
+// Get Team listing
 func GetTeams(
 	ctx context.Context,
 	c *client.Client,
@@ -146,7 +151,8 @@ func GetTeams(
 	return out, nil
 }
 
-// PatchTeam: Update team
+// PatchTeam calls the PATCH /api/v2/teams/{teamId} endpoint.
+// Update team
 func PatchTeam(
 	ctx context.Context,
 	c *client.Client,
@@ -164,7 +170,8 @@ func PatchTeam(
 	return out, nil
 }
 
-// PostTeamMembers: Add team members
+// PostTeamMembers calls the POST /api/v2/teams/{teamId}/members endpoint.
+// Add team members
 func PostTeamMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -182,7 +189,8 @@ func PostTeamMembers(
 	return out, nil
 }
 
-// PostTeams: Create a team
+// PostTeams calls the POST /api/v2/teams endpoint.
+// Create a team
 func PostTeams(
 	ctx context.Context,
 	c *client.Client,
@@ -198,7 +206,8 @@ func PostTeams(
 	return out, nil
 }
 
-// PostTeamsSearch: Search resources.
+// PostTeamsSearch calls the POST /api/v2/teams/search endpoint.
+// Search resources.
 func PostTeamsSearch(
 	ctx context.Context,
 	c *client.Client,

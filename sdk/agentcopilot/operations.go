@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetAssistantCopilot: Get copilot configuration of an assistant.
+// GetAssistantCopilot calls the GET /api/v2/assistants/{assistantId}/copilot endpoint.
+// Get copilot configuration of an assistant.
 func GetAssistantCopilot(
 	ctx context.Context,
 	c *client.Client,
@@ -30,7 +31,8 @@ type GetAssistantsCopilotFeaturesupportOptions struct {
 	Language *string
 }
 
-// GetAssistantsCopilotFeaturesupport: Get information about the support of features for all the languages or only for a certain language.
+// GetAssistantsCopilotFeaturesupport calls the GET /api/v2/assistants/copilot/featuresupport endpoint.
+// Get information about the support of features for all the languages or only for a certain language.
 func GetAssistantsCopilotFeaturesupport(
 	ctx context.Context,
 	c *client.Client,
@@ -51,7 +53,8 @@ func GetAssistantsCopilotFeaturesupport(
 	return out, nil
 }
 
-// PutAssistantCopilot: Update agent copilot configuration
+// PutAssistantCopilot calls the PUT /api/v2/assistants/{assistantId}/copilot endpoint.
+// Update agent copilot configuration
 func PutAssistantCopilot(
 	ctx context.Context,
 	c *client.Client,

@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteExternalcontactsContact: Delete an external contact
+// DeleteExternalcontactsContact calls the DELETE /api/v2/externalcontacts/contacts/{contactId} endpoint.
+// Delete an external contact
 func DeleteExternalcontactsContact(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func DeleteExternalcontactsContact(
 	return out, nil
 }
 
-// DeleteExternalcontactsContactNote: Delete a note for an external contact
+// DeleteExternalcontactsContactNote calls the DELETE /api/v2/externalcontacts/contacts/{contactId}/notes/{noteId} endpoint.
+// Delete a note for an external contact
 func DeleteExternalcontactsContactNote(
 	ctx context.Context,
 	c *client.Client,
@@ -45,7 +47,8 @@ func DeleteExternalcontactsContactNote(
 	return out, nil
 }
 
-// DeleteExternalcontactsContactsSchema: Delete a schema
+// DeleteExternalcontactsContactsSchema calls the DELETE /api/v2/externalcontacts/contacts/schemas/{schemaId} endpoint.
+// Delete a schema
 func DeleteExternalcontactsContactsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -58,7 +61,8 @@ func DeleteExternalcontactsContactsSchema(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteExternalcontactsExternalsource: Delete an External Source. WARNING: Any records that reference this External Source will not be automatically cleaned up. Those records will still be editable, but their External IDs may not be fully viewable.
+// DeleteExternalcontactsExternalsource calls the DELETE /api/v2/externalcontacts/externalsources/{externalSourceId} endpoint.
+// Delete an External Source. WARNING: Any records that reference this External Source will not be automatically cleaned up. Those records will still be editable, but their External IDs may not be fully viewable.
 func DeleteExternalcontactsExternalsource(
 	ctx context.Context,
 	c *client.Client,
@@ -75,7 +79,8 @@ func DeleteExternalcontactsExternalsource(
 	return out, nil
 }
 
-// DeleteExternalcontactsImportCsvSetting: Delete settings for CSV import
+// DeleteExternalcontactsImportCsvSetting calls the DELETE /api/v2/externalcontacts/import/csv/settings/{settingsId} endpoint.
+// Delete settings for CSV import
 func DeleteExternalcontactsImportCsvSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -88,7 +93,8 @@ func DeleteExternalcontactsImportCsvSetting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteExternalcontactsImportSetting: Delete Settings
+// DeleteExternalcontactsImportSetting calls the DELETE /api/v2/externalcontacts/import/settings/{settingsId} endpoint.
+// Delete Settings
 func DeleteExternalcontactsImportSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -101,7 +107,8 @@ func DeleteExternalcontactsImportSetting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteExternalcontactsOrganization: Delete an external organization
+// DeleteExternalcontactsOrganization calls the DELETE /api/v2/externalcontacts/organizations/{externalOrganizationId} endpoint.
+// Delete an external organization
 func DeleteExternalcontactsOrganization(
 	ctx context.Context,
 	c *client.Client,
@@ -118,7 +125,8 @@ func DeleteExternalcontactsOrganization(
 	return out, nil
 }
 
-// DeleteExternalcontactsOrganizationNote: Delete a note for an external organization
+// DeleteExternalcontactsOrganizationNote calls the DELETE /api/v2/externalcontacts/organizations/{externalOrganizationId}/notes/{noteId} endpoint.
+// Delete a note for an external organization
 func DeleteExternalcontactsOrganizationNote(
 	ctx context.Context,
 	c *client.Client,
@@ -137,7 +145,8 @@ func DeleteExternalcontactsOrganizationNote(
 	return out, nil
 }
 
-// DeleteExternalcontactsOrganizationTrustor: Unlink the Trustor for this External Organization
+// DeleteExternalcontactsOrganizationTrustor calls the DELETE /api/v2/externalcontacts/organizations/{externalOrganizationId}/trustor endpoint.
+// Unlink the Trustor for this External Organization
 func DeleteExternalcontactsOrganizationTrustor(
 	ctx context.Context,
 	c *client.Client,
@@ -150,7 +159,8 @@ func DeleteExternalcontactsOrganizationTrustor(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteExternalcontactsRelationship: Delete a relationship
+// DeleteExternalcontactsRelationship calls the DELETE /api/v2/externalcontacts/relationships/{relationshipId} endpoint.
+// Delete a relationship
 func DeleteExternalcontactsRelationship(
 	ctx context.Context,
 	c *client.Client,
@@ -171,7 +181,8 @@ type GetExternalcontactsContactOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsContact: Fetch an external contact
+// GetExternalcontactsContact calls the GET /api/v2/externalcontacts/contacts/{contactId} endpoint.
+// Fetch an external contact
 func GetExternalcontactsContact(
 	ctx context.Context,
 	c *client.Client,
@@ -196,7 +207,8 @@ func GetExternalcontactsContact(
 	return out, nil
 }
 
-// GetExternalcontactsContactIdentifiers: List the identifiers for a contact
+// GetExternalcontactsContactIdentifiers calls the GET /api/v2/externalcontacts/contacts/{contactId}/identifiers endpoint.
+// List the identifiers for a contact
 func GetExternalcontactsContactIdentifiers(
 	ctx context.Context,
 	c *client.Client,
@@ -220,7 +232,8 @@ type GetExternalcontactsContactJourneySegmentsOptions struct {
 	SegmentIds    []string
 }
 
-// GetExternalcontactsContactJourneySegments: Retrieve segment assignments by external contact ID.
+// GetExternalcontactsContactJourneySegments calls the GET /api/v2/externalcontacts/contacts/{contactId}/journey/segments endpoint.
+// Retrieve segment assignments by external contact ID.
 func GetExternalcontactsContactJourneySegments(
 	ctx context.Context,
 	c *client.Client,
@@ -262,7 +275,8 @@ type GetExternalcontactsContactJourneySessionsOptions struct {
 	IncludeMerged *bool
 }
 
-// GetExternalcontactsContactJourneySessions: Retrieve all sessions for a given external contact.
+// GetExternalcontactsContactJourneySessions calls the GET /api/v2/externalcontacts/contacts/{contactId}/journey/sessions endpoint.
+// Retrieve all sessions for a given external contact.
 func GetExternalcontactsContactJourneySessions(
 	ctx context.Context,
 	c *client.Client,
@@ -295,7 +309,8 @@ type GetExternalcontactsContactNoteOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsContactNote: Fetch a note for an external contact
+// GetExternalcontactsContactNote calls the GET /api/v2/externalcontacts/contacts/{contactId}/notes/{noteId} endpoint.
+// Fetch a note for an external contact
 func GetExternalcontactsContactNote(
 	ctx context.Context,
 	c *client.Client,
@@ -329,7 +344,8 @@ type GetExternalcontactsContactNotesOptions struct {
 	Expand     []string
 }
 
-// GetExternalcontactsContactNotes: List notes for an external contact
+// GetExternalcontactsContactNotes calls the GET /api/v2/externalcontacts/contacts/{contactId}/notes endpoint.
+// List notes for an external contact
 func GetExternalcontactsContactNotes(
 	ctx context.Context,
 	c *client.Client,
@@ -367,7 +383,8 @@ type GetExternalcontactsContactUnresolvedOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsContactUnresolved: Fetch an unresolved external contact
+// GetExternalcontactsContactUnresolved calls the GET /api/v2/externalcontacts/contacts/{contactId}/unresolved endpoint.
+// Fetch an unresolved external contact
 func GetExternalcontactsContactUnresolved(
 	ctx context.Context,
 	c *client.Client,
@@ -401,7 +418,8 @@ type GetExternalcontactsContactsOptions struct {
 	DivisionIds []string
 }
 
-// GetExternalcontactsContacts: Search for external contacts
+// GetExternalcontactsContacts calls the GET /api/v2/externalcontacts/contacts endpoint.
+// Search for external contacts
 func GetExternalcontactsContacts(
 	ctx context.Context,
 	c *client.Client,
@@ -441,7 +459,8 @@ func GetExternalcontactsContacts(
 	return out, nil
 }
 
-// GetExternalcontactsContactsExport: Get export for exportId
+// GetExternalcontactsContactsExport calls the GET /api/v2/externalcontacts/contacts/exports/{exportId} endpoint.
+// Get export for exportId
 func GetExternalcontactsContactsExport(
 	ctx context.Context,
 	c *client.Client,
@@ -464,7 +483,8 @@ type GetExternalcontactsContactsExportsOptions struct {
 	PageSize    *int
 }
 
-// GetExternalcontactsContactsExports: List contact exports for organization
+// GetExternalcontactsContactsExports calls the GET /api/v2/externalcontacts/contacts/exports endpoint.
+// List contact exports for organization
 func GetExternalcontactsContactsExports(
 	ctx context.Context,
 	c *client.Client,
@@ -493,7 +513,8 @@ func GetExternalcontactsContactsExports(
 	return out, nil
 }
 
-// GetExternalcontactsContactsSchema: Get a schema
+// GetExternalcontactsContactsSchema calls the GET /api/v2/externalcontacts/contacts/schemas/{schemaId} endpoint.
+// Get a schema
 func GetExternalcontactsContactsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -510,7 +531,8 @@ func GetExternalcontactsContactsSchema(
 	return out, nil
 }
 
-// GetExternalcontactsContactsSchemaVersion: Get a specific version of a schema
+// GetExternalcontactsContactsSchemaVersion calls the GET /api/v2/externalcontacts/contacts/schemas/{schemaId}/versions/{versionId} endpoint.
+// Get a specific version of a schema
 func GetExternalcontactsContactsSchemaVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -529,7 +551,8 @@ func GetExternalcontactsContactsSchemaVersion(
 	return out, nil
 }
 
-// GetExternalcontactsContactsSchemaVersions: Get all versions of an external contact's schema
+// GetExternalcontactsContactsSchemaVersions calls the GET /api/v2/externalcontacts/contacts/schemas/{schemaId}/versions endpoint.
+// Get all versions of an external contact's schema
 func GetExternalcontactsContactsSchemaVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -546,7 +569,8 @@ func GetExternalcontactsContactsSchemaVersions(
 	return out, nil
 }
 
-// GetExternalcontactsContactsSchemas: Get a list of schemas.
+// GetExternalcontactsContactsSchemas calls the GET /api/v2/externalcontacts/contacts/schemas endpoint.
+// Get a list of schemas.
 func GetExternalcontactsContactsSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -561,7 +585,8 @@ func GetExternalcontactsContactsSchemas(
 	return out, nil
 }
 
-// GetExternalcontactsContactsSchemasCoretype: Get a specific named core type.
+// GetExternalcontactsContactsSchemasCoretype calls the GET /api/v2/externalcontacts/contacts/schemas/coretypes/{coreTypeName} endpoint.
+// Get a specific named core type.
 func GetExternalcontactsContactsSchemasCoretype(
 	ctx context.Context,
 	c *client.Client,
@@ -578,7 +603,8 @@ func GetExternalcontactsContactsSchemasCoretype(
 	return out, nil
 }
 
-// GetExternalcontactsContactsSchemasCoretypes: Get the core types from which all schemas are built.
+// GetExternalcontactsContactsSchemasCoretypes calls the GET /api/v2/externalcontacts/contacts/schemas/coretypes endpoint.
+// Get the core types from which all schemas are built.
 func GetExternalcontactsContactsSchemasCoretypes(
 	ctx context.Context,
 	c *client.Client,
@@ -593,7 +619,8 @@ func GetExternalcontactsContactsSchemasCoretypes(
 	return out, nil
 }
 
-// GetExternalcontactsContactsSchemasLimits: Get quantitative limits on schemas
+// GetExternalcontactsContactsSchemasLimits calls the GET /api/v2/externalcontacts/contacts/schemas/limits endpoint.
+// Get quantitative limits on schemas
 func GetExternalcontactsContactsSchemasLimits(
 	ctx context.Context,
 	c *client.Client,
@@ -608,7 +635,8 @@ func GetExternalcontactsContactsSchemasLimits(
 	return out, nil
 }
 
-// GetExternalcontactsExternalsource: Fetch an External Source
+// GetExternalcontactsExternalsource calls the GET /api/v2/externalcontacts/externalsources/{externalSourceId} endpoint.
+// Fetch an External Source
 func GetExternalcontactsExternalsource(
 	ctx context.Context,
 	c *client.Client,
@@ -632,7 +660,8 @@ type GetExternalcontactsExternalsourcesOptions struct {
 	Active *bool
 }
 
-// GetExternalcontactsExternalsources: Fetch a list of External Sources
+// GetExternalcontactsExternalsources calls the GET /api/v2/externalcontacts/externalsources endpoint.
+// Fetch a list of External Sources
 func GetExternalcontactsExternalsources(
 	ctx context.Context,
 	c *client.Client,
@@ -666,7 +695,8 @@ type GetExternalcontactsGraphsClusterscanOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsGraphsClusterscan: Returns a single cluster scan
+// GetExternalcontactsGraphsClusterscan calls the GET /api/v2/externalcontacts/graphs/clusterscans/{scanId} endpoint.
+// Returns a single cluster scan
 func GetExternalcontactsGraphsClusterscan(
 	ctx context.Context,
 	c *client.Client,
@@ -691,7 +721,8 @@ func GetExternalcontactsGraphsClusterscan(
 	return out, nil
 }
 
-// GetExternalcontactsGraphsClusterscanCluster: Returns a single cluster found by a scan
+// GetExternalcontactsGraphsClusterscanCluster calls the GET /api/v2/externalcontacts/graphs/clusterscans/{scanId}/clusters/{clusterId} endpoint.
+// Returns a single cluster found by a scan
 func GetExternalcontactsGraphsClusterscanCluster(
 	ctx context.Context,
 	c *client.Client,
@@ -717,7 +748,8 @@ type GetExternalcontactsGraphsClusterscanClustersOptions struct {
 	MergeInfoStatus *string
 }
 
-// GetExternalcontactsGraphsClusterscanClusters: Returns a list of clusters found by a scan
+// GetExternalcontactsGraphsClusterscanClusters calls the GET /api/v2/externalcontacts/graphs/clusterscans/{scanId}/clusters endpoint.
+// Returns a list of clusters found by a scan
 func GetExternalcontactsGraphsClusterscanClusters(
 	ctx context.Context,
 	c *client.Client,
@@ -751,7 +783,8 @@ func GetExternalcontactsGraphsClusterscanClusters(
 	return out, nil
 }
 
-// GetExternalcontactsGraphsClusterscanStatistics: Returns the statistics about a single cluster scan
+// GetExternalcontactsGraphsClusterscanStatistics calls the GET /api/v2/externalcontacts/graphs/clusterscans/{scanId}/statistics endpoint.
+// Returns the statistics about a single cluster scan
 func GetExternalcontactsGraphsClusterscanStatistics(
 	ctx context.Context,
 	c *client.Client,
@@ -774,7 +807,8 @@ type GetExternalcontactsGraphsClusterscansOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsGraphsClusterscans: Returns a list of cluster scans
+// GetExternalcontactsGraphsClusterscans calls the GET /api/v2/externalcontacts/graphs/clusterscans endpoint.
+// Returns a list of cluster scans
 func GetExternalcontactsGraphsClusterscans(
 	ctx context.Context,
 	c *client.Client,
@@ -807,7 +841,8 @@ type GetExternalcontactsGraphsClusterscansLatestOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsGraphsClusterscansLatest: Returns the latest cluster scan
+// GetExternalcontactsGraphsClusterscansLatest calls the GET /api/v2/externalcontacts/graphs/clusterscans/latest endpoint.
+// Returns the latest cluster scan
 func GetExternalcontactsGraphsClusterscansLatest(
 	ctx context.Context,
 	c *client.Client,
@@ -830,7 +865,8 @@ func GetExternalcontactsGraphsClusterscansLatest(
 	return out, nil
 }
 
-// GetExternalcontactsGraphsClusterscansLatestStatistics: Returns the statistics about the latest cluster scan
+// GetExternalcontactsGraphsClusterscansLatestStatistics calls the GET /api/v2/externalcontacts/graphs/clusterscans/latest/statistics endpoint.
+// Returns the statistics about the latest cluster scan
 func GetExternalcontactsGraphsClusterscansLatestStatistics(
 	ctx context.Context,
 	c *client.Client,
@@ -845,7 +881,8 @@ func GetExternalcontactsGraphsClusterscansLatestStatistics(
 	return out, nil
 }
 
-// GetExternalcontactsGraphsSettings: Returns the org-wide settings for ExternalContact graph operations
+// GetExternalcontactsGraphsSettings calls the GET /api/v2/externalcontacts/graphs/settings endpoint.
+// Returns the org-wide settings for ExternalContact graph operations
 func GetExternalcontactsGraphsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -860,7 +897,8 @@ func GetExternalcontactsGraphsSettings(
 	return out, nil
 }
 
-// GetExternalcontactsImportCsvSetting: Get settings for CSV import
+// GetExternalcontactsImportCsvSetting calls the GET /api/v2/externalcontacts/import/csv/settings/{settingsId} endpoint.
+// Get settings for CSV import
 func GetExternalcontactsImportCsvSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -883,7 +921,8 @@ type GetExternalcontactsImportCsvSettingsOptions struct {
 	ExternalSettingsId *string
 }
 
-// GetExternalcontactsImportCsvSettings: Retrieve all settings for organization filtered by externalSettingsId if provided
+// GetExternalcontactsImportCsvSettings calls the GET /api/v2/externalcontacts/import/csv/settings endpoint.
+// Retrieve all settings for organization filtered by externalSettingsId if provided
 func GetExternalcontactsImportCsvSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -910,7 +949,8 @@ func GetExternalcontactsImportCsvSettings(
 	return out, nil
 }
 
-// GetExternalcontactsImportCsvUploadDetails: Get details for CSV upload
+// GetExternalcontactsImportCsvUploadDetails calls the GET /api/v2/externalcontacts/import/csv/uploads/{uploadId}/details endpoint.
+// Get details for CSV upload
 func GetExternalcontactsImportCsvUploadDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -927,7 +967,8 @@ func GetExternalcontactsImportCsvUploadDetails(
 	return out, nil
 }
 
-// GetExternalcontactsImportCsvUploadPreview: Get preview for CSV upload
+// GetExternalcontactsImportCsvUploadPreview calls the GET /api/v2/externalcontacts/import/csv/uploads/{uploadId}/preview endpoint.
+// Get preview for CSV upload
 func GetExternalcontactsImportCsvUploadPreview(
 	ctx context.Context,
 	c *client.Client,
@@ -948,7 +989,8 @@ type GetExternalcontactsImportJobOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsImportJob: Get job based on id
+// GetExternalcontactsImportJob calls the GET /api/v2/externalcontacts/import/jobs/{jobId} endpoint.
+// Get job based on id
 func GetExternalcontactsImportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -981,7 +1023,8 @@ type GetExternalcontactsImportJobsOptions struct {
 	JobStatus *string
 }
 
-// GetExternalcontactsImportJobs: List jobs for organization
+// GetExternalcontactsImportJobs calls the GET /api/v2/externalcontacts/import/jobs endpoint.
+// List jobs for organization
 func GetExternalcontactsImportJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1016,7 +1059,8 @@ func GetExternalcontactsImportJobs(
 	return out, nil
 }
 
-// GetExternalcontactsImportSetting: Get setting based on id
+// GetExternalcontactsImportSetting calls the GET /api/v2/externalcontacts/import/settings/{settingsId} endpoint.
+// Get setting based on id
 func GetExternalcontactsImportSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -1040,7 +1084,8 @@ type GetExternalcontactsImportSettingsOptions struct {
 	Name      *string
 }
 
-// GetExternalcontactsImportSettings: List settings for organization
+// GetExternalcontactsImportSettings calls the GET /api/v2/externalcontacts/import/settings endpoint.
+// List settings for organization
 func GetExternalcontactsImportSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1070,7 +1115,8 @@ func GetExternalcontactsImportSettings(
 	return out, nil
 }
 
-// GetExternalcontactsNotesExport: Get notes export for exportId
+// GetExternalcontactsNotesExport calls the GET /api/v2/externalcontacts/notes/exports/{exportId} endpoint.
+// Get notes export for exportId
 func GetExternalcontactsNotesExport(
 	ctx context.Context,
 	c *client.Client,
@@ -1093,7 +1139,8 @@ type GetExternalcontactsNotesExportsOptions struct {
 	PageSize    *int
 }
 
-// GetExternalcontactsNotesExports: List note exports for organization
+// GetExternalcontactsNotesExports calls the GET /api/v2/externalcontacts/notes/exports endpoint.
+// List note exports for organization
 func GetExternalcontactsNotesExports(
 	ctx context.Context,
 	c *client.Client,
@@ -1127,7 +1174,8 @@ type GetExternalcontactsOrganizationOptions struct {
 	IncludeTrustors *bool
 }
 
-// GetExternalcontactsOrganization: Fetch an external organization
+// GetExternalcontactsOrganization calls the GET /api/v2/externalcontacts/organizations/{externalOrganizationId} endpoint.
+// Fetch an external organization
 func GetExternalcontactsOrganization(
 	ctx context.Context,
 	c *client.Client,
@@ -1163,7 +1211,8 @@ type GetExternalcontactsOrganizationContactsOptions struct {
 	Expand     []string
 }
 
-// GetExternalcontactsOrganizationContacts: Search for external contacts in an external organization
+// GetExternalcontactsOrganizationContacts calls the GET /api/v2/externalcontacts/organizations/{externalOrganizationId}/contacts endpoint.
+// Search for external contacts in an external organization
 func GetExternalcontactsOrganizationContacts(
 	ctx context.Context,
 	c *client.Client,
@@ -1200,7 +1249,8 @@ func GetExternalcontactsOrganizationContacts(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationIdentifiers: List the identifiers for an external organization
+// GetExternalcontactsOrganizationIdentifiers calls the GET /api/v2/externalcontacts/organizations/{externalOrganizationId}/identifiers endpoint.
+// List the identifiers for an external organization
 func GetExternalcontactsOrganizationIdentifiers(
 	ctx context.Context,
 	c *client.Client,
@@ -1221,7 +1271,8 @@ type GetExternalcontactsOrganizationNoteOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsOrganizationNote: Fetch a note for an external organization
+// GetExternalcontactsOrganizationNote calls the GET /api/v2/externalcontacts/organizations/{externalOrganizationId}/notes/{noteId} endpoint.
+// Fetch a note for an external organization
 func GetExternalcontactsOrganizationNote(
 	ctx context.Context,
 	c *client.Client,
@@ -1255,7 +1306,8 @@ type GetExternalcontactsOrganizationNotesOptions struct {
 	Expand     []string
 }
 
-// GetExternalcontactsOrganizationNotes: List notes for an external organization
+// GetExternalcontactsOrganizationNotes calls the GET /api/v2/externalcontacts/organizations/{externalOrganizationId}/notes endpoint.
+// List notes for an external organization
 func GetExternalcontactsOrganizationNotes(
 	ctx context.Context,
 	c *client.Client,
@@ -1296,7 +1348,8 @@ type GetExternalcontactsOrganizationRelationshipsOptions struct {
 	SortOrder  *string
 }
 
-// GetExternalcontactsOrganizationRelationships: Fetch a relationship for an external organization
+// GetExternalcontactsOrganizationRelationships calls the GET /api/v2/externalcontacts/organizations/{externalOrganizationId}/relationships endpoint.
+// Fetch a relationship for an external organization
 func GetExternalcontactsOrganizationRelationships(
 	ctx context.Context,
 	c *client.Client,
@@ -1341,7 +1394,8 @@ type GetExternalcontactsOrganizationsOptions struct {
 	DivisionIds     []string
 }
 
-// GetExternalcontactsOrganizations: Search for external organizations
+// GetExternalcontactsOrganizations calls the GET /api/v2/externalcontacts/organizations endpoint.
+// Search for external organizations
 func GetExternalcontactsOrganizations(
 	ctx context.Context,
 	c *client.Client,
@@ -1389,7 +1443,8 @@ func GetExternalcontactsOrganizations(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationsExport: Get organizations export for exportId
+// GetExternalcontactsOrganizationsExport calls the GET /api/v2/externalcontacts/organizations/exports/{exportId} endpoint.
+// Get organizations export for exportId
 func GetExternalcontactsOrganizationsExport(
 	ctx context.Context,
 	c *client.Client,
@@ -1412,7 +1467,8 @@ type GetExternalcontactsOrganizationsExportsOptions struct {
 	PageSize    *int
 }
 
-// GetExternalcontactsOrganizationsExports: List organization exports for organization
+// GetExternalcontactsOrganizationsExports calls the GET /api/v2/externalcontacts/organizations/exports endpoint.
+// List organization exports for organization
 func GetExternalcontactsOrganizationsExports(
 	ctx context.Context,
 	c *client.Client,
@@ -1441,7 +1497,8 @@ func GetExternalcontactsOrganizationsExports(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationsSchema: Get a schema
+// GetExternalcontactsOrganizationsSchema calls the GET /api/v2/externalcontacts/organizations/schemas/{schemaId} endpoint.
+// Get a schema
 func GetExternalcontactsOrganizationsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -1458,7 +1515,8 @@ func GetExternalcontactsOrganizationsSchema(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationsSchemaVersion: Get a specific version of a schema
+// GetExternalcontactsOrganizationsSchemaVersion calls the GET /api/v2/externalcontacts/organizations/schemas/{schemaId}/versions/{versionId} endpoint.
+// Get a specific version of a schema
 func GetExternalcontactsOrganizationsSchemaVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -1477,7 +1535,8 @@ func GetExternalcontactsOrganizationsSchemaVersion(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationsSchemaVersions: Get all versions of an external organization's schema
+// GetExternalcontactsOrganizationsSchemaVersions calls the GET /api/v2/externalcontacts/organizations/schemas/{schemaId}/versions endpoint.
+// Get all versions of an external organization's schema
 func GetExternalcontactsOrganizationsSchemaVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -1494,7 +1553,8 @@ func GetExternalcontactsOrganizationsSchemaVersions(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationsSchemas: Get a list of schemas.
+// GetExternalcontactsOrganizationsSchemas calls the GET /api/v2/externalcontacts/organizations/schemas endpoint.
+// Get a list of schemas.
 func GetExternalcontactsOrganizationsSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -1509,7 +1569,8 @@ func GetExternalcontactsOrganizationsSchemas(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationsSchemasCoretype: Get a specific named core type.
+// GetExternalcontactsOrganizationsSchemasCoretype calls the GET /api/v2/externalcontacts/organizations/schemas/coretypes/{coreTypeName} endpoint.
+// Get a specific named core type.
 func GetExternalcontactsOrganizationsSchemasCoretype(
 	ctx context.Context,
 	c *client.Client,
@@ -1526,7 +1587,8 @@ func GetExternalcontactsOrganizationsSchemasCoretype(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationsSchemasCoretypes: Get the core types from which all schemas are built.
+// GetExternalcontactsOrganizationsSchemasCoretypes calls the GET /api/v2/externalcontacts/organizations/schemas/coretypes endpoint.
+// Get the core types from which all schemas are built.
 func GetExternalcontactsOrganizationsSchemasCoretypes(
 	ctx context.Context,
 	c *client.Client,
@@ -1541,7 +1603,8 @@ func GetExternalcontactsOrganizationsSchemasCoretypes(
 	return out, nil
 }
 
-// GetExternalcontactsOrganizationsSchemasLimits: Get quantitative limits on schemas
+// GetExternalcontactsOrganizationsSchemasLimits calls the GET /api/v2/externalcontacts/organizations/schemas/limits endpoint.
+// Get quantitative limits on schemas
 func GetExternalcontactsOrganizationsSchemasLimits(
 	ctx context.Context,
 	c *client.Client,
@@ -1560,7 +1623,8 @@ type GetExternalcontactsRelationshipOptions struct {
 	Expand []string
 }
 
-// GetExternalcontactsRelationship: Fetch a relationship
+// GetExternalcontactsRelationship calls the GET /api/v2/externalcontacts/relationships/{relationshipId} endpoint.
+// Fetch a relationship
 func GetExternalcontactsRelationship(
 	ctx context.Context,
 	c *client.Client,
@@ -1585,7 +1649,8 @@ func GetExternalcontactsRelationship(
 	return out, nil
 }
 
-// GetExternalcontactsRelationshipsExport: Get relationships export for exportId
+// GetExternalcontactsRelationshipsExport calls the GET /api/v2/externalcontacts/relationships/exports/{exportId} endpoint.
+// Get relationships export for exportId
 func GetExternalcontactsRelationshipsExport(
 	ctx context.Context,
 	c *client.Client,
@@ -1608,7 +1673,8 @@ type GetExternalcontactsRelationshipsExportsOptions struct {
 	PageSize    *int
 }
 
-// GetExternalcontactsRelationshipsExports: List relationship exports for organization
+// GetExternalcontactsRelationshipsExports calls the GET /api/v2/externalcontacts/relationships/exports endpoint.
+// List relationship exports for organization
 func GetExternalcontactsRelationshipsExports(
 	ctx context.Context,
 	c *client.Client,
@@ -1642,7 +1708,8 @@ type GetExternalcontactsReversewhitepageslookupOptions struct {
 	DivisionId *string
 }
 
-// GetExternalcontactsReversewhitepageslookup: Look up contacts based on an attribute. Maximum of 25 values returned.
+// GetExternalcontactsReversewhitepageslookup calls the GET /api/v2/externalcontacts/reversewhitepageslookup endpoint.
+// Look up contacts based on an attribute. Maximum of 25 values returned.
 func GetExternalcontactsReversewhitepageslookup(
 	ctx context.Context,
 	c *client.Client,
@@ -1678,7 +1745,8 @@ type GetExternalcontactsScanContactsOptions struct {
 	DivisionId *string
 }
 
-// GetExternalcontactsScanContacts: Scan for external contacts using paging
+// GetExternalcontactsScanContacts calls the GET /api/v2/externalcontacts/scan/contacts endpoint.
+// Scan for external contacts using paging
 func GetExternalcontactsScanContacts(
 	ctx context.Context,
 	c *client.Client,
@@ -1710,7 +1778,8 @@ type GetExternalcontactsScanContactsDivisionviewsAllOptions struct {
 	Cursor *string
 }
 
-// GetExternalcontactsScanContactsDivisionviewsAll: Scan for external contacts using paging
+// GetExternalcontactsScanContactsDivisionviewsAll calls the GET /api/v2/externalcontacts/scan/contacts/divisionviews/all endpoint.
+// Scan for external contacts using paging
 func GetExternalcontactsScanContactsDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -1740,7 +1809,8 @@ type GetExternalcontactsScanNotesOptions struct {
 	DivisionId *string
 }
 
-// GetExternalcontactsScanNotes: Scan for notes using paging
+// GetExternalcontactsScanNotes calls the GET /api/v2/externalcontacts/scan/notes endpoint.
+// Scan for notes using paging
 func GetExternalcontactsScanNotes(
 	ctx context.Context,
 	c *client.Client,
@@ -1772,7 +1842,8 @@ type GetExternalcontactsScanNotesDivisionviewsAllOptions struct {
 	Cursor *string
 }
 
-// GetExternalcontactsScanNotesDivisionviewsAll: Scan for notes using paging
+// GetExternalcontactsScanNotesDivisionviewsAll calls the GET /api/v2/externalcontacts/scan/notes/divisionviews/all endpoint.
+// Scan for notes using paging
 func GetExternalcontactsScanNotesDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -1802,7 +1873,8 @@ type GetExternalcontactsScanOrganizationsOptions struct {
 	DivisionId *string
 }
 
-// GetExternalcontactsScanOrganizations: Scan for external organizations using paging
+// GetExternalcontactsScanOrganizations calls the GET /api/v2/externalcontacts/scan/organizations endpoint.
+// Scan for external organizations using paging
 func GetExternalcontactsScanOrganizations(
 	ctx context.Context,
 	c *client.Client,
@@ -1834,7 +1906,8 @@ type GetExternalcontactsScanOrganizationsDivisionviewsAllOptions struct {
 	Cursor *string
 }
 
-// GetExternalcontactsScanOrganizationsDivisionviewsAll: Scan for external organizations using paging
+// GetExternalcontactsScanOrganizationsDivisionviewsAll calls the GET /api/v2/externalcontacts/scan/organizations/divisionviews/all endpoint.
+// Scan for external organizations using paging
 func GetExternalcontactsScanOrganizationsDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -1864,7 +1937,8 @@ type GetExternalcontactsScanRelationshipsOptions struct {
 	DivisionId *string
 }
 
-// GetExternalcontactsScanRelationships: Scan for relationships
+// GetExternalcontactsScanRelationships calls the GET /api/v2/externalcontacts/scan/relationships endpoint.
+// Scan for relationships
 func GetExternalcontactsScanRelationships(
 	ctx context.Context,
 	c *client.Client,
@@ -1896,7 +1970,8 @@ type GetExternalcontactsScanRelationshipsDivisionviewsAllOptions struct {
 	Cursor *string
 }
 
-// GetExternalcontactsScanRelationshipsDivisionviewsAll: Scan for relationships
+// GetExternalcontactsScanRelationshipsDivisionviewsAll calls the GET /api/v2/externalcontacts/scan/relationships/divisionviews/all endpoint.
+// Scan for relationships
 func GetExternalcontactsScanRelationshipsDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -1920,7 +1995,8 @@ func GetExternalcontactsScanRelationshipsDivisionviewsAll(
 	return out, nil
 }
 
-// PatchExternalcontactsContact: Update specific fields of an external contact
+// PatchExternalcontactsContact calls the PATCH /api/v2/externalcontacts/contacts/{contactId} endpoint.
+// Update specific fields of an external contact
 func PatchExternalcontactsContact(
 	ctx context.Context,
 	c *client.Client,
@@ -1938,7 +2014,8 @@ func PatchExternalcontactsContact(
 	return out, nil
 }
 
-// PatchExternalcontactsContactIdentifiers: Claim or release identifiers for a contact
+// PatchExternalcontactsContactIdentifiers calls the PATCH /api/v2/externalcontacts/contacts/{contactId}/identifiers endpoint.
+// Claim or release identifiers for a contact
 func PatchExternalcontactsContactIdentifiers(
 	ctx context.Context,
 	c *client.Client,
@@ -1956,7 +2033,8 @@ func PatchExternalcontactsContactIdentifiers(
 	return out, nil
 }
 
-// PatchExternalcontactsContactNote: Update a Contact Note
+// PatchExternalcontactsContactNote calls the PATCH /api/v2/externalcontacts/contacts/{contactId}/notes/{noteId} endpoint.
+// Update a Contact Note
 func PatchExternalcontactsContactNote(
 	ctx context.Context,
 	c *client.Client,
@@ -1976,7 +2054,8 @@ func PatchExternalcontactsContactNote(
 	return out, nil
 }
 
-// PatchExternalcontactsOrganization: Update specific fields of an external organization
+// PatchExternalcontactsOrganization calls the PATCH /api/v2/externalcontacts/organizations/{externalOrganizationId} endpoint.
+// Update specific fields of an external organization
 func PatchExternalcontactsOrganization(
 	ctx context.Context,
 	c *client.Client,
@@ -1994,7 +2073,8 @@ func PatchExternalcontactsOrganization(
 	return out, nil
 }
 
-// PatchExternalcontactsOrganizationIdentifiers: Claim or release identifiers for an external organization
+// PatchExternalcontactsOrganizationIdentifiers calls the PATCH /api/v2/externalcontacts/organizations/{externalOrganizationId}/identifiers endpoint.
+// Claim or release identifiers for an external organization
 func PatchExternalcontactsOrganizationIdentifiers(
 	ctx context.Context,
 	c *client.Client,
@@ -2012,7 +2092,8 @@ func PatchExternalcontactsOrganizationIdentifiers(
 	return out, nil
 }
 
-// PatchExternalcontactsOrganizationNote: Update an External Organization Note
+// PatchExternalcontactsOrganizationNote calls the PATCH /api/v2/externalcontacts/organizations/{externalOrganizationId}/notes/{noteId} endpoint.
+// Update an External Organization Note
 func PatchExternalcontactsOrganizationNote(
 	ctx context.Context,
 	c *client.Client,
@@ -2032,7 +2113,8 @@ func PatchExternalcontactsOrganizationNote(
 	return out, nil
 }
 
-// PatchExternalcontactsRelationship: Update specific fields of a relationship
+// PatchExternalcontactsRelationship calls the PATCH /api/v2/externalcontacts/relationships/{relationshipId} endpoint.
+// Update specific fields of a relationship
 func PatchExternalcontactsRelationship(
 	ctx context.Context,
 	c *client.Client,
@@ -2050,7 +2132,8 @@ func PatchExternalcontactsRelationship(
 	return out, nil
 }
 
-// PostExternalcontactsBulkContacts: Bulk fetch contacts
+// PostExternalcontactsBulkContacts calls the POST /api/v2/externalcontacts/bulk/contacts endpoint.
+// Bulk fetch contacts
 func PostExternalcontactsBulkContacts(
 	ctx context.Context,
 	c *client.Client,
@@ -2066,7 +2149,8 @@ func PostExternalcontactsBulkContacts(
 	return out, nil
 }
 
-// PostExternalcontactsBulkContactsAdd: Bulk add contacts
+// PostExternalcontactsBulkContactsAdd calls the POST /api/v2/externalcontacts/bulk/contacts/add endpoint.
+// Bulk add contacts
 func PostExternalcontactsBulkContactsAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -2082,7 +2166,8 @@ func PostExternalcontactsBulkContactsAdd(
 	return out, nil
 }
 
-// PostExternalcontactsBulkContactsDivisionviews: Bulk fetch contacts across divisions
+// PostExternalcontactsBulkContactsDivisionviews calls the POST /api/v2/externalcontacts/bulk/contacts/divisionviews endpoint.
+// Bulk fetch contacts across divisions
 func PostExternalcontactsBulkContactsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2102,7 +2187,8 @@ type PostExternalcontactsBulkContactsEnrichOptions struct {
 	DryRun *bool
 }
 
-// PostExternalcontactsBulkContactsEnrich: Bulk Enrich Contacts - Run up to 10 Enrich operations per request
+// PostExternalcontactsBulkContactsEnrich calls the POST /api/v2/externalcontacts/bulk/contacts/enrich endpoint.
+// Bulk Enrich Contacts - Run up to 10 Enrich operations per request
 //
 // See the API endpoint /externalcontacts/contacts/enrich for docs on individual Enrich operations.
 func PostExternalcontactsBulkContactsEnrich(
@@ -2126,7 +2212,8 @@ func PostExternalcontactsBulkContactsEnrich(
 	return out, nil
 }
 
-// PostExternalcontactsBulkContactsRemove: Bulk remove contacts
+// PostExternalcontactsBulkContactsRemove calls the POST /api/v2/externalcontacts/bulk/contacts/remove endpoint.
+// Bulk remove contacts
 func PostExternalcontactsBulkContactsRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -2142,7 +2229,8 @@ func PostExternalcontactsBulkContactsRemove(
 	return out, nil
 }
 
-// PostExternalcontactsBulkContactsUnresolved: Bulk fetch unresolved ancestor contacts
+// PostExternalcontactsBulkContactsUnresolved calls the POST /api/v2/externalcontacts/bulk/contacts/unresolved endpoint.
+// Bulk fetch unresolved ancestor contacts
 func PostExternalcontactsBulkContactsUnresolved(
 	ctx context.Context,
 	c *client.Client,
@@ -2158,7 +2246,8 @@ func PostExternalcontactsBulkContactsUnresolved(
 	return out, nil
 }
 
-// PostExternalcontactsBulkContactsUpdate: Bulk update contacts
+// PostExternalcontactsBulkContactsUpdate calls the POST /api/v2/externalcontacts/bulk/contacts/update endpoint.
+// Bulk update contacts
 func PostExternalcontactsBulkContactsUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -2174,7 +2263,8 @@ func PostExternalcontactsBulkContactsUpdate(
 	return out, nil
 }
 
-// PostExternalcontactsBulkNotes: Bulk fetch notes
+// PostExternalcontactsBulkNotes calls the POST /api/v2/externalcontacts/bulk/notes endpoint.
+// Bulk fetch notes
 func PostExternalcontactsBulkNotes(
 	ctx context.Context,
 	c *client.Client,
@@ -2190,7 +2280,8 @@ func PostExternalcontactsBulkNotes(
 	return out, nil
 }
 
-// PostExternalcontactsBulkNotesAdd: Bulk add notes
+// PostExternalcontactsBulkNotesAdd calls the POST /api/v2/externalcontacts/bulk/notes/add endpoint.
+// Bulk add notes
 func PostExternalcontactsBulkNotesAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -2206,7 +2297,8 @@ func PostExternalcontactsBulkNotesAdd(
 	return out, nil
 }
 
-// PostExternalcontactsBulkNotesRemove: Bulk remove notes
+// PostExternalcontactsBulkNotesRemove calls the POST /api/v2/externalcontacts/bulk/notes/remove endpoint.
+// Bulk remove notes
 func PostExternalcontactsBulkNotesRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -2222,7 +2314,8 @@ func PostExternalcontactsBulkNotesRemove(
 	return out, nil
 }
 
-// PostExternalcontactsBulkNotesUpdate: Bulk update notes
+// PostExternalcontactsBulkNotesUpdate calls the POST /api/v2/externalcontacts/bulk/notes/update endpoint.
+// Bulk update notes
 func PostExternalcontactsBulkNotesUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -2238,7 +2331,8 @@ func PostExternalcontactsBulkNotesUpdate(
 	return out, nil
 }
 
-// PostExternalcontactsBulkOrganizations: Bulk fetch organizations
+// PostExternalcontactsBulkOrganizations calls the POST /api/v2/externalcontacts/bulk/organizations endpoint.
+// Bulk fetch organizations
 func PostExternalcontactsBulkOrganizations(
 	ctx context.Context,
 	c *client.Client,
@@ -2254,7 +2348,8 @@ func PostExternalcontactsBulkOrganizations(
 	return out, nil
 }
 
-// PostExternalcontactsBulkOrganizationsAdd: Bulk add organizations
+// PostExternalcontactsBulkOrganizationsAdd calls the POST /api/v2/externalcontacts/bulk/organizations/add endpoint.
+// Bulk add organizations
 func PostExternalcontactsBulkOrganizationsAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -2270,7 +2365,8 @@ func PostExternalcontactsBulkOrganizationsAdd(
 	return out, nil
 }
 
-// PostExternalcontactsBulkOrganizationsDivisionviews: Bulk fetch organizations across divisions
+// PostExternalcontactsBulkOrganizationsDivisionviews calls the POST /api/v2/externalcontacts/bulk/organizations/divisionviews endpoint.
+// Bulk fetch organizations across divisions
 func PostExternalcontactsBulkOrganizationsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2290,7 +2386,8 @@ type PostExternalcontactsBulkOrganizationsEnrichOptions struct {
 	DryRun *bool
 }
 
-// PostExternalcontactsBulkOrganizationsEnrich: Bulk enrich external organizations - Run up to 10 Enrich operations per request
+// PostExternalcontactsBulkOrganizationsEnrich calls the POST /api/v2/externalcontacts/bulk/organizations/enrich endpoint.
+// Bulk enrich external organizations - Run up to 10 Enrich operations per request
 //
 // See the API endpoint /externalcontacts/organizations/enrich for docs on individual Enrich operations.
 func PostExternalcontactsBulkOrganizationsEnrich(
@@ -2314,7 +2411,8 @@ func PostExternalcontactsBulkOrganizationsEnrich(
 	return out, nil
 }
 
-// PostExternalcontactsBulkOrganizationsRemove: Bulk remove organizations
+// PostExternalcontactsBulkOrganizationsRemove calls the POST /api/v2/externalcontacts/bulk/organizations/remove endpoint.
+// Bulk remove organizations
 func PostExternalcontactsBulkOrganizationsRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -2330,7 +2428,8 @@ func PostExternalcontactsBulkOrganizationsRemove(
 	return out, nil
 }
 
-// PostExternalcontactsBulkOrganizationsUpdate: Bulk update organizations
+// PostExternalcontactsBulkOrganizationsUpdate calls the POST /api/v2/externalcontacts/bulk/organizations/update endpoint.
+// Bulk update organizations
 func PostExternalcontactsBulkOrganizationsUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -2346,7 +2445,8 @@ func PostExternalcontactsBulkOrganizationsUpdate(
 	return out, nil
 }
 
-// PostExternalcontactsBulkRelationships: Bulk fetch relationships
+// PostExternalcontactsBulkRelationships calls the POST /api/v2/externalcontacts/bulk/relationships endpoint.
+// Bulk fetch relationships
 func PostExternalcontactsBulkRelationships(
 	ctx context.Context,
 	c *client.Client,
@@ -2362,7 +2462,8 @@ func PostExternalcontactsBulkRelationships(
 	return out, nil
 }
 
-// PostExternalcontactsBulkRelationshipsAdd: Bulk add relationships
+// PostExternalcontactsBulkRelationshipsAdd calls the POST /api/v2/externalcontacts/bulk/relationships/add endpoint.
+// Bulk add relationships
 func PostExternalcontactsBulkRelationshipsAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -2378,7 +2479,8 @@ func PostExternalcontactsBulkRelationshipsAdd(
 	return out, nil
 }
 
-// PostExternalcontactsBulkRelationshipsRemove: Bulk remove relationships
+// PostExternalcontactsBulkRelationshipsRemove calls the POST /api/v2/externalcontacts/bulk/relationships/remove endpoint.
+// Bulk remove relationships
 func PostExternalcontactsBulkRelationshipsRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -2394,7 +2496,8 @@ func PostExternalcontactsBulkRelationshipsRemove(
 	return out, nil
 }
 
-// PostExternalcontactsBulkRelationshipsUpdate: Bulk update relationships
+// PostExternalcontactsBulkRelationshipsUpdate calls the POST /api/v2/externalcontacts/bulk/relationships/update endpoint.
+// Bulk update relationships
 func PostExternalcontactsBulkRelationshipsUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -2410,7 +2513,8 @@ func PostExternalcontactsBulkRelationshipsUpdate(
 	return out, nil
 }
 
-// PostExternalcontactsContactJourneySegments: Assign/Unassign up to 10 segments to/from an external contact or, if a segment is already assigned, update the expiry date of the segment assignment. Any unprocessed segment assignments are returned in the body for the client to retry, in the event of a partial success.
+// PostExternalcontactsContactJourneySegments calls the POST /api/v2/externalcontacts/contacts/{contactId}/journey/segments endpoint.
+// Assign/Unassign up to 10 segments to/from an external contact or, if a segment is already assigned, update the expiry date of the segment assignment. Any unprocessed segment assignments are returned in the body for the client to retry, in the event of a partial success.
 func PostExternalcontactsContactJourneySegments(
 	ctx context.Context,
 	c *client.Client,
@@ -2428,7 +2532,8 @@ func PostExternalcontactsContactJourneySegments(
 	return out, nil
 }
 
-// PostExternalcontactsContactNotes: Create a note for an external contact
+// PostExternalcontactsContactNotes calls the POST /api/v2/externalcontacts/contacts/{contactId}/notes endpoint.
+// Create a note for an external contact
 func PostExternalcontactsContactNotes(
 	ctx context.Context,
 	c *client.Client,
@@ -2446,7 +2551,8 @@ func PostExternalcontactsContactNotes(
 	return out, nil
 }
 
-// PostExternalcontactsContactPromotion: Promote an observed contact (ephemeral or identified) to a curated contact
+// PostExternalcontactsContactPromotion calls the POST /api/v2/externalcontacts/contacts/{contactId}/promotion endpoint.
+// Promote an observed contact (ephemeral or identified) to a curated contact
 func PostExternalcontactsContactPromotion(
 	ctx context.Context,
 	c *client.Client,
@@ -2463,7 +2569,8 @@ func PostExternalcontactsContactPromotion(
 	return out, nil
 }
 
-// PostExternalcontactsContacts: Create an external contact
+// PostExternalcontactsContacts calls the POST /api/v2/externalcontacts/contacts endpoint.
+// Create an external contact
 func PostExternalcontactsContacts(
 	ctx context.Context,
 	c *client.Client,
@@ -2483,7 +2590,8 @@ type PostExternalcontactsContactsEnrichOptions struct {
 	DryRun *bool
 }
 
-// PostExternalcontactsContactsEnrich: Modify or create an External Contact, with powerful behaviors for finding and combining data with pre-existing Contacts.
+// PostExternalcontactsContactsEnrich calls the POST /api/v2/externalcontacts/contacts/enrich endpoint.
+// Modify or create an External Contact, with powerful behaviors for finding and combining data with pre-existing Contacts.
 //
 // You may also submit multiple Enrich operations in one request via the Bulk Enrich API at /externalcontacts/bulk/contacts. A 201 response status indicates that a new Contact was created, whereas a 200 status indicates that a Contact was updated or a merge occurred.
 func PostExternalcontactsContactsEnrich(
@@ -2507,7 +2615,8 @@ func PostExternalcontactsContactsEnrich(
 	return out, nil
 }
 
-// PostExternalcontactsContactsExports: Create bulk export
+// PostExternalcontactsContactsExports calls the POST /api/v2/externalcontacts/contacts/exports endpoint.
+// Create bulk export
 func PostExternalcontactsContactsExports(
 	ctx context.Context,
 	c *client.Client,
@@ -2523,7 +2632,8 @@ func PostExternalcontactsContactsExports(
 	return out, nil
 }
 
-// PostExternalcontactsContactsMerge: Merge up to 25 contacts into a new contact record
+// PostExternalcontactsContactsMerge calls the POST /api/v2/externalcontacts/contacts/merge endpoint.
+// Merge up to 25 contacts into a new contact record
 //
 // Merge operation may fail if the resulting mergeset exceeds our default limit of 52. The valueOverride field lets you override any of the Contact fields post-merge. If any Contact field is left null in `valueOverride`, it will be taken from the most recently-modified contact in the merge set. Exception for *phone/*email fields: Conflicting data will be moved to any other available phone/email fields in the merged contact.
 func PostExternalcontactsContactsMerge(
@@ -2541,7 +2651,8 @@ func PostExternalcontactsContactsMerge(
 	return out, nil
 }
 
-// PostExternalcontactsContactsSchemas: Create a schema
+// PostExternalcontactsContactsSchemas calls the POST /api/v2/externalcontacts/contacts/schemas endpoint.
+// Create a schema
 func PostExternalcontactsContactsSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -2557,7 +2668,8 @@ func PostExternalcontactsContactsSchemas(
 	return out, nil
 }
 
-// PostExternalcontactsContactsSearch: Search for external contacts
+// PostExternalcontactsContactsSearch calls the POST /api/v2/externalcontacts/contacts/search endpoint.
+// Search for external contacts
 func PostExternalcontactsContactsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -2573,7 +2685,8 @@ func PostExternalcontactsContactsSearch(
 	return out, nil
 }
 
-// PostExternalcontactsExternalsources: Create an External Source
+// PostExternalcontactsExternalsources calls the POST /api/v2/externalcontacts/externalsources endpoint.
+// Create an External Source
 func PostExternalcontactsExternalsources(
 	ctx context.Context,
 	c *client.Client,
@@ -2593,7 +2706,8 @@ type PostExternalcontactsIdentifierlookupOptions struct {
 	Expand []string
 }
 
-// PostExternalcontactsIdentifierlookup: Fetch a contact using an identifier type and value.
+// PostExternalcontactsIdentifierlookup calls the POST /api/v2/externalcontacts/identifierlookup endpoint.
+// Fetch a contact using an identifier type and value.
 //
 // NOTE: Deprecated. Please use /api/v2/externalcontacts/identifierlookup/contacts as an alternative endpoint instead. Phone number identifier values must be provided with the country code and a leading '+' symbol. Example: "+1 704 298 4733"
 //
@@ -2625,7 +2739,8 @@ type PostExternalcontactsIdentifierlookupContactsOptions struct {
 	Expand []string
 }
 
-// PostExternalcontactsIdentifierlookupContacts: Fetch a contact using an identifier type and value.
+// PostExternalcontactsIdentifierlookupContacts calls the POST /api/v2/externalcontacts/identifierlookup/contacts endpoint.
+// Fetch a contact using an identifier type and value.
 //
 // Phone number identifier values must be provided with the country code and a leading '+' symbol. Example: "+1 704 298 4733"
 func PostExternalcontactsIdentifierlookupContacts(
@@ -2655,7 +2770,8 @@ type PostExternalcontactsIdentifierlookupOrganizationsOptions struct {
 	Expand []string
 }
 
-// PostExternalcontactsIdentifierlookupOrganizations: Fetch an external organization using an identifier type and value.
+// PostExternalcontactsIdentifierlookupOrganizations calls the POST /api/v2/externalcontacts/identifierlookup/organizations endpoint.
+// Fetch an external organization using an identifier type and value.
 //
 // This endpoint will only accept ExternalId type identifiers.
 func PostExternalcontactsIdentifierlookupOrganizations(
@@ -2681,7 +2797,8 @@ func PostExternalcontactsIdentifierlookupOrganizations(
 	return out, nil
 }
 
-// PostExternalcontactsImportCsvJobs: Create CSV import job
+// PostExternalcontactsImportCsvJobs calls the POST /api/v2/externalcontacts/import/csv/jobs endpoint.
+// Create CSV import job
 func PostExternalcontactsImportCsvJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2697,7 +2814,8 @@ func PostExternalcontactsImportCsvJobs(
 	return out, nil
 }
 
-// PostExternalcontactsImportCsvSettings: Create settings for CSV import
+// PostExternalcontactsImportCsvSettings calls the POST /api/v2/externalcontacts/import/csv/settings endpoint.
+// Create settings for CSV import
 func PostExternalcontactsImportCsvSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2713,7 +2831,8 @@ func PostExternalcontactsImportCsvSettings(
 	return out, nil
 }
 
-// PostExternalcontactsImportCsvUploads: Get url for CSV upload
+// PostExternalcontactsImportCsvUploads calls the POST /api/v2/externalcontacts/import/csv/uploads endpoint.
+// Get url for CSV upload
 func PostExternalcontactsImportCsvUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -2729,7 +2848,8 @@ func PostExternalcontactsImportCsvUploads(
 	return out, nil
 }
 
-// PostExternalcontactsImportJobs: Create a new job
+// PostExternalcontactsImportJobs calls the POST /api/v2/externalcontacts/import/jobs endpoint.
+// Create a new job
 func PostExternalcontactsImportJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2745,7 +2865,8 @@ func PostExternalcontactsImportJobs(
 	return out, nil
 }
 
-// PostExternalcontactsImportSettings: Create a new settings
+// PostExternalcontactsImportSettings calls the POST /api/v2/externalcontacts/import/settings endpoint.
+// Create a new settings
 func PostExternalcontactsImportSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2761,7 +2882,8 @@ func PostExternalcontactsImportSettings(
 	return out, nil
 }
 
-// PostExternalcontactsMergeContacts: Merge two contacts into a new contact record
+// PostExternalcontactsMergeContacts calls the POST /api/v2/externalcontacts/merge/contacts endpoint.
+// Merge two contacts into a new contact record
 //
 // Two curated contacts cannot be merged. Refer to the Contact Merging article on the Developer Center for details. Deprecated: This API has been superseded by a new merge API. You are encouraged to instead use /api/v2/externalcontacts/contacts/merge, which supports merging up to 25 Contacts of any type, and overriding specific fields in the resulting Contact.
 //
@@ -2781,7 +2903,8 @@ func PostExternalcontactsMergeContacts(
 	return out, nil
 }
 
-// PostExternalcontactsNotesExports: Create notes export
+// PostExternalcontactsNotesExports calls the POST /api/v2/externalcontacts/notes/exports endpoint.
+// Create notes export
 func PostExternalcontactsNotesExports(
 	ctx context.Context,
 	c *client.Client,
@@ -2797,7 +2920,8 @@ func PostExternalcontactsNotesExports(
 	return out, nil
 }
 
-// PostExternalcontactsOrganizationNotes: Create a note for an external organization
+// PostExternalcontactsOrganizationNotes calls the POST /api/v2/externalcontacts/organizations/{externalOrganizationId}/notes endpoint.
+// Create a note for an external organization
 func PostExternalcontactsOrganizationNotes(
 	ctx context.Context,
 	c *client.Client,
@@ -2815,7 +2939,8 @@ func PostExternalcontactsOrganizationNotes(
 	return out, nil
 }
 
-// PostExternalcontactsOrganizations: Create an external organization
+// PostExternalcontactsOrganizations calls the POST /api/v2/externalcontacts/organizations endpoint.
+// Create an external organization
 func PostExternalcontactsOrganizations(
 	ctx context.Context,
 	c *client.Client,
@@ -2835,7 +2960,8 @@ type PostExternalcontactsOrganizationsEnrichOptions struct {
 	DryRun *bool
 }
 
-// PostExternalcontactsOrganizationsEnrich: Modify or create an External Org, with powerful behaviors for finding and combining data with pre-existing External Orgs.
+// PostExternalcontactsOrganizationsEnrich calls the POST /api/v2/externalcontacts/organizations/enrich endpoint.
+// Modify or create an External Org, with powerful behaviors for finding and combining data with pre-existing External Orgs.
 //
 // You may also submit multiple Enrich operations in one request via the Bulk Enrich API at /externalcontacts/bulk/organizations. A 201 response status indicates that a new External Organization was created, whereas a 200 status indicates that an External Organization was updated
 func PostExternalcontactsOrganizationsEnrich(
@@ -2859,7 +2985,8 @@ func PostExternalcontactsOrganizationsEnrich(
 	return out, nil
 }
 
-// PostExternalcontactsOrganizationsExports: Create organizations export
+// PostExternalcontactsOrganizationsExports calls the POST /api/v2/externalcontacts/organizations/exports endpoint.
+// Create organizations export
 func PostExternalcontactsOrganizationsExports(
 	ctx context.Context,
 	c *client.Client,
@@ -2875,7 +3002,8 @@ func PostExternalcontactsOrganizationsExports(
 	return out, nil
 }
 
-// PostExternalcontactsOrganizationsSchemas: Create a schema
+// PostExternalcontactsOrganizationsSchemas calls the POST /api/v2/externalcontacts/organizations/schemas endpoint.
+// Create a schema
 func PostExternalcontactsOrganizationsSchemas(
 	ctx context.Context,
 	c *client.Client,
@@ -2891,7 +3019,8 @@ func PostExternalcontactsOrganizationsSchemas(
 	return out, nil
 }
 
-// PostExternalcontactsRelationships: Create a relationship
+// PostExternalcontactsRelationships calls the POST /api/v2/externalcontacts/relationships endpoint.
+// Create a relationship
 func PostExternalcontactsRelationships(
 	ctx context.Context,
 	c *client.Client,
@@ -2907,7 +3036,8 @@ func PostExternalcontactsRelationships(
 	return out, nil
 }
 
-// PostExternalcontactsRelationshipsExports: Create relationships export
+// PostExternalcontactsRelationshipsExports calls the POST /api/v2/externalcontacts/relationships/exports endpoint.
+// Create relationships export
 func PostExternalcontactsRelationshipsExports(
 	ctx context.Context,
 	c *client.Client,
@@ -2923,7 +3053,8 @@ func PostExternalcontactsRelationshipsExports(
 	return out, nil
 }
 
-// PutExternalcontactsContact: Update an external contact
+// PutExternalcontactsContact calls the PUT /api/v2/externalcontacts/contacts/{contactId} endpoint.
+// Update an external contact
 func PutExternalcontactsContact(
 	ctx context.Context,
 	c *client.Client,
@@ -2941,7 +3072,8 @@ func PutExternalcontactsContact(
 	return out, nil
 }
 
-// PutExternalcontactsContactNote: Update a note for an external contact
+// PutExternalcontactsContactNote calls the PUT /api/v2/externalcontacts/contacts/{contactId}/notes/{noteId} endpoint.
+// Update a note for an external contact
 func PutExternalcontactsContactNote(
 	ctx context.Context,
 	c *client.Client,
@@ -2961,7 +3093,8 @@ func PutExternalcontactsContactNote(
 	return out, nil
 }
 
-// PutExternalcontactsContactsSchema: Update a schema
+// PutExternalcontactsContactsSchema calls the PUT /api/v2/externalcontacts/contacts/schemas/{schemaId} endpoint.
+// Update a schema
 func PutExternalcontactsContactsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -2979,7 +3112,8 @@ func PutExternalcontactsContactsSchema(
 	return out, nil
 }
 
-// PutExternalcontactsConversation: Associate/disassociate an external contact with a conversation
+// PutExternalcontactsConversation calls the PUT /api/v2/externalcontacts/conversations/{conversationId} endpoint.
+// Associate/disassociate an external contact with a conversation
 //
 // To associate, supply a value for the externalContactId.  To disassociate, do not include the property at all.
 func PutExternalcontactsConversation(
@@ -2995,7 +3129,8 @@ func PutExternalcontactsConversation(
 	return c.DoJSON(ctx, "PUT", path, query, body, nil)
 }
 
-// PutExternalcontactsExternalsource: Update an External Source
+// PutExternalcontactsExternalsource calls the PUT /api/v2/externalcontacts/externalsources/{externalSourceId} endpoint.
+// Update an External Source
 func PutExternalcontactsExternalsource(
 	ctx context.Context,
 	c *client.Client,
@@ -3013,7 +3148,8 @@ func PutExternalcontactsExternalsource(
 	return out, nil
 }
 
-// PutExternalcontactsGraphsClusterscanClusterMerge: Merge a single cluster found by a scan
+// PutExternalcontactsGraphsClusterscanClusterMerge calls the PUT /api/v2/externalcontacts/graphs/clusterscans/{scanId}/clusters/{clusterId}/merge endpoint.
+// Merge a single cluster found by a scan
 func PutExternalcontactsGraphsClusterscanClusterMerge(
 	ctx context.Context,
 	c *client.Client,
@@ -3032,7 +3168,8 @@ func PutExternalcontactsGraphsClusterscanClusterMerge(
 	return out, nil
 }
 
-// PutExternalcontactsGraphsSettings: Updates the org-wide settings for ExternalContact graph operations
+// PutExternalcontactsGraphsSettings calls the PUT /api/v2/externalcontacts/graphs/settings endpoint.
+// Updates the org-wide settings for ExternalContact graph operations
 func PutExternalcontactsGraphsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -3048,7 +3185,8 @@ func PutExternalcontactsGraphsSettings(
 	return out, nil
 }
 
-// PutExternalcontactsImportCsvSetting: Update settings for CSV import
+// PutExternalcontactsImportCsvSetting calls the PUT /api/v2/externalcontacts/import/csv/settings/{settingsId} endpoint.
+// Update settings for CSV import
 func PutExternalcontactsImportCsvSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -3066,7 +3204,8 @@ func PutExternalcontactsImportCsvSetting(
 	return out, nil
 }
 
-// PutExternalcontactsImportJob: Update Job's workflow status
+// PutExternalcontactsImportJob calls the PUT /api/v2/externalcontacts/import/jobs/{jobId} endpoint.
+// Update Job's workflow status
 func PutExternalcontactsImportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3084,7 +3223,8 @@ func PutExternalcontactsImportJob(
 	return out, nil
 }
 
-// PutExternalcontactsImportSetting: Update settings
+// PutExternalcontactsImportSetting calls the PUT /api/v2/externalcontacts/import/settings/{settingsId} endpoint.
+// Update settings
 func PutExternalcontactsImportSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -3102,7 +3242,8 @@ func PutExternalcontactsImportSetting(
 	return out, nil
 }
 
-// PutExternalcontactsOrganization: Update an external organization
+// PutExternalcontactsOrganization calls the PUT /api/v2/externalcontacts/organizations/{externalOrganizationId} endpoint.
+// Update an external organization
 func PutExternalcontactsOrganization(
 	ctx context.Context,
 	c *client.Client,
@@ -3120,7 +3261,8 @@ func PutExternalcontactsOrganization(
 	return out, nil
 }
 
-// PutExternalcontactsOrganizationNote: Update a note for an external organization
+// PutExternalcontactsOrganizationNote calls the PUT /api/v2/externalcontacts/organizations/{externalOrganizationId}/notes/{noteId} endpoint.
+// Update a note for an external organization
 func PutExternalcontactsOrganizationNote(
 	ctx context.Context,
 	c *client.Client,
@@ -3140,7 +3282,8 @@ func PutExternalcontactsOrganizationNote(
 	return out, nil
 }
 
-// PutExternalcontactsOrganizationTrustorTrustorId: Links a Trustor with an External Organization
+// PutExternalcontactsOrganizationTrustorTrustorId calls the PUT /api/v2/externalcontacts/organizations/{externalOrganizationId}/trustor/{trustorId} endpoint.
+// Links a Trustor with an External Organization
 func PutExternalcontactsOrganizationTrustorTrustorId(
 	ctx context.Context,
 	c *client.Client,
@@ -3159,7 +3302,8 @@ func PutExternalcontactsOrganizationTrustorTrustorId(
 	return out, nil
 }
 
-// PutExternalcontactsOrganizationsSchema: Update a schema
+// PutExternalcontactsOrganizationsSchema calls the PUT /api/v2/externalcontacts/organizations/schemas/{schemaId} endpoint.
+// Update a schema
 func PutExternalcontactsOrganizationsSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -3177,7 +3321,8 @@ func PutExternalcontactsOrganizationsSchema(
 	return out, nil
 }
 
-// PutExternalcontactsRelationship: Update a relationship
+// PutExternalcontactsRelationship calls the PUT /api/v2/externalcontacts/relationships/{relationshipId} endpoint.
+// Update a relationship
 func PutExternalcontactsRelationship(
 	ctx context.Context,
 	c *client.Client,

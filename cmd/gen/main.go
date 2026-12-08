@@ -1171,7 +1171,6 @@ type {{ .GoName }} struct {
 }
 {{ end }}
 `
-
 const operationsTmpl = `package {{ .PkgName }}
 
 import (
@@ -1191,7 +1190,6 @@ import (
 )
 
 {{ range .Endpoints }}
-{{- $ep := . }}
 {{- if .OptionsType }}
 type {{ .OptionsType }} struct {
 {{- range .OptionFields }}
@@ -1199,18 +1197,13 @@ type {{ .OptionsType }} struct {
 {{- end }}
 }
 {{ end }}
-{{- if .DocLines }}
-{{- range $i, $line := .DocLines }}
-{{- if eq $i 0 }}
-// {{ $ep.FuncName }}: {{ $line }}
-{{- else if eq $line "" }}
+// {{ .FuncName }} calls the {{ .Method }} {{ .Path }} endpoint.
+{{- range .DocLines }}
+{{- if eq . "" }}
 //
 {{- else }}
-// {{ $line }}
+// {{ . }}
 {{- end }}
-{{- end }}
-{{- else }}
-// {{ .FuncName }} calls the {{ .Method }} {{ .Path }} endpoint.
 {{- end }}
 {{- if .Deprecated }}
 //

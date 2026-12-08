@@ -10,7 +10,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteOauthClient: Delete OAuth Client
+// DeleteOauthClient calls the DELETE /api/v2/oauth/clients/{clientId} endpoint.
+// Delete OAuth Client
 func DeleteOauthClient(
 	ctx context.Context,
 	c *client.Client,
@@ -27,7 +28,8 @@ type GetOauthAuthorizationOptions struct {
 	AcceptLanguage *string
 }
 
-// GetOauthAuthorization: Get a client that is authorized by the resource owner
+// GetOauthAuthorization calls the GET /api/v2/oauth/authorizations/{clientId} endpoint.
+// Get a client that is authorized by the resource owner
 func GetOauthAuthorization(
 	ctx context.Context,
 	c *client.Client,
@@ -58,7 +60,8 @@ type GetOauthAuthorizationsOptions struct {
 	AcceptLanguage *string
 }
 
-// GetOauthAuthorizations: List clients that have been authorized, requested, or revoked by the resource owner
+// GetOauthAuthorizations calls the GET /api/v2/oauth/authorizations endpoint.
+// List clients that have been authorized, requested, or revoked by the resource owner
 func GetOauthAuthorizations(
 	ctx context.Context,
 	c *client.Client,
@@ -83,7 +86,8 @@ func GetOauthAuthorizations(
 	return out, nil
 }
 
-// GetOauthClient: Get OAuth Client
+// GetOauthClient calls the GET /api/v2/oauth/clients/{clientId} endpoint.
+// Get OAuth Client
 func GetOauthClient(
 	ctx context.Context,
 	c *client.Client,
@@ -100,7 +104,8 @@ func GetOauthClient(
 	return out, nil
 }
 
-// GetOauthClientUsageQueryResult: Get the results of a usage query
+// GetOauthClientUsageQueryResult calls the GET /api/v2/oauth/clients/{clientId}/usage/query/results/{executionId} endpoint.
+// Get the results of a usage query
 //
 // Deprecated - use GET /api/v2/usage/client/{clientId}/aggregates/query/jobs/{jobId} instead.
 //
@@ -127,7 +132,8 @@ type GetOauthClientUsageSummaryOptions struct {
 	Days *string
 }
 
-// GetOauthClientUsageSummary: Get a summary of OAuth client API usage
+// GetOauthClientUsageSummary calls the GET /api/v2/oauth/clients/{clientId}/usage/summary endpoint.
+// Get a summary of OAuth client API usage
 //
 // Deprecated - use POST /api/v2/usage/client/{clientId}/aggregates/query/jobs instead. After calling this method, you will then need to poll for the query results based on the returned execution Id
 //
@@ -154,7 +160,8 @@ func GetOauthClientUsageSummary(
 	return out, nil
 }
 
-// GetOauthClients: The list of OAuth clients
+// GetOauthClients calls the GET /api/v2/oauth/clients endpoint.
+// The list of OAuth clients
 func GetOauthClients(
 	ctx context.Context,
 	c *client.Client,
@@ -173,7 +180,8 @@ type GetOauthScopeOptions struct {
 	AcceptLanguage *string
 }
 
-// GetOauthScope: An OAuth scope
+// GetOauthScope calls the GET /api/v2/oauth/scopes/{scopeId} endpoint.
+// An OAuth scope
 func GetOauthScope(
 	ctx context.Context,
 	c *client.Client,
@@ -204,7 +212,8 @@ type GetOauthScopesOptions struct {
 	AcceptLanguage *string
 }
 
-// GetOauthScopes: The list of OAuth scopes
+// GetOauthScopes calls the GET /api/v2/oauth/scopes endpoint.
+// The list of OAuth scopes
 func GetOauthScopes(
 	ctx context.Context,
 	c *client.Client,
@@ -229,7 +238,8 @@ func GetOauthScopes(
 	return out, nil
 }
 
-// PostOauthClientSecret: Regenerate Client Secret
+// PostOauthClientSecret calls the POST /api/v2/oauth/clients/{clientId}/secret endpoint.
+// Regenerate Client Secret
 //
 // This operation will set the client secret to a randomly generated cryptographically random value. All clients must be updated with the new secret. This operation should be used with caution.
 func PostOauthClientSecret(
@@ -248,7 +258,8 @@ func PostOauthClientSecret(
 	return out, nil
 }
 
-// PostOauthClientUsageQuery: Query for OAuth client API usage
+// PostOauthClientUsageQuery calls the POST /api/v2/oauth/clients/{clientId}/usage/query endpoint.
+// Query for OAuth client API usage
 //
 // Deprecated - use POST /api/v2/usage/client/{clientId}/aggregates/query/jobs instead. After calling this method, you will then need to poll for the query results based on the returned execution Id
 //
@@ -270,7 +281,8 @@ func PostOauthClientUsageQuery(
 	return out, nil
 }
 
-// PostOauthClients: Create OAuth client
+// PostOauthClients calls the POST /api/v2/oauth/clients endpoint.
+// Create OAuth client
 //
 // The OAuth Grant/Client is required in order to create an authentication token and gain access to PureCloud.
 // The preferred authorizedGrantTypes is 'CODE' which requires applications to send a client ID and client secret. This is typically a web server.
@@ -292,7 +304,8 @@ func PostOauthClients(
 	return out, nil
 }
 
-// PutOauthClient: Update OAuth Client
+// PutOauthClient calls the PUT /api/v2/oauth/clients/{clientId} endpoint.
+// Update OAuth Client
 func PutOauthClient(
 	ctx context.Context,
 	c *client.Client,

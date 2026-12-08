@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteIntegration: Delete integration.
+// DeleteIntegration calls the DELETE /api/v2/integrations/{integrationId} endpoint.
+// Delete integration.
 func DeleteIntegration(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func DeleteIntegration(
 	return out, nil
 }
 
-// DeleteIntegrationsAction: Delete an Action
+// DeleteIntegrationsAction calls the DELETE /api/v2/integrations/actions/{actionId} endpoint.
+// Delete an Action
 func DeleteIntegrationsAction(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func DeleteIntegrationsAction(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteIntegrationsActionDraft: Delete a Draft
+// DeleteIntegrationsActionDraft calls the DELETE /api/v2/integrations/actions/{actionId}/draft endpoint.
+// Delete a Draft
 func DeleteIntegrationsActionDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -52,7 +55,8 @@ func DeleteIntegrationsActionDraft(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteIntegrationsCredential: Delete a set of credentials
+// DeleteIntegrationsCredential calls the DELETE /api/v2/integrations/credentials/{credentialId} endpoint.
+// Delete a set of credentials
 func DeleteIntegrationsCredential(
 	ctx context.Context,
 	c *client.Client,
@@ -74,7 +78,8 @@ type GetIntegrationOptions struct {
 	PreviousPage *string
 }
 
-// GetIntegration: Get integration.
+// GetIntegration calls the GET /api/v2/integrations/{integrationId} endpoint.
+// Get integration.
 func GetIntegration(
 	ctx context.Context,
 	c *client.Client,
@@ -114,7 +119,8 @@ func GetIntegration(
 	return out, nil
 }
 
-// GetIntegrationConfigCurrent: Get integration configuration.
+// GetIntegrationConfigCurrent calls the GET /api/v2/integrations/{integrationId}/config/current endpoint.
+// Get integration configuration.
 func GetIntegrationConfigCurrent(
 	ctx context.Context,
 	c *client.Client,
@@ -144,7 +150,8 @@ type GetIntegrationsOptions struct {
 	CredentialId    *string
 }
 
-// GetIntegrations: List integrations
+// GetIntegrations calls the GET /api/v2/integrations endpoint.
+// List integrations
 func GetIntegrations(
 	ctx context.Context,
 	c *client.Client,
@@ -202,7 +209,8 @@ type GetIntegrationsActionOptions struct {
 	IncludeConfig *bool
 }
 
-// GetIntegrationsAction: Retrieves a single Action matching id.
+// GetIntegrationsAction calls the GET /api/v2/integrations/actions/{actionId} endpoint.
+// Retrieves a single Action matching id.
 func GetIntegrationsAction(
 	ctx context.Context,
 	c *client.Client,
@@ -237,7 +245,8 @@ type GetIntegrationsActionDraftOptions struct {
 	IncludeConfig *bool
 }
 
-// GetIntegrationsActionDraft: Retrieve a Draft
+// GetIntegrationsActionDraft calls the GET /api/v2/integrations/actions/{actionId}/draft endpoint.
+// Retrieve a Draft
 func GetIntegrationsActionDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -266,7 +275,8 @@ func GetIntegrationsActionDraft(
 	return out, nil
 }
 
-// GetIntegrationsActionDraftFunction: Get draft function settings for Action
+// GetIntegrationsActionDraftFunction calls the GET /api/v2/integrations/actions/{actionId}/draft/function endpoint.
+// Get draft function settings for Action
 func GetIntegrationsActionDraftFunction(
 	ctx context.Context,
 	c *client.Client,
@@ -287,7 +297,8 @@ type GetIntegrationsActionDraftSchemaOptions struct {
 	Flatten *bool
 }
 
-// GetIntegrationsActionDraftSchema: Retrieve schema for a Draft based on filename.
+// GetIntegrationsActionDraftSchema calls the GET /api/v2/integrations/actions/{actionId}/draft/schemas/{fileName} endpoint.
+// Retrieve schema for a Draft based on filename.
 func GetIntegrationsActionDraftSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -312,7 +323,8 @@ func GetIntegrationsActionDraftSchema(
 	return out, nil
 }
 
-// GetIntegrationsActionDraftTemplate: Retrieve templates for a Draft based on filename.
+// GetIntegrationsActionDraftTemplate calls the GET /api/v2/integrations/actions/{actionId}/draft/templates/{fileName} endpoint.
+// Retrieve templates for a Draft based on filename.
 func GetIntegrationsActionDraftTemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -331,7 +343,8 @@ func GetIntegrationsActionDraftTemplate(
 	return out, nil
 }
 
-// GetIntegrationsActionDraftValidation: Validate current Draft configuration.
+// GetIntegrationsActionDraftValidation calls the GET /api/v2/integrations/actions/{actionId}/draft/validation endpoint.
+// Validate current Draft configuration.
 func GetIntegrationsActionDraftValidation(
 	ctx context.Context,
 	c *client.Client,
@@ -348,7 +361,8 @@ func GetIntegrationsActionDraftValidation(
 	return out, nil
 }
 
-// GetIntegrationsActionFunction: Get published function settings for Action
+// GetIntegrationsActionFunction calls the GET /api/v2/integrations/actions/{actionId}/function endpoint.
+// Get published function settings for Action
 func GetIntegrationsActionFunction(
 	ctx context.Context,
 	c *client.Client,
@@ -369,7 +383,8 @@ type GetIntegrationsActionSchemaOptions struct {
 	Flatten *bool
 }
 
-// GetIntegrationsActionSchema: Retrieve schema for an action based on filename.
+// GetIntegrationsActionSchema calls the GET /api/v2/integrations/actions/{actionId}/schemas/{fileName} endpoint.
+// Retrieve schema for an action based on filename.
 func GetIntegrationsActionSchema(
 	ctx context.Context,
 	c *client.Client,
@@ -394,7 +409,8 @@ func GetIntegrationsActionSchema(
 	return out, nil
 }
 
-// GetIntegrationsActionTemplate: Retrieve text of templates for an action based on filename.
+// GetIntegrationsActionTemplate calls the GET /api/v2/integrations/actions/{actionId}/templates/{fileName} endpoint.
+// Retrieve text of templates for an action based on filename.
 func GetIntegrationsActionTemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -428,7 +444,8 @@ type GetIntegrationsActionsOptions struct {
 	IncludeConfig      *bool
 }
 
-// GetIntegrationsActions: Retrieves all actions associated with filters passed in via query param.
+// GetIntegrationsActions calls the GET /api/v2/integrations/actions endpoint.
+// Retrieves all actions associated with filters passed in via query param.
 func GetIntegrationsActions(
 	ctx context.Context,
 	c *client.Client,
@@ -492,7 +509,8 @@ type GetIntegrationsActionsCategoriesOptions struct {
 	Secure       *string
 }
 
-// GetIntegrationsActionsCategories: Retrieves all categories of available Actions
+// GetIntegrationsActionsCategories calls the GET /api/v2/integrations/actions/categories endpoint.
+// Retrieves all categories of available Actions
 func GetIntegrationsActionsCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -536,7 +554,8 @@ type GetIntegrationsActionsCertificatesOptions struct {
 	Type   *string
 }
 
-// GetIntegrationsActionsCertificates: Retrieves the available mTLS client certificates in use. This endpoint will return inconsistent results while a certificate rotation is in progress.
+// GetIntegrationsActionsCertificates calls the GET /api/v2/integrations/actions/certificates endpoint.
+// Retrieves the available mTLS client certificates in use. This endpoint will return inconsistent results while a certificate rotation is in progress.
 func GetIntegrationsActionsCertificates(
 	ctx context.Context,
 	c *client.Client,
@@ -560,7 +579,8 @@ func GetIntegrationsActionsCertificates(
 	return out, nil
 }
 
-// GetIntegrationsActionsCertificatesTruststore: Retrieves basic info about trusted root CA certificates
+// GetIntegrationsActionsCertificatesTruststore calls the GET /api/v2/integrations/actions/certificates/truststore endpoint.
+// Retrieves basic info about trusted root CA certificates
 func GetIntegrationsActionsCertificatesTruststore(
 	ctx context.Context,
 	c *client.Client,
@@ -590,7 +610,8 @@ type GetIntegrationsActionsDraftsOptions struct {
 	IncludeConfig      *bool
 }
 
-// GetIntegrationsActionsDrafts: Retrieves all action drafts associated with the filters passed in via query param.
+// GetIntegrationsActionsDrafts calls the GET /api/v2/integrations/actions/drafts endpoint.
+// Retrieves all action drafts associated with the filters passed in via query param.
 func GetIntegrationsActionsDrafts(
 	ctx context.Context,
 	c *client.Client,
@@ -644,7 +665,8 @@ func GetIntegrationsActionsDrafts(
 	return out, nil
 }
 
-// GetIntegrationsActionsFunctionsRuntimes: Get action function settings for Action
+// GetIntegrationsActionsFunctionsRuntimes calls the GET /api/v2/integrations/actions/functions/runtimes endpoint.
+// Get action function settings for Action
 func GetIntegrationsActionsFunctionsRuntimes(
 	ctx context.Context,
 	c *client.Client,
@@ -663,7 +685,8 @@ type GetIntegrationsBotconnectorIntegrationIdBotOptions struct {
 	Version *string
 }
 
-// GetIntegrationsBotconnectorIntegrationIdBot: Get a specific botConnector bot, plus versions, for this integration
+// GetIntegrationsBotconnectorIntegrationIdBot calls the GET /api/v2/integrations/botconnector/{integrationId}/bots/{botId} endpoint.
+// Get a specific botConnector bot, plus versions, for this integration
 func GetIntegrationsBotconnectorIntegrationIdBot(
 	ctx context.Context,
 	c *client.Client,
@@ -693,7 +716,8 @@ type GetIntegrationsBotconnectorIntegrationIdBotVersionsOptions struct {
 	PageSize   *int
 }
 
-// GetIntegrationsBotconnectorIntegrationIdBotVersions: Get a list of bot versions for a bot
+// GetIntegrationsBotconnectorIntegrationIdBotVersions calls the GET /api/v2/integrations/botconnector/{integrationId}/bots/{botId}/versions endpoint.
+// Get a list of bot versions for a bot
 func GetIntegrationsBotconnectorIntegrationIdBotVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -721,7 +745,8 @@ func GetIntegrationsBotconnectorIntegrationIdBotVersions(
 	return out, nil
 }
 
-// GetIntegrationsBotconnectorIntegrationIdBots: Get a list of botConnector bots for this integration
+// GetIntegrationsBotconnectorIntegrationIdBots calls the GET /api/v2/integrations/botconnector/{integrationId}/bots endpoint.
+// Get a list of botConnector bots for this integration
 func GetIntegrationsBotconnectorIntegrationIdBots(
 	ctx context.Context,
 	c *client.Client,
@@ -743,7 +768,8 @@ type GetIntegrationsBotconnectorIntegrationIdBotsSummariesOptions struct {
 	PageSize   *int
 }
 
-// GetIntegrationsBotconnectorIntegrationIdBotsSummaries: Get a summary list of botConnector bots for this integration
+// GetIntegrationsBotconnectorIntegrationIdBotsSummaries calls the GET /api/v2/integrations/botconnector/{integrationId}/bots/summaries endpoint.
+// Get a summary list of botConnector bots for this integration
 func GetIntegrationsBotconnectorIntegrationIdBotsSummaries(
 	ctx context.Context,
 	c *client.Client,
@@ -778,7 +804,8 @@ type GetIntegrationsClientappsOptions struct {
 	PreviousPage *string
 }
 
-// GetIntegrationsClientapps: List permitted client app integrations for the logged in user
+// GetIntegrationsClientapps calls the GET /api/v2/integrations/clientapps endpoint.
+// List permitted client app integrations for the logged in user
 func GetIntegrationsClientapps(
 	ctx context.Context,
 	c *client.Client,
@@ -816,7 +843,8 @@ func GetIntegrationsClientapps(
 	return out, nil
 }
 
-// GetIntegrationsCredential: Get a single credential with sensitive fields redacted
+// GetIntegrationsCredential calls the GET /api/v2/integrations/credentials/{credentialId} endpoint.
+// Get a single credential with sensitive fields redacted
 func GetIntegrationsCredential(
 	ctx context.Context,
 	c *client.Client,
@@ -838,7 +866,8 @@ type GetIntegrationsCredentialsOptions struct {
 	PageSize   *int
 }
 
-// GetIntegrationsCredentials: List multiple sets of credentials
+// GetIntegrationsCredentials calls the GET /api/v2/integrations/credentials endpoint.
+// List multiple sets of credentials
 //
 // This endpoint is deprecated. Please see the Listing API (GET /api/v2/integrations/credentials/listing)
 //
@@ -872,7 +901,8 @@ type GetIntegrationsCredentialsListingOptions struct {
 	PageSize *string
 }
 
-// GetIntegrationsCredentialsListing: List multiple sets of credentials using cursor-based paging
+// GetIntegrationsCredentialsListing calls the GET /api/v2/integrations/credentials/listing endpoint.
+// List multiple sets of credentials using cursor-based paging
 func GetIntegrationsCredentialsListing(
 	ctx context.Context,
 	c *client.Client,
@@ -899,7 +929,8 @@ func GetIntegrationsCredentialsListing(
 	return out, nil
 }
 
-// GetIntegrationsCredentialsTypes: List all credential types
+// GetIntegrationsCredentialsTypes calls the GET /api/v2/integrations/credentials/types endpoint.
+// List all credential types
 func GetIntegrationsCredentialsTypes(
 	ctx context.Context,
 	c *client.Client,
@@ -919,7 +950,8 @@ type GetIntegrationsSpeechAudioconnectorOptions struct {
 	PageSize   *int
 }
 
-// GetIntegrationsSpeechAudioconnector: Get a list of Audio Connector integrations
+// GetIntegrationsSpeechAudioconnector calls the GET /api/v2/integrations/speech/audioconnector endpoint.
+// Get a list of Audio Connector integrations
 func GetIntegrationsSpeechAudioconnector(
 	ctx context.Context,
 	c *client.Client,
@@ -943,7 +975,8 @@ func GetIntegrationsSpeechAudioconnector(
 	return out, nil
 }
 
-// GetIntegrationsSpeechAudioconnectorIntegrationId: Get an Audio Connector integration
+// GetIntegrationsSpeechAudioconnectorIntegrationId calls the GET /api/v2/integrations/speech/audioconnector/{integrationId} endpoint.
+// Get an Audio Connector integration
 func GetIntegrationsSpeechAudioconnectorIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -960,7 +993,8 @@ func GetIntegrationsSpeechAudioconnectorIntegrationId(
 	return out, nil
 }
 
-// GetIntegrationsSpeechDialogflowAgent: Get details about a Dialogflow agent
+// GetIntegrationsSpeechDialogflowAgent calls the GET /api/v2/integrations/speech/dialogflow/agents/{agentId} endpoint.
+// Get details about a Dialogflow agent
 func GetIntegrationsSpeechDialogflowAgent(
 	ctx context.Context,
 	c *client.Client,
@@ -983,7 +1017,8 @@ type GetIntegrationsSpeechDialogflowAgentsOptions struct {
 	Name       *string
 }
 
-// GetIntegrationsSpeechDialogflowAgents: Get a list of Dialogflow agents in the customers' Google accounts
+// GetIntegrationsSpeechDialogflowAgents calls the GET /api/v2/integrations/speech/dialogflow/agents endpoint.
+// Get a list of Dialogflow agents in the customers' Google accounts
 func GetIntegrationsSpeechDialogflowAgents(
 	ctx context.Context,
 	c *client.Client,
@@ -1010,7 +1045,8 @@ func GetIntegrationsSpeechDialogflowAgents(
 	return out, nil
 }
 
-// GetIntegrationsSpeechDialogflowcxAgent: Get details about a Dialogflow CX agent
+// GetIntegrationsSpeechDialogflowcxAgent calls the GET /api/v2/integrations/speech/dialogflowcx/agents/{agentId} endpoint.
+// Get details about a Dialogflow CX agent
 func GetIntegrationsSpeechDialogflowcxAgent(
 	ctx context.Context,
 	c *client.Client,
@@ -1033,7 +1069,8 @@ type GetIntegrationsSpeechDialogflowcxAgentsOptions struct {
 	Name       *string
 }
 
-// GetIntegrationsSpeechDialogflowcxAgents: Get a list of Dialogflow CX agents in the customers' Google accounts
+// GetIntegrationsSpeechDialogflowcxAgents calls the GET /api/v2/integrations/speech/dialogflowcx/agents endpoint.
+// Get a list of Dialogflow CX agents in the customers' Google accounts
 func GetIntegrationsSpeechDialogflowcxAgents(
 	ctx context.Context,
 	c *client.Client,
@@ -1060,7 +1097,8 @@ func GetIntegrationsSpeechDialogflowcxAgents(
 	return out, nil
 }
 
-// GetIntegrationsSpeechLexBotAlias: Get details about a Lex bot alias
+// GetIntegrationsSpeechLexBotAlias calls the GET /api/v2/integrations/speech/lex/bot/alias/{aliasId} endpoint.
+// Get details about a Lex bot alias
 func GetIntegrationsSpeechLexBotAlias(
 	ctx context.Context,
 	c *client.Client,
@@ -1084,7 +1122,8 @@ type GetIntegrationsSpeechLexBotBotIdAliasesOptions struct {
 	Name       *string
 }
 
-// GetIntegrationsSpeechLexBotBotIdAliases: Get a list of aliases for a bot in the customer's AWS accounts
+// GetIntegrationsSpeechLexBotBotIdAliases calls the GET /api/v2/integrations/speech/lex/bot/{botId}/aliases endpoint.
+// Get a list of aliases for a bot in the customer's AWS accounts
 func GetIntegrationsSpeechLexBotBotIdAliases(
 	ctx context.Context,
 	c *client.Client,
@@ -1122,7 +1161,8 @@ type GetIntegrationsSpeechLexBotsOptions struct {
 	Name       *string
 }
 
-// GetIntegrationsSpeechLexBots: Get a list of Lex bots in the customers' AWS accounts
+// GetIntegrationsSpeechLexBots calls the GET /api/v2/integrations/speech/lex/bots endpoint.
+// Get a list of Lex bots in the customers' AWS accounts
 func GetIntegrationsSpeechLexBots(
 	ctx context.Context,
 	c *client.Client,
@@ -1149,7 +1189,8 @@ func GetIntegrationsSpeechLexBots(
 	return out, nil
 }
 
-// GetIntegrationsSpeechLexv2BotAlias: Get details about a Lex V2 bot alias
+// GetIntegrationsSpeechLexv2BotAlias calls the GET /api/v2/integrations/speech/lexv2/bot/alias/{aliasId} endpoint.
+// Get details about a Lex V2 bot alias
 func GetIntegrationsSpeechLexv2BotAlias(
 	ctx context.Context,
 	c *client.Client,
@@ -1173,7 +1214,8 @@ type GetIntegrationsSpeechLexv2BotBotIdAliasesOptions struct {
 	Name       *string
 }
 
-// GetIntegrationsSpeechLexv2BotBotIdAliases: Get a list of aliases for a Lex V2 bot
+// GetIntegrationsSpeechLexv2BotBotIdAliases calls the GET /api/v2/integrations/speech/lexv2/bot/{botId}/aliases endpoint.
+// Get a list of aliases for a Lex V2 bot
 func GetIntegrationsSpeechLexv2BotBotIdAliases(
 	ctx context.Context,
 	c *client.Client,
@@ -1211,7 +1253,8 @@ type GetIntegrationsSpeechLexv2BotsOptions struct {
 	Name       *string
 }
 
-// GetIntegrationsSpeechLexv2Bots: Get a list of Lex V2 bots
+// GetIntegrationsSpeechLexv2Bots calls the GET /api/v2/integrations/speech/lexv2/bots endpoint.
+// Get a list of Lex V2 bots
 func GetIntegrationsSpeechLexv2Bots(
 	ctx context.Context,
 	c *client.Client,
@@ -1243,7 +1286,8 @@ type GetIntegrationsSpeechNuanceNuanceIntegrationIdBotOptions struct {
 	TargetChannel *string
 }
 
-// GetIntegrationsSpeechNuanceNuanceIntegrationIdBot: Get a Nuance bot in the specified Integration
+// GetIntegrationsSpeechNuanceNuanceIntegrationIdBot calls the GET /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/{botId} endpoint.
+// Get a Nuance bot in the specified Integration
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBot(
 	ctx context.Context,
 	c *client.Client,
@@ -1273,7 +1317,8 @@ func GetIntegrationsSpeechNuanceNuanceIntegrationIdBot(
 	return out, nil
 }
 
-// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotJob: Get the status of an asynchronous Nuance bot GET job
+// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotJob calls the GET /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/{botId}/jobs/{jobId} endpoint.
+// Get the status of an asynchronous Nuance bot GET job
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1294,7 +1339,8 @@ func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotJob(
 	return out, nil
 }
 
-// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotJobResults: Get the result of an asynchronous Nuance bot GET job
+// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotJobResults calls the GET /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/{botId}/jobs/{jobId}/results endpoint.
+// Get the result of an asynchronous Nuance bot GET job
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1321,7 +1367,8 @@ type GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsOptions struct {
 	OnlyRegisteredBots *bool
 }
 
-// GetIntegrationsSpeechNuanceNuanceIntegrationIdBots: Get a list of Nuance bots available in the specified Integration
+// GetIntegrationsSpeechNuanceNuanceIntegrationIdBots calls the GET /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots endpoint.
+// Get a list of Nuance bots available in the specified Integration
 //
 // If the 'onlyRegisteredBots' param is set, the returned data will only include the Nuance bots which have configured client secrets within the Integration,  otherwise all of the Nuance bots available to the Integration's configured discovery credentials are returned.
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBots(
@@ -1352,7 +1399,8 @@ func GetIntegrationsSpeechNuanceNuanceIntegrationIdBots(
 	return out, nil
 }
 
-// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJob: Get the status of an asynchronous Nuance bots GET job
+// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJob calls the GET /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/jobs/{jobId} endpoint.
+// Get the status of an asynchronous Nuance bots GET job
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1371,7 +1419,8 @@ func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJob(
 	return out, nil
 }
 
-// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobResults: Get the result of an asynchronous Nuance bots GET job
+// GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobResults calls the GET /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/jobs/{jobId}/results endpoint.
+// Get the result of an asynchronous Nuance bots GET job
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1390,7 +1439,8 @@ func GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobResults(
 	return out, nil
 }
 
-// GetIntegrationsSpeechSttEngine: Get details about a STT engine
+// GetIntegrationsSpeechSttEngine calls the GET /api/v2/integrations/speech/stt/engines/{engineId} endpoint.
+// Get details about a STT engine
 func GetIntegrationsSpeechSttEngine(
 	ctx context.Context,
 	c *client.Client,
@@ -1413,7 +1463,8 @@ type GetIntegrationsSpeechSttEnginesOptions struct {
 	Name       *string
 }
 
-// GetIntegrationsSpeechSttEngines: Get a list of STT engines enabled for org
+// GetIntegrationsSpeechSttEngines calls the GET /api/v2/integrations/speech/stt/engines endpoint.
+// Get a list of STT engines enabled for org
 func GetIntegrationsSpeechSttEngines(
 	ctx context.Context,
 	c *client.Client,
@@ -1444,7 +1495,8 @@ type GetIntegrationsSpeechTtsEngineOptions struct {
 	IncludeVoices *bool
 }
 
-// GetIntegrationsSpeechTtsEngine: Get details about a TTS engine
+// GetIntegrationsSpeechTtsEngine calls the GET /api/v2/integrations/speech/tts/engines/{engineId} endpoint.
+// Get details about a TTS engine
 func GetIntegrationsSpeechTtsEngine(
 	ctx context.Context,
 	c *client.Client,
@@ -1467,7 +1519,8 @@ func GetIntegrationsSpeechTtsEngine(
 	return out, nil
 }
 
-// GetIntegrationsSpeechTtsEngineVoice: Get details about a specific voice for a TTS engine
+// GetIntegrationsSpeechTtsEngineVoice calls the GET /api/v2/integrations/speech/tts/engines/{engineId}/voices/{voiceId} endpoint.
+// Get details about a specific voice for a TTS engine
 func GetIntegrationsSpeechTtsEngineVoice(
 	ctx context.Context,
 	c *client.Client,
@@ -1491,7 +1544,8 @@ type GetIntegrationsSpeechTtsEngineVoicesOptions struct {
 	PageSize   *int
 }
 
-// GetIntegrationsSpeechTtsEngineVoices: Get a list of voices for a TTS engine
+// GetIntegrationsSpeechTtsEngineVoices calls the GET /api/v2/integrations/speech/tts/engines/{engineId}/voices endpoint.
+// Get a list of voices for a TTS engine
 func GetIntegrationsSpeechTtsEngineVoices(
 	ctx context.Context,
 	c *client.Client,
@@ -1525,7 +1579,8 @@ type GetIntegrationsSpeechTtsEnginesOptions struct {
 	Language      *string
 }
 
-// GetIntegrationsSpeechTtsEngines: Get a list of TTS engines enabled for org
+// GetIntegrationsSpeechTtsEngines calls the GET /api/v2/integrations/speech/tts/engines endpoint.
+// Get a list of TTS engines enabled for org
 func GetIntegrationsSpeechTtsEngines(
 	ctx context.Context,
 	c *client.Client,
@@ -1558,7 +1613,8 @@ func GetIntegrationsSpeechTtsEngines(
 	return out, nil
 }
 
-// GetIntegrationsSpeechTtsSettings: Get TTS settings for an org
+// GetIntegrationsSpeechTtsSettings calls the GET /api/v2/integrations/speech/tts/settings endpoint.
+// Get TTS settings for an org
 func GetIntegrationsSpeechTtsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1573,7 +1629,8 @@ func GetIntegrationsSpeechTtsSettings(
 	return out, nil
 }
 
-// GetIntegrationsType: Get integration type.
+// GetIntegrationsType calls the GET /api/v2/integrations/types/{typeId} endpoint.
+// Get integration type.
 func GetIntegrationsType(
 	ctx context.Context,
 	c *client.Client,
@@ -1590,7 +1647,8 @@ func GetIntegrationsType(
 	return out, nil
 }
 
-// GetIntegrationsTypeConfigschema: Get properties config schema for an integration type.
+// GetIntegrationsTypeConfigschema calls the GET /api/v2/integrations/types/{typeId}/configschemas/{configType} endpoint.
+// Get properties config schema for an integration type.
 func GetIntegrationsTypeConfigschema(
 	ctx context.Context,
 	c *client.Client,
@@ -1618,7 +1676,8 @@ type GetIntegrationsTypesOptions struct {
 	PreviousPage *string
 }
 
-// GetIntegrationsTypes: List integration types
+// GetIntegrationsTypes calls the GET /api/v2/integrations/types endpoint.
+// List integration types
 func GetIntegrationsTypes(
 	ctx context.Context,
 	c *client.Client,
@@ -1656,7 +1715,8 @@ func GetIntegrationsTypes(
 	return out, nil
 }
 
-// GetIntegrationsUnifiedcommunicationsClientapp: UC integration client application configuration.
+// GetIntegrationsUnifiedcommunicationsClientapp calls the GET /api/v2/integrations/unifiedcommunications/clientapps/{ucIntegrationId} endpoint.
+// UC integration client application configuration.
 //
 // This endpoint returns basic UI configuration data for the specified Unified Communications integration client application.
 func GetIntegrationsUnifiedcommunicationsClientapp(
@@ -1684,7 +1744,8 @@ type GetIntegrationsUnifiedcommunicationsClientappsOptions struct {
 	PreviousPage *string
 }
 
-// GetIntegrationsUnifiedcommunicationsClientapps: List UC integration client application configurations.
+// GetIntegrationsUnifiedcommunicationsClientapps calls the GET /api/v2/integrations/unifiedcommunications/clientapps endpoint.
+// List UC integration client application configurations.
 //
 // This endpoint returns basic UI configuration data for all Unified Communications integrations client applications enabled.
 func GetIntegrationsUnifiedcommunicationsClientapps(
@@ -1734,7 +1795,8 @@ type GetIntegrationsUserappsOptions struct {
 	AppHost      *string
 }
 
-// GetIntegrationsUserapps: List permitted user app integrations for the logged in user
+// GetIntegrationsUserapps calls the GET /api/v2/integrations/userapps endpoint.
+// List permitted user app integrations for the logged in user
 func GetIntegrationsUserapps(
 	ctx context.Context,
 	c *client.Client,
@@ -1784,7 +1846,8 @@ type PatchIntegrationOptions struct {
 	PreviousPage *string
 }
 
-// PatchIntegration: Update an integration.
+// PatchIntegration calls the PATCH /api/v2/integrations/{integrationId} endpoint.
+// Update an integration.
 func PatchIntegration(
 	ctx context.Context,
 	c *client.Client,
@@ -1825,7 +1888,8 @@ func PatchIntegration(
 	return out, nil
 }
 
-// PatchIntegrationsAction: Patch an Action
+// PatchIntegrationsAction calls the PATCH /api/v2/integrations/actions/{actionId} endpoint.
+// Patch an Action
 func PatchIntegrationsAction(
 	ctx context.Context,
 	c *client.Client,
@@ -1843,7 +1907,8 @@ func PatchIntegrationsAction(
 	return out, nil
 }
 
-// PatchIntegrationsActionDraft: Update an existing Draft
+// PatchIntegrationsActionDraft calls the PATCH /api/v2/integrations/actions/{actionId}/draft endpoint.
+// Update an existing Draft
 func PatchIntegrationsActionDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -1861,7 +1926,8 @@ func PatchIntegrationsActionDraft(
 	return out, nil
 }
 
-// PostIntegrations: Create an integration.
+// PostIntegrations calls the POST /api/v2/integrations endpoint.
+// Create an integration.
 func PostIntegrations(
 	ctx context.Context,
 	c *client.Client,
@@ -1877,7 +1943,8 @@ func PostIntegrations(
 	return out, nil
 }
 
-// PostIntegrationsActionDraft: Create a new Draft from existing Action
+// PostIntegrationsActionDraft calls the POST /api/v2/integrations/actions/{actionId}/draft endpoint.
+// Create a new Draft from existing Action
 func PostIntegrationsActionDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -1894,7 +1961,8 @@ func PostIntegrationsActionDraft(
 	return out, nil
 }
 
-// PostIntegrationsActionDraftPublish: Publish a Draft and make it the active Action configuration
+// PostIntegrationsActionDraftPublish calls the POST /api/v2/integrations/actions/{actionId}/draft/publish endpoint.
+// Publish a Draft and make it the active Action configuration
 func PostIntegrationsActionDraftPublish(
 	ctx context.Context,
 	c *client.Client,
@@ -1916,7 +1984,8 @@ type PostIntegrationsActionDraftTestOptions struct {
 	Flatten *bool
 }
 
-// PostIntegrationsActionDraftTest: Test the execution of a draft. Responses will show execution steps broken out with intermediate results to help in debugging.
+// PostIntegrationsActionDraftTest calls the POST /api/v2/integrations/actions/{actionId}/draft/test endpoint.
+// Test the execution of a draft. Responses will show execution steps broken out with intermediate results to help in debugging.
 func PostIntegrationsActionDraftTest(
 	ctx context.Context,
 	c *client.Client,
@@ -1944,7 +2013,8 @@ type PostIntegrationsActionExecuteOptions struct {
 	Flatten *bool
 }
 
-// PostIntegrationsActionExecute: Execute Action and return response from 3rd party.  Responses will follow the schemas defined on the Action for success and error.
+// PostIntegrationsActionExecute calls the POST /api/v2/integrations/actions/{actionId}/execute endpoint.
+// Execute Action and return response from 3rd party.  Responses will follow the schemas defined on the Action for success and error.
 func PostIntegrationsActionExecute(
 	ctx context.Context,
 	c *client.Client,
@@ -1972,7 +2042,8 @@ type PostIntegrationsActionTestOptions struct {
 	Flatten *bool
 }
 
-// PostIntegrationsActionTest: Test the execution of an action. Responses will show execution steps broken out with intermediate results to help in debugging.
+// PostIntegrationsActionTest calls the POST /api/v2/integrations/actions/{actionId}/test endpoint.
+// Test the execution of an action. Responses will show execution steps broken out with intermediate results to help in debugging.
 func PostIntegrationsActionTest(
 	ctx context.Context,
 	c *client.Client,
@@ -1996,7 +2067,8 @@ func PostIntegrationsActionTest(
 	return out, nil
 }
 
-// PostIntegrationsActions: Create a new Action. Not supported for 'Function Integration' actions. Function integrations must be created as drafts to allow managing of uploading required ZIP function package before they may be used as a published action.
+// PostIntegrationsActions calls the POST /api/v2/integrations/actions endpoint.
+// Create a new Action. Not supported for 'Function Integration' actions. Function integrations must be created as drafts to allow managing of uploading required ZIP function package before they may be used as a published action.
 func PostIntegrationsActions(
 	ctx context.Context,
 	c *client.Client,
@@ -2012,7 +2084,8 @@ func PostIntegrationsActions(
 	return out, nil
 }
 
-// PostIntegrationsActionsDrafts: Create a new Draft
+// PostIntegrationsActionsDrafts calls the POST /api/v2/integrations/actions/drafts endpoint.
+// Create a new Draft
 func PostIntegrationsActionsDrafts(
 	ctx context.Context,
 	c *client.Client,
@@ -2028,7 +2101,8 @@ func PostIntegrationsActionsDrafts(
 	return out, nil
 }
 
-// PostIntegrationsCredentials: Create a set of credentials
+// PostIntegrationsCredentials calls the POST /api/v2/integrations/credentials endpoint.
+// Create a set of credentials
 func PostIntegrationsCredentials(
 	ctx context.Context,
 	c *client.Client,
@@ -2048,7 +2122,8 @@ type PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobsOptions struct {
 	Expand []string
 }
 
-// PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobs: Get a Nuance bot in the specified Integration asynchronously
+// PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobs calls the POST /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/{botId}/jobs endpoint.
+// Get a Nuance bot in the specified Integration asynchronously
 func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2082,7 +2157,8 @@ type PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobsOptions struct {
 	OnlyRegisteredBots *bool
 }
 
-// PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobs: Get a list of Nuance bots in the specified Integration asynchronously
+// PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobs calls the POST /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/jobs endpoint.
+// Get a list of Nuance bots in the specified Integration asynchronously
 func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2111,7 +2187,8 @@ func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsJobs(
 	return out, nil
 }
 
-// PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsLaunchValidate: Try out a single credential for a Nuance bot to know if the secret is correct
+// PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsLaunchValidate calls the POST /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/launch/validate endpoint.
+// Try out a single credential for a Nuance bot to know if the secret is correct
 func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsLaunchValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -2125,7 +2202,8 @@ func PostIntegrationsSpeechNuanceNuanceIntegrationIdBotsLaunchValidate(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostIntegrationsWebhookEvents: Invoke Webhook
+// PostIntegrationsWebhookEvents calls the POST /api/v2/integrations/webhooks/{tokenId}/events endpoint.
+// Invoke Webhook
 func PostIntegrationsWebhookEvents(
 	ctx context.Context,
 	c *client.Client,
@@ -2143,7 +2221,8 @@ func PostIntegrationsWebhookEvents(
 	return out, nil
 }
 
-// PutIntegrationConfigCurrent: Update integration configuration.
+// PutIntegrationConfigCurrent calls the PUT /api/v2/integrations/{integrationId}/config/current endpoint.
+// Update integration configuration.
 func PutIntegrationConfigCurrent(
 	ctx context.Context,
 	c *client.Client,
@@ -2161,7 +2240,8 @@ func PutIntegrationConfigCurrent(
 	return out, nil
 }
 
-// PutIntegrationsActionDraftFunction: Update draft function settings.
+// PutIntegrationsActionDraftFunction calls the PUT /api/v2/integrations/actions/{actionId}/draft/function endpoint.
+// Update draft function settings.
 func PutIntegrationsActionDraftFunction(
 	ctx context.Context,
 	c *client.Client,
@@ -2179,7 +2259,8 @@ func PutIntegrationsActionDraftFunction(
 	return out, nil
 }
 
-// PutIntegrationsBotconnectorIntegrationIdBots: Set a list of botConnector bots plus versions for this integration
+// PutIntegrationsBotconnectorIntegrationIdBots calls the PUT /api/v2/integrations/botconnector/{integrationId}/bots endpoint.
+// Set a list of botConnector bots plus versions for this integration
 func PutIntegrationsBotconnectorIntegrationIdBots(
 	ctx context.Context,
 	c *client.Client,
@@ -2193,7 +2274,8 @@ func PutIntegrationsBotconnectorIntegrationIdBots(
 	return c.DoJSON(ctx, "PUT", path, query, body, nil)
 }
 
-// PutIntegrationsCredential: Update a set of credentials
+// PutIntegrationsCredential calls the PUT /api/v2/integrations/credentials/{credentialId} endpoint.
+// Update a set of credentials
 func PutIntegrationsCredential(
 	ctx context.Context,
 	c *client.Client,
@@ -2211,7 +2293,8 @@ func PutIntegrationsCredential(
 	return out, nil
 }
 
-// PutIntegrationsSpeechNuanceNuanceIntegrationIdBotsLaunchSettings: Update the Nuance bot list for the specific bots made available to Genesys Cloud in the specified Integration
+// PutIntegrationsSpeechNuanceNuanceIntegrationIdBotsLaunchSettings calls the PUT /api/v2/integrations/speech/nuance/{nuanceIntegrationId}/bots/launch/settings endpoint.
+// Update the Nuance bot list for the specific bots made available to Genesys Cloud in the specified Integration
 func PutIntegrationsSpeechNuanceNuanceIntegrationIdBotsLaunchSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2225,7 +2308,8 @@ func PutIntegrationsSpeechNuanceNuanceIntegrationIdBotsLaunchSettings(
 	return c.DoJSON(ctx, "PUT", path, query, body, nil)
 }
 
-// PutIntegrationsSpeechTtsSettings: Update TTS settings for an org
+// PutIntegrationsSpeechTtsSettings calls the PUT /api/v2/integrations/speech/tts/settings endpoint.
+// Update TTS settings for an org
 func PutIntegrationsSpeechTtsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2241,7 +2325,8 @@ func PutIntegrationsSpeechTtsSettings(
 	return out, nil
 }
 
-// PutIntegrationsUnifiedcommunicationThirdpartypresences: Bulk integration presence ingestion
+// PutIntegrationsUnifiedcommunicationThirdpartypresences calls the PUT /api/v2/integrations/unifiedcommunications/{ucIntegrationId}/thirdpartypresences endpoint.
+// Bulk integration presence ingestion
 //
 // This endpoint accepts bulk presence updates from a 3rd-party presence integration and maps the 3rd-party user to a Genesys Cloud user via the matching email address. The 3rd-party presence value will be mapped to a Genesys Cloud organization presence definition value.
 func PutIntegrationsUnifiedcommunicationThirdpartypresences(

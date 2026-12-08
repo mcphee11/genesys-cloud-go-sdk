@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteLanguage: Delete Language (Deprecated)
+// DeleteLanguage calls the DELETE /api/v2/languages/{languageId} endpoint.
+// Delete Language (Deprecated)
 //
 // This endpoint is deprecated. Please see the Routing API (DELETE /api/v2/routing/languages/{languageId})
 //
@@ -26,7 +27,8 @@ func DeleteLanguage(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetLanguage: Get Language (Deprecated)
+// GetLanguage calls the GET /api/v2/languages/{languageId} endpoint.
+// Get Language (Deprecated)
 //
 // This endpoint is deprecated. Please see the Routing API (GET /api/v2/routing/languages/{languageId})
 //
@@ -54,7 +56,8 @@ type GetLanguagesOptions struct {
 	Name       *string
 }
 
-// GetLanguages: Get the list of supported languages. (Deprecated)
+// GetLanguages calls the GET /api/v2/languages endpoint.
+// Get the list of supported languages. (Deprecated)
 //
 // This endpoint is deprecated. Please see the Routing API (GET /api/v2/routing/languages)
 //
@@ -88,7 +91,8 @@ func GetLanguages(
 	return out, nil
 }
 
-// GetLanguagesTranslations: Get all available languages for translation
+// GetLanguagesTranslations calls the GET /api/v2/languages/translations endpoint.
+// Get all available languages for translation
 func GetLanguagesTranslations(
 	ctx context.Context,
 	c *client.Client,
@@ -103,7 +107,8 @@ func GetLanguagesTranslations(
 	return out, nil
 }
 
-// GetLanguagesTranslationsBuiltin: Get the builtin translation for a language
+// GetLanguagesTranslationsBuiltin calls the GET /api/v2/languages/translations/builtin endpoint.
+// Get the builtin translation for a language
 func GetLanguagesTranslationsBuiltin(
 	ctx context.Context,
 	c *client.Client,
@@ -122,7 +127,8 @@ func GetLanguagesTranslationsBuiltin(
 	return out, nil
 }
 
-// GetLanguagesTranslationsOrganization: Get effective translation for an organization by language
+// GetLanguagesTranslationsOrganization calls the GET /api/v2/languages/translations/organization endpoint.
+// Get effective translation for an organization by language
 func GetLanguagesTranslationsOrganization(
 	ctx context.Context,
 	c *client.Client,
@@ -141,7 +147,8 @@ func GetLanguagesTranslationsOrganization(
 	return out, nil
 }
 
-// GetLanguagesTranslationsUser: Get effective language translation for a user
+// GetLanguagesTranslationsUser calls the GET /api/v2/languages/translations/users/{userId} endpoint.
+// Get effective language translation for a user
 func GetLanguagesTranslationsUser(
 	ctx context.Context,
 	c *client.Client,
@@ -158,7 +165,8 @@ func GetLanguagesTranslationsUser(
 	return out, nil
 }
 
-// PostLanguages: Create Language (Deprecated)
+// PostLanguages calls the POST /api/v2/languages endpoint.
+// Create Language (Deprecated)
 //
 // This endpoint is deprecated. Please see the Routing API. (POST /api/v2/routing/languages
 //

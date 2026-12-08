@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteOutboundAttemptlimit: Delete attempt limits
+// DeleteOutboundAttemptlimit calls the DELETE /api/v2/outbound/attemptlimits/{attemptLimitsId} endpoint.
+// Delete attempt limits
 func DeleteOutboundAttemptlimit(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteOutboundAttemptlimit(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundCallabletimeset: Delete callable time set
+// DeleteOutboundCallabletimeset calls the DELETE /api/v2/outbound/callabletimesets/{callableTimeSetId} endpoint.
+// Delete callable time set
 func DeleteOutboundCallabletimeset(
 	ctx context.Context,
 	c *client.Client,
@@ -35,7 +37,8 @@ func DeleteOutboundCallabletimeset(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundCallanalysisresponseset: Delete a dialer call analysis response set.
+// DeleteOutboundCallanalysisresponseset calls the DELETE /api/v2/outbound/callanalysisresponsesets/{callAnalysisSetId} endpoint.
+// Delete a dialer call analysis response set.
 func DeleteOutboundCallanalysisresponseset(
 	ctx context.Context,
 	c *client.Client,
@@ -48,7 +51,8 @@ func DeleteOutboundCallanalysisresponseset(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundCampaign: Delete a campaign.
+// DeleteOutboundCampaign calls the DELETE /api/v2/outbound/campaigns/{campaignId} endpoint.
+// Delete a campaign.
 func DeleteOutboundCampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -65,7 +69,8 @@ func DeleteOutboundCampaign(
 	return out, nil
 }
 
-// DeleteOutboundCampaignProgress: Reset campaign progress and recycle the campaign
+// DeleteOutboundCampaignProgress calls the DELETE /api/v2/outbound/campaigns/{campaignId}/progress endpoint.
+// Reset campaign progress and recycle the campaign
 func DeleteOutboundCampaignProgress(
 	ctx context.Context,
 	c *client.Client,
@@ -78,7 +83,8 @@ func DeleteOutboundCampaignProgress(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundCampaignrule: Delete Campaign Rule
+// DeleteOutboundCampaignrule calls the DELETE /api/v2/outbound/campaignrules/{campaignRuleId} endpoint.
+// Delete Campaign Rule
 func DeleteOutboundCampaignrule(
 	ctx context.Context,
 	c *client.Client,
@@ -91,7 +97,8 @@ func DeleteOutboundCampaignrule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundContactlist: Delete a contact list.
+// DeleteOutboundContactlist calls the DELETE /api/v2/outbound/contactlists/{contactListId} endpoint.
+// Delete a contact list.
 func DeleteOutboundContactlist(
 	ctx context.Context,
 	c *client.Client,
@@ -104,7 +111,8 @@ func DeleteOutboundContactlist(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundContactlistContact: Delete a contact.
+// DeleteOutboundContactlistContact calls the DELETE /api/v2/outbound/contactlists/{contactListId}/contacts/{contactId} endpoint.
+// Delete a contact.
 func DeleteOutboundContactlistContact(
 	ctx context.Context,
 	c *client.Client,
@@ -119,7 +127,8 @@ func DeleteOutboundContactlistContact(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundContactlistContacts: Delete contacts from a contact list. Only contacts that are not in use by any campaign will be deleted
+// DeleteOutboundContactlistContacts calls the DELETE /api/v2/outbound/contactlists/{contactListId}/contacts endpoint.
+// Delete contacts from a contact list. Only contacts that are not in use by any campaign will be deleted
 func DeleteOutboundContactlistContacts(
 	ctx context.Context,
 	c *client.Client,
@@ -138,7 +147,8 @@ func DeleteOutboundContactlistContacts(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundContactlistfilter: Delete Contact List Filter
+// DeleteOutboundContactlistfilter calls the DELETE /api/v2/outbound/contactlistfilters/{contactListFilterId} endpoint.
+// Delete Contact List Filter
 func DeleteOutboundContactlistfilter(
 	ctx context.Context,
 	c *client.Client,
@@ -151,7 +161,8 @@ func DeleteOutboundContactlistfilter(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundContactlists: Delete multiple contact lists.
+// DeleteOutboundContactlists calls the DELETE /api/v2/outbound/contactlists endpoint.
+// Delete multiple contact lists.
 func DeleteOutboundContactlists(
 	ctx context.Context,
 	c *client.Client,
@@ -168,7 +179,8 @@ func DeleteOutboundContactlists(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundContactlisttemplate: Delete Contact List Template
+// DeleteOutboundContactlisttemplate calls the DELETE /api/v2/outbound/contactlisttemplates/{contactListTemplateId} endpoint.
+// Delete Contact List Template
 func DeleteOutboundContactlisttemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -181,7 +193,8 @@ func DeleteOutboundContactlisttemplate(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundContactlisttemplates: Delete multiple contact list templates.
+// DeleteOutboundContactlisttemplates calls the DELETE /api/v2/outbound/contactlisttemplates endpoint.
+// Delete multiple contact list templates.
 func DeleteOutboundContactlisttemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -198,7 +211,8 @@ func DeleteOutboundContactlisttemplates(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundDigitalruleset: Delete an Outbound Digital Rule Set
+// DeleteOutboundDigitalruleset calls the DELETE /api/v2/outbound/digitalrulesets/{digitalRuleSetId} endpoint.
+// Delete an Outbound Digital Rule Set
 func DeleteOutboundDigitalruleset(
 	ctx context.Context,
 	c *client.Client,
@@ -211,7 +225,8 @@ func DeleteOutboundDigitalruleset(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundDnclist: Delete dialer DNC list
+// DeleteOutboundDnclist calls the DELETE /api/v2/outbound/dnclists/{dncListId} endpoint.
+// Delete dialer DNC list
 func DeleteOutboundDnclist(
 	ctx context.Context,
 	c *client.Client,
@@ -228,7 +243,8 @@ type DeleteOutboundDnclistCustomexclusioncolumnsOptions struct {
 	ExpiredOnly *bool
 }
 
-// DeleteOutboundDnclistCustomexclusioncolumns: Deletes all or expired custom exclusion column entries from a DNC list.
+// DeleteOutboundDnclistCustomexclusioncolumns calls the DELETE /api/v2/outbound/dnclists/{dncListId}/customexclusioncolumns endpoint.
+// Deletes all or expired custom exclusion column entries from a DNC list.
 //
 // This operation is only for Internal DNC lists of custom exclusion column entries
 func DeleteOutboundDnclistCustomexclusioncolumns(
@@ -253,7 +269,8 @@ type DeleteOutboundDnclistEmailaddressesOptions struct {
 	ExpiredOnly *bool
 }
 
-// DeleteOutboundDnclistEmailaddresses: Deletes all or expired email addresses from a DNC list.
+// DeleteOutboundDnclistEmailaddresses calls the DELETE /api/v2/outbound/dnclists/{dncListId}/emailaddresses endpoint.
+// Deletes all or expired email addresses from a DNC list.
 //
 // This operation is Only for Internal DNC lists of email addresses
 func DeleteOutboundDnclistEmailaddresses(
@@ -278,7 +295,8 @@ type DeleteOutboundDnclistPhonenumbersOptions struct {
 	ExpiredOnly *bool
 }
 
-// DeleteOutboundDnclistPhonenumbers: Deletes all or expired phone numbers from a DNC list.
+// DeleteOutboundDnclistPhonenumbers calls the DELETE /api/v2/outbound/dnclists/{dncListId}/phonenumbers endpoint.
+// Deletes all or expired phone numbers from a DNC list.
 //
 // This operation is Only for Internal DNC lists of phone numbers
 func DeleteOutboundDnclistPhonenumbers(
@@ -303,7 +321,8 @@ type DeleteOutboundDnclistWhatsappnumbersOptions struct {
 	ExpiredOnly *bool
 }
 
-// DeleteOutboundDnclistWhatsappnumbers: Deletes all or expired whatsApp numbers from a DNC list.
+// DeleteOutboundDnclistWhatsappnumbers calls the DELETE /api/v2/outbound/dnclists/{dncListId}/whatsappnumbers endpoint.
+// Deletes all or expired whatsApp numbers from a DNC list.
 //
 // This operation is only for Internal DNC lists of whatsApp numbers
 func DeleteOutboundDnclistWhatsappnumbers(
@@ -324,7 +343,8 @@ func DeleteOutboundDnclistWhatsappnumbers(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundFilespecificationtemplate: Delete File Specification Template
+// DeleteOutboundFilespecificationtemplate calls the DELETE /api/v2/outbound/filespecificationtemplates/{fileSpecificationTemplateId} endpoint.
+// Delete File Specification Template
 func DeleteOutboundFilespecificationtemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -337,7 +357,8 @@ func DeleteOutboundFilespecificationtemplate(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundFilespecificationtemplatesBulk: Delete multiple file specification templates.
+// DeleteOutboundFilespecificationtemplatesBulk calls the DELETE /api/v2/outbound/filespecificationtemplates/bulk endpoint.
+// Delete multiple file specification templates.
 func DeleteOutboundFilespecificationtemplatesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -354,7 +375,8 @@ func DeleteOutboundFilespecificationtemplatesBulk(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundImporttemplate: Delete Import Template
+// DeleteOutboundImporttemplate calls the DELETE /api/v2/outbound/importtemplates/{importTemplateId} endpoint.
+// Delete Import Template
 func DeleteOutboundImporttemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -367,7 +389,8 @@ func DeleteOutboundImporttemplate(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundImporttemplates: Delete multiple import templates.
+// DeleteOutboundImporttemplates calls the DELETE /api/v2/outbound/importtemplates endpoint.
+// Delete multiple import templates.
 func DeleteOutboundImporttemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -384,7 +407,8 @@ func DeleteOutboundImporttemplates(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundMessagingcampaign: Delete an Outbound Messaging Campaign
+// DeleteOutboundMessagingcampaign calls the DELETE /api/v2/outbound/messagingcampaigns/{messagingCampaignId} endpoint.
+// Delete an Outbound Messaging Campaign
 func DeleteOutboundMessagingcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -401,7 +425,8 @@ func DeleteOutboundMessagingcampaign(
 	return out, nil
 }
 
-// DeleteOutboundMessagingcampaignProgress: Reset messaging campaign progress and recycle the messaging campaign
+// DeleteOutboundMessagingcampaignProgress calls the DELETE /api/v2/outbound/messagingcampaigns/{messagingCampaignId}/progress endpoint.
+// Reset messaging campaign progress and recycle the messaging campaign
 //
 // Documented permissions are applicable based on campaign type.
 func DeleteOutboundMessagingcampaignProgress(
@@ -416,7 +441,8 @@ func DeleteOutboundMessagingcampaignProgress(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundRuleset: Delete a Rule Set.
+// DeleteOutboundRuleset calls the DELETE /api/v2/outbound/rulesets/{ruleSetId} endpoint.
+// Delete a Rule Set.
 func DeleteOutboundRuleset(
 	ctx context.Context,
 	c *client.Client,
@@ -429,7 +455,8 @@ func DeleteOutboundRuleset(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundSchedulesCampaign: Delete a dialer campaign schedule.
+// DeleteOutboundSchedulesCampaign calls the DELETE /api/v2/outbound/schedules/campaigns/{campaignId} endpoint.
+// Delete a dialer campaign schedule.
 func DeleteOutboundSchedulesCampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -442,7 +469,8 @@ func DeleteOutboundSchedulesCampaign(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundSchedulesEmailcampaign: Delete an email campaign schedule.
+// DeleteOutboundSchedulesEmailcampaign calls the DELETE /api/v2/outbound/schedules/emailcampaigns/{emailCampaignId} endpoint.
+// Delete an email campaign schedule.
 func DeleteOutboundSchedulesEmailcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -455,7 +483,8 @@ func DeleteOutboundSchedulesEmailcampaign(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundSchedulesMessagingcampaign: Delete a messaging campaign schedule.
+// DeleteOutboundSchedulesMessagingcampaign calls the DELETE /api/v2/outbound/schedules/messagingcampaigns/{messagingCampaignId} endpoint.
+// Delete a messaging campaign schedule.
 func DeleteOutboundSchedulesMessagingcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -468,7 +497,8 @@ func DeleteOutboundSchedulesMessagingcampaign(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundSchedulesSequence: Delete a dialer sequence schedule.
+// DeleteOutboundSchedulesSequence calls the DELETE /api/v2/outbound/schedules/sequences/{sequenceId} endpoint.
+// Delete a dialer sequence schedule.
 func DeleteOutboundSchedulesSequence(
 	ctx context.Context,
 	c *client.Client,
@@ -481,7 +511,8 @@ func DeleteOutboundSchedulesSequence(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundSchedulesWhatsappcampaign: Delete a WhatsApp campaign schedule.
+// DeleteOutboundSchedulesWhatsappcampaign calls the DELETE /api/v2/outbound/schedules/whatsappcampaigns/{whatsAppCampaignId} endpoint.
+// Delete a WhatsApp campaign schedule.
 func DeleteOutboundSchedulesWhatsappcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -494,7 +525,8 @@ func DeleteOutboundSchedulesWhatsappcampaign(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteOutboundSequence: Delete a dialer campaign sequence.
+// DeleteOutboundSequence calls the DELETE /api/v2/outbound/sequences/{sequenceId} endpoint.
+// Delete a dialer campaign sequence.
 func DeleteOutboundSequence(
 	ctx context.Context,
 	c *client.Client,
@@ -507,7 +539,8 @@ func DeleteOutboundSequence(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetOutboundAttemptlimit: Get attempt limits
+// GetOutboundAttemptlimit calls the GET /api/v2/outbound/attemptlimits/{attemptLimitsId} endpoint.
+// Get attempt limits
 func GetOutboundAttemptlimit(
 	ctx context.Context,
 	c *client.Client,
@@ -534,7 +567,8 @@ type GetOutboundAttemptlimitsOptions struct {
 	SortOrder        *string
 }
 
-// GetOutboundAttemptlimits: Query attempt limits list
+// GetOutboundAttemptlimits calls the GET /api/v2/outbound/attemptlimits endpoint.
+// Query attempt limits list
 func GetOutboundAttemptlimits(
 	ctx context.Context,
 	c *client.Client,
@@ -573,7 +607,8 @@ func GetOutboundAttemptlimits(
 	return out, nil
 }
 
-// GetOutboundCallabletimeset: Get callable time set
+// GetOutboundCallabletimeset calls the GET /api/v2/outbound/callabletimesets/{callableTimeSetId} endpoint.
+// Get callable time set
 func GetOutboundCallabletimeset(
 	ctx context.Context,
 	c *client.Client,
@@ -600,7 +635,8 @@ type GetOutboundCallabletimesetsOptions struct {
 	SortOrder        *string
 }
 
-// GetOutboundCallabletimesets: Query callable time set list
+// GetOutboundCallabletimesets calls the GET /api/v2/outbound/callabletimesets endpoint.
+// Query callable time set list
 func GetOutboundCallabletimesets(
 	ctx context.Context,
 	c *client.Client,
@@ -639,7 +675,8 @@ func GetOutboundCallabletimesets(
 	return out, nil
 }
 
-// GetOutboundCallanalysisresponseset: Get a dialer call analysis response set.
+// GetOutboundCallanalysisresponseset calls the GET /api/v2/outbound/callanalysisresponsesets/{callAnalysisSetId} endpoint.
+// Get a dialer call analysis response set.
 func GetOutboundCallanalysisresponseset(
 	ctx context.Context,
 	c *client.Client,
@@ -666,7 +703,8 @@ type GetOutboundCallanalysisresponsesetsOptions struct {
 	SortOrder        *string
 }
 
-// GetOutboundCallanalysisresponsesets: Query a list of dialer call analysis response sets.
+// GetOutboundCallanalysisresponsesets calls the GET /api/v2/outbound/callanalysisresponsesets endpoint.
+// Query a list of dialer call analysis response sets.
 func GetOutboundCallanalysisresponsesets(
 	ctx context.Context,
 	c *client.Client,
@@ -705,7 +743,8 @@ func GetOutboundCallanalysisresponsesets(
 	return out, nil
 }
 
-// GetOutboundCampaign: Get dialer campaign.
+// GetOutboundCampaign calls the GET /api/v2/outbound/campaigns/{campaignId} endpoint.
+// Get dialer campaign.
 func GetOutboundCampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -722,7 +761,8 @@ func GetOutboundCampaign(
 	return out, nil
 }
 
-// GetOutboundCampaignAgentownedmappingpreviewResults: Get a preview of how agents will be mapped to this campaign's contact list.
+// GetOutboundCampaignAgentownedmappingpreviewResults calls the GET /api/v2/outbound/campaigns/{campaignId}/agentownedmappingpreview/results endpoint.
+// Get a preview of how agents will be mapped to this campaign's contact list.
 func GetOutboundCampaignAgentownedmappingpreviewResults(
 	ctx context.Context,
 	c *client.Client,
@@ -739,7 +779,8 @@ func GetOutboundCampaignAgentownedmappingpreviewResults(
 	return out, nil
 }
 
-// GetOutboundCampaignDiagnostics: Get campaign diagnostics
+// GetOutboundCampaignDiagnostics calls the GET /api/v2/outbound/campaigns/{campaignId}/diagnostics endpoint.
+// Get campaign diagnostics
 func GetOutboundCampaignDiagnostics(
 	ctx context.Context,
 	c *client.Client,
@@ -756,7 +797,8 @@ func GetOutboundCampaignDiagnostics(
 	return out, nil
 }
 
-// GetOutboundCampaignInteractions: Get dialer campaign interactions.
+// GetOutboundCampaignInteractions calls the GET /api/v2/outbound/campaigns/{campaignId}/interactions endpoint.
+// Get dialer campaign interactions.
 func GetOutboundCampaignInteractions(
 	ctx context.Context,
 	c *client.Client,
@@ -782,7 +824,8 @@ type GetOutboundCampaignLinedistributionOptions struct {
 	OutboundLineCount          *int
 }
 
-// GetOutboundCampaignLinedistribution: Get line distribution information for campaigns using same Edge Group or Site as given campaign
+// GetOutboundCampaignLinedistribution calls the GET /api/v2/outbound/campaigns/{campaignId}/linedistribution endpoint.
+// Get line distribution information for campaigns using same Edge Group or Site as given campaign
 func GetOutboundCampaignLinedistribution(
 	ctx context.Context,
 	c *client.Client,
@@ -820,7 +863,8 @@ func GetOutboundCampaignLinedistribution(
 	return out, nil
 }
 
-// GetOutboundCampaignProgress: Get campaign progress
+// GetOutboundCampaignProgress calls the GET /api/v2/outbound/campaigns/{campaignId}/progress endpoint.
+// Get campaign progress
 func GetOutboundCampaignProgress(
 	ctx context.Context,
 	c *client.Client,
@@ -842,7 +886,8 @@ type GetOutboundCampaignSkillcombinationsOptions struct {
 	PageSize   *int
 }
 
-// GetOutboundCampaignSkillcombinations: Get the remaining and total contact count for each skill combination in a skills campaign
+// GetOutboundCampaignSkillcombinations calls the GET /api/v2/outbound/campaigns/{campaignId}/skillcombinations endpoint.
+// Get the remaining and total contact count for each skill combination in a skills campaign
 func GetOutboundCampaignSkillcombinations(
 	ctx context.Context,
 	c *client.Client,
@@ -868,7 +913,8 @@ func GetOutboundCampaignSkillcombinations(
 	return out, nil
 }
 
-// GetOutboundCampaignStats: Get statistics about a Dialer Campaign
+// GetOutboundCampaignStats calls the GET /api/v2/outbound/campaigns/{campaignId}/stats endpoint.
+// Get statistics about a Dialer Campaign
 func GetOutboundCampaignStats(
 	ctx context.Context,
 	c *client.Client,
@@ -885,7 +931,8 @@ func GetOutboundCampaignStats(
 	return out, nil
 }
 
-// GetOutboundCampaignrule: Get Campaign Rule
+// GetOutboundCampaignrule calls the GET /api/v2/outbound/campaignrules/{campaignRuleId} endpoint.
+// Get Campaign Rule
 func GetOutboundCampaignrule(
 	ctx context.Context,
 	c *client.Client,
@@ -912,7 +959,8 @@ type GetOutboundCampaignrulesOptions struct {
 	SortOrder        *string
 }
 
-// GetOutboundCampaignrules: Query Campaign Rule list
+// GetOutboundCampaignrules calls the GET /api/v2/outbound/campaignrules endpoint.
+// Query Campaign Rule list
 func GetOutboundCampaignrules(
 	ctx context.Context,
 	c *client.Client,
@@ -967,7 +1015,8 @@ type GetOutboundCampaignsOptions struct {
 	SortOrder                 *string
 }
 
-// GetOutboundCampaigns: Query a list of dialer campaigns.
+// GetOutboundCampaigns calls the GET /api/v2/outbound/campaigns endpoint.
+// Query a list of dialer campaigns.
 func GetOutboundCampaigns(
 	ctx context.Context,
 	c *client.Client,
@@ -1038,7 +1087,8 @@ type GetOutboundCampaignsAllOptions struct {
 	SortOrder  *string
 }
 
-// GetOutboundCampaignsAll: Query across all types of campaigns by division
+// GetOutboundCampaignsAll calls the GET /api/v2/outbound/campaigns/all endpoint.
+// Query across all types of campaigns by division
 func GetOutboundCampaignsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -1093,7 +1143,8 @@ type GetOutboundCampaignsAllDivisionviewsOptions struct {
 	SortOrder  *string
 }
 
-// GetOutboundCampaignsAllDivisionviews: Query across all types of campaigns
+// GetOutboundCampaignsAllDivisionviews calls the GET /api/v2/outbound/campaigns/all/divisionviews endpoint.
+// Query across all types of campaigns
 func GetOutboundCampaignsAllDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1138,7 +1189,8 @@ func GetOutboundCampaignsAllDivisionviews(
 	return out, nil
 }
 
-// GetOutboundCampaignsDivisionview: Get a basic Campaign information object
+// GetOutboundCampaignsDivisionview calls the GET /api/v2/outbound/campaigns/divisionviews/{campaignId} endpoint.
+// Get a basic Campaign information object
 //
 // This returns a simplified version of a Campaign, consisting of name and division.
 func GetOutboundCampaignsDivisionview(
@@ -1167,7 +1219,8 @@ type GetOutboundCampaignsDivisionviewsOptions struct {
 	SortOrder  *string
 }
 
-// GetOutboundCampaignsDivisionviews: Query a list of basic Campaign information objects
+// GetOutboundCampaignsDivisionviews calls the GET /api/v2/outbound/campaigns/divisionviews endpoint.
+// Query a list of basic Campaign information objects
 //
 // This returns a simplified version of a Campaign, consisting of name and division.
 func GetOutboundCampaignsDivisionviews(
@@ -1215,7 +1268,8 @@ type GetOutboundContactlistOptions struct {
 	IncludeSize         *bool
 }
 
-// GetOutboundContactlist: Get a dialer contact list.
+// GetOutboundContactlist calls the GET /api/v2/outbound/contactlists/{contactListId} endpoint.
+// Get a dialer contact list.
 func GetOutboundContactlist(
 	ctx context.Context,
 	c *client.Client,
@@ -1241,7 +1295,8 @@ func GetOutboundContactlist(
 	return out, nil
 }
 
-// GetOutboundContactlistContact: Get a contact.
+// GetOutboundContactlistContact calls the GET /api/v2/outbound/contactlists/{contactListId}/contacts/{contactId} endpoint.
+// Get a contact.
 func GetOutboundContactlistContact(
 	ctx context.Context,
 	c *client.Client,
@@ -1260,7 +1315,8 @@ func GetOutboundContactlistContact(
 	return out, nil
 }
 
-// GetOutboundContactlistContactsBulkJob: Get bulk operation job.
+// GetOutboundContactlistContactsBulkJob calls the GET /api/v2/outbound/contactlists/{contactListId}/contacts/bulk/jobs/{jobId} endpoint.
+// Get bulk operation job.
 func GetOutboundContactlistContactsBulkJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1279,7 +1335,8 @@ func GetOutboundContactlistContactsBulkJob(
 	return out, nil
 }
 
-// GetOutboundContactlistContactsBulkJobs: Get 10 most recent bulk operation jobs associated with contact list.
+// GetOutboundContactlistContactsBulkJobs calls the GET /api/v2/outbound/contactlists/{contactListId}/contacts/bulk/jobs endpoint.
+// Get 10 most recent bulk operation jobs associated with contact list.
 func GetOutboundContactlistContactsBulkJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1300,7 +1357,8 @@ type GetOutboundContactlistExportOptions struct {
 	Download *string
 }
 
-// GetOutboundContactlistExport: Get the URI of a contact list export.
+// GetOutboundContactlistExport calls the GET /api/v2/outbound/contactlists/{contactListId}/export endpoint.
+// Get the URI of a contact list export.
 func GetOutboundContactlistExport(
 	ctx context.Context,
 	c *client.Client,
@@ -1323,7 +1381,8 @@ func GetOutboundContactlistExport(
 	return out, nil
 }
 
-// GetOutboundContactlistImportstatus: Get dialer contactList import status.
+// GetOutboundContactlistImportstatus calls the GET /api/v2/outbound/contactlists/{contactListId}/importstatus endpoint.
+// Get dialer contactList import status.
 func GetOutboundContactlistImportstatus(
 	ctx context.Context,
 	c *client.Client,
@@ -1340,7 +1399,8 @@ func GetOutboundContactlistImportstatus(
 	return out, nil
 }
 
-// GetOutboundContactlistTimezonemappingpreview: Preview the result of applying Automatic Time Zone Mapping to a contact list
+// GetOutboundContactlistTimezonemappingpreview calls the GET /api/v2/outbound/contactlists/{contactListId}/timezonemappingpreview endpoint.
+// Preview the result of applying Automatic Time Zone Mapping to a contact list
 func GetOutboundContactlistTimezonemappingpreview(
 	ctx context.Context,
 	c *client.Client,
@@ -1357,7 +1417,8 @@ func GetOutboundContactlistTimezonemappingpreview(
 	return out, nil
 }
 
-// GetOutboundContactlistfilter: Get Contact list filter
+// GetOutboundContactlistfilter calls the GET /api/v2/outbound/contactlistfilters/{contactListFilterId} endpoint.
+// Get Contact list filter
 func GetOutboundContactlistfilter(
 	ctx context.Context,
 	c *client.Client,
@@ -1385,7 +1446,8 @@ type GetOutboundContactlistfiltersOptions struct {
 	ContactListId    *string
 }
 
-// GetOutboundContactlistfilters: Query Contact list filters
+// GetOutboundContactlistfilters calls the GET /api/v2/outbound/contactlistfilters endpoint.
+// Query Contact list filters
 func GetOutboundContactlistfilters(
 	ctx context.Context,
 	c *client.Client,
@@ -1443,7 +1505,8 @@ type GetOutboundContactlistsOptions struct {
 	SortOrder           *string
 }
 
-// GetOutboundContactlists: Query a list of contact lists.
+// GetOutboundContactlists calls the GET /api/v2/outbound/contactlists endpoint.
+// Query a list of contact lists.
 //
 // Any ContactList field can be used as a query parameter to filter results. Multiple values can be specified for a field, and filter type prefixes can be used inline. Example: dateCreated=greaterthan:2025-01-01T00:00:00.000Z&dateCreated=lessthan:2027-01-01T00:00:00.000Z. See https://developer.genesys.cloud/routing/outbound/filter-type for available filter types.
 func GetOutboundContactlists(
@@ -1513,7 +1576,8 @@ type GetOutboundContactlistsDivisionviewOptions struct {
 	IncludeSize         *bool
 }
 
-// GetOutboundContactlistsDivisionview: Get a basic ContactList information object
+// GetOutboundContactlistsDivisionview calls the GET /api/v2/outbound/contactlists/divisionviews/{contactListId} endpoint.
+// Get a basic ContactList information object
 //
 // This returns a simplified version of a ContactList, consisting of the name, division, column names, phone columns, import status, and size.
 func GetOutboundContactlistsDivisionview(
@@ -1553,7 +1617,8 @@ type GetOutboundContactlistsDivisionviewsOptions struct {
 	SortOrder           *string
 }
 
-// GetOutboundContactlistsDivisionviews: Query a list of simplified contact list objects.
+// GetOutboundContactlistsDivisionviews calls the GET /api/v2/outbound/contactlists/divisionviews endpoint.
+// Query a list of simplified contact list objects.
 //
 // This return a simplified version of contact lists, consisting of the name, division, column names, phone columns, import status, and size.
 func GetOutboundContactlistsDivisionviews(
@@ -1602,7 +1667,8 @@ func GetOutboundContactlistsDivisionviews(
 	return out, nil
 }
 
-// GetOutboundContactlisttemplate: Get Contact List Template
+// GetOutboundContactlisttemplate calls the GET /api/v2/outbound/contactlisttemplates/{contactListTemplateId} endpoint.
+// Get Contact List Template
 func GetOutboundContactlisttemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -1630,7 +1696,8 @@ type GetOutboundContactlisttemplatesOptions struct {
 	SortOrder        *string
 }
 
-// GetOutboundContactlisttemplates: Query a list of contact list templates
+// GetOutboundContactlisttemplates calls the GET /api/v2/outbound/contactlisttemplates endpoint.
+// Query a list of contact list templates
 func GetOutboundContactlisttemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -1672,7 +1739,8 @@ func GetOutboundContactlisttemplates(
 	return out, nil
 }
 
-// GetOutboundDiagnosticsCampaignCurrentstate: Get current state for a campaign
+// GetOutboundDiagnosticsCampaignCurrentstate calls the GET /api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate endpoint.
+// Get current state for a campaign
 func GetOutboundDiagnosticsCampaignCurrentstate(
 	ctx context.Context,
 	c *client.Client,
@@ -1689,7 +1757,8 @@ func GetOutboundDiagnosticsCampaignCurrentstate(
 	return out, nil
 }
 
-// GetOutboundDiagnosticsCampaignSummary: Get diagnostic summary for a single campaign
+// GetOutboundDiagnosticsCampaignSummary calls the GET /api/v2/outbound/diagnostics/campaigns/{campaignId}/summary endpoint.
+// Get diagnostic summary for a single campaign
 func GetOutboundDiagnosticsCampaignSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -1714,7 +1783,8 @@ func GetOutboundDiagnosticsCampaignSummary(
 	return out, nil
 }
 
-// GetOutboundDigitalruleset: Get an Outbound Digital Rule Set
+// GetOutboundDigitalruleset calls the GET /api/v2/outbound/digitalrulesets/{digitalRuleSetId} endpoint.
+// Get an Outbound Digital Rule Set
 func GetOutboundDigitalruleset(
 	ctx context.Context,
 	c *client.Client,
@@ -1740,7 +1810,8 @@ type GetOutboundDigitalrulesetsOptions struct {
 	Id         []string
 }
 
-// GetOutboundDigitalrulesets: Query a list of Outbound Digital Rule Sets
+// GetOutboundDigitalrulesets calls the GET /api/v2/outbound/digitalrulesets endpoint.
+// Query a list of Outbound Digital Rule Sets
 func GetOutboundDigitalrulesets(
 	ctx context.Context,
 	c *client.Client,
@@ -1783,7 +1854,8 @@ type GetOutboundDnclistOptions struct {
 	IncludeSize         *bool
 }
 
-// GetOutboundDnclist: Get dialer DNC list
+// GetOutboundDnclist calls the GET /api/v2/outbound/dnclists/{dncListId} endpoint.
+// Get dialer DNC list
 func GetOutboundDnclist(
 	ctx context.Context,
 	c *client.Client,
@@ -1813,7 +1885,8 @@ type GetOutboundDnclistExportOptions struct {
 	Download *string
 }
 
-// GetOutboundDnclistExport: Get the URI of a DNC list export.
+// GetOutboundDnclistExport calls the GET /api/v2/outbound/dnclists/{dncListId}/export endpoint.
+// Get the URI of a DNC list export.
 func GetOutboundDnclistExport(
 	ctx context.Context,
 	c *client.Client,
@@ -1836,7 +1909,8 @@ func GetOutboundDnclistExport(
 	return out, nil
 }
 
-// GetOutboundDnclistImportstatus: Get dialer dncList import status.
+// GetOutboundDnclistImportstatus calls the GET /api/v2/outbound/dnclists/{dncListId}/importstatus endpoint.
+// Get dialer dncList import status.
 func GetOutboundDnclistImportstatus(
 	ctx context.Context,
 	c *client.Client,
@@ -1867,7 +1941,8 @@ type GetOutboundDnclistsOptions struct {
 	SortOrder           *string
 }
 
-// GetOutboundDnclists: Query dialer DNC lists
+// GetOutboundDnclists calls the GET /api/v2/outbound/dnclists endpoint.
+// Query dialer DNC lists
 func GetOutboundDnclists(
 	ctx context.Context,
 	c *client.Client,
@@ -1925,7 +2000,8 @@ type GetOutboundDnclistsDivisionviewOptions struct {
 	IncludeSize         *bool
 }
 
-// GetOutboundDnclistsDivisionview: Get a basic DncList information object
+// GetOutboundDnclistsDivisionview calls the GET /api/v2/outbound/dnclists/divisionviews/{dncListId} endpoint.
+// Get a basic DncList information object
 //
 // This returns a simplified version of a DncList, consisting of the name, division, import status, and size.
 func GetOutboundDnclistsDivisionview(
@@ -1966,7 +2042,8 @@ type GetOutboundDnclistsDivisionviewsOptions struct {
 	SortOrder           *string
 }
 
-// GetOutboundDnclistsDivisionviews: Query a list of simplified dnc list objects.
+// GetOutboundDnclistsDivisionviews calls the GET /api/v2/outbound/dnclists/divisionviews endpoint.
+// Query a list of simplified dnc list objects.
 //
 // This return a simplified version of dnc lists, consisting of the name, division, import status, and size.
 func GetOutboundDnclistsDivisionviews(
@@ -2018,7 +2095,8 @@ func GetOutboundDnclistsDivisionviews(
 	return out, nil
 }
 
-// GetOutboundEvent: Get Dialer Event
+// GetOutboundEvent calls the GET /api/v2/outbound/events/{eventId} endpoint.
+// Get Dialer Event
 func GetOutboundEvent(
 	ctx context.Context,
 	c *client.Client,
@@ -2045,7 +2123,8 @@ type GetOutboundEventsOptions struct {
 	SortOrder  *string
 }
 
-// GetOutboundEvents: Query Event Logs
+// GetOutboundEvents calls the GET /api/v2/outbound/events endpoint.
+// Query Event Logs
 func GetOutboundEvents(
 	ctx context.Context,
 	c *client.Client,
@@ -2084,7 +2163,8 @@ func GetOutboundEvents(
 	return out, nil
 }
 
-// GetOutboundFilespecificationtemplate: Get File Specification Template
+// GetOutboundFilespecificationtemplate calls the GET /api/v2/outbound/filespecificationtemplates/{fileSpecificationTemplateId} endpoint.
+// Get File Specification Template
 func GetOutboundFilespecificationtemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -2111,7 +2191,8 @@ type GetOutboundFilespecificationtemplatesOptions struct {
 	SortOrder        *string
 }
 
-// GetOutboundFilespecificationtemplates: Query File Specification Templates
+// GetOutboundFilespecificationtemplates calls the GET /api/v2/outbound/filespecificationtemplates endpoint.
+// Query File Specification Templates
 func GetOutboundFilespecificationtemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -2154,7 +2235,8 @@ type GetOutboundImporttemplateOptions struct {
 	IncludeImportStatus *bool
 }
 
-// GetOutboundImporttemplate: Get Import Template
+// GetOutboundImporttemplate calls the GET /api/v2/outbound/importtemplates/{importTemplateId} endpoint.
+// Get Import Template
 func GetOutboundImporttemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -2181,7 +2263,8 @@ type GetOutboundImporttemplateImportstatusOptions struct {
 	ListNamePrefix *string
 }
 
-// GetOutboundImporttemplateImportstatus: Get the import status for an import template.
+// GetOutboundImporttemplateImportstatus calls the GET /api/v2/outbound/importtemplates/{importTemplateId}/importstatus endpoint.
+// Get the import status for an import template.
 func GetOutboundImporttemplateImportstatus(
 	ctx context.Context,
 	c *client.Client,
@@ -2216,7 +2299,8 @@ type GetOutboundImporttemplatesOptions struct {
 	ContactListTemplateId *string
 }
 
-// GetOutboundImporttemplates: Query Import Templates
+// GetOutboundImporttemplates calls the GET /api/v2/outbound/importtemplates endpoint.
+// Query Import Templates
 func GetOutboundImporttemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -2261,7 +2345,8 @@ func GetOutboundImporttemplates(
 	return out, nil
 }
 
-// GetOutboundMessagingcampaign: Get an Outbound Messaging Campaign
+// GetOutboundMessagingcampaign calls the GET /api/v2/outbound/messagingcampaigns/{messagingCampaignId} endpoint.
+// Get an Outbound Messaging Campaign
 func GetOutboundMessagingcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -2278,7 +2363,8 @@ func GetOutboundMessagingcampaign(
 	return out, nil
 }
 
-// GetOutboundMessagingcampaignDiagnostics: Get messaging campaign diagnostics
+// GetOutboundMessagingcampaignDiagnostics calls the GET /api/v2/outbound/messagingcampaigns/{messagingCampaignId}/diagnostics endpoint.
+// Get messaging campaign diagnostics
 func GetOutboundMessagingcampaignDiagnostics(
 	ctx context.Context,
 	c *client.Client,
@@ -2295,7 +2381,8 @@ func GetOutboundMessagingcampaignDiagnostics(
 	return out, nil
 }
 
-// GetOutboundMessagingcampaignProgress: Get messaging campaign's progress
+// GetOutboundMessagingcampaignProgress calls the GET /api/v2/outbound/messagingcampaigns/{messagingCampaignId}/progress endpoint.
+// Get messaging campaign's progress
 func GetOutboundMessagingcampaignProgress(
 	ctx context.Context,
 	c *client.Client,
@@ -2328,7 +2415,8 @@ type GetOutboundMessagingcampaignsOptions struct {
 	RuleSetIds           []string
 }
 
-// GetOutboundMessagingcampaigns: Query a list of Messaging Campaigns
+// GetOutboundMessagingcampaigns calls the GET /api/v2/outbound/messagingcampaigns endpoint.
+// Query a list of Messaging Campaigns
 func GetOutboundMessagingcampaigns(
 	ctx context.Context,
 	c *client.Client,
@@ -2391,7 +2479,8 @@ func GetOutboundMessagingcampaigns(
 	return out, nil
 }
 
-// GetOutboundMessagingcampaignsDivisionview: Get a basic Messaging Campaign information object
+// GetOutboundMessagingcampaignsDivisionview calls the GET /api/v2/outbound/messagingcampaigns/divisionviews/{messagingCampaignId} endpoint.
+// Get a basic Messaging Campaign information object
 //
 // This returns a simplified version of a Messaging Campaign, consisting of id, name, and division.
 func GetOutboundMessagingcampaignsDivisionview(
@@ -2422,7 +2511,8 @@ type GetOutboundMessagingcampaignsDivisionviewsOptions struct {
 	CampaignStatus       *string
 }
 
-// GetOutboundMessagingcampaignsDivisionviews: Query a list of basic Messaging Campaign information objects
+// GetOutboundMessagingcampaignsDivisionviews calls the GET /api/v2/outbound/messagingcampaigns/divisionviews endpoint.
+// Query a list of basic Messaging Campaign information objects
 //
 // This returns a listing of simplified Messaging Campaigns, each consisting of id, name, and division.
 func GetOutboundMessagingcampaignsDivisionviews(
@@ -2471,7 +2561,8 @@ func GetOutboundMessagingcampaignsDivisionviews(
 	return out, nil
 }
 
-// GetOutboundRuleset: Get a Rule Set by ID.
+// GetOutboundRuleset calls the GET /api/v2/outbound/rulesets/{ruleSetId} endpoint.
+// Get a Rule Set by ID.
 func GetOutboundRuleset(
 	ctx context.Context,
 	c *client.Client,
@@ -2498,7 +2589,8 @@ type GetOutboundRulesetsOptions struct {
 	SortOrder        *string
 }
 
-// GetOutboundRulesets: Query a list of Rule Sets.
+// GetOutboundRulesets calls the GET /api/v2/outbound/rulesets endpoint.
+// Query a list of Rule Sets.
 func GetOutboundRulesets(
 	ctx context.Context,
 	c *client.Client,
@@ -2537,7 +2629,8 @@ func GetOutboundRulesets(
 	return out, nil
 }
 
-// GetOutboundSchedulesCampaign: Get a dialer campaign schedule.
+// GetOutboundSchedulesCampaign calls the GET /api/v2/outbound/schedules/campaigns/{campaignId} endpoint.
+// Get a dialer campaign schedule.
 func GetOutboundSchedulesCampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -2554,7 +2647,8 @@ func GetOutboundSchedulesCampaign(
 	return out, nil
 }
 
-// GetOutboundSchedulesCampaigns: Query for a list of dialer campaign schedules.
+// GetOutboundSchedulesCampaigns calls the GET /api/v2/outbound/schedules/campaigns endpoint.
+// Query for a list of dialer campaign schedules.
 func GetOutboundSchedulesCampaigns(
 	ctx context.Context,
 	c *client.Client,
@@ -2569,7 +2663,8 @@ func GetOutboundSchedulesCampaigns(
 	return out, nil
 }
 
-// GetOutboundSchedulesEmailcampaign: Get an email campaign schedule.
+// GetOutboundSchedulesEmailcampaign calls the GET /api/v2/outbound/schedules/emailcampaigns/{emailCampaignId} endpoint.
+// Get an email campaign schedule.
 func GetOutboundSchedulesEmailcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -2586,7 +2681,8 @@ func GetOutboundSchedulesEmailcampaign(
 	return out, nil
 }
 
-// GetOutboundSchedulesEmailcampaigns: Query for a list of email campaign schedules.
+// GetOutboundSchedulesEmailcampaigns calls the GET /api/v2/outbound/schedules/emailcampaigns endpoint.
+// Query for a list of email campaign schedules.
 func GetOutboundSchedulesEmailcampaigns(
 	ctx context.Context,
 	c *client.Client,
@@ -2601,7 +2697,8 @@ func GetOutboundSchedulesEmailcampaigns(
 	return out, nil
 }
 
-// GetOutboundSchedulesMessagingcampaign: Get a messaging campaign schedule.
+// GetOutboundSchedulesMessagingcampaign calls the GET /api/v2/outbound/schedules/messagingcampaigns/{messagingCampaignId} endpoint.
+// Get a messaging campaign schedule.
 func GetOutboundSchedulesMessagingcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -2618,7 +2715,8 @@ func GetOutboundSchedulesMessagingcampaign(
 	return out, nil
 }
 
-// GetOutboundSchedulesMessagingcampaigns: Query for a list of messaging campaign schedules.
+// GetOutboundSchedulesMessagingcampaigns calls the GET /api/v2/outbound/schedules/messagingcampaigns endpoint.
+// Query for a list of messaging campaign schedules.
 func GetOutboundSchedulesMessagingcampaigns(
 	ctx context.Context,
 	c *client.Client,
@@ -2633,7 +2731,8 @@ func GetOutboundSchedulesMessagingcampaigns(
 	return out, nil
 }
 
-// GetOutboundSchedulesSequence: Get a dialer sequence schedule.
+// GetOutboundSchedulesSequence calls the GET /api/v2/outbound/schedules/sequences/{sequenceId} endpoint.
+// Get a dialer sequence schedule.
 func GetOutboundSchedulesSequence(
 	ctx context.Context,
 	c *client.Client,
@@ -2650,7 +2749,8 @@ func GetOutboundSchedulesSequence(
 	return out, nil
 }
 
-// GetOutboundSchedulesSequences: Query for a list of dialer sequence schedules.
+// GetOutboundSchedulesSequences calls the GET /api/v2/outbound/schedules/sequences endpoint.
+// Query for a list of dialer sequence schedules.
 func GetOutboundSchedulesSequences(
 	ctx context.Context,
 	c *client.Client,
@@ -2665,7 +2765,8 @@ func GetOutboundSchedulesSequences(
 	return out, nil
 }
 
-// GetOutboundSchedulesWhatsappcampaign: Get a WhatsApp campaign schedule.
+// GetOutboundSchedulesWhatsappcampaign calls the GET /api/v2/outbound/schedules/whatsappcampaigns/{whatsAppCampaignId} endpoint.
+// Get a WhatsApp campaign schedule.
 func GetOutboundSchedulesWhatsappcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -2682,7 +2783,8 @@ func GetOutboundSchedulesWhatsappcampaign(
 	return out, nil
 }
 
-// GetOutboundSchedulesWhatsappcampaigns: Query for a list of WhatsApp campaign schedules.
+// GetOutboundSchedulesWhatsappcampaigns calls the GET /api/v2/outbound/schedules/whatsappcampaigns endpoint.
+// Query for a list of WhatsApp campaign schedules.
 func GetOutboundSchedulesWhatsappcampaigns(
 	ctx context.Context,
 	c *client.Client,
@@ -2697,7 +2799,8 @@ func GetOutboundSchedulesWhatsappcampaigns(
 	return out, nil
 }
 
-// GetOutboundSequence: Get a dialer campaign sequence.
+// GetOutboundSequence calls the GET /api/v2/outbound/sequences/{sequenceId} endpoint.
+// Get a dialer campaign sequence.
 func GetOutboundSequence(
 	ctx context.Context,
 	c *client.Client,
@@ -2724,7 +2827,8 @@ type GetOutboundSequencesOptions struct {
 	SortOrder        *string
 }
 
-// GetOutboundSequences: Query a list of dialer campaign sequences.
+// GetOutboundSequences calls the GET /api/v2/outbound/sequences endpoint.
+// Query a list of dialer campaign sequences.
 func GetOutboundSequences(
 	ctx context.Context,
 	c *client.Client,
@@ -2763,7 +2867,8 @@ func GetOutboundSequences(
 	return out, nil
 }
 
-// GetOutboundSettings: Get the outbound settings for this organization
+// GetOutboundSettings calls the GET /api/v2/outbound/settings endpoint.
+// Get the outbound settings for this organization
 func GetOutboundSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2778,7 +2883,8 @@ func GetOutboundSettings(
 	return out, nil
 }
 
-// GetOutboundWrapupcodemappings: Get the Dialer wrap up code mapping.
+// GetOutboundWrapupcodemappings calls the GET /api/v2/outbound/wrapupcodemappings endpoint.
+// Get the Dialer wrap up code mapping.
 func GetOutboundWrapupcodemappings(
 	ctx context.Context,
 	c *client.Client,
@@ -2793,7 +2899,8 @@ func GetOutboundWrapupcodemappings(
 	return out, nil
 }
 
-// PatchOutboundCampaign: Update a campaign.
+// PatchOutboundCampaign calls the PATCH /api/v2/outbound/campaigns/{campaignId} endpoint.
+// Update a campaign.
 func PatchOutboundCampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -2807,7 +2914,8 @@ func PatchOutboundCampaign(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchOutboundDnclistCustomexclusioncolumns: Add entries to or delete entries from a DNC list.
+// PatchOutboundDnclistCustomexclusioncolumns calls the PATCH /api/v2/outbound/dnclists/{dncListId}/customexclusioncolumns endpoint.
+// Add entries to or delete entries from a DNC list.
 //
 // Only Internal DNC lists may be deleted from
 func PatchOutboundDnclistCustomexclusioncolumns(
@@ -2823,7 +2931,8 @@ func PatchOutboundDnclistCustomexclusioncolumns(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchOutboundDnclistEmailaddresses: Add emails to or Delete emails from a DNC list.
+// PatchOutboundDnclistEmailaddresses calls the PATCH /api/v2/outbound/dnclists/{dncListId}/emailaddresses endpoint.
+// Add emails to or Delete emails from a DNC list.
 //
 // Only Internal DNC lists may be added to or deleted from
 func PatchOutboundDnclistEmailaddresses(
@@ -2839,7 +2948,8 @@ func PatchOutboundDnclistEmailaddresses(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchOutboundDnclistPhonenumbers: Add numbers to or delete numbers from a DNC list.
+// PatchOutboundDnclistPhonenumbers calls the PATCH /api/v2/outbound/dnclists/{dncListId}/phonenumbers endpoint.
+// Add numbers to or delete numbers from a DNC list.
 //
 // Only Internal DNC lists may be added to deleted from
 func PatchOutboundDnclistPhonenumbers(
@@ -2855,7 +2965,8 @@ func PatchOutboundDnclistPhonenumbers(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchOutboundDnclistWhatsappnumbers: Add entries to or delete entries from a DNC list.
+// PatchOutboundDnclistWhatsappnumbers calls the PATCH /api/v2/outbound/dnclists/{dncListId}/whatsappnumbers endpoint.
+// Add entries to or delete entries from a DNC list.
 //
 // Only Internal DNC lists may be deleted from
 func PatchOutboundDnclistWhatsappnumbers(
@@ -2875,7 +2986,8 @@ type PatchOutboundSettingsOptions struct {
 	UseMaxCallsPerAgentDecimal *bool
 }
 
-// PatchOutboundSettings: Update the outbound settings for this organization
+// PatchOutboundSettings calls the PATCH /api/v2/outbound/settings endpoint.
+// Update the outbound settings for this organization
 func PatchOutboundSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2893,7 +3005,8 @@ func PatchOutboundSettings(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PostOutboundAttemptlimits: Create attempt limits
+// PostOutboundAttemptlimits calls the POST /api/v2/outbound/attemptlimits endpoint.
+// Create attempt limits
 func PostOutboundAttemptlimits(
 	ctx context.Context,
 	c *client.Client,
@@ -2909,7 +3022,8 @@ func PostOutboundAttemptlimits(
 	return out, nil
 }
 
-// PostOutboundCallabletimesets: Create callable time set
+// PostOutboundCallabletimesets calls the POST /api/v2/outbound/callabletimesets endpoint.
+// Create callable time set
 func PostOutboundCallabletimesets(
 	ctx context.Context,
 	c *client.Client,
@@ -2925,7 +3039,8 @@ func PostOutboundCallabletimesets(
 	return out, nil
 }
 
-// PostOutboundCallanalysisresponsesets: Create a dialer call analysis response set.
+// PostOutboundCallanalysisresponsesets calls the POST /api/v2/outbound/callanalysisresponsesets endpoint.
+// Create a dialer call analysis response set.
 func PostOutboundCallanalysisresponsesets(
 	ctx context.Context,
 	c *client.Client,
@@ -2941,7 +3056,8 @@ func PostOutboundCallanalysisresponsesets(
 	return out, nil
 }
 
-// PostOutboundCampaignAgentownedmappingpreview: Initiate request for a preview of how agents will be mapped to this campaign's contact list.
+// PostOutboundCampaignAgentownedmappingpreview calls the POST /api/v2/outbound/campaigns/{campaignId}/agentownedmappingpreview endpoint.
+// Initiate request for a preview of how agents will be mapped to this campaign's contact list.
 func PostOutboundCampaignAgentownedmappingpreview(
 	ctx context.Context,
 	c *client.Client,
@@ -2958,7 +3074,8 @@ func PostOutboundCampaignAgentownedmappingpreview(
 	return out, nil
 }
 
-// PostOutboundCampaignCallbackSchedule: Schedule a Callback for a Dialer Campaign (Deprecated)
+// PostOutboundCampaignCallbackSchedule calls the POST /api/v2/outbound/campaigns/{campaignId}/callback/schedule endpoint.
+// Schedule a Callback for a Dialer Campaign (Deprecated)
 //
 // This endpoint is deprecated and may have unexpected results. Please use "/conversations/{conversationId}/participants/{participantId}/callbacks instead."
 //
@@ -2980,7 +3097,8 @@ func PostOutboundCampaignCallbackSchedule(
 	return out, nil
 }
 
-// PostOutboundCampaignStart: Start the campaign
+// PostOutboundCampaignStart calls the POST /api/v2/outbound/campaigns/{campaignId}/start endpoint.
+// Start the campaign
 func PostOutboundCampaignStart(
 	ctx context.Context,
 	c *client.Client,
@@ -2993,7 +3111,8 @@ func PostOutboundCampaignStart(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostOutboundCampaignStop: Stop the campaign
+// PostOutboundCampaignStop calls the POST /api/v2/outbound/campaigns/{campaignId}/stop endpoint.
+// Stop the campaign
 func PostOutboundCampaignStop(
 	ctx context.Context,
 	c *client.Client,
@@ -3006,7 +3125,8 @@ func PostOutboundCampaignStop(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostOutboundCampaignrules: Create Campaign Rule
+// PostOutboundCampaignrules calls the POST /api/v2/outbound/campaignrules endpoint.
+// Create Campaign Rule
 func PostOutboundCampaignrules(
 	ctx context.Context,
 	c *client.Client,
@@ -3026,7 +3146,8 @@ type PostOutboundCampaignsOptions struct {
 	UseMaxCallsPerAgentDecimal *bool
 }
 
-// PostOutboundCampaigns: Create a campaign.
+// PostOutboundCampaigns calls the POST /api/v2/outbound/campaigns endpoint.
+// Create a campaign.
 func PostOutboundCampaigns(
 	ctx context.Context,
 	c *client.Client,
@@ -3048,7 +3169,8 @@ func PostOutboundCampaigns(
 	return out, nil
 }
 
-// PostOutboundCampaignsPerformanceQuery: Get performance data for a list of campaigns
+// PostOutboundCampaignsPerformanceQuery calls the POST /api/v2/outbound/campaigns/performance/query endpoint.
+// Get performance data for a list of campaigns
 func PostOutboundCampaignsPerformanceQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -3064,7 +3186,8 @@ func PostOutboundCampaignsPerformanceQuery(
 	return out, nil
 }
 
-// PostOutboundCampaignsProgress: Get progress for a list of campaigns
+// PostOutboundCampaignsProgress calls the POST /api/v2/outbound/campaigns/progress endpoint.
+// Get progress for a list of campaigns
 func PostOutboundCampaignsProgress(
 	ctx context.Context,
 	c *client.Client,
@@ -3080,7 +3203,8 @@ func PostOutboundCampaignsProgress(
 	return out, nil
 }
 
-// PostOutboundContactlistClear: Deletes all contacts out of a list. All outstanding recalls or rule-scheduled callbacks for non-preview campaigns configured with the contactlist will be cancelled.
+// PostOutboundContactlistClear calls the POST /api/v2/outbound/contactlists/{contactListId}/clear endpoint.
+// Deletes all contacts out of a list. All outstanding recalls or rule-scheduled callbacks for non-preview campaigns configured with the contactlist will be cancelled.
 func PostOutboundContactlistClear(
 	ctx context.Context,
 	c *client.Client,
@@ -3099,7 +3223,8 @@ type PostOutboundContactlistContactsOptions struct {
 	DoNotQueue      *bool
 }
 
-// PostOutboundContactlistContacts: Add contacts to a contact list.
+// PostOutboundContactlistContacts calls the POST /api/v2/outbound/contactlists/{contactListId}/contacts endpoint.
+// Add contacts to a contact list.
 func PostOutboundContactlistContacts(
 	ctx context.Context,
 	c *client.Client,
@@ -3129,7 +3254,8 @@ func PostOutboundContactlistContacts(
 	return out, nil
 }
 
-// PostOutboundContactlistContactsBulk: Get contacts from a contact list.
+// PostOutboundContactlistContactsBulk calls the POST /api/v2/outbound/contactlists/{contactListId}/contacts/bulk endpoint.
+// Get contacts from a contact list.
 func PostOutboundContactlistContactsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -3147,7 +3273,8 @@ func PostOutboundContactlistContactsBulk(
 	return out, nil
 }
 
-// PostOutboundContactlistContactsBulkRemove: Start an async job to delete contacts using a filter.
+// PostOutboundContactlistContactsBulkRemove calls the POST /api/v2/outbound/contactlists/{contactListId}/contacts/bulk/remove endpoint.
+// Start an async job to delete contacts using a filter.
 func PostOutboundContactlistContactsBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -3165,7 +3292,8 @@ func PostOutboundContactlistContactsBulkRemove(
 	return out, nil
 }
 
-// PostOutboundContactlistContactsBulkUpdate: Start an async job to bulk edit contacts.
+// PostOutboundContactlistContactsBulkUpdate calls the POST /api/v2/outbound/contactlists/{contactListId}/contacts/bulk/update endpoint.
+// Start an async job to bulk edit contacts.
 func PostOutboundContactlistContactsBulkUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -3183,7 +3311,8 @@ func PostOutboundContactlistContactsBulkUpdate(
 	return out, nil
 }
 
-// PostOutboundContactlistContactsSearch: Query contacts from a contact list.
+// PostOutboundContactlistContactsSearch calls the POST /api/v2/outbound/contactlists/{contactListId}/contacts/search endpoint.
+// Query contacts from a contact list.
 func PostOutboundContactlistContactsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -3201,7 +3330,8 @@ func PostOutboundContactlistContactsSearch(
 	return out, nil
 }
 
-// PostOutboundContactlistContactsSearchCounts: Count contacts from a contact list matching filter criteria.
+// PostOutboundContactlistContactsSearchCounts calls the POST /api/v2/outbound/contactlists/{contactListId}/contacts/search/counts endpoint.
+// Count contacts from a contact list matching filter criteria.
 func PostOutboundContactlistContactsSearchCounts(
 	ctx context.Context,
 	c *client.Client,
@@ -3219,7 +3349,8 @@ func PostOutboundContactlistContactsSearchCounts(
 	return out, nil
 }
 
-// PostOutboundContactlistExport: Initiate the export of a contact list.
+// PostOutboundContactlistExport calls the POST /api/v2/outbound/contactlists/{contactListId}/export endpoint.
+// Initiate the export of a contact list.
 //
 // Returns 200 if received OK.
 func PostOutboundContactlistExport(
@@ -3239,7 +3370,8 @@ func PostOutboundContactlistExport(
 	return out, nil
 }
 
-// PostOutboundContactlistfilters: Create Contact List Filter
+// PostOutboundContactlistfilters calls the POST /api/v2/outbound/contactlistfilters endpoint.
+// Create Contact List Filter
 func PostOutboundContactlistfilters(
 	ctx context.Context,
 	c *client.Client,
@@ -3255,7 +3387,8 @@ func PostOutboundContactlistfilters(
 	return out, nil
 }
 
-// PostOutboundContactlistfiltersBulkRetrieve: Retrieve multiple contact list filters
+// PostOutboundContactlistfiltersBulkRetrieve calls the POST /api/v2/outbound/contactlistfilters/bulk/retrieve endpoint.
+// Retrieve multiple contact list filters
 func PostOutboundContactlistfiltersBulkRetrieve(
 	ctx context.Context,
 	c *client.Client,
@@ -3271,7 +3404,8 @@ func PostOutboundContactlistfiltersBulkRetrieve(
 	return out, nil
 }
 
-// PostOutboundContactlistfiltersPreview: Get a preview of the output of a contact list filter
+// PostOutboundContactlistfiltersPreview calls the POST /api/v2/outbound/contactlistfilters/preview endpoint.
+// Get a preview of the output of a contact list filter
 func PostOutboundContactlistfiltersPreview(
 	ctx context.Context,
 	c *client.Client,
@@ -3287,7 +3421,8 @@ func PostOutboundContactlistfiltersPreview(
 	return out, nil
 }
 
-// PostOutboundContactlists: Create a contact List.
+// PostOutboundContactlists calls the POST /api/v2/outbound/contactlists endpoint.
+// Create a contact List.
 func PostOutboundContactlists(
 	ctx context.Context,
 	c *client.Client,
@@ -3303,7 +3438,8 @@ func PostOutboundContactlists(
 	return out, nil
 }
 
-// PostOutboundContactlistsBulkUpdate: Bulk update contact lists.
+// PostOutboundContactlistsBulkUpdate calls the POST /api/v2/outbound/contactlists/bulk/update endpoint.
+// Bulk update contact lists.
 //
 // A maximum of 100 contact lists can be updated per request.
 func PostOutboundContactlistsBulkUpdate(
@@ -3321,7 +3457,8 @@ func PostOutboundContactlistsBulkUpdate(
 	return out, nil
 }
 
-// PostOutboundContactlistsUploads: Generate presigned upload URL for contact list.
+// PostOutboundContactlistsUploads calls the POST /api/v2/outbound/contactlists/uploads endpoint.
+// Generate presigned upload URL for contact list.
 func PostOutboundContactlistsUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -3337,7 +3474,8 @@ func PostOutboundContactlistsUploads(
 	return out, nil
 }
 
-// PostOutboundContactlisttemplates: Create Contact List Template
+// PostOutboundContactlisttemplates calls the POST /api/v2/outbound/contactlisttemplates endpoint.
+// Create Contact List Template
 func PostOutboundContactlisttemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -3353,7 +3491,8 @@ func PostOutboundContactlisttemplates(
 	return out, nil
 }
 
-// PostOutboundContactlisttemplatesBulkAdd: Add multiple contact list templates
+// PostOutboundContactlisttemplatesBulkAdd calls the POST /api/v2/outbound/contactlisttemplates/bulk/add endpoint.
+// Add multiple contact list templates
 func PostOutboundContactlisttemplatesBulkAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -3369,7 +3508,8 @@ func PostOutboundContactlisttemplatesBulkAdd(
 	return out, nil
 }
 
-// PostOutboundContactlisttemplatesBulkRetrieve: Get multiple contact list templates
+// PostOutboundContactlisttemplatesBulkRetrieve calls the POST /api/v2/outbound/contactlisttemplates/bulk/retrieve endpoint.
+// Get multiple contact list templates
 func PostOutboundContactlisttemplatesBulkRetrieve(
 	ctx context.Context,
 	c *client.Client,
@@ -3385,7 +3525,8 @@ func PostOutboundContactlisttemplatesBulkRetrieve(
 	return out, nil
 }
 
-// PostOutboundConversationDnc: Add phone numbers to a Dialer DNC list.
+// PostOutboundConversationDnc calls the POST /api/v2/outbound/conversations/{conversationId}/dnc endpoint.
+// Add phone numbers to a Dialer DNC list.
 func PostOutboundConversationDnc(
 	ctx context.Context,
 	c *client.Client,
@@ -3398,7 +3539,8 @@ func PostOutboundConversationDnc(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostOutboundDiagnosticsCampaignsCurrentstateBulk: Get current state for multiple campaigns
+// PostOutboundDiagnosticsCampaignsCurrentstateBulk calls the POST /api/v2/outbound/diagnostics/campaigns/currentstate/bulk endpoint.
+// Get current state for multiple campaigns
 func PostOutboundDiagnosticsCampaignsCurrentstateBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -3414,7 +3556,8 @@ func PostOutboundDiagnosticsCampaignsCurrentstateBulk(
 	return out, nil
 }
 
-// PostOutboundDigitalrulesets: Create an Outbound Digital Rule Set
+// PostOutboundDigitalrulesets calls the POST /api/v2/outbound/digitalrulesets endpoint.
+// Create an Outbound Digital Rule Set
 func PostOutboundDigitalrulesets(
 	ctx context.Context,
 	c *client.Client,
@@ -3430,7 +3573,8 @@ func PostOutboundDigitalrulesets(
 	return out, nil
 }
 
-// PostOutboundDnclistEmailaddresses: Add email addresses to a DNC list.
+// PostOutboundDnclistEmailaddresses calls the POST /api/v2/outbound/dnclists/{dncListId}/emailaddresses endpoint.
+// Add email addresses to a DNC list.
 //
 // Only Internal DNC lists may be appended to
 func PostOutboundDnclistEmailaddresses(
@@ -3446,7 +3590,8 @@ func PostOutboundDnclistEmailaddresses(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostOutboundDnclistExport: Initiate the export of a dnc list.
+// PostOutboundDnclistExport calls the POST /api/v2/outbound/dnclists/{dncListId}/export endpoint.
+// Initiate the export of a dnc list.
 //
 // Returns 200 if received OK.
 func PostOutboundDnclistExport(
@@ -3469,7 +3614,8 @@ type PostOutboundDnclistPhonenumbersOptions struct {
 	ExpirationDateTime *string
 }
 
-// PostOutboundDnclistPhonenumbers: Add phone numbers to a DNC list.
+// PostOutboundDnclistPhonenumbers calls the POST /api/v2/outbound/dnclists/{dncListId}/phonenumbers endpoint.
+// Add phone numbers to a DNC list.
 //
 // Only Internal DNC lists may be appended to
 func PostOutboundDnclistPhonenumbers(
@@ -3491,7 +3637,8 @@ func PostOutboundDnclistPhonenumbers(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostOutboundDnclists: Create dialer DNC list
+// PostOutboundDnclists calls the POST /api/v2/outbound/dnclists endpoint.
+// Create dialer DNC list
 func PostOutboundDnclists(
 	ctx context.Context,
 	c *client.Client,
@@ -3507,7 +3654,8 @@ func PostOutboundDnclists(
 	return out, nil
 }
 
-// PostOutboundDnclistsUploads: Generate presigned upload URL for dnc list.
+// PostOutboundDnclistsUploads calls the POST /api/v2/outbound/dnclists/uploads endpoint.
+// Generate presigned upload URL for dnc list.
 func PostOutboundDnclistsUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -3523,7 +3671,8 @@ func PostOutboundDnclistsUploads(
 	return out, nil
 }
 
-// PostOutboundFilespecificationtemplates: Create File Specification Template
+// PostOutboundFilespecificationtemplates calls the POST /api/v2/outbound/filespecificationtemplates endpoint.
+// Create File Specification Template
 func PostOutboundFilespecificationtemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -3539,7 +3688,8 @@ func PostOutboundFilespecificationtemplates(
 	return out, nil
 }
 
-// PostOutboundImporttemplates: Create Import Template
+// PostOutboundImporttemplates calls the POST /api/v2/outbound/importtemplates endpoint.
+// Create Import Template
 func PostOutboundImporttemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -3555,7 +3705,8 @@ func PostOutboundImporttemplates(
 	return out, nil
 }
 
-// PostOutboundImporttemplatesBulkAdd: Add multiple import templates
+// PostOutboundImporttemplatesBulkAdd calls the POST /api/v2/outbound/importtemplates/bulk/add endpoint.
+// Add multiple import templates
 func PostOutboundImporttemplatesBulkAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -3571,7 +3722,8 @@ func PostOutboundImporttemplatesBulkAdd(
 	return out, nil
 }
 
-// PostOutboundMessagingcampaignStart: Start the campaign
+// PostOutboundMessagingcampaignStart calls the POST /api/v2/outbound/messagingcampaigns/{messagingCampaignId}/start endpoint.
+// Start the campaign
 //
 // Documented permissions are applicable based on campaign type.
 func PostOutboundMessagingcampaignStart(
@@ -3586,7 +3738,8 @@ func PostOutboundMessagingcampaignStart(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostOutboundMessagingcampaignStop: Stop the campaign
+// PostOutboundMessagingcampaignStop calls the POST /api/v2/outbound/messagingcampaigns/{messagingCampaignId}/stop endpoint.
+// Stop the campaign
 //
 // Documented permissions are applicable based on campaign type.
 func PostOutboundMessagingcampaignStop(
@@ -3601,7 +3754,8 @@ func PostOutboundMessagingcampaignStop(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostOutboundMessagingcampaigns: Create a Messaging Campaign
+// PostOutboundMessagingcampaigns calls the POST /api/v2/outbound/messagingcampaigns endpoint.
+// Create a Messaging Campaign
 func PostOutboundMessagingcampaigns(
 	ctx context.Context,
 	c *client.Client,
@@ -3617,7 +3771,8 @@ func PostOutboundMessagingcampaigns(
 	return out, nil
 }
 
-// PostOutboundMessagingcampaignsProgress: Get progress for a list of messaging campaigns
+// PostOutboundMessagingcampaignsProgress calls the POST /api/v2/outbound/messagingcampaigns/progress endpoint.
+// Get progress for a list of messaging campaigns
 func PostOutboundMessagingcampaignsProgress(
 	ctx context.Context,
 	c *client.Client,
@@ -3633,7 +3788,8 @@ func PostOutboundMessagingcampaignsProgress(
 	return out, nil
 }
 
-// PostOutboundRulesets: Create a Rule Set.
+// PostOutboundRulesets calls the POST /api/v2/outbound/rulesets endpoint.
+// Create a Rule Set.
 func PostOutboundRulesets(
 	ctx context.Context,
 	c *client.Client,
@@ -3649,7 +3805,8 @@ func PostOutboundRulesets(
 	return out, nil
 }
 
-// PostOutboundSequences: Create a new campaign sequence.
+// PostOutboundSequences calls the POST /api/v2/outbound/sequences endpoint.
+// Create a new campaign sequence.
 func PostOutboundSequences(
 	ctx context.Context,
 	c *client.Client,
@@ -3665,7 +3822,8 @@ func PostOutboundSequences(
 	return out, nil
 }
 
-// PutOutboundAttemptlimit: Update attempt limits
+// PutOutboundAttemptlimit calls the PUT /api/v2/outbound/attemptlimits/{attemptLimitsId} endpoint.
+// Update attempt limits
 func PutOutboundAttemptlimit(
 	ctx context.Context,
 	c *client.Client,
@@ -3683,7 +3841,8 @@ func PutOutboundAttemptlimit(
 	return out, nil
 }
 
-// PutOutboundCallabletimeset: Update callable time set
+// PutOutboundCallabletimeset calls the PUT /api/v2/outbound/callabletimesets/{callableTimeSetId} endpoint.
+// Update callable time set
 func PutOutboundCallabletimeset(
 	ctx context.Context,
 	c *client.Client,
@@ -3701,7 +3860,8 @@ func PutOutboundCallabletimeset(
 	return out, nil
 }
 
-// PutOutboundCallanalysisresponseset: Update a dialer call analysis response set.
+// PutOutboundCallanalysisresponseset calls the PUT /api/v2/outbound/callanalysisresponsesets/{callAnalysisSetId} endpoint.
+// Update a dialer call analysis response set.
 func PutOutboundCallanalysisresponseset(
 	ctx context.Context,
 	c *client.Client,
@@ -3723,7 +3883,8 @@ type PutOutboundCampaignOptions struct {
 	UseMaxCallsPerAgentDecimal *bool
 }
 
-// PutOutboundCampaign: Update a campaign.
+// PutOutboundCampaign calls the PUT /api/v2/outbound/campaigns/{campaignId} endpoint.
+// Update a campaign.
 func PutOutboundCampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -3747,7 +3908,8 @@ func PutOutboundCampaign(
 	return out, nil
 }
 
-// PutOutboundCampaignAgent: Send notification that an agent's state changed
+// PutOutboundCampaignAgent calls the PUT /api/v2/outbound/campaigns/{campaignId}/agents/{userId} endpoint.
+// Send notification that an agent's state changed
 //
 // New agent state.
 func PutOutboundCampaignAgent(
@@ -3769,7 +3931,8 @@ func PutOutboundCampaignAgent(
 	return out, nil
 }
 
-// PutOutboundCampaignrule: Update Campaign Rule
+// PutOutboundCampaignrule calls the PUT /api/v2/outbound/campaignrules/{campaignRuleId} endpoint.
+// Update Campaign Rule
 func PutOutboundCampaignrule(
 	ctx context.Context,
 	c *client.Client,
@@ -3787,7 +3950,8 @@ func PutOutboundCampaignrule(
 	return out, nil
 }
 
-// PutOutboundContactlist: Update a contact list.
+// PutOutboundContactlist calls the PUT /api/v2/outbound/contactlists/{contactListId} endpoint.
+// Update a contact list.
 func PutOutboundContactlist(
 	ctx context.Context,
 	c *client.Client,
@@ -3805,7 +3969,8 @@ func PutOutboundContactlist(
 	return out, nil
 }
 
-// PutOutboundContactlistContact: Update a contact.
+// PutOutboundContactlistContact calls the PUT /api/v2/outbound/contactlists/{contactListId}/contacts/{contactId} endpoint.
+// Update a contact.
 func PutOutboundContactlistContact(
 	ctx context.Context,
 	c *client.Client,
@@ -3825,7 +3990,8 @@ func PutOutboundContactlistContact(
 	return out, nil
 }
 
-// PutOutboundContactlistfilter: Update Contact List Filter
+// PutOutboundContactlistfilter calls the PUT /api/v2/outbound/contactlistfilters/{contactListFilterId} endpoint.
+// Update Contact List Filter
 func PutOutboundContactlistfilter(
 	ctx context.Context,
 	c *client.Client,
@@ -3843,7 +4009,8 @@ func PutOutboundContactlistfilter(
 	return out, nil
 }
 
-// PutOutboundContactlisttemplate: Update a contact list template.
+// PutOutboundContactlisttemplate calls the PUT /api/v2/outbound/contactlisttemplates/{contactListTemplateId} endpoint.
+// Update a contact list template.
 func PutOutboundContactlisttemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -3861,7 +4028,8 @@ func PutOutboundContactlisttemplate(
 	return out, nil
 }
 
-// PutOutboundDigitalruleset: Update an Outbound Digital Rule Set
+// PutOutboundDigitalruleset calls the PUT /api/v2/outbound/digitalrulesets/{digitalRuleSetId} endpoint.
+// Update an Outbound Digital Rule Set
 func PutOutboundDigitalruleset(
 	ctx context.Context,
 	c *client.Client,
@@ -3879,7 +4047,8 @@ func PutOutboundDigitalruleset(
 	return out, nil
 }
 
-// PutOutboundDnclist: Update dialer DNC list
+// PutOutboundDnclist calls the PUT /api/v2/outbound/dnclists/{dncListId} endpoint.
+// Update dialer DNC list
 func PutOutboundDnclist(
 	ctx context.Context,
 	c *client.Client,
@@ -3897,7 +4066,8 @@ func PutOutboundDnclist(
 	return out, nil
 }
 
-// PutOutboundFilespecificationtemplate: Update File Specification Template
+// PutOutboundFilespecificationtemplate calls the PUT /api/v2/outbound/filespecificationtemplates/{fileSpecificationTemplateId} endpoint.
+// Update File Specification Template
 func PutOutboundFilespecificationtemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -3915,7 +4085,8 @@ func PutOutboundFilespecificationtemplate(
 	return out, nil
 }
 
-// PutOutboundImporttemplate: Update Import Template
+// PutOutboundImporttemplate calls the PUT /api/v2/outbound/importtemplates/{importTemplateId} endpoint.
+// Update Import Template
 func PutOutboundImporttemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -3933,7 +4104,8 @@ func PutOutboundImporttemplate(
 	return out, nil
 }
 
-// PutOutboundMessagingcampaign: Update an Outbound Messaging Campaign
+// PutOutboundMessagingcampaign calls the PUT /api/v2/outbound/messagingcampaigns/{messagingCampaignId} endpoint.
+// Update an Outbound Messaging Campaign
 func PutOutboundMessagingcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -3951,7 +4123,8 @@ func PutOutboundMessagingcampaign(
 	return out, nil
 }
 
-// PutOutboundRuleset: Update a Rule Set.
+// PutOutboundRuleset calls the PUT /api/v2/outbound/rulesets/{ruleSetId} endpoint.
+// Update a Rule Set.
 func PutOutboundRuleset(
 	ctx context.Context,
 	c *client.Client,
@@ -3969,7 +4142,8 @@ func PutOutboundRuleset(
 	return out, nil
 }
 
-// PutOutboundSchedulesCampaign: Update a new campaign schedule.
+// PutOutboundSchedulesCampaign calls the PUT /api/v2/outbound/schedules/campaigns/{campaignId} endpoint.
+// Update a new campaign schedule.
 func PutOutboundSchedulesCampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -3987,7 +4161,8 @@ func PutOutboundSchedulesCampaign(
 	return out, nil
 }
 
-// PutOutboundSchedulesEmailcampaign: Update an email campaign schedule.
+// PutOutboundSchedulesEmailcampaign calls the PUT /api/v2/outbound/schedules/emailcampaigns/{emailCampaignId} endpoint.
+// Update an email campaign schedule.
 func PutOutboundSchedulesEmailcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -4005,7 +4180,8 @@ func PutOutboundSchedulesEmailcampaign(
 	return out, nil
 }
 
-// PutOutboundSchedulesMessagingcampaign: Update a new messaging campaign schedule.
+// PutOutboundSchedulesMessagingcampaign calls the PUT /api/v2/outbound/schedules/messagingcampaigns/{messagingCampaignId} endpoint.
+// Update a new messaging campaign schedule.
 func PutOutboundSchedulesMessagingcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -4023,7 +4199,8 @@ func PutOutboundSchedulesMessagingcampaign(
 	return out, nil
 }
 
-// PutOutboundSchedulesSequence: Update a new sequence schedule.
+// PutOutboundSchedulesSequence calls the PUT /api/v2/outbound/schedules/sequences/{sequenceId} endpoint.
+// Update a new sequence schedule.
 func PutOutboundSchedulesSequence(
 	ctx context.Context,
 	c *client.Client,
@@ -4041,7 +4218,8 @@ func PutOutboundSchedulesSequence(
 	return out, nil
 }
 
-// PutOutboundSchedulesWhatsappcampaign: Update a WhatsApp campaign schedule.
+// PutOutboundSchedulesWhatsappcampaign calls the PUT /api/v2/outbound/schedules/whatsappcampaigns/{whatsAppCampaignId} endpoint.
+// Update a WhatsApp campaign schedule.
 func PutOutboundSchedulesWhatsappcampaign(
 	ctx context.Context,
 	c *client.Client,
@@ -4059,7 +4237,8 @@ func PutOutboundSchedulesWhatsappcampaign(
 	return out, nil
 }
 
-// PutOutboundSequence: Update a new campaign sequence.
+// PutOutboundSequence calls the PUT /api/v2/outbound/sequences/{sequenceId} endpoint.
+// Update a new campaign sequence.
 func PutOutboundSequence(
 	ctx context.Context,
 	c *client.Client,
@@ -4077,7 +4256,8 @@ func PutOutboundSequence(
 	return out, nil
 }
 
-// PutOutboundWrapupcodemappings: Update the Dialer wrap up code mapping.
+// PutOutboundWrapupcodemappings calls the PUT /api/v2/outbound/wrapupcodemappings endpoint.
+// Update the Dialer wrap up code mapping.
 func PutOutboundWrapupcodemappings(
 	ctx context.Context,
 	c *client.Client,

@@ -15,7 +15,8 @@ type GetDownloadOptions struct {
 	RedirectToAuth     *bool
 }
 
-// GetDownload: Issues a redirect to a signed secure download URL for specified download
+// GetDownload calls the GET /api/v2/downloads/{downloadId} endpoint.
+// Issues a redirect to a signed secure download URL for specified download
 //
 // this method will issue a redirect to the url to the content
 func GetDownload(

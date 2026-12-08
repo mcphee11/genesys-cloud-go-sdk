@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetDataextensionsCoretype: Get a specific named core type.
+// GetDataextensionsCoretype calls the GET /api/v2/dataextensions/coretypes/{coretypeName} endpoint.
+// Get a specific named core type.
 func GetDataextensionsCoretype(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func GetDataextensionsCoretype(
 	return out, nil
 }
 
-// GetDataextensionsCoretypes: Get the core types from which all schemas are built.
+// GetDataextensionsCoretypes calls the GET /api/v2/dataextensions/coretypes endpoint.
+// Get the core types from which all schemas are built.
 func GetDataextensionsCoretypes(
 	ctx context.Context,
 	c *client.Client,
@@ -41,7 +43,8 @@ func GetDataextensionsCoretypes(
 	return out, nil
 }
 
-// GetDataextensionsLimits: Get quantitative limits on schemas
+// GetDataextensionsLimits calls the GET /api/v2/dataextensions/limits endpoint.
+// Get quantitative limits on schemas
 func GetDataextensionsLimits(
 	ctx context.Context,
 	c *client.Client,

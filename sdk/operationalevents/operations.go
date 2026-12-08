@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetUsageEventsDefinition: Get an operational event definition by its id
+// GetUsageEventsDefinition calls the GET /api/v2/usage/events/definitions/{eventDefinitionId} endpoint.
+// Get an operational event definition by its id
 func GetUsageEventsDefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func GetUsageEventsDefinition(
 	return out, nil
 }
 
-// GetUsageEventsDefinitions: Get all operational event definitions
+// GetUsageEventsDefinitions calls the GET /api/v2/usage/events/definitions endpoint.
+// Get all operational event definitions
 func GetUsageEventsDefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -41,7 +43,8 @@ func GetUsageEventsDefinitions(
 	return out, nil
 }
 
-// PostUsageEventsAggregatesQuery: Get aggregates for operational events in a timeframe.
+// PostUsageEventsAggregatesQuery calls the POST /api/v2/usage/events/aggregates/query endpoint.
+// Get aggregates for operational events in a timeframe.
 func PostUsageEventsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -63,7 +66,8 @@ type PostUsageEventsQueryOptions struct {
 	PageSize *string
 }
 
-// PostUsageEventsQuery: Query operational events in a timeframe.
+// PostUsageEventsQuery calls the POST /api/v2/usage/events/query endpoint.
+// Query operational events in a timeframe.
 func PostUsageEventsQuery(
 	ctx context.Context,
 	c *client.Client,

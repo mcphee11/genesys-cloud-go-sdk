@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteCasemanagementCase: Delete a Case.
+// DeleteCasemanagementCase calls the DELETE /api/v2/casemanagement/cases/{caseId} endpoint.
+// Delete a Case.
 func DeleteCasemanagementCase(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func DeleteCasemanagementCase(
 	return out, nil
 }
 
-// DeleteCasemanagementCaseCommentsMeCommentId: Delete my Comment.
+// DeleteCasemanagementCaseCommentsMeCommentId calls the DELETE /api/v2/casemanagement/cases/{caseId}/comments/me/{commentId} endpoint.
+// Delete my Comment.
 func DeleteCasemanagementCaseCommentsMeCommentId(
 	ctx context.Context,
 	c *client.Client,
@@ -45,7 +47,8 @@ func DeleteCasemanagementCaseCommentsMeCommentId(
 	return out, nil
 }
 
-// DeleteCasemanagementCaseplan: Delete a Caseplan.
+// DeleteCasemanagementCaseplan calls the DELETE /api/v2/casemanagement/caseplans/{caseplanId} endpoint.
+// Delete a Caseplan.
 func DeleteCasemanagementCaseplan(
 	ctx context.Context,
 	c *client.Client,
@@ -62,7 +65,8 @@ func DeleteCasemanagementCaseplan(
 	return out, nil
 }
 
-// DeleteCasemanagementCaseplanDataschema: Remove a data schema from a draft Caseplan.
+// DeleteCasemanagementCaseplanDataschema calls the DELETE /api/v2/casemanagement/caseplans/{caseplanId}/dataschemas/{schemaKeyName} endpoint.
+// Remove a data schema from a draft Caseplan.
 func DeleteCasemanagementCaseplanDataschema(
 	ctx context.Context,
 	c *client.Client,
@@ -81,7 +85,8 @@ func DeleteCasemanagementCaseplanDataschema(
 	return out, nil
 }
 
-// DeleteCasemanagementCaseplanStageplan: Delete a Stageplan from a draft Caseplan.
+// DeleteCasemanagementCaseplanStageplan calls the DELETE /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId} endpoint.
+// Delete a Stageplan from a draft Caseplan.
 func DeleteCasemanagementCaseplanStageplan(
 	ctx context.Context,
 	c *client.Client,
@@ -104,7 +109,8 @@ type GetCasemanagementCaseOptions struct {
 	Expands []string
 }
 
-// GetCasemanagementCase: Get a Case.
+// GetCasemanagementCase calls the GET /api/v2/casemanagement/cases/{caseId} endpoint.
+// Get a Case.
 func GetCasemanagementCase(
 	ctx context.Context,
 	c *client.Client,
@@ -129,7 +135,8 @@ func GetCasemanagementCase(
 	return out, nil
 }
 
-// GetCasemanagementCaseAssociation: Get a Case Association.
+// GetCasemanagementCaseAssociation calls the GET /api/v2/casemanagement/cases/{caseId}/associations/{associationId} endpoint.
+// Get a Case Association.
 func GetCasemanagementCaseAssociation(
 	ctx context.Context,
 	c *client.Client,
@@ -153,7 +160,8 @@ type GetCasemanagementCaseAssociationsOptions struct {
 	PageSize *int
 }
 
-// GetCasemanagementCaseAssociations: Get a list of Case associations for the Case.
+// GetCasemanagementCaseAssociations calls the GET /api/v2/casemanagement/cases/{caseId}/associations endpoint.
+// Get a list of Case associations for the Case.
 func GetCasemanagementCaseAssociations(
 	ctx context.Context,
 	c *client.Client,
@@ -179,7 +187,8 @@ func GetCasemanagementCaseAssociations(
 	return out, nil
 }
 
-// GetCasemanagementCaseComment: Get a Comment.
+// GetCasemanagementCaseComment calls the GET /api/v2/casemanagement/cases/{caseId}/comments/{commentId} endpoint.
+// Get a Comment.
 func GetCasemanagementCaseComment(
 	ctx context.Context,
 	c *client.Client,
@@ -204,7 +213,8 @@ type GetCasemanagementCaseCommentsOptions struct {
 	SortOrder *string
 }
 
-// GetCasemanagementCaseComments: Get comments for a Case.
+// GetCasemanagementCaseComments calls the GET /api/v2/casemanagement/cases/{caseId}/comments endpoint.
+// Get comments for a Case.
 func GetCasemanagementCaseComments(
 	ctx context.Context,
 	c *client.Client,
@@ -233,7 +243,8 @@ func GetCasemanagementCaseComments(
 	return out, nil
 }
 
-// GetCasemanagementCaseStage: Get a Stage.
+// GetCasemanagementCaseStage calls the GET /api/v2/casemanagement/cases/{caseId}/stages/{stageId} endpoint.
+// Get a Stage.
 func GetCasemanagementCaseStage(
 	ctx context.Context,
 	c *client.Client,
@@ -252,7 +263,8 @@ func GetCasemanagementCaseStage(
 	return out, nil
 }
 
-// GetCasemanagementCaseStageStep: Get a Step.
+// GetCasemanagementCaseStageStep calls the GET /api/v2/casemanagement/cases/{caseId}/stages/{stageId}/steps/{stepId} endpoint.
+// Get a Step.
 func GetCasemanagementCaseStageStep(
 	ctx context.Context,
 	c *client.Client,
@@ -278,7 +290,8 @@ type GetCasemanagementCaseStageStepsOptions struct {
 	PageSize *int
 }
 
-// GetCasemanagementCaseStageSteps: Get a list of Steps.
+// GetCasemanagementCaseStageSteps calls the GET /api/v2/casemanagement/cases/{caseId}/stages/{stageId}/steps endpoint.
+// Get a list of Steps.
 func GetCasemanagementCaseStageSteps(
 	ctx context.Context,
 	c *client.Client,
@@ -311,7 +324,8 @@ type GetCasemanagementCaseStagesOptions struct {
 	PageSize *int
 }
 
-// GetCasemanagementCaseStages: Get a list of Stages.
+// GetCasemanagementCaseStages calls the GET /api/v2/casemanagement/cases/{caseId}/stages endpoint.
+// Get a list of Stages.
 func GetCasemanagementCaseStages(
 	ctx context.Context,
 	c *client.Client,
@@ -337,7 +351,8 @@ func GetCasemanagementCaseStages(
 	return out, nil
 }
 
-// GetCasemanagementCaseTerminateJob: Get a Terminate Job for a Case.
+// GetCasemanagementCaseTerminateJob calls the GET /api/v2/casemanagement/cases/{caseId}/terminate/jobs/{jobId} endpoint.
+// Get a Terminate Job for a Case.
 func GetCasemanagementCaseTerminateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -356,7 +371,8 @@ func GetCasemanagementCaseTerminateJob(
 	return out, nil
 }
 
-// GetCasemanagementCaseplan: Get a Caseplan.
+// GetCasemanagementCaseplan calls the GET /api/v2/casemanagement/caseplans/{caseplanId} endpoint.
+// Get a Caseplan.
 func GetCasemanagementCaseplan(
 	ctx context.Context,
 	c *client.Client,
@@ -373,7 +389,8 @@ func GetCasemanagementCaseplan(
 	return out, nil
 }
 
-// GetCasemanagementCaseplanVersion: Get a Caseplan version.
+// GetCasemanagementCaseplanVersion calls the GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId} endpoint.
+// Get a Caseplan version.
 func GetCasemanagementCaseplanVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -392,7 +409,8 @@ func GetCasemanagementCaseplanVersion(
 	return out, nil
 }
 
-// GetCasemanagementCaseplanVersionDataschemas: Get the data schemas for a Caseplan version.
+// GetCasemanagementCaseplanVersionDataschemas calls the GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/dataschemas endpoint.
+// Get the data schemas for a Caseplan version.
 func GetCasemanagementCaseplanVersionDataschemas(
 	ctx context.Context,
 	c *client.Client,
@@ -411,7 +429,8 @@ func GetCasemanagementCaseplanVersionDataschemas(
 	return out, nil
 }
 
-// GetCasemanagementCaseplanVersionIntakesettings: Get the intake settings for a Caseplan version.
+// GetCasemanagementCaseplanVersionIntakesettings calls the GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/intakesettings endpoint.
+// Get the intake settings for a Caseplan version.
 func GetCasemanagementCaseplanVersionIntakesettings(
 	ctx context.Context,
 	c *client.Client,
@@ -434,7 +453,8 @@ type GetCasemanagementCaseplanVersionStageplanOptions struct {
 	Expands []string
 }
 
-// GetCasemanagementCaseplanVersionStageplan: Get a Stageplan.
+// GetCasemanagementCaseplanVersionStageplan calls the GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans/{stageplanId} endpoint.
+// Get a Stageplan.
 func GetCasemanagementCaseplanVersionStageplan(
 	ctx context.Context,
 	c *client.Client,
@@ -467,7 +487,8 @@ type GetCasemanagementCaseplanVersionStageplanStepplanOptions struct {
 	Expands []string
 }
 
-// GetCasemanagementCaseplanVersionStageplanStepplan: Get a Stepplan.
+// GetCasemanagementCaseplanVersionStageplanStepplan calls the GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans/{stageplanId}/stepplans/{stepplanId} endpoint.
+// Get a Stepplan.
 func GetCasemanagementCaseplanVersionStageplanStepplan(
 	ctx context.Context,
 	c *client.Client,
@@ -504,7 +525,8 @@ type GetCasemanagementCaseplanVersionStageplanStepplansOptions struct {
 	Expands  []string
 }
 
-// GetCasemanagementCaseplanVersionStageplanStepplans: Get a list of Stepplans.
+// GetCasemanagementCaseplanVersionStageplanStepplans calls the GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans/{stageplanId}/stepplans endpoint.
+// Get a list of Stepplans.
 func GetCasemanagementCaseplanVersionStageplanStepplans(
 	ctx context.Context,
 	c *client.Client,
@@ -545,7 +567,8 @@ type GetCasemanagementCaseplanVersionStageplansOptions struct {
 	Expands  []string
 }
 
-// GetCasemanagementCaseplanVersionStageplans: Get a list of Stageplans.
+// GetCasemanagementCaseplanVersionStageplans calls the GET /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans endpoint.
+// Get a list of Stageplans.
 func GetCasemanagementCaseplanVersionStageplans(
 	ctx context.Context,
 	c *client.Client,
@@ -585,7 +608,8 @@ type GetCasemanagementCaseplansOptions struct {
 	DivisionIds      *string
 }
 
-// GetCasemanagementCaseplans: Get a list of Caseplans.
+// GetCasemanagementCaseplans calls the GET /api/v2/casemanagement/caseplans endpoint.
+// Get a list of Caseplans.
 func GetCasemanagementCaseplans(
 	ctx context.Context,
 	c *client.Client,
@@ -622,7 +646,8 @@ type GetCasemanagementCasesExternalcontactOptions struct {
 	Expands     []string
 }
 
-// GetCasemanagementCasesExternalcontact: Get a list of Cases for an External Contact.
+// GetCasemanagementCasesExternalcontact calls the GET /api/v2/casemanagement/cases/externalcontacts/{externalContactId} endpoint.
+// Get a list of Cases for an External Contact.
 func GetCasemanagementCasesExternalcontact(
 	ctx context.Context,
 	c *client.Client,
@@ -656,7 +681,8 @@ func GetCasemanagementCasesExternalcontact(
 	return out, nil
 }
 
-// GetCasemanagementCasesQueryJob: Get a case query job by id
+// GetCasemanagementCasesQueryJob calls the GET /api/v2/casemanagement/cases/query/jobs/{jobId} endpoint.
+// Get a case query job by id
 func GetCasemanagementCasesQueryJob(
 	ctx context.Context,
 	c *client.Client,
@@ -673,7 +699,8 @@ func GetCasemanagementCasesQueryJob(
 	return out, nil
 }
 
-// GetCasemanagementCasesQueryJobResults: Get results for a case query job
+// GetCasemanagementCasesQueryJobResults calls the GET /api/v2/casemanagement/cases/query/jobs/{jobId}/results endpoint.
+// Get results for a case query job
 func GetCasemanagementCasesQueryJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -694,7 +721,8 @@ type GetCasemanagementCasesReferenceOptions struct {
 	Expands []string
 }
 
-// GetCasemanagementCasesReference: Get a Case by reference.
+// GetCasemanagementCasesReference calls the GET /api/v2/casemanagement/cases/references/{referenceId} endpoint.
+// Get a Case by reference.
 func GetCasemanagementCasesReference(
 	ctx context.Context,
 	c *client.Client,
@@ -719,7 +747,8 @@ func GetCasemanagementCasesReference(
 	return out, nil
 }
 
-// PatchCasemanagementCaseDatedue: Update the due date of a Case.
+// PatchCasemanagementCaseDatedue calls the PATCH /api/v2/casemanagement/cases/{caseId}/datedue endpoint.
+// Update the due date of a Case.
 func PatchCasemanagementCaseDatedue(
 	ctx context.Context,
 	c *client.Client,
@@ -737,7 +766,8 @@ func PatchCasemanagementCaseDatedue(
 	return out, nil
 }
 
-// PatchCasemanagementCaseOwner: Update the ownerId of a Case
+// PatchCasemanagementCaseOwner calls the PATCH /api/v2/casemanagement/cases/{caseId}/owner endpoint.
+// Update the ownerId of a Case
 func PatchCasemanagementCaseOwner(
 	ctx context.Context,
 	c *client.Client,
@@ -755,7 +785,8 @@ func PatchCasemanagementCaseOwner(
 	return out, nil
 }
 
-// PatchCasemanagementCasePriority: Update priority of a Case.
+// PatchCasemanagementCasePriority calls the PATCH /api/v2/casemanagement/cases/{caseId}/priority endpoint.
+// Update priority of a Case.
 func PatchCasemanagementCasePriority(
 	ctx context.Context,
 	c *client.Client,
@@ -773,7 +804,8 @@ func PatchCasemanagementCasePriority(
 	return out, nil
 }
 
-// PatchCasemanagementCaseSummary: Update summary of a Case.
+// PatchCasemanagementCaseSummary calls the PATCH /api/v2/casemanagement/cases/{caseId}/summary endpoint.
+// Update summary of a Case.
 func PatchCasemanagementCaseSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -791,7 +823,8 @@ func PatchCasemanagementCaseSummary(
 	return out, nil
 }
 
-// PatchCasemanagementCaseplan: Update the attributes of a Caseplan.
+// PatchCasemanagementCaseplan calls the PATCH /api/v2/casemanagement/caseplans/{caseplanId} endpoint.
+// Update the attributes of a Caseplan.
 func PatchCasemanagementCaseplan(
 	ctx context.Context,
 	c *client.Client,
@@ -809,7 +842,8 @@ func PatchCasemanagementCaseplan(
 	return out, nil
 }
 
-// PatchCasemanagementCaseplanStageplan: Update the attributes of a Stageplan.
+// PatchCasemanagementCaseplanStageplan calls the PATCH /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId} endpoint.
+// Update the attributes of a Stageplan.
 func PatchCasemanagementCaseplanStageplan(
 	ctx context.Context,
 	c *client.Client,
@@ -829,7 +863,8 @@ func PatchCasemanagementCaseplanStageplan(
 	return out, nil
 }
 
-// PatchCasemanagementCaseplanStageplanStepplan: Update the attributes of a Stepplan.
+// PatchCasemanagementCaseplanStageplanStepplan calls the PATCH /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}/stepplans/{stepplanId} endpoint.
+// Update the attributes of a Stepplan.
 func PatchCasemanagementCaseplanStageplanStepplan(
 	ctx context.Context,
 	c *client.Client,
@@ -851,7 +886,8 @@ func PatchCasemanagementCaseplanStageplanStepplan(
 	return out, nil
 }
 
-// PostCasemanagementCaseAssociations: Create a Case association.
+// PostCasemanagementCaseAssociations calls the POST /api/v2/casemanagement/cases/{caseId}/associations endpoint.
+// Create a Case association.
 func PostCasemanagementCaseAssociations(
 	ctx context.Context,
 	c *client.Client,
@@ -869,7 +905,8 @@ func PostCasemanagementCaseAssociations(
 	return out, nil
 }
 
-// PostCasemanagementCaseComments: Add a comment to a Case.
+// PostCasemanagementCaseComments calls the POST /api/v2/casemanagement/cases/{caseId}/comments endpoint.
+// Add a comment to a Case.
 func PostCasemanagementCaseComments(
 	ctx context.Context,
 	c *client.Client,
@@ -887,7 +924,8 @@ func PostCasemanagementCaseComments(
 	return out, nil
 }
 
-// PostCasemanagementCaseTerminateJobs: Create a Terminate Job for a Case.
+// PostCasemanagementCaseTerminateJobs calls the POST /api/v2/casemanagement/cases/{caseId}/terminate/jobs endpoint.
+// Create a Terminate Job for a Case.
 func PostCasemanagementCaseTerminateJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -904,7 +942,8 @@ func PostCasemanagementCaseTerminateJobs(
 	return out, nil
 }
 
-// PostCasemanagementCaseplanDataschemas: Add a data schema to a draft Caseplan.
+// PostCasemanagementCaseplanDataschemas calls the POST /api/v2/casemanagement/caseplans/{caseplanId}/dataschemas endpoint.
+// Add a data schema to a draft Caseplan.
 func PostCasemanagementCaseplanDataschemas(
 	ctx context.Context,
 	c *client.Client,
@@ -922,7 +961,8 @@ func PostCasemanagementCaseplanDataschemas(
 	return out, nil
 }
 
-// PostCasemanagementCaseplanPublish: Publish Caseplan.
+// PostCasemanagementCaseplanPublish calls the POST /api/v2/casemanagement/caseplans/{caseplanId}/publish endpoint.
+// Publish Caseplan.
 func PostCasemanagementCaseplanPublish(
 	ctx context.Context,
 	c *client.Client,
@@ -939,7 +979,8 @@ func PostCasemanagementCaseplanPublish(
 	return out, nil
 }
 
-// PostCasemanagementCaseplanStageplanReposition: Reposition a Stageplan within a draft Caseplan.
+// PostCasemanagementCaseplanStageplanReposition calls the POST /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}/reposition endpoint.
+// Reposition a Stageplan within a draft Caseplan.
 func PostCasemanagementCaseplanStageplanReposition(
 	ctx context.Context,
 	c *client.Client,
@@ -959,7 +1000,8 @@ func PostCasemanagementCaseplanStageplanReposition(
 	return out, nil
 }
 
-// PostCasemanagementCaseplanStageplans: Create a Stageplan on a draft Caseplan.
+// PostCasemanagementCaseplanStageplans calls the POST /api/v2/casemanagement/caseplans/{caseplanId}/stageplans endpoint.
+// Create a Stageplan on a draft Caseplan.
 func PostCasemanagementCaseplanStageplans(
 	ctx context.Context,
 	c *client.Client,
@@ -977,7 +1019,8 @@ func PostCasemanagementCaseplanStageplans(
 	return out, nil
 }
 
-// PostCasemanagementCaseplanVersions: Create Caseplan version.
+// PostCasemanagementCaseplanVersions calls the POST /api/v2/casemanagement/caseplans/{caseplanId}/versions endpoint.
+// Create Caseplan version.
 func PostCasemanagementCaseplanVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -994,7 +1037,8 @@ func PostCasemanagementCaseplanVersions(
 	return out, nil
 }
 
-// PostCasemanagementCaseplans: Create a Caseplan.
+// PostCasemanagementCaseplans calls the POST /api/v2/casemanagement/caseplans endpoint.
+// Create a Caseplan.
 func PostCasemanagementCaseplans(
 	ctx context.Context,
 	c *client.Client,
@@ -1010,7 +1054,8 @@ func PostCasemanagementCaseplans(
 	return out, nil
 }
 
-// PostCasemanagementCaseplansQuery: Query for Caseplans.
+// PostCasemanagementCaseplansQuery calls the POST /api/v2/casemanagement/caseplans/query endpoint.
+// Query for Caseplans.
 //
 // This endpoint supports two filtering modes. The recommended approach uses 'filters' (generic filter model) and 'attributes' (field projection). During the migration period, the legacy fields 'name', 'nameSearchType', and 'divisionIds' remain available as an alternative.
 func PostCasemanagementCaseplansQuery(
@@ -1028,7 +1073,8 @@ func PostCasemanagementCaseplansQuery(
 	return out, nil
 }
 
-// PostCasemanagementCases: Create a Case.
+// PostCasemanagementCases calls the POST /api/v2/casemanagement/cases endpoint.
+// Create a Case.
 func PostCasemanagementCases(
 	ctx context.Context,
 	c *client.Client,
@@ -1044,7 +1090,8 @@ func PostCasemanagementCases(
 	return out, nil
 }
 
-// PostCasemanagementCasesAssociationsQuery: Query for Case associations by interaction.
+// PostCasemanagementCasesAssociationsQuery calls the POST /api/v2/casemanagement/cases/associations/query endpoint.
+// Query for Case associations by interaction.
 func PostCasemanagementCasesAssociationsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1060,7 +1107,8 @@ func PostCasemanagementCasesAssociationsQuery(
 	return out, nil
 }
 
-// PostCasemanagementCasesQueryJobs: Create a Case query job.
+// PostCasemanagementCasesQueryJobs calls the POST /api/v2/casemanagement/cases/query/jobs endpoint.
+// Create a Case query job.
 func PostCasemanagementCasesQueryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1076,7 +1124,8 @@ func PostCasemanagementCasesQueryJobs(
 	return out, nil
 }
 
-// PutCasemanagementCaseplanDataschema: Update a data schema on a draft Caseplan.
+// PutCasemanagementCaseplanDataschema calls the PUT /api/v2/casemanagement/caseplans/{caseplanId}/dataschemas/{schemaKeyName} endpoint.
+// Update a data schema on a draft Caseplan.
 func PutCasemanagementCaseplanDataschema(
 	ctx context.Context,
 	c *client.Client,
@@ -1096,7 +1145,8 @@ func PutCasemanagementCaseplanDataschema(
 	return out, nil
 }
 
-// PutCasemanagementCaseplanIntakesettings: Update the intake settings for a Caseplan.
+// PutCasemanagementCaseplanIntakesettings calls the PUT /api/v2/casemanagement/caseplans/{caseplanId}/intakesettings endpoint.
+// Update the intake settings for a Caseplan.
 func PutCasemanagementCaseplanIntakesettings(
 	ctx context.Context,
 	c *client.Client,

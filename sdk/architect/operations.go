@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteArchitectEmergencygroup: Deletes a emergency group by ID
+// DeleteArchitectEmergencygroup calls the DELETE /api/v2/architect/emergencygroups/{emergencyGroupId} endpoint.
+// Deletes a emergency group by ID
 func DeleteArchitectEmergencygroup(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteArchitectEmergencygroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectGrammar: Delete a grammar.
+// DeleteArchitectGrammar calls the DELETE /api/v2/architect/grammars/{grammarId} endpoint.
+// Delete a grammar.
 func DeleteArchitectGrammar(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func DeleteArchitectGrammar(
 	return out, nil
 }
 
-// DeleteArchitectGrammarLanguage: Delete specified grammar language
+// DeleteArchitectGrammarLanguage calls the DELETE /api/v2/architect/grammars/{grammarId}/languages/{languageCode} endpoint.
+// Delete specified grammar language
 func DeleteArchitectGrammarLanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -54,7 +57,8 @@ func DeleteArchitectGrammarLanguage(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectGrammarLanguageFilesDtmf: Clear the DTMF mode file for the grammar language if there is one
+// DeleteArchitectGrammarLanguageFilesDtmf calls the DELETE /api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/dtmf endpoint.
+// Clear the DTMF mode file for the grammar language if there is one
 func DeleteArchitectGrammarLanguageFilesDtmf(
 	ctx context.Context,
 	c *client.Client,
@@ -69,7 +73,8 @@ func DeleteArchitectGrammarLanguageFilesDtmf(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectGrammarLanguageFilesVoice: Clear the voice mode file for the grammar language if there is one
+// DeleteArchitectGrammarLanguageFilesVoice calls the DELETE /api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/voice endpoint.
+// Clear the voice mode file for the grammar language if there is one
 func DeleteArchitectGrammarLanguageFilesVoice(
 	ctx context.Context,
 	c *client.Client,
@@ -84,7 +89,8 @@ func DeleteArchitectGrammarLanguageFilesVoice(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectIvr: Delete an IVR Config.
+// DeleteArchitectIvr calls the DELETE /api/v2/architect/ivrs/{ivrId} endpoint.
+// Delete an IVR Config.
 func DeleteArchitectIvr(
 	ctx context.Context,
 	c *client.Client,
@@ -101,7 +107,8 @@ type DeleteArchitectPromptOptions struct {
 	AllResources *bool
 }
 
-// DeleteArchitectPrompt: Delete specified user prompt
+// DeleteArchitectPrompt calls the DELETE /api/v2/architect/prompts/{promptId} endpoint.
+// Delete specified user prompt
 func DeleteArchitectPrompt(
 	ctx context.Context,
 	c *client.Client,
@@ -120,7 +127,8 @@ func DeleteArchitectPrompt(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectPromptResource: Delete specified user prompt resource
+// DeleteArchitectPromptResource calls the DELETE /api/v2/architect/prompts/{promptId}/resources/{languageCode} endpoint.
+// Delete specified user prompt resource
 func DeleteArchitectPromptResource(
 	ctx context.Context,
 	c *client.Client,
@@ -135,7 +143,8 @@ func DeleteArchitectPromptResource(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectPromptResourceAudio: Delete specified user prompt resource audio
+// DeleteArchitectPromptResourceAudio calls the DELETE /api/v2/architect/prompts/{promptId}/resources/{languageCode}/audio endpoint.
+// Delete specified user prompt resource audio
 func DeleteArchitectPromptResourceAudio(
 	ctx context.Context,
 	c *client.Client,
@@ -150,7 +159,8 @@ func DeleteArchitectPromptResourceAudio(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectPrompts: Batch-delete a list of prompts
+// DeleteArchitectPrompts calls the DELETE /api/v2/architect/prompts endpoint.
+// Batch-delete a list of prompts
 //
 // Multiple IDs can be specified, in which case all specified prompts will be deleted.  Asynchronous.  Notification topic: v2.architect.prompts.{promptId}
 func DeleteArchitectPrompts(
@@ -173,7 +183,8 @@ func DeleteArchitectPrompts(
 	return out, nil
 }
 
-// DeleteArchitectSchedule: Delete a schedule by id
+// DeleteArchitectSchedule calls the DELETE /api/v2/architect/schedules/{scheduleId} endpoint.
+// Delete a schedule by id
 func DeleteArchitectSchedule(
 	ctx context.Context,
 	c *client.Client,
@@ -186,7 +197,8 @@ func DeleteArchitectSchedule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectSchedulegroup: Deletes a schedule group by ID
+// DeleteArchitectSchedulegroup calls the DELETE /api/v2/architect/schedulegroups/{scheduleGroupId} endpoint.
+// Deletes a schedule group by ID
 func DeleteArchitectSchedulegroup(
 	ctx context.Context,
 	c *client.Client,
@@ -199,7 +211,8 @@ func DeleteArchitectSchedulegroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteArchitectSystempromptResource: Delete a system prompt resource override.
+// DeleteArchitectSystempromptResource calls the DELETE /api/v2/architect/systemprompts/{promptId}/resources/{languageCode} endpoint.
+// Delete a system prompt resource override.
 func DeleteArchitectSystempromptResource(
 	ctx context.Context,
 	c *client.Client,
@@ -214,7 +227,8 @@ func DeleteArchitectSystempromptResource(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteFlow: Delete flow
+// DeleteFlow calls the DELETE /api/v2/flows/{flowId} endpoint.
+// Delete flow
 func DeleteFlow(
 	ctx context.Context,
 	c *client.Client,
@@ -227,7 +241,8 @@ func DeleteFlow(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteFlowInstancesSettingsLoglevels: Deletes a log level for a flow by flow id.
+// DeleteFlowInstancesSettingsLoglevels calls the DELETE /api/v2/flows/{flowId}/instances/settings/loglevels endpoint.
+// Deletes a log level for a flow by flow id.
 //
 // Deletes the associated log level for a flow by flow id
 func DeleteFlowInstancesSettingsLoglevels(
@@ -242,7 +257,8 @@ func DeleteFlowInstancesSettingsLoglevels(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteFlows: Batch-delete a list of flows
+// DeleteFlows calls the DELETE /api/v2/flows endpoint.
+// Batch-delete a list of flows
 //
 // Multiple IDs can be specified, in which case all specified flows will be deleted.  Asynchronous.  Notification topic: v2.flows.{flowId}
 func DeleteFlows(
@@ -269,7 +285,8 @@ type DeleteFlowsDatatableOptions struct {
 	Force *bool
 }
 
-// DeleteFlowsDatatable: deletes a specific datatable by id
+// DeleteFlowsDatatable calls the DELETE /api/v2/flows/datatables/{datatableId} endpoint.
+// deletes a specific datatable by id
 //
 // Deletes an entire datatable (including the schema and data) with a given datatableId
 func DeleteFlowsDatatable(
@@ -290,7 +307,8 @@ func DeleteFlowsDatatable(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteFlowsDatatableRow: Delete a row entry
+// DeleteFlowsDatatableRow calls the DELETE /api/v2/flows/datatables/{datatableId}/rows/{rowId} endpoint.
+// Delete a row entry
 //
 // Deletes a row with a given rowId (the value of the key field).
 func DeleteFlowsDatatableRow(
@@ -307,7 +325,8 @@ func DeleteFlowsDatatableRow(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteFlowsInstancesSettingsLoglevelsDefault: Resets the org log level to default, base
+// DeleteFlowsInstancesSettingsLoglevelsDefault calls the DELETE /api/v2/flows/instances/settings/loglevels/default endpoint.
+// Resets the org log level to default, base
 func DeleteFlowsInstancesSettingsLoglevelsDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -318,7 +337,8 @@ func DeleteFlowsInstancesSettingsLoglevelsDefault(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteFlowsMilestone: Delete a flow milestone.
+// DeleteFlowsMilestone calls the DELETE /api/v2/flows/milestones/{milestoneId} endpoint.
+// Delete a flow milestone.
 func DeleteFlowsMilestone(
 	ctx context.Context,
 	c *client.Client,
@@ -340,7 +360,8 @@ type GetArchitectCapabilitiesOptions struct {
 	Language []string
 }
 
-// GetArchitectCapabilities: Get Architect capabilities such as actions, data types, flow types, functions, and languages
+// GetArchitectCapabilities calls the GET /api/v2/architect/capabilities endpoint.
+// Get Architect capabilities such as actions, data types, flow types, functions, and languages
 func GetArchitectCapabilities(
 	ctx context.Context,
 	c *client.Client,
@@ -378,7 +399,8 @@ type GetArchitectDependencytrackingOptions struct {
 	ConsumingResourceType []string
 }
 
-// GetArchitectDependencytracking: Get Dependency Tracking objects that have a given display name
+// GetArchitectDependencytracking calls the GET /api/v2/architect/dependencytracking endpoint.
+// Get Dependency Tracking objects that have a given display name
 func GetArchitectDependencytracking(
 	ctx context.Context,
 	c *client.Client,
@@ -427,7 +449,8 @@ func GetArchitectDependencytracking(
 	return out, nil
 }
 
-// GetArchitectDependencytrackingBuild: Get Dependency Tracking build status for an organization
+// GetArchitectDependencytrackingBuild calls the GET /api/v2/architect/dependencytracking/build endpoint.
+// Get Dependency Tracking build status for an organization
 func GetArchitectDependencytrackingBuild(
 	ctx context.Context,
 	c *client.Client,
@@ -448,7 +471,8 @@ type GetArchitectDependencytrackingConsumedresourcesOptions struct {
 	PageSize     *int
 }
 
-// GetArchitectDependencytrackingConsumedresources: Get resources that are consumed by a given Dependency Tracking object
+// GetArchitectDependencytrackingConsumedresources calls the GET /api/v2/architect/dependencytracking/consumedresources endpoint.
+// Get resources that are consumed by a given Dependency Tracking object
 func GetArchitectDependencytrackingConsumedresources(
 	ctx context.Context,
 	c *client.Client,
@@ -497,7 +521,8 @@ type GetArchitectDependencytrackingConsumingresourcesOptions struct {
 	FlowFilter   *string
 }
 
-// GetArchitectDependencytrackingConsumingresources: Get resources that consume a given Dependency Tracking object
+// GetArchitectDependencytrackingConsumingresources calls the GET /api/v2/architect/dependencytracking/consumingresources endpoint.
+// Get resources that consume a given Dependency Tracking object
 func GetArchitectDependencytrackingConsumingresources(
 	ctx context.Context,
 	c *client.Client,
@@ -550,7 +575,8 @@ type GetArchitectDependencytrackingDeletedresourceconsumersOptions struct {
 	PageSize             *int
 }
 
-// GetArchitectDependencytrackingDeletedresourceconsumers: Get Dependency Tracking objects that consume deleted resources
+// GetArchitectDependencytrackingDeletedresourceconsumers calls the GET /api/v2/architect/dependencytracking/deletedresourceconsumers endpoint.
+// Get Dependency Tracking objects that consume deleted resources
 func GetArchitectDependencytrackingDeletedresourceconsumers(
 	ctx context.Context,
 	c *client.Client,
@@ -603,7 +629,8 @@ type GetArchitectDependencytrackingObjectOptions struct {
 	ConsumedResourceRequest *bool
 }
 
-// GetArchitectDependencytrackingObject: Get a Dependency Tracking object
+// GetArchitectDependencytrackingObject calls the GET /api/v2/architect/dependencytracking/object endpoint.
+// Get a Dependency Tracking object
 func GetArchitectDependencytrackingObject(
 	ctx context.Context,
 	c *client.Client,
@@ -650,7 +677,8 @@ func GetArchitectDependencytrackingObject(
 	return out, nil
 }
 
-// GetArchitectDependencytrackingType: Get a Dependency Tracking type.
+// GetArchitectDependencytrackingType calls the GET /api/v2/architect/dependencytracking/types/{typeId} endpoint.
+// Get a Dependency Tracking type.
 func GetArchitectDependencytrackingType(
 	ctx context.Context,
 	c *client.Client,
@@ -672,7 +700,8 @@ type GetArchitectDependencytrackingTypesOptions struct {
 	PageSize   *int
 }
 
-// GetArchitectDependencytrackingTypes: Get Dependency Tracking types.
+// GetArchitectDependencytrackingTypes calls the GET /api/v2/architect/dependencytracking/types endpoint.
+// Get Dependency Tracking types.
 func GetArchitectDependencytrackingTypes(
 	ctx context.Context,
 	c *client.Client,
@@ -705,7 +734,8 @@ type GetArchitectDependencytrackingUpdatedresourceconsumersOptions struct {
 	PageSize             *int
 }
 
-// GetArchitectDependencytrackingUpdatedresourceconsumers: Get Dependency Tracking objects that depend on updated resources
+// GetArchitectDependencytrackingUpdatedresourceconsumers calls the GET /api/v2/architect/dependencytracking/updatedresourceconsumers endpoint.
+// Get Dependency Tracking objects that depend on updated resources
 func GetArchitectDependencytrackingUpdatedresourceconsumers(
 	ctx context.Context,
 	c *client.Client,
@@ -745,7 +775,8 @@ func GetArchitectDependencytrackingUpdatedresourceconsumers(
 	return out, nil
 }
 
-// GetArchitectEmergencygroup: Gets a emergency group by ID
+// GetArchitectEmergencygroup calls the GET /api/v2/architect/emergencygroups/{emergencyGroupId} endpoint.
+// Gets a emergency group by ID
 func GetArchitectEmergencygroup(
 	ctx context.Context,
 	c *client.Client,
@@ -770,7 +801,8 @@ type GetArchitectEmergencygroupsOptions struct {
 	Name       *string
 }
 
-// GetArchitectEmergencygroups: Get a list of emergency groups.
+// GetArchitectEmergencygroups calls the GET /api/v2/architect/emergencygroups endpoint.
+// Get a list of emergency groups.
 func GetArchitectEmergencygroups(
 	ctx context.Context,
 	c *client.Client,
@@ -813,7 +845,8 @@ type GetArchitectEmergencygroupsDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetArchitectEmergencygroupsDivisionviews: Get a pageable list of basic emergency group objects filterable by query parameters.
+// GetArchitectEmergencygroupsDivisionviews calls the GET /api/v2/architect/emergencygroups/divisionviews endpoint.
+// Get a pageable list of basic emergency group objects filterable by query parameters.
 //
 // This returns emergency groups consisting of name and division. If one or more IDs are specified, the search will fetch emergency groups that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetArchitectEmergencygroupsDivisionviews(
@@ -862,7 +895,8 @@ type GetArchitectGrammarOptions struct {
 	IncludeFileUrls *bool
 }
 
-// GetArchitectGrammar: Get a grammar
+// GetArchitectGrammar calls the GET /api/v2/architect/grammars/{grammarId} endpoint.
+// Get a grammar
 //
 // Returns a specified grammar
 func GetArchitectGrammar(
@@ -887,7 +921,8 @@ func GetArchitectGrammar(
 	return out, nil
 }
 
-// GetArchitectGrammarLanguage: Get a grammar language.
+// GetArchitectGrammarLanguage calls the GET /api/v2/architect/grammars/{grammarId}/languages/{languageCode} endpoint.
+// Get a grammar language.
 func GetArchitectGrammarLanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -918,7 +953,8 @@ type GetArchitectGrammarsOptions struct {
 	IncludeFileUrls   *bool
 }
 
-// GetArchitectGrammars: Get a pageable list of grammars, filtered by query parameters
+// GetArchitectGrammars calls the GET /api/v2/architect/grammars endpoint.
+// Get a pageable list of grammars, filtered by query parameters
 //
 // Multiple IDs can be specified, in which case all matching grammars will be returned, and no other parameters will be evaluated.
 func GetArchitectGrammars(
@@ -967,7 +1003,8 @@ func GetArchitectGrammars(
 	return out, nil
 }
 
-// GetArchitectIvr: Get an IVR config.
+// GetArchitectIvr calls the GET /api/v2/architect/ivrs/{ivrId} endpoint.
+// Get an IVR config.
 func GetArchitectIvr(
 	ctx context.Context,
 	c *client.Client,
@@ -984,7 +1021,8 @@ func GetArchitectIvr(
 	return out, nil
 }
 
-// GetArchitectIvrIdentityresolution: Get an IVR IdentityResolutionConfig.
+// GetArchitectIvrIdentityresolution calls the GET /api/v2/architect/ivrs/{ivrId}/identityresolution endpoint.
+// Get an IVR IdentityResolutionConfig.
 func GetArchitectIvrIdentityresolution(
 	ctx context.Context,
 	c *client.Client,
@@ -1012,7 +1050,8 @@ type GetArchitectIvrsOptions struct {
 	Expand        []string
 }
 
-// GetArchitectIvrs: Get IVR configs.
+// GetArchitectIvrs calls the GET /api/v2/architect/ivrs endpoint.
+// Get IVR configs.
 func GetArchitectIvrs(
 	ctx context.Context,
 	c *client.Client,
@@ -1066,7 +1105,8 @@ type GetArchitectIvrsDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetArchitectIvrsDivisionviews: Get a pageable list of basic ivr configuration information objects filterable by query parameters.
+// GetArchitectIvrsDivisionviews calls the GET /api/v2/architect/ivrs/divisionviews endpoint.
+// Get a pageable list of basic ivr configuration information objects filterable by query parameters.
 func GetArchitectIvrsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1115,7 +1155,8 @@ type GetArchitectPromptOptions struct {
 	Language         []string
 }
 
-// GetArchitectPrompt: Get specified user prompt
+// GetArchitectPrompt calls the GET /api/v2/architect/prompts/{promptId} endpoint.
+// Get specified user prompt
 func GetArchitectPrompt(
 	ctx context.Context,
 	c *client.Client,
@@ -1154,7 +1195,8 @@ type GetArchitectPromptHistoryHistoryIdOptions struct {
 	Action     []string
 }
 
-// GetArchitectPromptHistoryHistoryId: Get generated prompt history
+// GetArchitectPromptHistoryHistoryId calls the GET /api/v2/architect/prompts/{promptId}/history/{historyId} endpoint.
+// Get generated prompt history
 func GetArchitectPromptHistoryHistoryId(
 	ctx context.Context,
 	c *client.Client,
@@ -1193,7 +1235,8 @@ func GetArchitectPromptHistoryHistoryId(
 	return out, nil
 }
 
-// GetArchitectPromptResource: Get specified user prompt resource
+// GetArchitectPromptResource calls the GET /api/v2/architect/prompts/{promptId}/resources/{languageCode} endpoint.
+// Get specified user prompt resource
 func GetArchitectPromptResource(
 	ctx context.Context,
 	c *client.Client,
@@ -1217,7 +1260,8 @@ type GetArchitectPromptResourcesOptions struct {
 	PageSize   *int
 }
 
-// GetArchitectPromptResources: Get a pageable list of user prompt resources
+// GetArchitectPromptResources calls the GET /api/v2/architect/prompts/{promptId}/resources endpoint.
+// Get a pageable list of user prompt resources
 //
 // The returned list is pageable, and query parameters can be used for filtering.
 func GetArchitectPromptResources(
@@ -1259,7 +1303,8 @@ type GetArchitectPromptsOptions struct {
 	DivisionId        []string
 }
 
-// GetArchitectPrompts: Get a pageable list of user prompts
+// GetArchitectPrompts calls the GET /api/v2/architect/prompts endpoint.
+// Get a pageable list of user prompts
 //
 // The returned list is pageable, and query parameters can be used for filtering.  Multiple names can be specified, in which case all matching prompts will be returned, and no other filters will be evaluated.
 func GetArchitectPrompts(
@@ -1318,7 +1363,8 @@ func GetArchitectPrompts(
 	return out, nil
 }
 
-// GetArchitectSchedule: Get a schedule by ID
+// GetArchitectSchedule calls the GET /api/v2/architect/schedules/{scheduleId} endpoint.
+// Get a schedule by ID
 func GetArchitectSchedule(
 	ctx context.Context,
 	c *client.Client,
@@ -1335,7 +1381,8 @@ func GetArchitectSchedule(
 	return out, nil
 }
 
-// GetArchitectSchedulegroup: Gets a schedule group by ID
+// GetArchitectSchedulegroup calls the GET /api/v2/architect/schedulegroups/{scheduleGroupId} endpoint.
+// Gets a schedule group by ID
 func GetArchitectSchedulegroup(
 	ctx context.Context,
 	c *client.Client,
@@ -1362,7 +1409,8 @@ type GetArchitectSchedulegroupsOptions struct {
 	DivisionId  []string
 }
 
-// GetArchitectSchedulegroups: Get a list of schedule groups.
+// GetArchitectSchedulegroups calls the GET /api/v2/architect/schedulegroups endpoint.
+// Get a list of schedule groups.
 func GetArchitectSchedulegroups(
 	ctx context.Context,
 	c *client.Client,
@@ -1413,7 +1461,8 @@ type GetArchitectSchedulegroupsDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetArchitectSchedulegroupsDivisionviews: Get a pageable list of basic schedule group configuration information objects filterable by query parameters.
+// GetArchitectSchedulegroupsDivisionviews calls the GET /api/v2/architect/schedulegroups/divisionviews endpoint.
+// Get a pageable list of basic schedule group configuration information objects filterable by query parameters.
 func GetArchitectSchedulegroupsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1465,7 +1514,8 @@ type GetArchitectSchedulesOptions struct {
 	DivisionId []string
 }
 
-// GetArchitectSchedules: Get a list of schedules.
+// GetArchitectSchedules calls the GET /api/v2/architect/schedules endpoint.
+// Get a list of schedules.
 func GetArchitectSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -1513,7 +1563,8 @@ type GetArchitectSchedulesDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetArchitectSchedulesDivisionviews: Get a pageable list of basic schedule configuration information objects filterable by query parameters.
+// GetArchitectSchedulesDivisionviews calls the GET /api/v2/architect/schedules/divisionviews endpoint.
+// Get a pageable list of basic schedule configuration information objects filterable by query parameters.
 func GetArchitectSchedulesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1562,7 +1613,8 @@ type GetArchitectSystempromptOptions struct {
 	Language         []string
 }
 
-// GetArchitectSystemprompt: Get a system prompt
+// GetArchitectSystemprompt calls the GET /api/v2/architect/systemprompts/{promptId} endpoint.
+// Get a system prompt
 func GetArchitectSystemprompt(
 	ctx context.Context,
 	c *client.Client,
@@ -1601,7 +1653,8 @@ type GetArchitectSystempromptHistoryHistoryIdOptions struct {
 	Action     []string
 }
 
-// GetArchitectSystempromptHistoryHistoryId: Get generated prompt history
+// GetArchitectSystempromptHistoryHistoryId calls the GET /api/v2/architect/systemprompts/{promptId}/history/{historyId} endpoint.
+// Get generated prompt history
 func GetArchitectSystempromptHistoryHistoryId(
 	ctx context.Context,
 	c *client.Client,
@@ -1640,7 +1693,8 @@ func GetArchitectSystempromptHistoryHistoryId(
 	return out, nil
 }
 
-// GetArchitectSystempromptResource: Get a system prompt resource.
+// GetArchitectSystempromptResource calls the GET /api/v2/architect/systemprompts/{promptId}/resources/{languageCode} endpoint.
+// Get a system prompt resource.
 func GetArchitectSystempromptResource(
 	ctx context.Context,
 	c *client.Client,
@@ -1666,7 +1720,8 @@ type GetArchitectSystempromptResourcesOptions struct {
 	SortOrder  *string
 }
 
-// GetArchitectSystempromptResources: Get system prompt resources.
+// GetArchitectSystempromptResources calls the GET /api/v2/architect/systemprompts/{promptId}/resources endpoint.
+// Get system prompt resources.
 func GetArchitectSystempromptResources(
 	ctx context.Context,
 	c *client.Client,
@@ -1711,7 +1766,8 @@ type GetArchitectSystempromptsOptions struct {
 	Language          []string
 }
 
-// GetArchitectSystemprompts: Get System Prompts
+// GetArchitectSystemprompts calls the GET /api/v2/architect/systemprompts endpoint.
+// Get System Prompts
 func GetArchitectSystemprompts(
 	ctx context.Context,
 	c *client.Client,
@@ -1765,7 +1821,8 @@ type GetFlowOptions struct {
 	Deleted *bool
 }
 
-// GetFlow: Get flow
+// GetFlow calls the GET /api/v2/flows/{flowId} endpoint.
+// Get flow
 func GetFlow(
 	ctx context.Context,
 	c *client.Client,
@@ -1796,7 +1853,8 @@ type GetFlowHistoryHistoryIdOptions struct {
 	Action     []string
 }
 
-// GetFlowHistoryHistoryId: Get generated flow history
+// GetFlowHistoryHistoryId calls the GET /api/v2/flows/{flowId}/history/{historyId} endpoint.
+// Get generated flow history
 func GetFlowHistoryHistoryId(
 	ctx context.Context,
 	c *client.Client,
@@ -1839,7 +1897,8 @@ type GetFlowInstancesSettingsLoglevelsOptions struct {
 	Expand []string
 }
 
-// GetFlowInstancesSettingsLoglevels: Retrieves the log level for a flow by flow id.
+// GetFlowInstancesSettingsLoglevels calls the GET /api/v2/flows/{flowId}/instances/settings/loglevels endpoint.
+// Retrieves the log level for a flow by flow id.
 func GetFlowInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
@@ -1868,7 +1927,8 @@ type GetFlowLatestconfigurationOptions struct {
 	Deleted *bool
 }
 
-// GetFlowLatestconfiguration: Get the latest configuration for flow
+// GetFlowLatestconfiguration calls the GET /api/v2/flows/{flowId}/latestconfiguration endpoint.
+// Get the latest configuration for flow
 func GetFlowLatestconfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -1895,7 +1955,8 @@ type GetFlowVersionOptions struct {
 	Deleted *string
 }
 
-// GetFlowVersion: Get flow version
+// GetFlowVersion calls the GET /api/v2/flows/{flowId}/versions/{versionId} endpoint.
+// Get flow version
 func GetFlowVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -1924,7 +1985,8 @@ type GetFlowVersionConfigurationOptions struct {
 	Deleted *string
 }
 
-// GetFlowVersionConfiguration: Get flow version configuration
+// GetFlowVersionConfiguration calls the GET /api/v2/flows/{flowId}/versions/{versionId}/configuration endpoint.
+// Get flow version configuration
 func GetFlowVersionConfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -1953,7 +2015,8 @@ type GetFlowVersionHealthOptions struct {
 	Language *string
 }
 
-// GetFlowVersionHealth: Get overall health scores for all intents present in the NLU domain version associated with the bot flow version.
+// GetFlowVersionHealth calls the GET /api/v2/flows/{flowId}/versions/{versionId}/health endpoint.
+// Get overall health scores for all intents present in the NLU domain version associated with the bot flow version.
 func GetFlowVersionHealth(
 	ctx context.Context,
 	c *client.Client,
@@ -1978,7 +2041,8 @@ func GetFlowVersionHealth(
 	return out, nil
 }
 
-// GetFlowVersionIntentHealth: Get health scores and other health metrics for a specific intent. This includes the health metrics for each utterance in an intent.
+// GetFlowVersionIntentHealth calls the GET /api/v2/flows/{flowId}/versions/{versionId}/intents/{intentId}/health endpoint.
+// Get health scores and other health metrics for a specific intent. This includes the health metrics for each utterance in an intent.
 func GetFlowVersionIntentHealth(
 	ctx context.Context,
 	c *client.Client,
@@ -2003,7 +2067,8 @@ func GetFlowVersionIntentHealth(
 	return out, nil
 }
 
-// GetFlowVersionIntentUtteranceHealth: Get health metrics associated with a specific utterance of an intent.
+// GetFlowVersionIntentUtteranceHealth calls the GET /api/v2/flows/{flowId}/versions/{versionId}/intents/{intentId}/utterances/{utteranceId}/health endpoint.
+// Get health metrics associated with a specific utterance of an intent.
 func GetFlowVersionIntentUtteranceHealth(
 	ctx context.Context,
 	c *client.Client,
@@ -2036,7 +2101,8 @@ type GetFlowVersionsOptions struct {
 	Deleted    *bool
 }
 
-// GetFlowVersions: Get flow version list
+// GetFlowVersions calls the GET /api/v2/flows/{flowId}/versions endpoint.
+// Get flow version list
 func GetFlowVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -2088,7 +2154,8 @@ type GetFlowsOptions struct {
 	DivisionId          []string
 }
 
-// GetFlows: Get a pageable list of flows, filtered by query parameters
+// GetFlows calls the GET /api/v2/flows endpoint.
+// Get a pageable list of flows, filtered by query parameters
 //
 // If one or more IDs are specified, the search will fetch flows that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetFlows(
@@ -2178,7 +2245,8 @@ type GetFlowsDatatableOptions struct {
 	Expand *string
 }
 
-// GetFlowsDatatable: Returns a specific datatable by id
+// GetFlowsDatatable calls the GET /api/v2/flows/datatables/{datatableId} endpoint.
+// Returns a specific datatable by id
 //
 // Given a datatableId returns the datatable object and schema associated with it.
 func GetFlowsDatatable(
@@ -2203,7 +2271,8 @@ func GetFlowsDatatable(
 	return out, nil
 }
 
-// GetFlowsDatatableExportJob: Returns the state information about an export job.
+// GetFlowsDatatableExportJob calls the GET /api/v2/flows/datatables/{datatableId}/export/jobs/{exportJobId} endpoint.
+// Returns the state information about an export job.
 func GetFlowsDatatableExportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2222,7 +2291,8 @@ func GetFlowsDatatableExportJob(
 	return out, nil
 }
 
-// GetFlowsDatatableImportJob: Returns the state information about an import job.
+// GetFlowsDatatableImportJob calls the GET /api/v2/flows/datatables/{datatableId}/import/jobs/{importJobId} endpoint.
+// Returns the state information about an import job.
 func GetFlowsDatatableImportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2246,7 +2316,8 @@ type GetFlowsDatatableImportJobsOptions struct {
 	PageSize   *int
 }
 
-// GetFlowsDatatableImportJobs: Get all recent import jobs
+// GetFlowsDatatableImportJobs calls the GET /api/v2/flows/datatables/{datatableId}/import/jobs endpoint.
+// Get all recent import jobs
 func GetFlowsDatatableImportJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2276,7 +2347,8 @@ type GetFlowsDatatableRowOptions struct {
 	Showbrief *bool
 }
 
-// GetFlowsDatatableRow: Returns a specific row for the datatable
+// GetFlowsDatatableRow calls the GET /api/v2/flows/datatables/{datatableId}/rows/{rowId} endpoint.
+// Returns a specific row for the datatable
 //
 // Given a datatableId and a rowId (the value of the key field) this will return the full row contents for that rowId.
 func GetFlowsDatatableRow(
@@ -2310,7 +2382,8 @@ type GetFlowsDatatableRowsOptions struct {
 	SortOrder  *string
 }
 
-// GetFlowsDatatableRows: Returns the rows for the datatable with the given id
+// GetFlowsDatatableRows calls the GET /api/v2/flows/datatables/{datatableId}/rows endpoint.
+// Returns the rows for the datatable with the given id
 //
 // Returns all of the rows for the datatable with the given datatableId.  By default this will just be a truncated list returning the key for each row. Set showBrief to false to return all of the row contents.
 func GetFlowsDatatableRows(
@@ -2354,7 +2427,8 @@ type GetFlowsDatatablesOptions struct {
 	Name       *string
 }
 
-// GetFlowsDatatables: Retrieve a list of datatables for the org
+// GetFlowsDatatables calls the GET /api/v2/flows/datatables endpoint.
+// Retrieve a list of datatables for the org
 //
 // Returns a metadata list of the datatables associated with this org, including datatableId, name and description.
 func GetFlowsDatatables(
@@ -2401,7 +2475,8 @@ type GetFlowsDatatablesDivisionviewOptions struct {
 	Expand *string
 }
 
-// GetFlowsDatatablesDivisionview: Returns a specific datatable by id
+// GetFlowsDatatablesDivisionview calls the GET /api/v2/flows/datatables/divisionviews/{datatableId} endpoint.
+// Returns a specific datatable by id
 //
 // Given a datatableId returns the datatable object and schema associated with it.
 func GetFlowsDatatablesDivisionview(
@@ -2436,7 +2511,8 @@ type GetFlowsDatatablesDivisionviewsOptions struct {
 	Name       *string
 }
 
-// GetFlowsDatatablesDivisionviews: Retrieve a list of datatables for the org
+// GetFlowsDatatablesDivisionviews calls the GET /api/v2/flows/datatables/divisionviews endpoint.
+// Retrieve a list of datatables for the org
 //
 // Returns a metadata list of the datatables associated with this org, including datatableId, name and description.
 func GetFlowsDatatablesDivisionviews(
@@ -2494,7 +2570,8 @@ type GetFlowsDivisionviewsOptions struct {
 	IncludeSchemas   *bool
 }
 
-// GetFlowsDivisionviews: Get a pageable list of basic flow information objects filterable by query parameters.
+// GetFlowsDivisionviews calls the GET /api/v2/flows/divisionviews endpoint.
+// Get a pageable list of basic flow information objects filterable by query parameters.
 //
 // This returns a simplified version of /flow consisting of name and type. If one or more IDs are specified, the search will fetch flows that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetFlowsDivisionviews(
@@ -2556,7 +2633,8 @@ func GetFlowsDivisionviews(
 	return out, nil
 }
 
-// GetFlowsExecution: Get a flow execution's details. Flow execution details are available for several days after the flow is started.
+// GetFlowsExecution calls the GET /api/v2/flows/executions/{flowExecutionId} endpoint.
+// Get a flow execution's details. Flow execution details are available for several days after the flow is started.
 func GetFlowsExecution(
 	ctx context.Context,
 	c *client.Client,
@@ -2577,7 +2655,8 @@ type GetFlowsExportJobOptions struct {
 	Expand []string
 }
 
-// GetFlowsExportJob: Fetch Architect Export Job Status
+// GetFlowsExportJob calls the GET /api/v2/flows/export/jobs/{jobId} endpoint.
+// Fetch Architect Export Job Status
 func GetFlowsExportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2606,7 +2685,8 @@ type GetFlowsInstanceOptions struct {
 	Expand *string
 }
 
-// GetFlowsInstance: Start a process (job) to prepare a download of a singular flow execution data instance by Id
+// GetFlowsInstance calls the GET /api/v2/flows/instances/{instanceId} endpoint.
+// Start a process (job) to prepare a download of a singular flow execution data instance by Id
 //
 // Returns a JobResult object that contains an ID that can be used to check status and/or download links when the process (job) is complete.
 func GetFlowsInstance(
@@ -2631,7 +2711,8 @@ func GetFlowsInstance(
 	return out, nil
 }
 
-// GetFlowsInstancesJob: Get the status and/or results of an asynchronous flow execution data retrieval job
+// GetFlowsInstancesJob calls the GET /api/v2/flows/instances/jobs/{jobId} endpoint.
+// Get the status and/or results of an asynchronous flow execution data retrieval job
 func GetFlowsInstancesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2652,7 +2733,8 @@ type GetFlowsInstancesQuerycapabilitiesOptions struct {
 	Expand *string
 }
 
-// GetFlowsInstancesQuerycapabilities: Retrieve a list of capabilities that the org can use to query for execution data
+// GetFlowsInstancesQuerycapabilities calls the GET /api/v2/flows/instances/querycapabilities endpoint.
+// Retrieve a list of capabilities that the org can use to query for execution data
 //
 // Returns the queryable parameters that can be used to build a query for execution data.
 func GetFlowsInstancesQuerycapabilities(
@@ -2675,7 +2757,8 @@ func GetFlowsInstancesQuerycapabilities(
 	return out, nil
 }
 
-// GetFlowsInstancesSettingsExecutiondata: Get the execution history enabled setting.
+// GetFlowsInstancesSettingsExecutiondata calls the GET /api/v2/flows/instances/settings/executiondata endpoint.
+// Get the execution history enabled setting.
 func GetFlowsInstancesSettingsExecutiondata(
 	ctx context.Context,
 	c *client.Client,
@@ -2696,7 +2779,8 @@ type GetFlowsInstancesSettingsLoglevelsOptions struct {
 	PageSize   *int
 }
 
-// GetFlowsInstancesSettingsLoglevels: Retrieve a list of LogLevels for the organization.
+// GetFlowsInstancesSettingsLoglevels calls the GET /api/v2/flows/instances/settings/loglevels endpoint.
+// Retrieve a list of LogLevels for the organization.
 //
 // Returns a paged set of LogLevels per flow id
 func GetFlowsInstancesSettingsLoglevels(
@@ -2727,7 +2811,8 @@ func GetFlowsInstancesSettingsLoglevels(
 	return out, nil
 }
 
-// GetFlowsInstancesSettingsLoglevelsCharacteristics: Gets the available flow log level characteristics for this organization.
+// GetFlowsInstancesSettingsLoglevelsCharacteristics calls the GET /api/v2/flows/instances/settings/loglevels/characteristics endpoint.
+// Gets the available flow log level characteristics for this organization.
 //
 // Log levels can be customized and this returns the set of available characteristics that can be enabled/disabled.
 func GetFlowsInstancesSettingsLoglevelsCharacteristics(
@@ -2748,7 +2833,8 @@ type GetFlowsInstancesSettingsLoglevelsDefaultOptions struct {
 	Expand []string
 }
 
-// GetFlowsInstancesSettingsLoglevelsDefault: Returns the flow default log level.
+// GetFlowsInstancesSettingsLoglevelsDefault calls the GET /api/v2/flows/instances/settings/loglevels/default endpoint.
+// Returns the flow default log level.
 //
 // Returns the flow default log level which will be used if no specific flow id log level is found.
 func GetFlowsInstancesSettingsLoglevelsDefault(
@@ -2777,7 +2863,8 @@ type GetFlowsJobOptions struct {
 	Expand []string
 }
 
-// GetFlowsJob: Fetch Architect Job Status
+// GetFlowsJob calls the GET /api/v2/flows/jobs/{jobId} endpoint.
+// Fetch Architect Job Status
 func GetFlowsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2809,7 +2896,8 @@ type GetFlowsLookupOptions struct {
 	SortOrder  *string
 }
 
-// GetFlowsLookup: Look up flows by ID
+// GetFlowsLookup calls the GET /api/v2/flows/lookup endpoint.
+// Look up flows by ID
 //
 // Returns only flows matching the specified ID(s). Returns an empty listing if no flows match the given IDs.
 func GetFlowsLookup(
@@ -2847,7 +2935,8 @@ func GetFlowsLookup(
 	return out, nil
 }
 
-// GetFlowsMilestone: Get a flow milestone
+// GetFlowsMilestone calls the GET /api/v2/flows/milestones/{milestoneId} endpoint.
+// Get a flow milestone
 //
 // Returns a specified flow milestone
 func GetFlowsMilestone(
@@ -2878,7 +2967,8 @@ type GetFlowsMilestonesOptions struct {
 	DivisionId        []string
 }
 
-// GetFlowsMilestones: Get a pageable list of flow milestones, filtered by query parameters
+// GetFlowsMilestones calls the GET /api/v2/flows/milestones endpoint.
+// Get a pageable list of flow milestones, filtered by query parameters
 //
 // Multiple IDs can be specified, in which case all matching flow milestones will be returned, and no other parameters will be evaluated.
 func GetFlowsMilestones(
@@ -2939,7 +3029,8 @@ type GetFlowsMilestonesDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetFlowsMilestonesDivisionviews: Get a pageable list of basic flow milestone information objects filterable by query parameters.
+// GetFlowsMilestonesDivisionviews calls the GET /api/v2/flows/milestones/divisionviews endpoint.
+// Get a pageable list of basic flow milestone information objects filterable by query parameters.
 //
 // This returns flow milestones consisting of name and division. If one or more IDs are specified, the search will fetch flow milestones that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetFlowsMilestonesDivisionviews(
@@ -2984,7 +3075,8 @@ func GetFlowsMilestonesDivisionviews(
 	return out, nil
 }
 
-// GetFlowsOutcome: Get a flow outcome
+// GetFlowsOutcome calls the GET /api/v2/flows/outcomes/{flowOutcomeId} endpoint.
+// Get a flow outcome
 //
 // Returns a specified flow outcome
 func GetFlowsOutcome(
@@ -3015,7 +3107,8 @@ type GetFlowsOutcomesOptions struct {
 	DivisionId        []string
 }
 
-// GetFlowsOutcomes: Get a pageable list of flow outcomes, filtered by query parameters
+// GetFlowsOutcomes calls the GET /api/v2/flows/outcomes endpoint.
+// Get a pageable list of flow outcomes, filtered by query parameters
 //
 // Multiple IDs can be specified, in which case all matching flow outcomes will be returned, and no other parameters will be evaluated.
 func GetFlowsOutcomes(
@@ -3076,7 +3169,8 @@ type GetFlowsOutcomesDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetFlowsOutcomesDivisionviews: Get a pageable list of basic flow outcome information objects filterable by query parameters.
+// GetFlowsOutcomesDivisionviews calls the GET /api/v2/flows/outcomes/divisionviews endpoint.
+// Get a pageable list of basic flow outcome information objects filterable by query parameters.
 //
 // This returns flow outcomes consisting of name and division. If one or more IDs are specified, the search will fetch flow outcomes that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetFlowsOutcomesDivisionviews(
@@ -3125,7 +3219,8 @@ type GetFlowsValidateJobOptions struct {
 	Expand []string
 }
 
-// GetFlowsValidateJob: Fetch Architect Validate Job Status
+// GetFlowsValidateJob calls the GET /api/v2/flows/validate/jobs/{jobId} endpoint.
+// Fetch Architect Validate Job Status
 func GetFlowsValidateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3150,7 +3245,8 @@ func GetFlowsValidateJob(
 	return out, nil
 }
 
-// PatchArchitectGrammar: Updates a grammar
+// PatchArchitectGrammar calls the PATCH /api/v2/architect/grammars/{grammarId} endpoint.
+// Updates a grammar
 func PatchArchitectGrammar(
 	ctx context.Context,
 	c *client.Client,
@@ -3168,7 +3264,8 @@ func PatchArchitectGrammar(
 	return out, nil
 }
 
-// PatchArchitectGrammarLanguage: Updates a grammar language
+// PatchArchitectGrammarLanguage calls the PATCH /api/v2/architect/grammars/{grammarId}/languages/{languageCode} endpoint.
+// Updates a grammar language
 func PatchArchitectGrammarLanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -3188,7 +3285,8 @@ func PatchArchitectGrammarLanguage(
 	return out, nil
 }
 
-// PatchFlowsInstancesSettingsExecutiondata: Edit the execution history enabled setting.
+// PatchFlowsInstancesSettingsExecutiondata calls the PATCH /api/v2/flows/instances/settings/executiondata endpoint.
+// Edit the execution history enabled setting.
 func PatchFlowsInstancesSettingsExecutiondata(
 	ctx context.Context,
 	c *client.Client,
@@ -3204,7 +3302,8 @@ func PatchFlowsInstancesSettingsExecutiondata(
 	return out, nil
 }
 
-// PostArchitectDependencytrackingBuild: Rebuild Dependency Tracking data for an organization
+// PostArchitectDependencytrackingBuild calls the POST /api/v2/architect/dependencytracking/build endpoint.
+// Rebuild Dependency Tracking data for an organization
 //
 // Asynchronous.  Notification topic: v2.architect.dependencytracking.build
 func PostArchitectDependencytrackingBuild(
@@ -3217,7 +3316,8 @@ func PostArchitectDependencytrackingBuild(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostArchitectEmergencygroups: Creates a new emergency group
+// PostArchitectEmergencygroups calls the POST /api/v2/architect/emergencygroups endpoint.
+// Creates a new emergency group
 func PostArchitectEmergencygroups(
 	ctx context.Context,
 	c *client.Client,
@@ -3233,7 +3333,8 @@ func PostArchitectEmergencygroups(
 	return out, nil
 }
 
-// PostArchitectGrammarLanguageFilesDtmf: Creates a presigned URL for uploading a grammar DTMF mode file
+// PostArchitectGrammarLanguageFilesDtmf calls the POST /api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/dtmf endpoint.
+// Creates a presigned URL for uploading a grammar DTMF mode file
 func PostArchitectGrammarLanguageFilesDtmf(
 	ctx context.Context,
 	c *client.Client,
@@ -3253,7 +3354,8 @@ func PostArchitectGrammarLanguageFilesDtmf(
 	return out, nil
 }
 
-// PostArchitectGrammarLanguageFilesVoice: Creates a presigned URL for uploading a grammar voice mode file
+// PostArchitectGrammarLanguageFilesVoice calls the POST /api/v2/architect/grammars/{grammarId}/languages/{languageCode}/files/voice endpoint.
+// Creates a presigned URL for uploading a grammar voice mode file
 func PostArchitectGrammarLanguageFilesVoice(
 	ctx context.Context,
 	c *client.Client,
@@ -3273,7 +3375,8 @@ func PostArchitectGrammarLanguageFilesVoice(
 	return out, nil
 }
 
-// PostArchitectGrammarLanguages: Create a new language for a given grammar
+// PostArchitectGrammarLanguages calls the POST /api/v2/architect/grammars/{grammarId}/languages endpoint.
+// Create a new language for a given grammar
 func PostArchitectGrammarLanguages(
 	ctx context.Context,
 	c *client.Client,
@@ -3291,7 +3394,8 @@ func PostArchitectGrammarLanguages(
 	return out, nil
 }
 
-// PostArchitectGrammars: Create a new grammar
+// PostArchitectGrammars calls the POST /api/v2/architect/grammars endpoint.
+// Create a new grammar
 func PostArchitectGrammars(
 	ctx context.Context,
 	c *client.Client,
@@ -3307,7 +3411,8 @@ func PostArchitectGrammars(
 	return out, nil
 }
 
-// PostArchitectIvrs: Create IVR config.
+// PostArchitectIvrs calls the POST /api/v2/architect/ivrs endpoint.
+// Create IVR config.
 func PostArchitectIvrs(
 	ctx context.Context,
 	c *client.Client,
@@ -3323,7 +3428,8 @@ func PostArchitectIvrs(
 	return out, nil
 }
 
-// PostArchitectPromptHistory: Generate prompt history
+// PostArchitectPromptHistory calls the POST /api/v2/architect/prompts/{promptId}/history endpoint.
+// Generate prompt history
 //
 // Asynchronous.  Notification topic: v2.architect.prompts.{promptId}
 func PostArchitectPromptHistory(
@@ -3342,7 +3448,8 @@ func PostArchitectPromptHistory(
 	return out, nil
 }
 
-// PostArchitectPromptResources: Create a new user prompt resource
+// PostArchitectPromptResources calls the POST /api/v2/architect/prompts/{promptId}/resources endpoint.
+// Create a new user prompt resource
 func PostArchitectPromptResources(
 	ctx context.Context,
 	c *client.Client,
@@ -3360,7 +3467,8 @@ func PostArchitectPromptResources(
 	return out, nil
 }
 
-// PostArchitectPrompts: Create a new user prompt
+// PostArchitectPrompts calls the POST /api/v2/architect/prompts endpoint.
+// Create a new user prompt
 func PostArchitectPrompts(
 	ctx context.Context,
 	c *client.Client,
@@ -3376,7 +3484,8 @@ func PostArchitectPrompts(
 	return out, nil
 }
 
-// PostArchitectSchedulegroups: Creates a new schedule group
+// PostArchitectSchedulegroups calls the POST /api/v2/architect/schedulegroups endpoint.
+// Creates a new schedule group
 func PostArchitectSchedulegroups(
 	ctx context.Context,
 	c *client.Client,
@@ -3392,7 +3501,8 @@ func PostArchitectSchedulegroups(
 	return out, nil
 }
 
-// PostArchitectSchedules: Create a new schedule.
+// PostArchitectSchedules calls the POST /api/v2/architect/schedules endpoint.
+// Create a new schedule.
 func PostArchitectSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -3408,7 +3518,8 @@ func PostArchitectSchedules(
 	return out, nil
 }
 
-// PostArchitectSystempromptHistory: Generate system prompt history
+// PostArchitectSystempromptHistory calls the POST /api/v2/architect/systemprompts/{promptId}/history endpoint.
+// Generate system prompt history
 //
 // Asynchronous.  Notification topic: v2.architect.systemprompts.{systemPromptId}
 func PostArchitectSystempromptHistory(
@@ -3427,7 +3538,8 @@ func PostArchitectSystempromptHistory(
 	return out, nil
 }
 
-// PostArchitectSystempromptResources: Create system prompt resource override.
+// PostArchitectSystempromptResources calls the POST /api/v2/architect/systemprompts/{promptId}/resources endpoint.
+// Create system prompt resource override.
 func PostArchitectSystempromptResources(
 	ctx context.Context,
 	c *client.Client,
@@ -3445,7 +3557,8 @@ func PostArchitectSystempromptResources(
 	return out, nil
 }
 
-// PostFlowHistory: Generate flow history
+// PostFlowHistory calls the POST /api/v2/flows/{flowId}/history endpoint.
+// Generate flow history
 //
 // Asynchronous.  Notification topic: v2.flows.{flowId}
 func PostFlowHistory(
@@ -3468,7 +3581,8 @@ type PostFlowInstancesSettingsLoglevelsOptions struct {
 	Expand []string
 }
 
-// PostFlowInstancesSettingsLoglevels: Set the logLevel for a particular flow id
+// PostFlowInstancesSettingsLoglevels calls the POST /api/v2/flows/{flowId}/instances/settings/loglevels endpoint.
+// Set the logLevel for a particular flow id
 //
 // Assigns a new loglevel to a flow id
 func PostFlowInstancesSettingsLoglevels(
@@ -3496,7 +3610,8 @@ func PostFlowInstancesSettingsLoglevels(
 	return out, nil
 }
 
-// PostFlowVersions: Create flow version
+// PostFlowVersions calls the POST /api/v2/flows/{flowId}/versions endpoint.
+// Create flow version
 func PostFlowVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -3518,7 +3633,8 @@ type PostFlowsOptions struct {
 	Language *string
 }
 
-// PostFlows: Create flow
+// PostFlows calls the POST /api/v2/flows endpoint.
+// Create flow
 func PostFlows(
 	ctx context.Context,
 	c *client.Client,
@@ -3540,7 +3656,8 @@ func PostFlows(
 	return out, nil
 }
 
-// PostFlowsActionsCheckin: Check-in flow
+// PostFlowsActionsCheckin calls the POST /api/v2/flows/actions/checkin endpoint.
+// Check-in flow
 //
 // Asynchronous.  Notification topic: v2.flows.{flowId}
 func PostFlowsActionsCheckin(
@@ -3561,7 +3678,8 @@ func PostFlowsActionsCheckin(
 	return out, nil
 }
 
-// PostFlowsActionsCheckout: Check-out flow
+// PostFlowsActionsCheckout calls the POST /api/v2/flows/actions/checkout endpoint.
+// Check-out flow
 func PostFlowsActionsCheckout(
 	ctx context.Context,
 	c *client.Client,
@@ -3580,7 +3698,8 @@ func PostFlowsActionsCheckout(
 	return out, nil
 }
 
-// PostFlowsActionsDeactivate: Deactivate flow
+// PostFlowsActionsDeactivate calls the POST /api/v2/flows/actions/deactivate endpoint.
+// Deactivate flow
 func PostFlowsActionsDeactivate(
 	ctx context.Context,
 	c *client.Client,
@@ -3603,7 +3722,8 @@ type PostFlowsActionsPublishOptions struct {
 	Version *string
 }
 
-// PostFlowsActionsPublish: Publish flow
+// PostFlowsActionsPublish calls the POST /api/v2/flows/actions/publish endpoint.
+// Publish flow
 //
 // Asynchronous.  Notification topic: v2.flows.{flowId}
 func PostFlowsActionsPublish(
@@ -3630,7 +3750,8 @@ func PostFlowsActionsPublish(
 	return out, nil
 }
 
-// PostFlowsActionsRevert: Revert flow
+// PostFlowsActionsRevert calls the POST /api/v2/flows/actions/revert endpoint.
+// Revert flow
 func PostFlowsActionsRevert(
 	ctx context.Context,
 	c *client.Client,
@@ -3649,7 +3770,8 @@ func PostFlowsActionsRevert(
 	return out, nil
 }
 
-// PostFlowsActionsUnlock: Unlock flow
+// PostFlowsActionsUnlock calls the POST /api/v2/flows/actions/unlock endpoint.
+// Unlock flow
 //
 // Allows for unlocking a flow in the case where there is no flow configuration available, and thus a check-in will not unlock the flow. The user must have Architect Admin permissions to perform this action.
 func PostFlowsActionsUnlock(
@@ -3670,7 +3792,8 @@ func PostFlowsActionsUnlock(
 	return out, nil
 }
 
-// PostFlowsDatatableExportJobs: Begin an export process for exporting all rows from a datatable
+// PostFlowsDatatableExportJobs calls the POST /api/v2/flows/datatables/{datatableId}/export/jobs endpoint.
+// Begin an export process for exporting all rows from a datatable
 //
 // Create an export job for exporting rows. The caller can then poll for status of the export using the token returned in the response
 func PostFlowsDatatableExportJobs(
@@ -3689,7 +3812,8 @@ func PostFlowsDatatableExportJobs(
 	return out, nil
 }
 
-// PostFlowsDatatableImportCsvJobs: Begin an import process for importing rows from a CSV file into a datatable. CSV file is uploaded by performing a PUT request against the URL in the returned 'uploadURI' field. Headers for the PUT request must contain all headers contained in the returned 'uploadHeaders' field.
+// PostFlowsDatatableImportCsvJobs calls the POST /api/v2/flows/datatables/{datatableId}/import/csv/jobs endpoint.
+// Begin an import process for importing rows from a CSV file into a datatable. CSV file is uploaded by performing a PUT request against the URL in the returned 'uploadURI' field. Headers for the PUT request must contain all headers contained in the returned 'uploadHeaders' field.
 //
 // Create an import job for importing rows from a CSV file. The caller can then poll for status of the import using the token returned in the response
 func PostFlowsDatatableImportCsvJobs(
@@ -3709,7 +3833,8 @@ func PostFlowsDatatableImportCsvJobs(
 	return out, nil
 }
 
-// PostFlowsDatatableImportJobs: Begin an import process for importing rows into a datatable. Apps should migrate to use POST /api/v2/flows/datatables/{datatableId}/import/csv/jobs instead
+// PostFlowsDatatableImportJobs calls the POST /api/v2/flows/datatables/{datatableId}/import/jobs endpoint.
+// Begin an import process for importing rows into a datatable. Apps should migrate to use POST /api/v2/flows/datatables/{datatableId}/import/csv/jobs instead
 //
 // Create an import job for importing rows. The caller can then poll for status of the import using the token returned in the response
 //
@@ -3731,7 +3856,8 @@ func PostFlowsDatatableImportJobs(
 	return out, nil
 }
 
-// PostFlowsDatatableRows: Create a new row entry for the datatable.
+// PostFlowsDatatableRows calls the POST /api/v2/flows/datatables/{datatableId}/rows endpoint.
+// Create a new row entry for the datatable.
 //
 // Will add the passed in row entry to the datatable with the given datatableId after verifying it against the schema.  When building the request body within API Explorer, Pro mode should be used. The DataTableRow should be a json-ized' stream of key -> value pairs
 // {
@@ -3756,7 +3882,8 @@ func PostFlowsDatatableRows(
 	return out, nil
 }
 
-// PostFlowsDatatables: Create a new datatable with the specified json-schema definition
+// PostFlowsDatatables calls the POST /api/v2/flows/datatables endpoint.
+// Create a new datatable with the specified json-schema definition
 //
 // This will create a new datatable with fields that match the property definitions in the JSON schema.  The schema's title field will be overridden by the name field in the DataTable object.  See also http://json-schema.org/
 func PostFlowsDatatables(
@@ -3774,7 +3901,8 @@ func PostFlowsDatatables(
 	return out, nil
 }
 
-// PostFlowsExecutions: Launch an instance of a flow definition, for flow types that support it such as the 'workflow' type.
+// PostFlowsExecutions calls the POST /api/v2/flows/executions endpoint.
+// Launch an instance of a flow definition, for flow types that support it such as the 'workflow' type.
 //
 // The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
 func PostFlowsExecutions(
@@ -3792,7 +3920,8 @@ func PostFlowsExecutions(
 	return out, nil
 }
 
-// PostFlowsExportJobs: Register Architect Export Job
+// PostFlowsExportJobs calls the POST /api/v2/flows/export/jobs endpoint.
+// Register Architect Export Job
 func PostFlowsExportJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -3812,7 +3941,8 @@ type PostFlowsInstancesJobsOptions struct {
 	Expand *string
 }
 
-// PostFlowsInstancesJobs: Start a process (job) that will prepare a list of execution data IDs for download.
+// PostFlowsInstancesJobs calls the POST /api/v2/flows/instances/jobs endpoint.
+// Start a process (job) that will prepare a list of execution data IDs for download.
 //
 // Returns a JobResult object that contains an ID that can be used to check status and/or download links when the process (job) is complete.
 func PostFlowsInstancesJobs(
@@ -3841,7 +3971,8 @@ type PostFlowsInstancesQueryOptions struct {
 	PageSize  *int
 }
 
-// PostFlowsInstancesQuery: Query the database of existing flow histories to look for particular flow criteria
+// PostFlowsInstancesQuery calls the POST /api/v2/flows/instances/query endpoint.
+// Query the database of existing flow histories to look for particular flow criteria
 //
 // Returns a list of matching flow histories up to 200 max.
 func PostFlowsInstancesQuery(
@@ -3868,7 +3999,8 @@ func PostFlowsInstancesQuery(
 	return out, nil
 }
 
-// PostFlowsJobs: Register Architect Job. Returns a URL where a file, such as an Architect flow YAML file, can be PUT which will then initiate the job.
+// PostFlowsJobs calls the POST /api/v2/flows/jobs endpoint.
+// Register Architect Job. Returns a URL where a file, such as an Architect flow YAML file, can be PUT which will then initiate the job.
 func PostFlowsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -3884,7 +4016,8 @@ func PostFlowsJobs(
 	return out, nil
 }
 
-// PostFlowsMilestones: Create a flow milestone
+// PostFlowsMilestones calls the POST /api/v2/flows/milestones endpoint.
+// Create a flow milestone
 func PostFlowsMilestones(
 	ctx context.Context,
 	c *client.Client,
@@ -3900,7 +4033,8 @@ func PostFlowsMilestones(
 	return out, nil
 }
 
-// PostFlowsOutcomes: Create a flow outcome
+// PostFlowsOutcomes calls the POST /api/v2/flows/outcomes endpoint.
+// Create a flow outcome
 //
 // Asynchronous.  Notification topic: v2.flows.outcomes.{flowOutcomeId}
 func PostFlowsOutcomes(
@@ -3918,7 +4052,8 @@ func PostFlowsOutcomes(
 	return out, nil
 }
 
-// PostFlowsValidateJobs: Register Architect Validate Job
+// PostFlowsValidateJobs calls the POST /api/v2/flows/validate/jobs endpoint.
+// Register Architect Validate Job
 func PostFlowsValidateJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -3934,7 +4069,8 @@ func PostFlowsValidateJobs(
 	return out, nil
 }
 
-// PutArchitectEmergencygroup: Updates a emergency group by ID
+// PutArchitectEmergencygroup calls the PUT /api/v2/architect/emergencygroups/{emergencyGroupId} endpoint.
+// Updates a emergency group by ID
 func PutArchitectEmergencygroup(
 	ctx context.Context,
 	c *client.Client,
@@ -3952,7 +4088,8 @@ func PutArchitectEmergencygroup(
 	return out, nil
 }
 
-// PutArchitectIvr: Update an IVR Config.
+// PutArchitectIvr calls the PUT /api/v2/architect/ivrs/{ivrId} endpoint.
+// Update an IVR Config.
 func PutArchitectIvr(
 	ctx context.Context,
 	c *client.Client,
@@ -3970,7 +4107,8 @@ func PutArchitectIvr(
 	return out, nil
 }
 
-// PutArchitectIvrIdentityresolution: Update an IVR IdentityResolutionConfig.
+// PutArchitectIvrIdentityresolution calls the PUT /api/v2/architect/ivrs/{ivrId}/identityresolution endpoint.
+// Update an IVR IdentityResolutionConfig.
 func PutArchitectIvrIdentityresolution(
 	ctx context.Context,
 	c *client.Client,
@@ -3988,7 +4126,8 @@ func PutArchitectIvrIdentityresolution(
 	return out, nil
 }
 
-// PutArchitectPrompt: Update specified user prompt
+// PutArchitectPrompt calls the PUT /api/v2/architect/prompts/{promptId} endpoint.
+// Update specified user prompt
 func PutArchitectPrompt(
 	ctx context.Context,
 	c *client.Client,
@@ -4006,7 +4145,8 @@ func PutArchitectPrompt(
 	return out, nil
 }
 
-// PutArchitectPromptResource: Update specified user prompt resource
+// PutArchitectPromptResource calls the PUT /api/v2/architect/prompts/{promptId}/resources/{languageCode} endpoint.
+// Update specified user prompt resource
 func PutArchitectPromptResource(
 	ctx context.Context,
 	c *client.Client,
@@ -4026,7 +4166,8 @@ func PutArchitectPromptResource(
 	return out, nil
 }
 
-// PutArchitectSchedule: Update schedule by ID
+// PutArchitectSchedule calls the PUT /api/v2/architect/schedules/{scheduleId} endpoint.
+// Update schedule by ID
 func PutArchitectSchedule(
 	ctx context.Context,
 	c *client.Client,
@@ -4044,7 +4185,8 @@ func PutArchitectSchedule(
 	return out, nil
 }
 
-// PutArchitectSchedulegroup: Updates a schedule group by ID
+// PutArchitectSchedulegroup calls the PUT /api/v2/architect/schedulegroups/{scheduleGroupId} endpoint.
+// Updates a schedule group by ID
 func PutArchitectSchedulegroup(
 	ctx context.Context,
 	c *client.Client,
@@ -4062,7 +4204,8 @@ func PutArchitectSchedulegroup(
 	return out, nil
 }
 
-// PutArchitectSystempromptResource: Updates a system prompt resource override.
+// PutArchitectSystempromptResource calls the PUT /api/v2/architect/systemprompts/{promptId}/resources/{languageCode} endpoint.
+// Updates a system prompt resource override.
 func PutArchitectSystempromptResource(
 	ctx context.Context,
 	c *client.Client,
@@ -4082,7 +4225,8 @@ func PutArchitectSystempromptResource(
 	return out, nil
 }
 
-// PutFlow: Update flow
+// PutFlow calls the PUT /api/v2/flows/{flowId} endpoint.
+// Update flow
 func PutFlow(
 	ctx context.Context,
 	c *client.Client,
@@ -4104,7 +4248,8 @@ type PutFlowInstancesSettingsLoglevelsOptions struct {
 	Expand []string
 }
 
-// PutFlowInstancesSettingsLoglevels: Edit the logLevel for a particular flow id
+// PutFlowInstancesSettingsLoglevels calls the PUT /api/v2/flows/{flowId}/instances/settings/loglevels endpoint.
+// Edit the logLevel for a particular flow id
 //
 // Updates the loglevel for a flow id
 func PutFlowInstancesSettingsLoglevels(
@@ -4136,7 +4281,8 @@ type PutFlowsDatatableOptions struct {
 	Expand *string
 }
 
-// PutFlowsDatatable: Updates a specific datatable by id
+// PutFlowsDatatable calls the PUT /api/v2/flows/datatables/{datatableId} endpoint.
+// Updates a specific datatable by id
 //
 // Updates a schema for a datatable with the given datatableId -updates allow only new fields to be added in the schema, no changes or removals of existing fields.
 func PutFlowsDatatable(
@@ -4162,7 +4308,8 @@ func PutFlowsDatatable(
 	return out, nil
 }
 
-// PutFlowsDatatableRow: Update a row entry
+// PutFlowsDatatableRow calls the PUT /api/v2/flows/datatables/{datatableId}/rows/{rowId} endpoint.
+// Update a row entry
 //
 // Updates a row with the given rowId (the value of the key field) to the new values.  When building the request body within API Explorer, Pro mode should be used. The DataTableRow should be a json-ized' stream of key -> value pairs
 // {
@@ -4193,7 +4340,8 @@ type PutFlowsInstancesSettingsLoglevelsDefaultOptions struct {
 	Expand []string
 }
 
-// PutFlowsInstancesSettingsLoglevelsDefault: Edit the flow default log level.
+// PutFlowsInstancesSettingsLoglevelsDefault calls the PUT /api/v2/flows/instances/settings/loglevels/default endpoint.
+// Edit the flow default log level.
 func PutFlowsInstancesSettingsLoglevelsDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -4217,7 +4365,8 @@ func PutFlowsInstancesSettingsLoglevelsDefault(
 	return out, nil
 }
 
-// PutFlowsMilestone: Updates a flow milestone
+// PutFlowsMilestone calls the PUT /api/v2/flows/milestones/{milestoneId} endpoint.
+// Updates a flow milestone
 func PutFlowsMilestone(
 	ctx context.Context,
 	c *client.Client,
@@ -4235,7 +4384,8 @@ func PutFlowsMilestone(
 	return out, nil
 }
 
-// PutFlowsOutcome: Updates a flow outcome.  Asynchronous.  Notification topic: v2.flowoutcomes.{flowoutcomeId}
+// PutFlowsOutcome calls the PUT /api/v2/flows/outcomes/{flowOutcomeId} endpoint.
+// Updates a flow outcome.  Asynchronous.  Notification topic: v2.flowoutcomes.{flowoutcomeId}
 func PutFlowsOutcome(
 	ctx context.Context,
 	c *client.Client,

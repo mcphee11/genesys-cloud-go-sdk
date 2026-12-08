@@ -14,7 +14,8 @@ type GetUsageAggregatesQueryJobOptions struct {
 	After    *string
 }
 
-// GetUsageAggregatesQueryJob: Get the status and results of the usage query
+// GetUsageAggregatesQueryJob calls the GET /api/v2/usage/aggregates/query/jobs/{jobId} endpoint.
+// Get the status and results of the usage query
 func GetUsageAggregatesQueryJob(
 	ctx context.Context,
 	c *client.Client,
@@ -45,7 +46,8 @@ type GetUsageClientClientIdAggregatesQueryJobOptions struct {
 	After    *string
 }
 
-// GetUsageClientClientIdAggregatesQueryJob: Get the status and results of the usage query
+// GetUsageClientClientIdAggregatesQueryJob calls the GET /api/v2/usage/client/{clientId}/aggregates/query/jobs/{jobId} endpoint.
+// Get the status and results of the usage query
 func GetUsageClientClientIdAggregatesQueryJob(
 	ctx context.Context,
 	c *client.Client,
@@ -73,7 +75,8 @@ func GetUsageClientClientIdAggregatesQueryJob(
 	return out, nil
 }
 
-// GetUsageQueryExecutionIdResults: Get the results of a usage query
+// GetUsageQueryExecutionIdResults calls the GET /api/v2/usage/query/{executionId}/results endpoint.
+// Get the results of a usage query
 //
 // Deprecated - use GET /api/v2/usage/aggregates/query/jobs/{jobId} instead.
 //
@@ -99,7 +102,8 @@ type GetUsageSimplesearchExecutionIdResultsOptions struct {
 	PageSize *int
 }
 
-// GetUsageSimplesearchExecutionIdResults: Get the results of a usage search. Number of records to be returned is limited to 20,000 results.
+// GetUsageSimplesearchExecutionIdResults calls the GET /api/v2/usage/simplesearch/{executionId}/results endpoint.
+// Get the results of a usage search. Number of records to be returned is limited to 20,000 results.
 //
 // Deprecated - use GET /api/v2/usage/aggregates/query/jobs/{jobId} instead.
 //
@@ -129,7 +133,8 @@ func GetUsageSimplesearchExecutionIdResults(
 	return out, nil
 }
 
-// PostUsageAggregatesQueryJobs: Query your organization's public api usage.
+// PostUsageAggregatesQueryJobs calls the POST /api/v2/usage/aggregates/query/jobs endpoint.
+// Query your organization's public api usage.
 //
 // After calling this method, you will need to save the queryExecutionId from the response and use it in a call to the results endpoint to get the results
 func PostUsageAggregatesQueryJobs(
@@ -147,7 +152,8 @@ func PostUsageAggregatesQueryJobs(
 	return out, nil
 }
 
-// PostUsageClientClientIdAggregatesQueryJobs: Query your client's public api usage.
+// PostUsageClientClientIdAggregatesQueryJobs calls the POST /api/v2/usage/client/{clientId}/aggregates/query/jobs endpoint.
+// Query your client's public api usage.
 //
 // After calling this method, you will need to save the queryExecutionId from the response and use it in a call to the results endpoint to get the results
 func PostUsageClientClientIdAggregatesQueryJobs(
@@ -167,7 +173,8 @@ func PostUsageClientClientIdAggregatesQueryJobs(
 	return out, nil
 }
 
-// PostUsageQuery: Query organization API Usage -
+// PostUsageQuery calls the POST /api/v2/usage/query endpoint.
+// Query organization API Usage -
 //
 // Deprecated - use POST /api/v2/usage/aggregates/query/jobs instead. After calling this method, you will then need to poll for the query results based on the returned execution Id
 //
@@ -187,7 +194,8 @@ func PostUsageQuery(
 	return out, nil
 }
 
-// PostUsageSimplesearch: Search organization API Usage
+// PostUsageSimplesearch calls the POST /api/v2/usage/simplesearch endpoint.
+// Search organization API Usage
 //
 // Deprecated - use POST /api/v2/usage/aggregates/query/jobs instead. After calling this method, you will then need to poll for the query results based on the returned execution Id. The number of records is limited to 20,000 results
 //

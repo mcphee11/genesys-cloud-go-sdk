@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// PostIntegrationsActionDraftFunctionUpload: Create upload presigned URL for draft function package file.
+// PostIntegrationsActionDraftFunctionUpload calls the POST /api/v2/integrations/actions/{actionId}/draft/function/upload endpoint.
+// Create upload presigned URL for draft function package file.
 func PostIntegrationsActionDraftFunctionUpload(
 	ctx context.Context,
 	c *client.Client,
@@ -27,7 +28,8 @@ func PostIntegrationsActionDraftFunctionUpload(
 	return out, nil
 }
 
-// PostLanguageunderstandingMinerUploads: Creates a presigned URL for uploading a chat corpus which will be used for mining by intent miner
+// PostLanguageunderstandingMinerUploads calls the POST /api/v2/languageunderstanding/miners/{minerId}/uploads endpoint.
+// Creates a presigned URL for uploading a chat corpus which will be used for mining by intent miner
 func PostLanguageunderstandingMinerUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -45,7 +47,8 @@ func PostLanguageunderstandingMinerUploads(
 	return out, nil
 }
 
-// PostUploadsLearningCoverart: Generates pre-signed URL to upload cover art for learning modules
+// PostUploadsLearningCoverart calls the POST /api/v2/uploads/learning/coverart endpoint.
+// Generates pre-signed URL to upload cover art for learning modules
 func PostUploadsLearningCoverart(
 	ctx context.Context,
 	c *client.Client,
@@ -61,7 +64,8 @@ func PostUploadsLearningCoverart(
 	return out, nil
 }
 
-// PostUploadsPublicassetsImages: Creates presigned url for uploading a public asset image
+// PostUploadsPublicassetsImages calls the POST /api/v2/uploads/publicassets/images endpoint.
+// Creates presigned url for uploading a public asset image
 func PostUploadsPublicassetsImages(
 	ctx context.Context,
 	c *client.Client,
@@ -77,7 +81,8 @@ func PostUploadsPublicassetsImages(
 	return out, nil
 }
 
-// PostUploadsRecordings: Creates presigned url for uploading a recording file
+// PostUploadsRecordings calls the POST /api/v2/uploads/recordings endpoint.
+// Creates presigned url for uploading a recording file
 func PostUploadsRecordings(
 	ctx context.Context,
 	c *client.Client,
@@ -93,7 +98,8 @@ func PostUploadsRecordings(
 	return out, nil
 }
 
-// PostUploadsWorkforcemanagementHistoricaldataCsv: Creates presigned url for uploading WFM historical data file. Requires data in csv format.
+// PostUploadsWorkforcemanagementHistoricaldataCsv calls the POST /api/v2/uploads/workforcemanagement/historicaldata/csv endpoint.
+// Creates presigned url for uploading WFM historical data file. Requires data in csv format.
 func PostUploadsWorkforcemanagementHistoricaldataCsv(
 	ctx context.Context,
 	c *client.Client,

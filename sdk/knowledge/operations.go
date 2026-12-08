@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteKnowledgeConnection: Delete connection
+// DeleteKnowledgeConnection calls the DELETE /api/v2/knowledge/connections/{connectionId} endpoint.
+// Delete connection
 func DeleteKnowledgeConnection(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func DeleteKnowledgeConnection(
 	return out, nil
 }
 
-// DeleteKnowledgeKnowledgebase: Delete knowledge base
+// DeleteKnowledgeKnowledgebase calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId} endpoint.
+// Delete knowledge base
 func DeleteKnowledgeKnowledgebase(
 	ctx context.Context,
 	c *client.Client,
@@ -43,7 +45,8 @@ func DeleteKnowledgeKnowledgebase(
 	return out, nil
 }
 
-// DeleteKnowledgeKnowledgebaseCategory: Delete category
+// DeleteKnowledgeKnowledgebaseCategory calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/categories/{categoryId} endpoint.
+// Delete category
 func DeleteKnowledgeKnowledgebaseCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -62,7 +65,8 @@ func DeleteKnowledgeKnowledgebaseCategory(
 	return out, nil
 }
 
-// DeleteKnowledgeKnowledgebaseDocument: Delete document.
+// DeleteKnowledgeKnowledgebaseDocument calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId} endpoint.
+// Delete document.
 func DeleteKnowledgeKnowledgebaseDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -77,7 +81,8 @@ func DeleteKnowledgeKnowledgebaseDocument(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeKnowledgebaseDocumentVariation: Delete a variation for a document.
+// DeleteKnowledgeKnowledgebaseDocumentVariation calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/variations/{documentVariationId} endpoint.
+// Delete a variation for a document.
 func DeleteKnowledgeKnowledgebaseDocumentVariation(
 	ctx context.Context,
 	c *client.Client,
@@ -94,7 +99,8 @@ func DeleteKnowledgeKnowledgebaseDocumentVariation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeKnowledgebaseExportJob: Delete export job
+// DeleteKnowledgeKnowledgebaseExportJob calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/export/jobs/{exportJobId} endpoint.
+// Delete export job
 func DeleteKnowledgeKnowledgebaseExportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -109,7 +115,8 @@ func DeleteKnowledgeKnowledgebaseExportJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeKnowledgebaseImportJob: Delete import job
+// DeleteKnowledgeKnowledgebaseImportJob calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/import/jobs/{importJobId} endpoint.
+// Delete import job
 func DeleteKnowledgeKnowledgebaseImportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -124,7 +131,8 @@ func DeleteKnowledgeKnowledgebaseImportJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeKnowledgebaseLabel: Delete label
+// DeleteKnowledgeKnowledgebaseLabel calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/labels/{labelId} endpoint.
+// Delete label
 func DeleteKnowledgeKnowledgebaseLabel(
 	ctx context.Context,
 	c *client.Client,
@@ -143,7 +151,8 @@ func DeleteKnowledgeKnowledgebaseLabel(
 	return out, nil
 }
 
-// DeleteKnowledgeKnowledgebaseSourcesSalesforceSourceId: Delete Salesforce Knowledge integration source
+// DeleteKnowledgeKnowledgebaseSourcesSalesforceSourceId calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/salesforce/{sourceId} endpoint.
+// Delete Salesforce Knowledge integration source
 func DeleteKnowledgeKnowledgebaseSourcesSalesforceSourceId(
 	ctx context.Context,
 	c *client.Client,
@@ -158,7 +167,8 @@ func DeleteKnowledgeKnowledgebaseSourcesSalesforceSourceId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeKnowledgebaseSourcesServicenowSourceId: Delete ServiceNow Knowledge integration source
+// DeleteKnowledgeKnowledgebaseSourcesServicenowSourceId calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/servicenow/{sourceId} endpoint.
+// Delete ServiceNow Knowledge integration source
 func DeleteKnowledgeKnowledgebaseSourcesServicenowSourceId(
 	ctx context.Context,
 	c *client.Client,
@@ -173,7 +183,8 @@ func DeleteKnowledgeKnowledgebaseSourcesServicenowSourceId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeKnowledgebaseSynchronizeJob: Delete synchronization job
+// DeleteKnowledgeKnowledgebaseSynchronizeJob calls the DELETE /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/synchronize/jobs/{syncJobId} endpoint.
+// Delete synchronization job
 func DeleteKnowledgeKnowledgebaseSynchronizeJob(
 	ctx context.Context,
 	c *client.Client,
@@ -188,7 +199,8 @@ func DeleteKnowledgeKnowledgebaseSynchronizeJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeSetting: Delete Knowledge setting.
+// DeleteKnowledgeSetting calls the DELETE /api/v2/knowledge/settings/{knowledgeSettingId} endpoint.
+// Delete Knowledge setting.
 func DeleteKnowledgeSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -201,7 +213,8 @@ func DeleteKnowledgeSetting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeSource: Delete source
+// DeleteKnowledgeSource calls the DELETE /api/v2/knowledge/sources/{sourceId} endpoint.
+// Delete source
 func DeleteKnowledgeSource(
 	ctx context.Context,
 	c *client.Client,
@@ -214,7 +227,8 @@ func DeleteKnowledgeSource(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeSourceSynchronizationDeletion: Remove a deletion entry associated with the synchronization
+// DeleteKnowledgeSourceSynchronizationDeletion calls the DELETE /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/deletions/{fileId} endpoint.
+// Remove a deletion entry associated with the synchronization
 func DeleteKnowledgeSourceSynchronizationDeletion(
 	ctx context.Context,
 	c *client.Client,
@@ -231,7 +245,8 @@ func DeleteKnowledgeSourceSynchronizationDeletion(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteKnowledgeSourceSynchronizationUpload: Remove a file upload entry associated with the synchronization
+// DeleteKnowledgeSourceSynchronizationUpload calls the DELETE /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/uploads/{fileId} endpoint.
+// Remove a file upload entry associated with the synchronization
 func DeleteKnowledgeSourceSynchronizationUpload(
 	ctx context.Context,
 	c *client.Client,
@@ -252,7 +267,8 @@ type GetKnowledgeConnectionOptions struct {
 	Expand []string
 }
 
-// GetKnowledgeConnection: Get connection
+// GetKnowledgeConnection calls the GET /api/v2/knowledge/connections/{connectionId} endpoint.
+// Get connection
 func GetKnowledgeConnection(
 	ctx context.Context,
 	c *client.Client,
@@ -283,7 +299,8 @@ type GetKnowledgeConnectionOptionsOpOptions struct {
 	ParentId *string
 }
 
-// GetKnowledgeConnectionOptionsOp: Get connection options
+// GetKnowledgeConnectionOptionsOp calls the GET /api/v2/knowledge/connections/{connectionId}/options endpoint.
+// Get connection options
 func GetKnowledgeConnectionOptionsOp(
 	ctx context.Context,
 	c *client.Client,
@@ -312,7 +329,8 @@ func GetKnowledgeConnectionOptionsOp(
 	return out, nil
 }
 
-// GetKnowledgeConnections: Get connections
+// GetKnowledgeConnections calls the GET /api/v2/knowledge/connections endpoint.
+// Get connections
 func GetKnowledgeConnections(
 	ctx context.Context,
 	c *client.Client,
@@ -339,7 +357,8 @@ type GetKnowledgeGuestSessionCategoriesOptions struct {
 	IncludeDocumentCount *bool
 }
 
-// GetKnowledgeGuestSessionCategories: Get categories
+// GetKnowledgeGuestSessionCategories calls the GET /api/v2/knowledge/guest/sessions/{sessionId}/categories endpoint.
+// Get categories
 func GetKnowledgeGuestSessionCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -386,7 +405,8 @@ func GetKnowledgeGuestSessionCategories(
 	return out, nil
 }
 
-// GetKnowledgeGuestSessionDocument: Get a knowledge document by ID.
+// GetKnowledgeGuestSessionDocument calls the GET /api/v2/knowledge/guest/sessions/{sessionId}/documents/{documentId} endpoint.
+// Get a knowledge document by ID.
 func GetKnowledgeGuestSessionDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -410,7 +430,8 @@ type GetKnowledgeGuestSessionDocumentsOptions struct {
 	PageSize   *int
 }
 
-// GetKnowledgeGuestSessionDocuments: Get documents.
+// GetKnowledgeGuestSessionDocuments calls the GET /api/v2/knowledge/guest/sessions/{sessionId}/documents endpoint.
+// Get documents.
 func GetKnowledgeGuestSessionDocuments(
 	ctx context.Context,
 	c *client.Client,
@@ -442,7 +463,8 @@ type GetKnowledgeIntegrationOptionsOptions struct {
 	KnowledgeBaseIds []string
 }
 
-// GetKnowledgeIntegrationOptions: Get sync options available for a knowledge-connect integration
+// GetKnowledgeIntegrationOptions calls the GET /api/v2/knowledge/integrations/{integrationId}/options endpoint.
+// Get sync options available for a knowledge-connect integration
 func GetKnowledgeIntegrationOptions(
 	ctx context.Context,
 	c *client.Client,
@@ -467,7 +489,8 @@ func GetKnowledgeIntegrationOptions(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebase: Get knowledge base
+// GetKnowledgeKnowledgebase calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId} endpoint.
+// Get knowledge base
 func GetKnowledgeKnowledgebase(
 	ctx context.Context,
 	c *client.Client,
@@ -496,7 +519,8 @@ type GetKnowledgeKnowledgebaseCategoriesOptions struct {
 	IncludeDocumentCount *bool
 }
 
-// GetKnowledgeKnowledgebaseCategories: Get categories
+// GetKnowledgeKnowledgebaseCategories calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/categories endpoint.
+// Get categories
 func GetKnowledgeKnowledgebaseCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -543,7 +567,8 @@ func GetKnowledgeKnowledgebaseCategories(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebaseCategory: Get category
+// GetKnowledgeKnowledgebaseCategory calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/categories/{categoryId} endpoint.
+// Get category
 func GetKnowledgeKnowledgebaseCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -567,7 +592,8 @@ type GetKnowledgeKnowledgebaseDocumentOptions struct {
 	State  *string
 }
 
-// GetKnowledgeKnowledgebaseDocument: Get document.
+// GetKnowledgeKnowledgebaseDocument calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId} endpoint.
+// Get document.
 func GetKnowledgeKnowledgebaseDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -611,7 +637,8 @@ type GetKnowledgeKnowledgebaseDocumentFeedbackOptions struct {
 	State               *string
 }
 
-// GetKnowledgeKnowledgebaseDocumentFeedback: Get a list of feedback records given on a document
+// GetKnowledgeKnowledgebaseDocumentFeedback calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/feedback endpoint.
+// Get a list of feedback records given on a document
 func GetKnowledgeKnowledgebaseDocumentFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -666,7 +693,8 @@ func GetKnowledgeKnowledgebaseDocumentFeedback(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebaseDocumentFeedbackFeedbackId: Get a single feedback record given on a document
+// GetKnowledgeKnowledgebaseDocumentFeedbackFeedbackId calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/feedback/{feedbackId} endpoint.
+// Get a single feedback record given on a document
 func GetKnowledgeKnowledgebaseDocumentFeedbackFeedbackId(
 	ctx context.Context,
 	c *client.Client,
@@ -692,7 +720,8 @@ type GetKnowledgeKnowledgebaseDocumentVariationOptions struct {
 	Expand        []string
 }
 
-// GetKnowledgeKnowledgebaseDocumentVariation: Get a variation for a document.
+// GetKnowledgeKnowledgebaseDocumentVariation calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/variations/{documentVariationId} endpoint.
+// Get a variation for a document.
 func GetKnowledgeKnowledgebaseDocumentVariation(
 	ctx context.Context,
 	c *client.Client,
@@ -732,7 +761,8 @@ type GetKnowledgeKnowledgebaseDocumentVariationsOptions struct {
 	Expand        []string
 }
 
-// GetKnowledgeKnowledgebaseDocumentVariations: Get variations for a document.
+// GetKnowledgeKnowledgebaseDocumentVariations calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/variations endpoint.
+// Get variations for a document.
 func GetKnowledgeKnowledgebaseDocumentVariations(
 	ctx context.Context,
 	c *client.Client,
@@ -775,7 +805,8 @@ type GetKnowledgeKnowledgebaseDocumentVersionOptions struct {
 	Expand []string
 }
 
-// GetKnowledgeKnowledgebaseDocumentVersion: Get document version.
+// GetKnowledgeKnowledgebaseDocumentVersion calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/versions/{versionId} endpoint.
+// Get document version.
 func GetKnowledgeKnowledgebaseDocumentVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -804,7 +835,8 @@ func GetKnowledgeKnowledgebaseDocumentVersion(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebaseDocumentVersionVariation: Get variation for the given document version.
+// GetKnowledgeKnowledgebaseDocumentVersionVariation calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/versions/{versionId}/variations/{variationId} endpoint.
+// Get variation for the given document version.
 func GetKnowledgeKnowledgebaseDocumentVersionVariation(
 	ctx context.Context,
 	c *client.Client,
@@ -833,7 +865,8 @@ type GetKnowledgeKnowledgebaseDocumentVersionVariationsOptions struct {
 	PageSize *string
 }
 
-// GetKnowledgeKnowledgebaseDocumentVersionVariations: Get variations for the given document version.
+// GetKnowledgeKnowledgebaseDocumentVersionVariations calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/versions/{versionId}/variations endpoint.
+// Get variations for the given document version.
 func GetKnowledgeKnowledgebaseDocumentVersionVariations(
 	ctx context.Context,
 	c *client.Client,
@@ -873,7 +906,8 @@ type GetKnowledgeKnowledgebaseDocumentVersionsOptions struct {
 	Expand   []string
 }
 
-// GetKnowledgeKnowledgebaseDocumentVersions: Get document versions.
+// GetKnowledgeKnowledgebaseDocumentVersions calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/versions endpoint.
+// Get document versions.
 func GetKnowledgeKnowledgebaseDocumentVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -923,7 +957,8 @@ type GetKnowledgeKnowledgebaseDocumentsOptions struct {
 	ExternalIds          []string
 }
 
-// GetKnowledgeKnowledgebaseDocuments: Get documents.
+// GetKnowledgeKnowledgebaseDocuments calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents endpoint.
+// Get documents.
 func GetKnowledgeKnowledgebaseDocuments(
 	ctx context.Context,
 	c *client.Client,
@@ -1000,7 +1035,8 @@ type GetKnowledgeKnowledgebaseDocumentsFeedbackOptions struct {
 	State               *string
 }
 
-// GetKnowledgeKnowledgebaseDocumentsFeedback: Get a list of feedback records given on documents in a knowledge base
+// GetKnowledgeKnowledgebaseDocumentsFeedback calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/feedback endpoint.
+// Get a list of feedback records given on documents in a knowledge base
 func GetKnowledgeKnowledgebaseDocumentsFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -1053,7 +1089,8 @@ func GetKnowledgeKnowledgebaseDocumentsFeedback(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebaseExportJob: Get export job report
+// GetKnowledgeKnowledgebaseExportJob calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/export/jobs/{exportJobId} endpoint.
+// Get export job report
 func GetKnowledgeKnowledgebaseExportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1076,7 +1113,8 @@ type GetKnowledgeKnowledgebaseImportJobOptions struct {
 	Expand []string
 }
 
-// GetKnowledgeKnowledgebaseImportJob: Get import job report
+// GetKnowledgeKnowledgebaseImportJob calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/import/jobs/{importJobId} endpoint.
+// Get import job report
 func GetKnowledgeKnowledgebaseImportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1103,7 +1141,8 @@ func GetKnowledgeKnowledgebaseImportJob(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebaseLabel: Get label
+// GetKnowledgeKnowledgebaseLabel calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/labels/{labelId} endpoint.
+// Get label
 func GetKnowledgeKnowledgebaseLabel(
 	ctx context.Context,
 	c *client.Client,
@@ -1130,7 +1169,8 @@ type GetKnowledgeKnowledgebaseLabelsOptions struct {
 	IncludeDocumentCount *bool
 }
 
-// GetKnowledgeKnowledgebaseLabels: Get labels
+// GetKnowledgeKnowledgebaseLabels calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/labels endpoint.
+// Get labels
 func GetKnowledgeKnowledgebaseLabels(
 	ctx context.Context,
 	c *client.Client,
@@ -1176,7 +1216,8 @@ type GetKnowledgeKnowledgebaseOperationsOptions struct {
 	SourceId []string
 }
 
-// GetKnowledgeKnowledgebaseOperations: Get operations
+// GetKnowledgeKnowledgebaseOperations calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/operations endpoint.
+// Get operations
 func GetKnowledgeKnowledgebaseOperations(
 	ctx context.Context,
 	c *client.Client,
@@ -1228,7 +1269,8 @@ func GetKnowledgeKnowledgebaseOperations(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebaseOperationsUsersQuery: Get ids of operation creator users and oauth clients
+// GetKnowledgeKnowledgebaseOperationsUsersQuery calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/operations/users/query endpoint.
+// Get ids of operation creator users and oauth clients
 func GetKnowledgeKnowledgebaseOperationsUsersQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1249,7 +1291,8 @@ type GetKnowledgeKnowledgebaseParseJobOptions struct {
 	Expand []string
 }
 
-// GetKnowledgeKnowledgebaseParseJob: Get parse job report
+// GetKnowledgeKnowledgebaseParseJob calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/parse/jobs/{parseJobId} endpoint.
+// Get parse job report
 func GetKnowledgeKnowledgebaseParseJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1282,7 +1325,8 @@ type GetKnowledgeKnowledgebaseSourcesOptions struct {
 	Ids    []string
 }
 
-// GetKnowledgeKnowledgebaseSources: Get Knowledge integration sources
+// GetKnowledgeKnowledgebaseSources calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources endpoint.
+// Get Knowledge integration sources
 func GetKnowledgeKnowledgebaseSources(
 	ctx context.Context,
 	c *client.Client,
@@ -1319,7 +1363,8 @@ type GetKnowledgeKnowledgebaseSourcesSalesforceSourceIdOptions struct {
 	Expand []string
 }
 
-// GetKnowledgeKnowledgebaseSourcesSalesforceSourceId: Get Salesforce Knowledge integration source
+// GetKnowledgeKnowledgebaseSourcesSalesforceSourceId calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/salesforce/{sourceId} endpoint.
+// Get Salesforce Knowledge integration source
 func GetKnowledgeKnowledgebaseSourcesSalesforceSourceId(
 	ctx context.Context,
 	c *client.Client,
@@ -1350,7 +1395,8 @@ type GetKnowledgeKnowledgebaseSourcesServicenowSourceIdOptions struct {
 	Expand []string
 }
 
-// GetKnowledgeKnowledgebaseSourcesServicenowSourceId: Get ServiceNow Knowledge integration source
+// GetKnowledgeKnowledgebaseSourcesServicenowSourceId calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/servicenow/{sourceId} endpoint.
+// Get ServiceNow Knowledge integration source
 func GetKnowledgeKnowledgebaseSourcesServicenowSourceId(
 	ctx context.Context,
 	c *client.Client,
@@ -1377,7 +1423,8 @@ func GetKnowledgeKnowledgebaseSourcesServicenowSourceId(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebaseSynchronizeJob: Get synchronization job report
+// GetKnowledgeKnowledgebaseSynchronizeJob calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/synchronize/jobs/{syncJobId} endpoint.
+// Get synchronization job report
 func GetKnowledgeKnowledgebaseSynchronizeJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1402,7 +1449,8 @@ type GetKnowledgeKnowledgebaseUnansweredGroupOptions struct {
 	DateEnd   *string
 }
 
-// GetKnowledgeKnowledgebaseUnansweredGroup: Get knowledge base unanswered group for a particular groupId
+// GetKnowledgeKnowledgebaseUnansweredGroup calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/unanswered/groups/{groupId} endpoint.
+// Get knowledge base unanswered group for a particular groupId
 func GetKnowledgeKnowledgebaseUnansweredGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -1439,7 +1487,8 @@ type GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroupOptions struct {
 	DateEnd   *string
 }
 
-// GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroup: Get knowledge base unanswered phrase group for a particular phraseGroupId
+// GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroup calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/unanswered/groups/{groupId}/phrasegroups/{phraseGroupId} endpoint.
+// Get knowledge base unanswered phrase group for a particular phraseGroupId
 func GetKnowledgeKnowledgebaseUnansweredGroupPhrasegroup(
 	ctx context.Context,
 	c *client.Client,
@@ -1478,7 +1527,8 @@ type GetKnowledgeKnowledgebaseUnansweredGroupsOptions struct {
 	DateEnd   *string
 }
 
-// GetKnowledgeKnowledgebaseUnansweredGroups: Get knowledge base unanswered groups
+// GetKnowledgeKnowledgebaseUnansweredGroups calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/unanswered/groups endpoint.
+// Get knowledge base unanswered groups
 func GetKnowledgeKnowledgebaseUnansweredGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -1507,7 +1557,8 @@ func GetKnowledgeKnowledgebaseUnansweredGroups(
 	return out, nil
 }
 
-// GetKnowledgeKnowledgebaseUploadsUrlsJob: Get content upload from URL job status
+// GetKnowledgeKnowledgebaseUploadsUrlsJob calls the GET /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/uploads/urls/jobs/{jobId} endpoint.
+// Get content upload from URL job status
 func GetKnowledgeKnowledgebaseUploadsUrlsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1538,7 +1589,8 @@ type GetKnowledgeKnowledgebasesOptions struct {
 	SortOrder    *string
 }
 
-// GetKnowledgeKnowledgebases: Get knowledge bases
+// GetKnowledgeKnowledgebases calls the GET /api/v2/knowledge/knowledgebases endpoint.
+// Get knowledge bases
 func GetKnowledgeKnowledgebases(
 	ctx context.Context,
 	c *client.Client,
@@ -1583,7 +1635,8 @@ func GetKnowledgeKnowledgebases(
 	return out, nil
 }
 
-// GetKnowledgeSetting: Get Knowledge setting.
+// GetKnowledgeSetting calls the GET /api/v2/knowledge/settings/{knowledgeSettingId} endpoint.
+// Get Knowledge setting.
 func GetKnowledgeSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -1610,7 +1663,8 @@ type GetKnowledgeSettingsOptions struct {
 	SortOrder *string
 }
 
-// GetKnowledgeSettings: Get Knowledge settings.
+// GetKnowledgeSettings calls the GET /api/v2/knowledge/settings endpoint.
+// Get Knowledge settings.
 func GetKnowledgeSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1653,7 +1707,8 @@ type GetKnowledgeSourceOptions struct {
 	Expand []string
 }
 
-// GetKnowledgeSource: Get source
+// GetKnowledgeSource calls the GET /api/v2/knowledge/sources/{sourceId} endpoint.
+// Get source
 func GetKnowledgeSource(
 	ctx context.Context,
 	c *client.Client,
@@ -1678,7 +1733,8 @@ func GetKnowledgeSource(
 	return out, nil
 }
 
-// GetKnowledgeSourceSynchronization: Get a specific synchronization of a source.
+// GetKnowledgeSourceSynchronization calls the GET /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId} endpoint.
+// Get a specific synchronization of a source.
 func GetKnowledgeSourceSynchronization(
 	ctx context.Context,
 	c *client.Client,
@@ -1697,7 +1753,8 @@ func GetKnowledgeSourceSynchronization(
 	return out, nil
 }
 
-// GetKnowledgeSourceSynchronizationDeletion: Get a deletion entry associated with the synchronization
+// GetKnowledgeSourceSynchronizationDeletion calls the GET /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/deletions/{fileId} endpoint.
+// Get a deletion entry associated with the synchronization
 func GetKnowledgeSourceSynchronizationDeletion(
 	ctx context.Context,
 	c *client.Client,
@@ -1724,7 +1781,8 @@ type GetKnowledgeSourceSynchronizationDeletionsOptions struct {
 	PageSize *string
 }
 
-// GetKnowledgeSourceSynchronizationDeletions: Get deletion entries associated with the synchronization.
+// GetKnowledgeSourceSynchronizationDeletions calls the GET /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/deletions endpoint.
+// Get deletion entries associated with the synchronization.
 func GetKnowledgeSourceSynchronizationDeletions(
 	ctx context.Context,
 	c *client.Client,
@@ -1755,7 +1813,8 @@ func GetKnowledgeSourceSynchronizationDeletions(
 	return out, nil
 }
 
-// GetKnowledgeSourceSynchronizationUpload: Get a file upload entry associated with the synchronization
+// GetKnowledgeSourceSynchronizationUpload calls the GET /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/uploads/{fileId} endpoint.
+// Get a file upload entry associated with the synchronization
 func GetKnowledgeSourceSynchronizationUpload(
 	ctx context.Context,
 	c *client.Client,
@@ -1782,7 +1841,8 @@ type GetKnowledgeSourceSynchronizationUploadsOptions struct {
 	PageSize *string
 }
 
-// GetKnowledgeSourceSynchronizationUploads: Get file upload entries associated with the synchronization
+// GetKnowledgeSourceSynchronizationUploads calls the GET /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/uploads endpoint.
+// Get file upload entries associated with the synchronization
 func GetKnowledgeSourceSynchronizationUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -1819,7 +1879,8 @@ type GetKnowledgeSourceSynchronizationsOptions struct {
 	PageSize *string
 }
 
-// GetKnowledgeSourceSynchronizations: Get synchronizations of a source.
+// GetKnowledgeSourceSynchronizations calls the GET /api/v2/knowledge/sources/{sourceId}/synchronizations endpoint.
+// Get synchronizations of a source.
 func GetKnowledgeSourceSynchronizations(
 	ctx context.Context,
 	c *client.Client,
@@ -1852,7 +1913,8 @@ type GetKnowledgeSourcesOptions struct {
 	Expand []string
 }
 
-// GetKnowledgeSources: List sources
+// GetKnowledgeSources calls the GET /api/v2/knowledge/sources endpoint.
+// List sources
 func GetKnowledgeSources(
 	ctx context.Context,
 	c *client.Client,
@@ -1881,7 +1943,8 @@ type GetKnowledgeSourcesSynchronizationsOptions struct {
 	PageSize *string
 }
 
-// GetKnowledgeSourcesSynchronizations: Get synchronizations of all sources of the organization.
+// GetKnowledgeSourcesSynchronizations calls the GET /api/v2/knowledge/sources/synchronizations endpoint.
+// Get synchronizations of all sources of the organization.
 func GetKnowledgeSourcesSynchronizations(
 	ctx context.Context,
 	c *client.Client,
@@ -1915,7 +1978,8 @@ type GetKnowledgeSourcesTagsOptions struct {
 	SourceIds  *string
 }
 
-// GetKnowledgeSourcesTags: Get tags across sources for the organization
+// GetKnowledgeSourcesTags calls the GET /api/v2/knowledge/sources/tags endpoint.
+// Get tags across sources for the organization
 func GetKnowledgeSourcesTags(
 	ctx context.Context,
 	c *client.Client,
@@ -1951,7 +2015,8 @@ type GetKnowledgeSourcesTagsGroupedOptions struct {
 	TagName    *string
 }
 
-// GetKnowledgeSourcesTagsGrouped: Get tags grouped by source for the organization
+// GetKnowledgeSourcesTagsGrouped calls the GET /api/v2/knowledge/sources/tags/grouped endpoint.
+// Get tags grouped by source for the organization
 func GetKnowledgeSourcesTagsGrouped(
 	ctx context.Context,
 	c *client.Client,
@@ -1978,7 +2043,8 @@ func GetKnowledgeSourcesTagsGrouped(
 	return out, nil
 }
 
-// PatchKnowledgeConnection: Update connection
+// PatchKnowledgeConnection calls the PATCH /api/v2/knowledge/connections/{connectionId} endpoint.
+// Update connection
 func PatchKnowledgeConnection(
 	ctx context.Context,
 	c *client.Client,
@@ -1996,7 +2062,8 @@ func PatchKnowledgeConnection(
 	return out, nil
 }
 
-// PatchKnowledgeGuestSessionDocumentsSearchSearchId: Update search result.
+// PatchKnowledgeGuestSessionDocumentsSearchSearchId calls the PATCH /api/v2/knowledge/guest/sessions/{sessionId}/documents/search/{searchId} endpoint.
+// Update search result.
 func PatchKnowledgeGuestSessionDocumentsSearchSearchId(
 	ctx context.Context,
 	c *client.Client,
@@ -2012,7 +2079,8 @@ func PatchKnowledgeGuestSessionDocumentsSearchSearchId(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchKnowledgeKnowledgebase: Update knowledge base
+// PatchKnowledgeKnowledgebase calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId} endpoint.
+// Update knowledge base
 func PatchKnowledgeKnowledgebase(
 	ctx context.Context,
 	c *client.Client,
@@ -2030,7 +2098,8 @@ func PatchKnowledgeKnowledgebase(
 	return out, nil
 }
 
-// PatchKnowledgeKnowledgebaseCategory: Update category
+// PatchKnowledgeKnowledgebaseCategory calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/categories/{categoryId} endpoint.
+// Update category
 func PatchKnowledgeKnowledgebaseCategory(
 	ctx context.Context,
 	c *client.Client,
@@ -2050,7 +2119,8 @@ func PatchKnowledgeKnowledgebaseCategory(
 	return out, nil
 }
 
-// PatchKnowledgeKnowledgebaseChunksSearchSearchId: Register chunk search result.
+// PatchKnowledgeKnowledgebaseChunksSearchSearchId calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/chunks/search/{searchId} endpoint.
+// Register chunk search result.
 func PatchKnowledgeKnowledgebaseChunksSearchSearchId(
 	ctx context.Context,
 	c *client.Client,
@@ -2066,7 +2136,8 @@ func PatchKnowledgeKnowledgebaseChunksSearchSearchId(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchKnowledgeKnowledgebaseDocument: Update document.
+// PatchKnowledgeKnowledgebaseDocument calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId} endpoint.
+// Update document.
 func PatchKnowledgeKnowledgebaseDocument(
 	ctx context.Context,
 	c *client.Client,
@@ -2086,7 +2157,8 @@ func PatchKnowledgeKnowledgebaseDocument(
 	return out, nil
 }
 
-// PatchKnowledgeKnowledgebaseDocumentFeedbackFeedbackId: Update feedback on a document
+// PatchKnowledgeKnowledgebaseDocumentFeedbackFeedbackId calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/feedback/{feedbackId} endpoint.
+// Update feedback on a document
 func PatchKnowledgeKnowledgebaseDocumentFeedbackFeedbackId(
 	ctx context.Context,
 	c *client.Client,
@@ -2108,7 +2180,8 @@ func PatchKnowledgeKnowledgebaseDocumentFeedbackFeedbackId(
 	return out, nil
 }
 
-// PatchKnowledgeKnowledgebaseDocumentVariation: Update a variation for a document.
+// PatchKnowledgeKnowledgebaseDocumentVariation calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/variations/{documentVariationId} endpoint.
+// Update a variation for a document.
 func PatchKnowledgeKnowledgebaseDocumentVariation(
 	ctx context.Context,
 	c *client.Client,
@@ -2130,7 +2203,8 @@ func PatchKnowledgeKnowledgebaseDocumentVariation(
 	return out, nil
 }
 
-// PatchKnowledgeKnowledgebaseDocumentsSearchSearchId: Update search result.
+// PatchKnowledgeKnowledgebaseDocumentsSearchSearchId calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/search/{searchId} endpoint.
+// Update search result.
 func PatchKnowledgeKnowledgebaseDocumentsSearchSearchId(
 	ctx context.Context,
 	c *client.Client,
@@ -2146,7 +2220,8 @@ func PatchKnowledgeKnowledgebaseDocumentsSearchSearchId(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchKnowledgeKnowledgebaseImportJob: Start import job
+// PatchKnowledgeKnowledgebaseImportJob calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/import/jobs/{importJobId} endpoint.
+// Start import job
 func PatchKnowledgeKnowledgebaseImportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2166,7 +2241,8 @@ func PatchKnowledgeKnowledgebaseImportJob(
 	return out, nil
 }
 
-// PatchKnowledgeKnowledgebaseLabel: Update label
+// PatchKnowledgeKnowledgebaseLabel calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/labels/{labelId} endpoint.
+// Update label
 func PatchKnowledgeKnowledgebaseLabel(
 	ctx context.Context,
 	c *client.Client,
@@ -2186,7 +2262,8 @@ func PatchKnowledgeKnowledgebaseLabel(
 	return out, nil
 }
 
-// PatchKnowledgeKnowledgebaseParseJob: Send update to the parse operation
+// PatchKnowledgeKnowledgebaseParseJob calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/parse/jobs/{parseJobId} endpoint.
+// Send update to the parse operation
 func PatchKnowledgeKnowledgebaseParseJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2202,7 +2279,8 @@ func PatchKnowledgeKnowledgebaseParseJob(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchKnowledgeKnowledgebaseSynchronizeJob: Update synchronization job
+// PatchKnowledgeKnowledgebaseSynchronizeJob calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/synchronize/jobs/{syncJobId} endpoint.
+// Update synchronization job
 func PatchKnowledgeKnowledgebaseSynchronizeJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2222,7 +2300,8 @@ func PatchKnowledgeKnowledgebaseSynchronizeJob(
 	return out, nil
 }
 
-// PatchKnowledgeKnowledgebaseUnansweredGroupPhrasegroup: Update a Knowledge base unanswered phrase group
+// PatchKnowledgeKnowledgebaseUnansweredGroupPhrasegroup calls the PATCH /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/unanswered/groups/{groupId}/phrasegroups/{phraseGroupId} endpoint.
+// Update a Knowledge base unanswered phrase group
 func PatchKnowledgeKnowledgebaseUnansweredGroupPhrasegroup(
 	ctx context.Context,
 	c *client.Client,
@@ -2244,7 +2323,8 @@ func PatchKnowledgeKnowledgebaseUnansweredGroupPhrasegroup(
 	return out, nil
 }
 
-// PatchKnowledgeSetting: Update Knowledge setting.
+// PatchKnowledgeSetting calls the PATCH /api/v2/knowledge/settings/{knowledgeSettingId} endpoint.
+// Update Knowledge setting.
 func PatchKnowledgeSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -2262,7 +2342,8 @@ func PatchKnowledgeSetting(
 	return out, nil
 }
 
-// PatchKnowledgeSourceSynchronization: Update synchronization.
+// PatchKnowledgeSourceSynchronization calls the PATCH /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId} endpoint.
+// Update synchronization.
 func PatchKnowledgeSourceSynchronization(
 	ctx context.Context,
 	c *client.Client,
@@ -2282,7 +2363,8 @@ func PatchKnowledgeSourceSynchronization(
 	return out, nil
 }
 
-// PostKnowledgeConnections: Create new connection
+// PostKnowledgeConnections calls the POST /api/v2/knowledge/connections endpoint.
+// Create new connection
 func PostKnowledgeConnections(
 	ctx context.Context,
 	c *client.Client,
@@ -2298,7 +2380,8 @@ func PostKnowledgeConnections(
 	return out, nil
 }
 
-// PostKnowledgeDocumentuploads: Creates a presigned URL for uploading a knowledge import file with a set of documents
+// PostKnowledgeDocumentuploads calls the POST /api/v2/knowledge/documentuploads endpoint.
+// Creates a presigned URL for uploading a knowledge import file with a set of documents
 func PostKnowledgeDocumentuploads(
 	ctx context.Context,
 	c *client.Client,
@@ -2314,7 +2397,8 @@ func PostKnowledgeDocumentuploads(
 	return out, nil
 }
 
-// PostKnowledgeGuestSessionDocumentCopies: Indicate that the document was copied by the user.
+// PostKnowledgeGuestSessionDocumentCopies calls the POST /api/v2/knowledge/guest/sessions/{sessionId}/documents/{documentId}/copies endpoint.
+// Indicate that the document was copied by the user.
 func PostKnowledgeGuestSessionDocumentCopies(
 	ctx context.Context,
 	c *client.Client,
@@ -2330,7 +2414,8 @@ func PostKnowledgeGuestSessionDocumentCopies(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostKnowledgeGuestSessionDocumentFeedback: Give feedback on a document
+// PostKnowledgeGuestSessionDocumentFeedback calls the POST /api/v2/knowledge/guest/sessions/{sessionId}/documents/{documentId}/feedback endpoint.
+// Give feedback on a document
 func PostKnowledgeGuestSessionDocumentFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -2350,7 +2435,8 @@ func PostKnowledgeGuestSessionDocumentFeedback(
 	return out, nil
 }
 
-// PostKnowledgeGuestSessionDocumentViews: Create view event for a document.
+// PostKnowledgeGuestSessionDocumentViews calls the POST /api/v2/knowledge/guest/sessions/{sessionId}/documents/{documentId}/views endpoint.
+// Create view event for a document.
 func PostKnowledgeGuestSessionDocumentViews(
 	ctx context.Context,
 	c *client.Client,
@@ -2366,7 +2452,8 @@ func PostKnowledgeGuestSessionDocumentViews(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostKnowledgeGuestSessionDocumentsAnswers: Answer documents.
+// PostKnowledgeGuestSessionDocumentsAnswers calls the POST /api/v2/knowledge/guest/sessions/{sessionId}/documents/answers endpoint.
+// Answer documents.
 func PostKnowledgeGuestSessionDocumentsAnswers(
 	ctx context.Context,
 	c *client.Client,
@@ -2384,7 +2471,8 @@ func PostKnowledgeGuestSessionDocumentsAnswers(
 	return out, nil
 }
 
-// PostKnowledgeGuestSessionDocumentsPresentations: Indicate that documents were presented to the user.
+// PostKnowledgeGuestSessionDocumentsPresentations calls the POST /api/v2/knowledge/guest/sessions/{sessionId}/documents/presentations endpoint.
+// Indicate that documents were presented to the user.
 func PostKnowledgeGuestSessionDocumentsPresentations(
 	ctx context.Context,
 	c *client.Client,
@@ -2402,7 +2490,8 @@ type PostKnowledgeGuestSessionDocumentsSearchOptions struct {
 	Expand []string
 }
 
-// PostKnowledgeGuestSessionDocumentsSearch: Search the documents in a guest session.
+// PostKnowledgeGuestSessionDocumentsSearch calls the POST /api/v2/knowledge/guest/sessions/{sessionId}/documents/search endpoint.
+// Search the documents in a guest session.
 func PostKnowledgeGuestSessionDocumentsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -2428,7 +2517,8 @@ func PostKnowledgeGuestSessionDocumentsSearch(
 	return out, nil
 }
 
-// PostKnowledgeGuestSessionDocumentsSearchSuggestions: Query the knowledge documents to provide suggestions for auto completion.
+// PostKnowledgeGuestSessionDocumentsSearchSuggestions calls the POST /api/v2/knowledge/guest/sessions/{sessionId}/documents/search/suggestions endpoint.
+// Query the knowledge documents to provide suggestions for auto completion.
 func PostKnowledgeGuestSessionDocumentsSearchSuggestions(
 	ctx context.Context,
 	c *client.Client,
@@ -2446,7 +2536,8 @@ func PostKnowledgeGuestSessionDocumentsSearchSuggestions(
 	return out, nil
 }
 
-// PostKnowledgeGuestSessions: Create guest session
+// PostKnowledgeGuestSessions calls the POST /api/v2/knowledge/guest/sessions endpoint.
+// Create guest session
 func PostKnowledgeGuestSessions(
 	ctx context.Context,
 	c *client.Client,
@@ -2462,7 +2553,8 @@ func PostKnowledgeGuestSessions(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseCategories: Create new category
+// PostKnowledgeKnowledgebaseCategories calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/categories endpoint.
+// Create new category
 func PostKnowledgeKnowledgebaseCategories(
 	ctx context.Context,
 	c *client.Client,
@@ -2480,7 +2572,8 @@ func PostKnowledgeKnowledgebaseCategories(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseChunksSearch: Search for chunks in a knowledge base
+// PostKnowledgeKnowledgebaseChunksSearch calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/chunks/search endpoint.
+// Search for chunks in a knowledge base
 func PostKnowledgeKnowledgebaseChunksSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -2498,7 +2591,8 @@ func PostKnowledgeKnowledgebaseChunksSearch(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentCopies: Indicate that the document was copied by the user.
+// PostKnowledgeKnowledgebaseDocumentCopies calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/copies endpoint.
+// Indicate that the document was copied by the user.
 func PostKnowledgeKnowledgebaseDocumentCopies(
 	ctx context.Context,
 	c *client.Client,
@@ -2514,7 +2608,8 @@ func PostKnowledgeKnowledgebaseDocumentCopies(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostKnowledgeKnowledgebaseDocumentFeedback: Give feedback on a document
+// PostKnowledgeKnowledgebaseDocumentFeedback calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/feedback endpoint.
+// Give feedback on a document
 func PostKnowledgeKnowledgebaseDocumentFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -2534,7 +2629,8 @@ func PostKnowledgeKnowledgebaseDocumentFeedback(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentVariations: Create a variation for a document.
+// PostKnowledgeKnowledgebaseDocumentVariations calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/variations endpoint.
+// Create a variation for a document.
 func PostKnowledgeKnowledgebaseDocumentVariations(
 	ctx context.Context,
 	c *client.Client,
@@ -2554,7 +2650,8 @@ func PostKnowledgeKnowledgebaseDocumentVariations(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentVersions: Creates or restores a document version.
+// PostKnowledgeKnowledgebaseDocumentVersions calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/versions endpoint.
+// Creates or restores a document version.
 func PostKnowledgeKnowledgebaseDocumentVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -2574,7 +2671,8 @@ func PostKnowledgeKnowledgebaseDocumentVersions(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentViews: Create view for a document.
+// PostKnowledgeKnowledgebaseDocumentViews calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/{documentId}/views endpoint.
+// Create view for a document.
 func PostKnowledgeKnowledgebaseDocumentViews(
 	ctx context.Context,
 	c *client.Client,
@@ -2590,7 +2688,8 @@ func PostKnowledgeKnowledgebaseDocumentViews(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostKnowledgeKnowledgebaseDocuments: Create document.
+// PostKnowledgeKnowledgebaseDocuments calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents endpoint.
+// Create document.
 func PostKnowledgeKnowledgebaseDocuments(
 	ctx context.Context,
 	c *client.Client,
@@ -2608,7 +2707,8 @@ func PostKnowledgeKnowledgebaseDocuments(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentsAnswers: Answer documents.
+// PostKnowledgeKnowledgebaseDocumentsAnswers calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/answers endpoint.
+// Answer documents.
 func PostKnowledgeKnowledgebaseDocumentsAnswers(
 	ctx context.Context,
 	c *client.Client,
@@ -2626,7 +2726,8 @@ func PostKnowledgeKnowledgebaseDocumentsAnswers(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentsBulkRemove: Bulk remove documents.
+// PostKnowledgeKnowledgebaseDocumentsBulkRemove calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/bulk/remove endpoint.
+// Bulk remove documents.
 func PostKnowledgeKnowledgebaseDocumentsBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -2644,7 +2745,8 @@ func PostKnowledgeKnowledgebaseDocumentsBulkRemove(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentsBulkUpdate: Bulk update documents.
+// PostKnowledgeKnowledgebaseDocumentsBulkUpdate calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/bulk/update endpoint.
+// Bulk update documents.
 func PostKnowledgeKnowledgebaseDocumentsBulkUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -2662,7 +2764,8 @@ func PostKnowledgeKnowledgebaseDocumentsBulkUpdate(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentsPresentations: Indicate that documents were presented to the user.
+// PostKnowledgeKnowledgebaseDocumentsPresentations calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/presentations endpoint.
+// Indicate that documents were presented to the user.
 func PostKnowledgeKnowledgebaseDocumentsPresentations(
 	ctx context.Context,
 	c *client.Client,
@@ -2680,7 +2783,8 @@ type PostKnowledgeKnowledgebaseDocumentsQueryOptions struct {
 	Expand []string
 }
 
-// PostKnowledgeKnowledgebaseDocumentsQuery: Query for knowledge documents.
+// PostKnowledgeKnowledgebaseDocumentsQuery calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/query endpoint.
+// Query for knowledge documents.
 func PostKnowledgeKnowledgebaseDocumentsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2710,7 +2814,8 @@ type PostKnowledgeKnowledgebaseDocumentsSearchOptions struct {
 	Expand []string
 }
 
-// PostKnowledgeKnowledgebaseDocumentsSearch: Search the documents in a knowledge base.
+// PostKnowledgeKnowledgebaseDocumentsSearch calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/search endpoint.
+// Search the documents in a knowledge base.
 func PostKnowledgeKnowledgebaseDocumentsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -2736,7 +2841,8 @@ func PostKnowledgeKnowledgebaseDocumentsSearch(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentsSearchSuggestions: Query the knowledge documents to provide suggestions for auto completion.
+// PostKnowledgeKnowledgebaseDocumentsSearchSuggestions calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/search/suggestions endpoint.
+// Query the knowledge documents to provide suggestions for auto completion.
 func PostKnowledgeKnowledgebaseDocumentsSearchSuggestions(
 	ctx context.Context,
 	c *client.Client,
@@ -2754,7 +2860,8 @@ func PostKnowledgeKnowledgebaseDocumentsSearchSuggestions(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseDocumentsVersionsBulkAdd: Bulk add document versions.
+// PostKnowledgeKnowledgebaseDocumentsVersionsBulkAdd calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/documents/versions/bulk/add endpoint.
+// Bulk add document versions.
 func PostKnowledgeKnowledgebaseDocumentsVersionsBulkAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -2772,7 +2879,8 @@ func PostKnowledgeKnowledgebaseDocumentsVersionsBulkAdd(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseExportJobs: Create export job
+// PostKnowledgeKnowledgebaseExportJobs calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/export/jobs endpoint.
+// Create export job
 func PostKnowledgeKnowledgebaseExportJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2790,7 +2898,8 @@ func PostKnowledgeKnowledgebaseExportJobs(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseImportJobs: Create import job
+// PostKnowledgeKnowledgebaseImportJobs calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/import/jobs endpoint.
+// Create import job
 func PostKnowledgeKnowledgebaseImportJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2808,7 +2917,8 @@ func PostKnowledgeKnowledgebaseImportJobs(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseLabels: Create new label
+// PostKnowledgeKnowledgebaseLabels calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/labels endpoint.
+// Create new label
 func PostKnowledgeKnowledgebaseLabels(
 	ctx context.Context,
 	c *client.Client,
@@ -2826,7 +2936,8 @@ func PostKnowledgeKnowledgebaseLabels(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseParseJobImport: Import the parsed articles
+// PostKnowledgeKnowledgebaseParseJobImport calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/parse/jobs/{parseJobId}/import endpoint.
+// Import the parsed articles
 func PostKnowledgeKnowledgebaseParseJobImport(
 	ctx context.Context,
 	c *client.Client,
@@ -2842,7 +2953,8 @@ func PostKnowledgeKnowledgebaseParseJobImport(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostKnowledgeKnowledgebaseParseJobs: Create parse job
+// PostKnowledgeKnowledgebaseParseJobs calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/parse/jobs endpoint.
+// Create parse job
 func PostKnowledgeKnowledgebaseParseJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2860,7 +2972,8 @@ func PostKnowledgeKnowledgebaseParseJobs(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseSourcesSalesforce: Create Salesforce Knowledge integration source
+// PostKnowledgeKnowledgebaseSourcesSalesforce calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/salesforce endpoint.
+// Create Salesforce Knowledge integration source
 func PostKnowledgeKnowledgebaseSourcesSalesforce(
 	ctx context.Context,
 	c *client.Client,
@@ -2878,7 +2991,8 @@ func PostKnowledgeKnowledgebaseSourcesSalesforce(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseSourcesSalesforceSourceIdSync: Start sync on Salesforce Knowledge integration source
+// PostKnowledgeKnowledgebaseSourcesSalesforceSourceIdSync calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/salesforce/{sourceId}/sync endpoint.
+// Start sync on Salesforce Knowledge integration source
 func PostKnowledgeKnowledgebaseSourcesSalesforceSourceIdSync(
 	ctx context.Context,
 	c *client.Client,
@@ -2898,7 +3012,8 @@ func PostKnowledgeKnowledgebaseSourcesSalesforceSourceIdSync(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseSourcesServicenow: Create ServiceNow Knowledge integration source
+// PostKnowledgeKnowledgebaseSourcesServicenow calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/servicenow endpoint.
+// Create ServiceNow Knowledge integration source
 func PostKnowledgeKnowledgebaseSourcesServicenow(
 	ctx context.Context,
 	c *client.Client,
@@ -2916,7 +3031,8 @@ func PostKnowledgeKnowledgebaseSourcesServicenow(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseSourcesServicenowSourceIdSync: Start synchronization on ServiceNow Knowledge integration source
+// PostKnowledgeKnowledgebaseSourcesServicenowSourceIdSync calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/servicenow/{sourceId}/sync endpoint.
+// Start synchronization on ServiceNow Knowledge integration source
 func PostKnowledgeKnowledgebaseSourcesServicenowSourceIdSync(
 	ctx context.Context,
 	c *client.Client,
@@ -2936,7 +3052,8 @@ func PostKnowledgeKnowledgebaseSourcesServicenowSourceIdSync(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseSynchronizeJobs: Create synchronization job
+// PostKnowledgeKnowledgebaseSynchronizeJobs calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/synchronize/jobs endpoint.
+// Create synchronization job
 func PostKnowledgeKnowledgebaseSynchronizeJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2954,7 +3071,8 @@ func PostKnowledgeKnowledgebaseSynchronizeJobs(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebaseUploadsUrlsJobs: Create content upload from URL job
+// PostKnowledgeKnowledgebaseUploadsUrlsJobs calls the POST /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/uploads/urls/jobs endpoint.
+// Create content upload from URL job
 func PostKnowledgeKnowledgebaseUploadsUrlsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2972,7 +3090,8 @@ func PostKnowledgeKnowledgebaseUploadsUrlsJobs(
 	return out, nil
 }
 
-// PostKnowledgeKnowledgebases: Create new knowledge base
+// PostKnowledgeKnowledgebases calls the POST /api/v2/knowledge/knowledgebases endpoint.
+// Create new knowledge base
 func PostKnowledgeKnowledgebases(
 	ctx context.Context,
 	c *client.Client,
@@ -2988,7 +3107,8 @@ func PostKnowledgeKnowledgebases(
 	return out, nil
 }
 
-// PostKnowledgeSearch: Get Knowledge Search
+// PostKnowledgeSearch calls the POST /api/v2/knowledge/search endpoint.
+// Get Knowledge Search
 func PostKnowledgeSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -3004,7 +3124,8 @@ func PostKnowledgeSearch(
 	return out, nil
 }
 
-// PostKnowledgeSearchPreview: Get Knowledge Search Preview
+// PostKnowledgeSearchPreview calls the POST /api/v2/knowledge/search/preview endpoint.
+// Get Knowledge Search Preview
 func PostKnowledgeSearchPreview(
 	ctx context.Context,
 	c *client.Client,
@@ -3020,7 +3141,8 @@ func PostKnowledgeSearchPreview(
 	return out, nil
 }
 
-// PostKnowledgeSettings: Create Knowledge setting.
+// PostKnowledgeSettings calls the POST /api/v2/knowledge/settings endpoint.
+// Create Knowledge setting.
 func PostKnowledgeSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -3036,7 +3158,8 @@ func PostKnowledgeSettings(
 	return out, nil
 }
 
-// PostKnowledgeSourceSynchronizationDeletions: Mark a previously synced file for deletion in the synchronization.
+// PostKnowledgeSourceSynchronizationDeletions calls the POST /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/deletions endpoint.
+// Mark a previously synced file for deletion in the synchronization.
 func PostKnowledgeSourceSynchronizationDeletions(
 	ctx context.Context,
 	c *client.Client,
@@ -3056,7 +3179,8 @@ func PostKnowledgeSourceSynchronizationDeletions(
 	return out, nil
 }
 
-// PostKnowledgeSourceSynchronizationUploads: Create presigned URL for uploading a file in the synchronization.
+// PostKnowledgeSourceSynchronizationUploads calls the POST /api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/uploads endpoint.
+// Create presigned URL for uploading a file in the synchronization.
 func PostKnowledgeSourceSynchronizationUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -3076,7 +3200,8 @@ func PostKnowledgeSourceSynchronizationUploads(
 	return out, nil
 }
 
-// PostKnowledgeSourceSynchronizations: Start a manual synchronization from a source.
+// PostKnowledgeSourceSynchronizations calls the POST /api/v2/knowledge/sources/{sourceId}/synchronizations endpoint.
+// Start a manual synchronization from a source.
 func PostKnowledgeSourceSynchronizations(
 	ctx context.Context,
 	c *client.Client,
@@ -3094,7 +3219,8 @@ func PostKnowledgeSourceSynchronizations(
 	return out, nil
 }
 
-// PostKnowledgeSources: Create a new source
+// PostKnowledgeSources calls the POST /api/v2/knowledge/sources endpoint.
+// Create a new source
 func PostKnowledgeSources(
 	ctx context.Context,
 	c *client.Client,
@@ -3110,7 +3236,8 @@ func PostKnowledgeSources(
 	return out, nil
 }
 
-// PostKnowledgeSourcesFilesCounts: Get per-source file counts for the selected tag filter
+// PostKnowledgeSourcesFilesCounts calls the POST /api/v2/knowledge/sources/files/counts endpoint.
+// Get per-source file counts for the selected tag filter
 func PostKnowledgeSourcesFilesCounts(
 	ctx context.Context,
 	c *client.Client,
@@ -3126,7 +3253,8 @@ func PostKnowledgeSourcesFilesCounts(
 	return out, nil
 }
 
-// PutKnowledgeKnowledgebaseSourcesSalesforceSourceId: Update Salesforce Knowledge integration source
+// PutKnowledgeKnowledgebaseSourcesSalesforceSourceId calls the PUT /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/salesforce/{sourceId} endpoint.
+// Update Salesforce Knowledge integration source
 func PutKnowledgeKnowledgebaseSourcesSalesforceSourceId(
 	ctx context.Context,
 	c *client.Client,
@@ -3146,7 +3274,8 @@ func PutKnowledgeKnowledgebaseSourcesSalesforceSourceId(
 	return out, nil
 }
 
-// PutKnowledgeKnowledgebaseSourcesServicenowSourceId: Update ServiceNow Knowledge integration source
+// PutKnowledgeKnowledgebaseSourcesServicenowSourceId calls the PUT /api/v2/knowledge/knowledgebases/{knowledgeBaseId}/sources/servicenow/{sourceId} endpoint.
+// Update ServiceNow Knowledge integration source
 func PutKnowledgeKnowledgebaseSourcesServicenowSourceId(
 	ctx context.Context,
 	c *client.Client,
@@ -3166,7 +3295,8 @@ func PutKnowledgeKnowledgebaseSourcesServicenowSourceId(
 	return out, nil
 }
 
-// PutKnowledgeSource: Update the source
+// PutKnowledgeSource calls the PUT /api/v2/knowledge/sources/{sourceId} endpoint.
+// Update the source
 func PutKnowledgeSource(
 	ctx context.Context,
 	c *client.Client,

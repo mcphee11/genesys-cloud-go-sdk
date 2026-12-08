@@ -10,7 +10,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteWebdeploymentsConfiguration: Delete all versions of a configuration
+// DeleteWebdeploymentsConfiguration calls the DELETE /api/v2/webdeployments/configurations/{configurationId} endpoint.
+// Delete all versions of a configuration
 func DeleteWebdeploymentsConfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -23,7 +24,8 @@ func DeleteWebdeploymentsConfiguration(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWebdeploymentsDeployment: Delete a deployment
+// DeleteWebdeploymentsDeployment calls the DELETE /api/v2/webdeployments/deployments/{deploymentId} endpoint.
+// Delete a deployment
 func DeleteWebdeploymentsDeployment(
 	ctx context.Context,
 	c *client.Client,
@@ -36,7 +38,8 @@ func DeleteWebdeploymentsDeployment(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWebdeploymentsDeploymentCobrowseSessionId: Deletes a cobrowse session
+// DeleteWebdeploymentsDeploymentCobrowseSessionId calls the DELETE /api/v2/webdeployments/deployments/{deploymentId}/cobrowse/{sessionId} endpoint.
+// Deletes a cobrowse session
 func DeleteWebdeploymentsDeploymentCobrowseSessionId(
 	ctx context.Context,
 	c *client.Client,
@@ -60,7 +63,8 @@ type DeleteWebdeploymentsTokenRevokeOptions struct {
 	XJourneySessionType *string
 }
 
-// DeleteWebdeploymentsTokenRevoke: Invalidate JWT
+// DeleteWebdeploymentsTokenRevoke calls the DELETE /api/v2/webdeployments/token/revoke endpoint.
+// Invalidate JWT
 func DeleteWebdeploymentsTokenRevoke(
 	ctx context.Context,
 	c *client.Client,
@@ -87,7 +91,8 @@ func DeleteWebdeploymentsTokenRevoke(
 	return c.DoJSONWithHeaders(ctx, "DELETE", path, query, headers, nil, nil)
 }
 
-// GetWebdeploymentsConfigurationVersion: Get a configuration version
+// GetWebdeploymentsConfigurationVersion calls the GET /api/v2/webdeployments/configurations/{configurationId}/versions/{versionId} endpoint.
+// Get a configuration version
 func GetWebdeploymentsConfigurationVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -112,7 +117,8 @@ type GetWebdeploymentsConfigurationVersionsOptions struct {
 	After    *string
 }
 
-// GetWebdeploymentsConfigurationVersions: Get the versions of a configuration
+// GetWebdeploymentsConfigurationVersions calls the GET /api/v2/webdeployments/configurations/{configurationId}/versions endpoint.
+// Get the versions of a configuration
 func GetWebdeploymentsConfigurationVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -141,7 +147,8 @@ func GetWebdeploymentsConfigurationVersions(
 	return out, nil
 }
 
-// GetWebdeploymentsConfigurationVersionsDraft: Get the configuration draft
+// GetWebdeploymentsConfigurationVersionsDraft calls the GET /api/v2/webdeployments/configurations/{configurationId}/versions/draft endpoint.
+// Get the configuration draft
 func GetWebdeploymentsConfigurationVersionsDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -165,7 +172,8 @@ type GetWebdeploymentsConfigurationsOptions struct {
 	ShowOnlyPublished *bool
 }
 
-// GetWebdeploymentsConfigurations: View configuration drafts
+// GetWebdeploymentsConfigurations calls the GET /api/v2/webdeployments/configurations endpoint.
+// View configuration drafts
 func GetWebdeploymentsConfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -199,7 +207,8 @@ type GetWebdeploymentsDeploymentOptions struct {
 	Expand []string
 }
 
-// GetWebdeploymentsDeployment: Get a deployment
+// GetWebdeploymentsDeployment calls the GET /api/v2/webdeployments/deployments/{deploymentId} endpoint.
+// Get a deployment
 func GetWebdeploymentsDeployment(
 	ctx context.Context,
 	c *client.Client,
@@ -224,7 +233,8 @@ func GetWebdeploymentsDeployment(
 	return out, nil
 }
 
-// GetWebdeploymentsDeploymentCobrowseSessionId: Retrieves a cobrowse session
+// GetWebdeploymentsDeploymentCobrowseSessionId calls the GET /api/v2/webdeployments/deployments/{deploymentId}/cobrowse/{sessionId} endpoint.
+// Retrieves a cobrowse session
 func GetWebdeploymentsDeploymentCobrowseSessionId(
 	ctx context.Context,
 	c *client.Client,
@@ -248,7 +258,8 @@ type GetWebdeploymentsDeploymentConfigurationsOptions struct {
 	Expand []string
 }
 
-// GetWebdeploymentsDeploymentConfigurations: Get active configuration for a given deployment
+// GetWebdeploymentsDeploymentConfigurations calls the GET /api/v2/webdeployments/deployments/{deploymentId}/configurations endpoint.
+// Get active configuration for a given deployment
 func GetWebdeploymentsDeploymentConfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -276,7 +287,8 @@ func GetWebdeploymentsDeploymentConfigurations(
 	return out, nil
 }
 
-// GetWebdeploymentsDeploymentIdentityresolution: Get a deployment identity resolution setting.
+// GetWebdeploymentsDeploymentIdentityresolution calls the GET /api/v2/webdeployments/deployments/{deploymentId}/identityresolution endpoint.
+// Get a deployment identity resolution setting.
 func GetWebdeploymentsDeploymentIdentityresolution(
 	ctx context.Context,
 	c *client.Client,
@@ -300,7 +312,8 @@ type GetWebdeploymentsDeploymentsOptions struct {
 	Expand   []string
 }
 
-// GetWebdeploymentsDeployments: Get deployments
+// GetWebdeploymentsDeployments calls the GET /api/v2/webdeployments/deployments endpoint.
+// Get deployments
 func GetWebdeploymentsDeployments(
 	ctx context.Context,
 	c *client.Client,
@@ -332,7 +345,8 @@ func GetWebdeploymentsDeployments(
 	return out, nil
 }
 
-// PostWebdeploymentsConfigurationVersionsDraftPublish: Publish the configuration draft and create a new version
+// PostWebdeploymentsConfigurationVersionsDraftPublish calls the POST /api/v2/webdeployments/configurations/{configurationId}/versions/draft/publish endpoint.
+// Publish the configuration draft and create a new version
 func PostWebdeploymentsConfigurationVersionsDraftPublish(
 	ctx context.Context,
 	c *client.Client,
@@ -349,7 +363,8 @@ func PostWebdeploymentsConfigurationVersionsDraftPublish(
 	return out, nil
 }
 
-// PostWebdeploymentsConfigurations: Create a configuration draft
+// PostWebdeploymentsConfigurations calls the POST /api/v2/webdeployments/configurations endpoint.
+// Create a configuration draft
 func PostWebdeploymentsConfigurations(
 	ctx context.Context,
 	c *client.Client,
@@ -365,7 +380,8 @@ func PostWebdeploymentsConfigurations(
 	return out, nil
 }
 
-// PostWebdeploymentsDeployments: Create a deployment
+// PostWebdeploymentsDeployments calls the POST /api/v2/webdeployments/deployments endpoint.
+// Create a deployment
 func PostWebdeploymentsDeployments(
 	ctx context.Context,
 	c *client.Client,
@@ -381,7 +397,8 @@ func PostWebdeploymentsDeployments(
 	return out, nil
 }
 
-// PostWebdeploymentsTokenOauthcodegrantjwtexchange: Exchange an oAuth code (obtained using the Authorization Code Flow or Implicit flow) for a JWT that can be used by webdeployments.
+// PostWebdeploymentsTokenOauthcodegrantjwtexchange calls the POST /api/v2/webdeployments/token/oauthcodegrantjwtexchange endpoint.
+// Exchange an oAuth code (obtained using the Authorization Code Flow or Implicit flow) for a JWT that can be used by webdeployments.
 func PostWebdeploymentsTokenOauthcodegrantjwtexchange(
 	ctx context.Context,
 	c *client.Client,
@@ -397,7 +414,8 @@ func PostWebdeploymentsTokenOauthcodegrantjwtexchange(
 	return out, nil
 }
 
-// PostWebdeploymentsTokenRefresh: Refresh a JWT.
+// PostWebdeploymentsTokenRefresh calls the POST /api/v2/webdeployments/token/refresh endpoint.
+// Refresh a JWT.
 func PostWebdeploymentsTokenRefresh(
 	ctx context.Context,
 	c *client.Client,
@@ -413,7 +431,8 @@ func PostWebdeploymentsTokenRefresh(
 	return out, nil
 }
 
-// PutWebdeploymentsConfigurationVersionsDraft: Update the configuration draft
+// PutWebdeploymentsConfigurationVersionsDraft calls the PUT /api/v2/webdeployments/configurations/{configurationId}/versions/draft endpoint.
+// Update the configuration draft
 func PutWebdeploymentsConfigurationVersionsDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -431,7 +450,8 @@ func PutWebdeploymentsConfigurationVersionsDraft(
 	return out, nil
 }
 
-// PutWebdeploymentsDeployment: Update a deployment
+// PutWebdeploymentsDeployment calls the PUT /api/v2/webdeployments/deployments/{deploymentId} endpoint.
+// Update a deployment
 func PutWebdeploymentsDeployment(
 	ctx context.Context,
 	c *client.Client,
@@ -449,7 +469,8 @@ func PutWebdeploymentsDeployment(
 	return out, nil
 }
 
-// PutWebdeploymentsDeploymentIdentityresolution: Update identity resolution settings for a deployment.
+// PutWebdeploymentsDeploymentIdentityresolution calls the PUT /api/v2/webdeployments/deployments/{deploymentId}/identityresolution endpoint.
+// Update identity resolution settings for a deployment.
 func PutWebdeploymentsDeploymentIdentityresolution(
 	ctx context.Context,
 	c *client.Client,

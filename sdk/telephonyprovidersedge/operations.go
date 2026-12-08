@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteTelephonyProvidersEdge: Delete a edge.
+// DeleteTelephonyProvidersEdge calls the DELETE /api/v2/telephony/providers/edges/{edgeId} endpoint.
+// Delete a edge.
 func DeleteTelephonyProvidersEdge(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteTelephonyProvidersEdge(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgeLogicalinterface: Delete an edge logical interface
+// DeleteTelephonyProvidersEdgeLogicalinterface calls the DELETE /api/v2/telephony/providers/edges/{edgeId}/logicalinterfaces/{interfaceId} endpoint.
+// Delete an edge logical interface
 func DeleteTelephonyProvidersEdgeLogicalinterface(
 	ctx context.Context,
 	c *client.Client,
@@ -37,7 +39,8 @@ func DeleteTelephonyProvidersEdgeLogicalinterface(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgeSoftwareupdate: Cancels any in-progress update for this edge.
+// DeleteTelephonyProvidersEdgeSoftwareupdate calls the DELETE /api/v2/telephony/providers/edges/{edgeId}/softwareupdate endpoint.
+// Cancels any in-progress update for this edge.
 func DeleteTelephonyProvidersEdgeSoftwareupdate(
 	ctx context.Context,
 	c *client.Client,
@@ -50,7 +53,8 @@ func DeleteTelephonyProvidersEdgeSoftwareupdate(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesAlertablepresences: Deletes alertable presences overrides.
+// DeleteTelephonyProvidersEdgesAlertablepresences calls the DELETE /api/v2/telephony/providers/edges/alertablepresences endpoint.
+// Deletes alertable presences overrides.
 func DeleteTelephonyProvidersEdgesAlertablepresences(
 	ctx context.Context,
 	c *client.Client,
@@ -61,7 +65,8 @@ func DeleteTelephonyProvidersEdgesAlertablepresences(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesCertificateauthority: Delete a certificate authority.
+// DeleteTelephonyProvidersEdgesCertificateauthority calls the DELETE /api/v2/telephony/providers/edges/certificateauthorities/{certificateId} endpoint.
+// Delete a certificate authority.
 func DeleteTelephonyProvidersEdgesCertificateauthority(
 	ctx context.Context,
 	c *client.Client,
@@ -74,7 +79,8 @@ func DeleteTelephonyProvidersEdgesCertificateauthority(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesDidpool: Delete a DID Pool by ID.
+// DeleteTelephonyProvidersEdgesDidpool calls the DELETE /api/v2/telephony/providers/edges/didpools/{didPoolId} endpoint.
+// Delete a DID Pool by ID.
 func DeleteTelephonyProvidersEdgesDidpool(
 	ctx context.Context,
 	c *client.Client,
@@ -87,7 +93,8 @@ func DeleteTelephonyProvidersEdgesDidpool(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesEdgegroup: Delete an edge group.
+// DeleteTelephonyProvidersEdgesEdgegroup calls the DELETE /api/v2/telephony/providers/edges/edgegroups/{edgeGroupId} endpoint.
+// Delete an edge group.
 func DeleteTelephonyProvidersEdgesEdgegroup(
 	ctx context.Context,
 	c *client.Client,
@@ -100,7 +107,8 @@ func DeleteTelephonyProvidersEdgesEdgegroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesExtensionpool: Delete an extension pool by ID
+// DeleteTelephonyProvidersEdgesExtensionpool calls the DELETE /api/v2/telephony/providers/edges/extensionpools/{extensionPoolId} endpoint.
+// Delete an extension pool by ID
 func DeleteTelephonyProvidersEdgesExtensionpool(
 	ctx context.Context,
 	c *client.Client,
@@ -113,7 +121,8 @@ func DeleteTelephonyProvidersEdgesExtensionpool(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesPhone: Delete a Phone by ID
+// DeleteTelephonyProvidersEdgesPhone calls the DELETE /api/v2/telephony/providers/edges/phones/{phoneId} endpoint.
+// Delete a Phone by ID
 func DeleteTelephonyProvidersEdgesPhone(
 	ctx context.Context,
 	c *client.Client,
@@ -126,7 +135,8 @@ func DeleteTelephonyProvidersEdgesPhone(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesPhonebasesetting: Delete a Phone Base Settings by ID
+// DeleteTelephonyProvidersEdgesPhonebasesetting calls the DELETE /api/v2/telephony/providers/edges/phonebasesettings/{phoneBaseId} endpoint.
+// Delete a Phone Base Settings by ID
 func DeleteTelephonyProvidersEdgesPhonebasesetting(
 	ctx context.Context,
 	c *client.Client,
@@ -139,7 +149,8 @@ func DeleteTelephonyProvidersEdgesPhonebasesetting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesSite: Delete a Site by ID
+// DeleteTelephonyProvidersEdgesSite calls the DELETE /api/v2/telephony/providers/edges/sites/{siteId} endpoint.
+// Delete a Site by ID
 func DeleteTelephonyProvidersEdgesSite(
 	ctx context.Context,
 	c *client.Client,
@@ -152,7 +163,8 @@ func DeleteTelephonyProvidersEdgesSite(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesSiteOutboundroute: Delete Outbound Route
+// DeleteTelephonyProvidersEdgesSiteOutboundroute calls the DELETE /api/v2/telephony/providers/edges/sites/{siteId}/outboundroutes/{outboundRouteId} endpoint.
+// Delete Outbound Route
 func DeleteTelephonyProvidersEdgesSiteOutboundroute(
 	ctx context.Context,
 	c *client.Client,
@@ -167,7 +179,8 @@ func DeleteTelephonyProvidersEdgesSiteOutboundroute(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteTelephonyProvidersEdgesTrunkbasesetting: Delete a Trunk Base Settings object by ID
+// DeleteTelephonyProvidersEdgesTrunkbasesetting calls the DELETE /api/v2/telephony/providers/edges/trunkbasesettings/{trunkBaseSettingsId} endpoint.
+// Delete a Trunk Base Settings object by ID
 func DeleteTelephonyProvidersEdgesTrunkbasesetting(
 	ctx context.Context,
 	c *client.Client,
@@ -184,7 +197,8 @@ type GetTelephonyProvidersEdgeOptions struct {
 	Expand []string
 }
 
-// GetTelephonyProvidersEdge: Get edge.
+// GetTelephonyProvidersEdge calls the GET /api/v2/telephony/providers/edges/{edgeId} endpoint.
+// Get edge.
 func GetTelephonyProvidersEdge(
 	ctx context.Context,
 	c *client.Client,
@@ -209,7 +223,8 @@ func GetTelephonyProvidersEdge(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeDiagnosticNslookup: Get networking-related information from an Edge for a target IP or host.
+// GetTelephonyProvidersEdgeDiagnosticNslookup calls the GET /api/v2/telephony/providers/edges/{edgeId}/diagnostic/nslookup endpoint.
+// Get networking-related information from an Edge for a target IP or host.
 func GetTelephonyProvidersEdgeDiagnosticNslookup(
 	ctx context.Context,
 	c *client.Client,
@@ -226,7 +241,8 @@ func GetTelephonyProvidersEdgeDiagnosticNslookup(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeDiagnosticPing: Get networking-related information from an Edge for a target IP or host.
+// GetTelephonyProvidersEdgeDiagnosticPing calls the GET /api/v2/telephony/providers/edges/{edgeId}/diagnostic/ping endpoint.
+// Get networking-related information from an Edge for a target IP or host.
 func GetTelephonyProvidersEdgeDiagnosticPing(
 	ctx context.Context,
 	c *client.Client,
@@ -243,7 +259,8 @@ func GetTelephonyProvidersEdgeDiagnosticPing(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeDiagnosticRoute: Get networking-related information from an Edge for a target IP or host.
+// GetTelephonyProvidersEdgeDiagnosticRoute calls the GET /api/v2/telephony/providers/edges/{edgeId}/diagnostic/route endpoint.
+// Get networking-related information from an Edge for a target IP or host.
 func GetTelephonyProvidersEdgeDiagnosticRoute(
 	ctx context.Context,
 	c *client.Client,
@@ -260,7 +277,8 @@ func GetTelephonyProvidersEdgeDiagnosticRoute(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeDiagnosticTracepath: Get networking-related information from an Edge for a target IP or host.
+// GetTelephonyProvidersEdgeDiagnosticTracepath calls the GET /api/v2/telephony/providers/edges/{edgeId}/diagnostic/tracepath endpoint.
+// Get networking-related information from an Edge for a target IP or host.
 func GetTelephonyProvidersEdgeDiagnosticTracepath(
 	ctx context.Context,
 	c *client.Client,
@@ -281,7 +299,8 @@ type GetTelephonyProvidersEdgeLogicalinterfaceOptions struct {
 	Expand []string
 }
 
-// GetTelephonyProvidersEdgeLogicalinterface: Get an edge logical interface
+// GetTelephonyProvidersEdgeLogicalinterface calls the GET /api/v2/telephony/providers/edges/{edgeId}/logicalinterfaces/{interfaceId} endpoint.
+// Get an edge logical interface
 func GetTelephonyProvidersEdgeLogicalinterface(
 	ctx context.Context,
 	c *client.Client,
@@ -312,7 +331,8 @@ type GetTelephonyProvidersEdgeLogicalinterfacesOptions struct {
 	Expand []string
 }
 
-// GetTelephonyProvidersEdgeLogicalinterfaces: Get edge logical interfaces.
+// GetTelephonyProvidersEdgeLogicalinterfaces calls the GET /api/v2/telephony/providers/edges/{edgeId}/logicalinterfaces endpoint.
+// Get edge logical interfaces.
 //
 // Retrieve a list of all configured logical interfaces from a specific edge.
 func GetTelephonyProvidersEdgeLogicalinterfaces(
@@ -339,7 +359,8 @@ func GetTelephonyProvidersEdgeLogicalinterfaces(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeLogsJob: Get an Edge logs job.
+// GetTelephonyProvidersEdgeLogsJob calls the GET /api/v2/telephony/providers/edges/{edgeId}/logs/jobs/{jobId} endpoint.
+// Get an Edge logs job.
 func GetTelephonyProvidersEdgeLogsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -358,7 +379,8 @@ func GetTelephonyProvidersEdgeLogsJob(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeMetrics: Get the edge metrics.
+// GetTelephonyProvidersEdgeMetrics calls the GET /api/v2/telephony/providers/edges/{edgeId}/metrics endpoint.
+// Get the edge metrics.
 func GetTelephonyProvidersEdgeMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -375,7 +397,8 @@ func GetTelephonyProvidersEdgeMetrics(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgePhysicalinterface: Get edge physical interface.
+// GetTelephonyProvidersEdgePhysicalinterface calls the GET /api/v2/telephony/providers/edges/{edgeId}/physicalinterfaces/{interfaceId} endpoint.
+// Get edge physical interface.
 //
 // Retrieve a physical interface from a specific edge.
 func GetTelephonyProvidersEdgePhysicalinterface(
@@ -396,7 +419,8 @@ func GetTelephonyProvidersEdgePhysicalinterface(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgePhysicalinterfaces: Retrieve a list of all configured physical interfaces from a specific edge.
+// GetTelephonyProvidersEdgePhysicalinterfaces calls the GET /api/v2/telephony/providers/edges/{edgeId}/physicalinterfaces endpoint.
+// Retrieve a list of all configured physical interfaces from a specific edge.
 func GetTelephonyProvidersEdgePhysicalinterfaces(
 	ctx context.Context,
 	c *client.Client,
@@ -413,7 +437,8 @@ func GetTelephonyProvidersEdgePhysicalinterfaces(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeSetuppackage: Get the setup package for a locally deployed edge device. This is needed to complete the setup process for the virtual edge.
+// GetTelephonyProvidersEdgeSetuppackage calls the GET /api/v2/telephony/providers/edges/{edgeId}/setuppackage endpoint.
+// Get the setup package for a locally deployed edge device. This is needed to complete the setup process for the virtual edge.
 func GetTelephonyProvidersEdgeSetuppackage(
 	ctx context.Context,
 	c *client.Client,
@@ -430,7 +455,8 @@ func GetTelephonyProvidersEdgeSetuppackage(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeSoftwareupdate: Gets software update status information about any edge.
+// GetTelephonyProvidersEdgeSoftwareupdate calls the GET /api/v2/telephony/providers/edges/{edgeId}/softwareupdate endpoint.
+// Gets software update status information about any edge.
 func GetTelephonyProvidersEdgeSoftwareupdate(
 	ctx context.Context,
 	c *client.Client,
@@ -447,7 +473,8 @@ func GetTelephonyProvidersEdgeSoftwareupdate(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgeSoftwareversions: Gets all the available software versions for this edge.
+// GetTelephonyProvidersEdgeSoftwareversions calls the GET /api/v2/telephony/providers/edges/{edgeId}/softwareversions endpoint.
+// Gets all the available software versions for this edge.
 func GetTelephonyProvidersEdgeSoftwareversions(
 	ctx context.Context,
 	c *client.Client,
@@ -473,7 +500,8 @@ type GetTelephonyProvidersEdgeTrunksOptions struct {
 	TrunkType   *string
 }
 
-// GetTelephonyProvidersEdgeTrunks: Get the list of available trunks for the given Edge.
+// GetTelephonyProvidersEdgeTrunks calls the GET /api/v2/telephony/providers/edges/{edgeId}/trunks endpoint.
+// Get the list of available trunks for the given Edge.
 //
 // Trunks are created by assigning trunk base settings to an Edge or Edge Group.
 func GetTelephonyProvidersEdgeTrunks(
@@ -524,7 +552,8 @@ type GetTelephonyProvidersEdgesOptions struct {
 	ShowCloudMedia *bool
 }
 
-// GetTelephonyProvidersEdges: Get the list of edges.
+// GetTelephonyProvidersEdges calls the GET /api/v2/telephony/providers/edges endpoint.
+// Get the list of edges.
 func GetTelephonyProvidersEdges(
 	ctx context.Context,
 	c *client.Client,
@@ -570,7 +599,8 @@ type GetTelephonyProvidersEdgesAlertablepresencesOptions struct {
 	Type *string
 }
 
-// GetTelephonyProvidersEdgesAlertablepresences: Get the list alertable presences. The 'type' query parameter can be used to If there are any overrides, this is the list of overrides; if there are no overrides, it is the default list.
+// GetTelephonyProvidersEdgesAlertablepresences calls the GET /api/v2/telephony/providers/edges/alertablepresences endpoint.
+// Get the list alertable presences. The 'type' query parameter can be used to If there are any overrides, this is the list of overrides; if there are no overrides, it is the default list.
 func GetTelephonyProvidersEdgesAlertablepresences(
 	ctx context.Context,
 	c *client.Client,
@@ -591,7 +621,8 @@ func GetTelephonyProvidersEdgesAlertablepresences(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesCertificateauthorities: Get the list of certificate authorities.
+// GetTelephonyProvidersEdgesCertificateauthorities calls the GET /api/v2/telephony/providers/edges/certificateauthorities endpoint.
+// Get the list of certificate authorities.
 func GetTelephonyProvidersEdgesCertificateauthorities(
 	ctx context.Context,
 	c *client.Client,
@@ -606,7 +637,8 @@ func GetTelephonyProvidersEdgesCertificateauthorities(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesCertificateauthority: Get a certificate authority.
+// GetTelephonyProvidersEdgesCertificateauthority calls the GET /api/v2/telephony/providers/edges/certificateauthorities/{certificateId} endpoint.
+// Get a certificate authority.
 func GetTelephonyProvidersEdgesCertificateauthority(
 	ctx context.Context,
 	c *client.Client,
@@ -623,7 +655,8 @@ func GetTelephonyProvidersEdgesCertificateauthority(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesDid: Get a DID by ID.
+// GetTelephonyProvidersEdgesDid calls the GET /api/v2/telephony/providers/edges/dids/{didId} endpoint.
+// Get a DID by ID.
 func GetTelephonyProvidersEdgesDid(
 	ctx context.Context,
 	c *client.Client,
@@ -640,7 +673,8 @@ func GetTelephonyProvidersEdgesDid(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesDidpool: Get a DID Pool by ID.
+// GetTelephonyProvidersEdgesDidpool calls the GET /api/v2/telephony/providers/edges/didpools/{didPoolId} endpoint.
+// Get a DID Pool by ID.
 func GetTelephonyProvidersEdgesDidpool(
 	ctx context.Context,
 	c *client.Client,
@@ -664,7 +698,8 @@ type GetTelephonyProvidersEdgesDidpoolsOptions struct {
 	Id         []string
 }
 
-// GetTelephonyProvidersEdgesDidpools: Get a listing of DID Pools
+// GetTelephonyProvidersEdgesDidpools calls the GET /api/v2/telephony/providers/edges/didpools endpoint.
+// Get a listing of DID Pools
 func GetTelephonyProvidersEdgesDidpools(
 	ctx context.Context,
 	c *client.Client,
@@ -704,7 +739,8 @@ type GetTelephonyProvidersEdgesDidpoolsDidsOptions struct {
 	SortOrder   *string
 }
 
-// GetTelephonyProvidersEdgesDidpoolsDids: Get a listing of unassigned and/or assigned numbers in a set of DID Pools.
+// GetTelephonyProvidersEdgesDidpoolsDids calls the GET /api/v2/telephony/providers/edges/didpools/dids endpoint.
+// Get a listing of unassigned and/or assigned numbers in a set of DID Pools.
 func GetTelephonyProvidersEdgesDidpoolsDids(
 	ctx context.Context,
 	c *client.Client,
@@ -754,7 +790,8 @@ type GetTelephonyProvidersEdgesDidsOptions struct {
 	Id          []string
 }
 
-// GetTelephonyProvidersEdgesDids: Get a listing of DIDs
+// GetTelephonyProvidersEdgesDids calls the GET /api/v2/telephony/providers/edges/dids endpoint.
+// Get a listing of DIDs
 func GetTelephonyProvidersEdgesDids(
 	ctx context.Context,
 	c *client.Client,
@@ -802,7 +839,8 @@ type GetTelephonyProvidersEdgesEdgegroupOptions struct {
 	Expand []string
 }
 
-// GetTelephonyProvidersEdgesEdgegroup: Get edge group.
+// GetTelephonyProvidersEdgesEdgegroup calls the GET /api/v2/telephony/providers/edges/edgegroups/{edgeGroupId} endpoint.
+// Get edge group.
 func GetTelephonyProvidersEdgesEdgegroup(
 	ctx context.Context,
 	c *client.Client,
@@ -827,7 +865,8 @@ func GetTelephonyProvidersEdgesEdgegroup(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesEdgegroupEdgetrunkbase: Gets the edge trunk base associated with the edge group
+// GetTelephonyProvidersEdgesEdgegroupEdgetrunkbase calls the GET /api/v2/telephony/providers/edges/edgegroups/{edgegroupId}/edgetrunkbases/{edgetrunkbaseId} endpoint.
+// Gets the edge trunk base associated with the edge group
 func GetTelephonyProvidersEdgesEdgegroupEdgetrunkbase(
 	ctx context.Context,
 	c *client.Client,
@@ -854,7 +893,8 @@ type GetTelephonyProvidersEdgesEdgegroupsOptions struct {
 	Managed    *bool
 }
 
-// GetTelephonyProvidersEdgesEdgegroups: Get the list of edge groups.
+// GetTelephonyProvidersEdgesEdgegroups calls the GET /api/v2/telephony/providers/edges/edgegroups endpoint.
+// Get the list of edge groups.
 func GetTelephonyProvidersEdgesEdgegroups(
 	ctx context.Context,
 	c *client.Client,
@@ -887,7 +927,8 @@ func GetTelephonyProvidersEdgesEdgegroups(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesEdgeversionreport: Get the edge version report.
+// GetTelephonyProvidersEdgesEdgeversionreport calls the GET /api/v2/telephony/providers/edges/edgeversionreport endpoint.
+// Get the edge version report.
 //
 // The report will not have consistent data about the edge version(s) until all edges have been reset.
 func GetTelephonyProvidersEdgesEdgeversionreport(
@@ -904,7 +945,8 @@ func GetTelephonyProvidersEdgesEdgeversionreport(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesExpired: List of edges more than 4 edge versions behind the latest software.
+// GetTelephonyProvidersEdgesExpired calls the GET /api/v2/telephony/providers/edges/expired endpoint.
+// List of edges more than 4 edge versions behind the latest software.
 func GetTelephonyProvidersEdgesExpired(
 	ctx context.Context,
 	c *client.Client,
@@ -919,7 +961,8 @@ func GetTelephonyProvidersEdgesExpired(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesExtension: Get an extension by ID.
+// GetTelephonyProvidersEdgesExtension calls the GET /api/v2/telephony/providers/edges/extensions/{extensionId} endpoint.
+// Get an extension by ID.
 func GetTelephonyProvidersEdgesExtension(
 	ctx context.Context,
 	c *client.Client,
@@ -936,7 +979,8 @@ func GetTelephonyProvidersEdgesExtension(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesExtensionpool: Get an extension pool by ID
+// GetTelephonyProvidersEdgesExtensionpool calls the GET /api/v2/telephony/providers/edges/extensionpools/{extensionPoolId} endpoint.
+// Get an extension pool by ID
 func GetTelephonyProvidersEdgesExtensionpool(
 	ctx context.Context,
 	c *client.Client,
@@ -961,7 +1005,8 @@ type GetTelephonyProvidersEdgesExtensionpoolsOptions struct {
 	DivisionId []string
 }
 
-// GetTelephonyProvidersEdgesExtensionpools: Get a listing of extension pools
+// GetTelephonyProvidersEdgesExtensionpools calls the GET /api/v2/telephony/providers/edges/extensionpools endpoint.
+// Get a listing of extension pools
 func GetTelephonyProvidersEdgesExtensionpools(
 	ctx context.Context,
 	c *client.Client,
@@ -1006,7 +1051,8 @@ type GetTelephonyProvidersEdgesExtensionpoolsDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetTelephonyProvidersEdgesExtensionpoolsDivisionviews: Get a pageable list of basic extension pool objects filterable by query parameters.
+// GetTelephonyProvidersEdgesExtensionpoolsDivisionviews calls the GET /api/v2/telephony/providers/edges/extensionpools/divisionviews endpoint.
+// Get a pageable list of basic extension pool objects filterable by query parameters.
 //
 // This returns extension pools consisting of name and division. If one or more IDs are specified, the search will fetch extension pools that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetTelephonyProvidersEdgesExtensionpoolsDivisionviews(
@@ -1059,7 +1105,8 @@ type GetTelephonyProvidersEdgesExtensionsOptions struct {
 	Number     *string
 }
 
-// GetTelephonyProvidersEdgesExtensions: Get a listing of extensions
+// GetTelephonyProvidersEdgesExtensions calls the GET /api/v2/telephony/providers/edges/extensions endpoint.
+// Get a listing of extensions
 func GetTelephonyProvidersEdgesExtensions(
 	ctx context.Context,
 	c *client.Client,
@@ -1092,7 +1139,8 @@ func GetTelephonyProvidersEdgesExtensions(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesLine: Get a Line by ID
+// GetTelephonyProvidersEdgesLine calls the GET /api/v2/telephony/providers/edges/lines/{lineId} endpoint.
+// Get a Line by ID
 func GetTelephonyProvidersEdgesLine(
 	ctx context.Context,
 	c *client.Client,
@@ -1109,7 +1157,8 @@ func GetTelephonyProvidersEdgesLine(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesLinebasesetting: Get a line base settings object by ID
+// GetTelephonyProvidersEdgesLinebasesetting calls the GET /api/v2/telephony/providers/edges/linebasesettings/{lineBaseId} endpoint.
+// Get a line base settings object by ID
 func GetTelephonyProvidersEdgesLinebasesetting(
 	ctx context.Context,
 	c *client.Client,
@@ -1134,7 +1183,8 @@ type GetTelephonyProvidersEdgesLinebasesettingsOptions struct {
 	Expand     []string
 }
 
-// GetTelephonyProvidersEdgesLinebasesettings: Get a listing of line base settings objects
+// GetTelephonyProvidersEdgesLinebasesettings calls the GET /api/v2/telephony/providers/edges/linebasesettings endpoint.
+// Get a listing of line base settings objects
 func GetTelephonyProvidersEdgesLinebasesettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1177,7 +1227,8 @@ type GetTelephonyProvidersEdgesLinesOptions struct {
 	Expand     []string
 }
 
-// GetTelephonyProvidersEdgesLines: Get a list of Lines
+// GetTelephonyProvidersEdgesLines calls the GET /api/v2/telephony/providers/edges/lines endpoint.
+// Get a list of Lines
 func GetTelephonyProvidersEdgesLines(
 	ctx context.Context,
 	c *client.Client,
@@ -1212,7 +1263,8 @@ func GetTelephonyProvidersEdgesLines(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesLinesTemplate: Get a Line instance template based on a Line Base Settings object. This object can then be modified and saved as a new Line instance
+// GetTelephonyProvidersEdgesLinesTemplate calls the GET /api/v2/telephony/providers/edges/lines/template endpoint.
+// Get a Line instance template based on a Line Base Settings object. This object can then be modified and saved as a new Line instance
 func GetTelephonyProvidersEdgesLinesTemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -1235,7 +1287,8 @@ type GetTelephonyProvidersEdgesLogicalinterfacesOptions struct {
 	Expand []string
 }
 
-// GetTelephonyProvidersEdgesLogicalinterfaces: Get edge logical interfaces.
+// GetTelephonyProvidersEdgesLogicalinterfaces calls the GET /api/v2/telephony/providers/edges/logicalinterfaces endpoint.
+// Get edge logical interfaces.
 //
 // Retrieve the configured logical interfaces for a list edges. Only 100 edges can be requested at a time.
 func GetTelephonyProvidersEdgesLogicalinterfaces(
@@ -1264,7 +1317,8 @@ func GetTelephonyProvidersEdgesLogicalinterfaces(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesMetrics: Get the metrics for a list of edges.
+// GetTelephonyProvidersEdgesMetrics calls the GET /api/v2/telephony/providers/edges/metrics endpoint.
+// Get the metrics for a list of edges.
 func GetTelephonyProvidersEdgesMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -1292,7 +1346,8 @@ type GetTelephonyProvidersEdgesOutboundroutesOptions struct {
 	SortBy                *string
 }
 
-// GetTelephonyProvidersEdgesOutboundroutes: Get outbound routes
+// GetTelephonyProvidersEdgesOutboundroutes calls the GET /api/v2/telephony/providers/edges/outboundroutes endpoint.
+// Get outbound routes
 func GetTelephonyProvidersEdgesOutboundroutes(
 	ctx context.Context,
 	c *client.Client,
@@ -1328,7 +1383,8 @@ func GetTelephonyProvidersEdgesOutboundroutes(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesPhone: Get a Phone by ID
+// GetTelephonyProvidersEdgesPhone calls the GET /api/v2/telephony/providers/edges/phones/{phoneId} endpoint.
+// Get a Phone by ID
 func GetTelephonyProvidersEdgesPhone(
 	ctx context.Context,
 	c *client.Client,
@@ -1345,7 +1401,8 @@ func GetTelephonyProvidersEdgesPhone(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesPhonebasesetting: Get a Phone Base Settings object by ID
+// GetTelephonyProvidersEdgesPhonebasesetting calls the GET /api/v2/telephony/providers/edges/phonebasesettings/{phoneBaseId} endpoint.
+// Get a Phone Base Settings object by ID
 func GetTelephonyProvidersEdgesPhonebasesetting(
 	ctx context.Context,
 	c *client.Client,
@@ -1371,7 +1428,8 @@ type GetTelephonyProvidersEdgesPhonebasesettingsOptions struct {
 	Name       *string
 }
 
-// GetTelephonyProvidersEdgesPhonebasesettings: Get a list of Phone Base Settings objects
+// GetTelephonyProvidersEdgesPhonebasesettings calls the GET /api/v2/telephony/providers/edges/phonebasesettings endpoint.
+// Get a list of Phone Base Settings objects
 func GetTelephonyProvidersEdgesPhonebasesettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1414,7 +1472,8 @@ type GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabasesOptions struct
 	PageNumber *int
 }
 
-// GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabases: Get a list of available makes and models to create a new Phone Base Settings
+// GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabases calls the GET /api/v2/telephony/providers/edges/phonebasesettings/availablemetabases endpoint.
+// Get a list of available makes and models to create a new Phone Base Settings
 func GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabases(
 	ctx context.Context,
 	c *client.Client,
@@ -1438,7 +1497,8 @@ func GetTelephonyProvidersEdgesPhonebasesettingsAvailablemetabases(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesPhonebasesettingsTemplate: Get a Phone Base Settings instance template from a given make and model. This object can then be modified and saved as a new Phone Base Settings instance
+// GetTelephonyProvidersEdgesPhonebasesettingsTemplate calls the GET /api/v2/telephony/providers/edges/phonebasesettings/template endpoint.
+// Get a Phone Base Settings instance template from a given make and model. This object can then be modified and saved as a new Phone Base Settings instance
 func GetTelephonyProvidersEdgesPhonebasesettingsTemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -1477,7 +1537,8 @@ type GetTelephonyProvidersEdgesPhonesOptions struct {
 	Fields                           []string
 }
 
-// GetTelephonyProvidersEdgesPhones: Get a list of Phone Instances. A maximum of 10,000 results is returned when filtering the results or sorting by a field other than the ID. Sorting by only the ID has no result limit. Each filter supports a wildcard, *, as a value to search for partial values.
+// GetTelephonyProvidersEdgesPhones calls the GET /api/v2/telephony/providers/edges/phones endpoint.
+// Get a list of Phone Instances. A maximum of 10,000 results is returned when filtering the results or sorting by a field other than the ID. Sorting by only the ID has no result limit. Each filter supports a wildcard, *, as a value to search for partial values.
 func GetTelephonyProvidersEdgesPhones(
 	ctx context.Context,
 	c *client.Client,
@@ -1550,7 +1611,8 @@ func GetTelephonyProvidersEdgesPhones(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesPhonesTemplate: Get a Phone instance template based on a Phone Base Settings object. This object can then be modified and saved as a new Phone instance
+// GetTelephonyProvidersEdgesPhonesTemplate calls the GET /api/v2/telephony/providers/edges/phones/template endpoint.
+// Get a Phone instance template based on a Phone Base Settings object. This object can then be modified and saved as a new Phone instance
 func GetTelephonyProvidersEdgesPhonesTemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -1569,7 +1631,8 @@ func GetTelephonyProvidersEdgesPhonesTemplate(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesPhysicalinterfaces: Get physical interfaces for edges.
+// GetTelephonyProvidersEdgesPhysicalinterfaces calls the GET /api/v2/telephony/providers/edges/physicalinterfaces endpoint.
+// Get physical interfaces for edges.
 //
 // Retrieves a list of all configured physical interfaces for a list of edges. Only 100 edges can be requested at a time.
 func GetTelephonyProvidersEdgesPhysicalinterfaces(
@@ -1590,7 +1653,8 @@ func GetTelephonyProvidersEdgesPhysicalinterfaces(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesSite: Get a Site by ID.
+// GetTelephonyProvidersEdgesSite calls the GET /api/v2/telephony/providers/edges/sites/{siteId} endpoint.
+// Get a Site by ID.
 func GetTelephonyProvidersEdgesSite(
 	ctx context.Context,
 	c *client.Client,
@@ -1607,7 +1671,8 @@ func GetTelephonyProvidersEdgesSite(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesSiteNumberplan: Get a Number Plan by ID.
+// GetTelephonyProvidersEdgesSiteNumberplan calls the GET /api/v2/telephony/providers/edges/sites/{siteId}/numberplans/{numberPlanId} endpoint.
+// Get a Number Plan by ID.
 func GetTelephonyProvidersEdgesSiteNumberplan(
 	ctx context.Context,
 	c *client.Client,
@@ -1626,7 +1691,8 @@ func GetTelephonyProvidersEdgesSiteNumberplan(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesSiteNumberplans: Get the list of Number Plans for this Site. Only fetches the first 200 records.
+// GetTelephonyProvidersEdgesSiteNumberplans calls the GET /api/v2/telephony/providers/edges/sites/{siteId}/numberplans endpoint.
+// Get the list of Number Plans for this Site. Only fetches the first 200 records.
 func GetTelephonyProvidersEdgesSiteNumberplans(
 	ctx context.Context,
 	c *client.Client,
@@ -1647,7 +1713,8 @@ type GetTelephonyProvidersEdgesSiteNumberplansClassificationsOptions struct {
 	Classification *string
 }
 
-// GetTelephonyProvidersEdgesSiteNumberplansClassifications: Get a list of Classifications for this Site
+// GetTelephonyProvidersEdgesSiteNumberplansClassifications calls the GET /api/v2/telephony/providers/edges/sites/{siteId}/numberplans/classifications endpoint.
+// Get a list of Classifications for this Site
 func GetTelephonyProvidersEdgesSiteNumberplansClassifications(
 	ctx context.Context,
 	c *client.Client,
@@ -1670,7 +1737,8 @@ func GetTelephonyProvidersEdgesSiteNumberplansClassifications(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesSiteOutboundroute: Get an outbound route
+// GetTelephonyProvidersEdgesSiteOutboundroute calls the GET /api/v2/telephony/providers/edges/sites/{siteId}/outboundroutes/{outboundRouteId} endpoint.
+// Get an outbound route
 func GetTelephonyProvidersEdgesSiteOutboundroute(
 	ctx context.Context,
 	c *client.Client,
@@ -1697,7 +1765,8 @@ type GetTelephonyProvidersEdgesSiteOutboundroutesOptions struct {
 	SortBy                *string
 }
 
-// GetTelephonyProvidersEdgesSiteOutboundroutes: Get outbound routes
+// GetTelephonyProvidersEdgesSiteOutboundroutes calls the GET /api/v2/telephony/providers/edges/sites/{siteId}/outboundroutes endpoint.
+// Get outbound routes
 func GetTelephonyProvidersEdgesSiteOutboundroutes(
 	ctx context.Context,
 	c *client.Client,
@@ -1732,7 +1801,8 @@ func GetTelephonyProvidersEdgesSiteOutboundroutes(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesSiteSiteconnections: Get site connections for a site.
+// GetTelephonyProvidersEdgesSiteSiteconnections calls the GET /api/v2/telephony/providers/edges/sites/{siteId}/siteconnections endpoint.
+// Get site connections for a site.
 func GetTelephonyProvidersEdgesSiteSiteconnections(
 	ctx context.Context,
 	c *client.Client,
@@ -1760,7 +1830,8 @@ type GetTelephonyProvidersEdgesSitesOptions struct {
 	Expand     []string
 }
 
-// GetTelephonyProvidersEdgesSites: Get the list of Sites.
+// GetTelephonyProvidersEdgesSites calls the GET /api/v2/telephony/providers/edges/sites endpoint.
+// Get the list of Sites.
 func GetTelephonyProvidersEdgesSites(
 	ctx context.Context,
 	c *client.Client,
@@ -1808,7 +1879,8 @@ type GetTelephonyProvidersEdgesSitesSearchOptions struct {
 	Expand []string
 }
 
-// GetTelephonyProvidersEdgesSitesSearch: Search sites using the q64 value returned from a previous search
+// GetTelephonyProvidersEdgesSitesSearch calls the GET /api/v2/telephony/providers/edges/sites/search endpoint.
+// Search sites using the q64 value returned from a previous search
 func GetTelephonyProvidersEdgesSitesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -1840,7 +1912,8 @@ type GetTelephonyProvidersEdgesTimezonesOptions struct {
 	PageNumber *int
 }
 
-// GetTelephonyProvidersEdgesTimezones: Get a list of Edge-compatible time zones
+// GetTelephonyProvidersEdgesTimezones calls the GET /api/v2/telephony/providers/edges/timezones endpoint.
+// Get a list of Edge-compatible time zones
 func GetTelephonyProvidersEdgesTimezones(
 	ctx context.Context,
 	c *client.Client,
@@ -1864,7 +1937,8 @@ func GetTelephonyProvidersEdgesTimezones(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesTrunk: Get a Trunk by ID
+// GetTelephonyProvidersEdgesTrunk calls the GET /api/v2/telephony/providers/edges/trunks/{trunkId} endpoint.
+// Get a Trunk by ID
 func GetTelephonyProvidersEdgesTrunk(
 	ctx context.Context,
 	c *client.Client,
@@ -1881,7 +1955,8 @@ func GetTelephonyProvidersEdgesTrunk(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesTrunkMetrics: Get the trunk metrics.
+// GetTelephonyProvidersEdgesTrunkMetrics calls the GET /api/v2/telephony/providers/edges/trunks/{trunkId}/metrics endpoint.
+// Get the trunk metrics.
 func GetTelephonyProvidersEdgesTrunkMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -1902,7 +1977,8 @@ type GetTelephonyProvidersEdgesTrunkbasesettingOptions struct {
 	IgnoreHidden *bool
 }
 
-// GetTelephonyProvidersEdgesTrunkbasesetting: Get a Trunk Base Settings object by ID
+// GetTelephonyProvidersEdgesTrunkbasesetting calls the GET /api/v2/telephony/providers/edges/trunkbasesettings/{trunkBaseSettingsId} endpoint.
+// Get a Trunk Base Settings object by ID
 //
 // Managed properties will not be returned unless the user is assigned the internal:trunk:edit permission.
 func GetTelephonyProvidersEdgesTrunkbasesetting(
@@ -1939,7 +2015,8 @@ type GetTelephonyProvidersEdgesTrunkbasesettingsOptions struct {
 	Name             *string
 }
 
-// GetTelephonyProvidersEdgesTrunkbasesettings: Get Trunk Base Settings listing
+// GetTelephonyProvidersEdgesTrunkbasesettings calls the GET /api/v2/telephony/providers/edges/trunkbasesettings endpoint.
+// Get Trunk Base Settings listing
 //
 // Managed properties will not be returned unless the user is assigned the internal:trunk:edit permission.
 func GetTelephonyProvidersEdgesTrunkbasesettings(
@@ -1994,7 +2071,8 @@ type GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabasesOptions struct
 	PageNumber *int
 }
 
-// GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabases: Get a list of available makes and models to create a new Trunk Base Settings
+// GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabases calls the GET /api/v2/telephony/providers/edges/trunkbasesettings/availablemetabases endpoint.
+// Get a list of available makes and models to create a new Trunk Base Settings
 func GetTelephonyProvidersEdgesTrunkbasesettingsAvailablemetabases(
 	ctx context.Context,
 	c *client.Client,
@@ -2028,7 +2106,8 @@ type GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteIdOptions struct {
 	SortOrder  *string
 }
 
-// GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId: Get Trunk Base Settings listing for site
+// GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId calls the GET /api/v2/telephony/providers/edges/trunkbasesettings/site/{siteId} endpoint.
+// Get Trunk Base Settings listing for site
 //
 // Managed properties will not be returned unless the user is assigned the internal:trunk:edit permission.
 func GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId(
@@ -2062,7 +2141,8 @@ func GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesTrunkbasesettingsTemplate: Get a Trunk Base Settings instance template from a given make and model. This object can then be modified and saved as a new Trunk Base Settings instance
+// GetTelephonyProvidersEdgesTrunkbasesettingsTemplate calls the GET /api/v2/telephony/providers/edges/trunkbasesettings/template endpoint.
+// Get a Trunk Base Settings instance template from a given make and model. This object can then be modified and saved as a new Trunk Base Settings instance
 func GetTelephonyProvidersEdgesTrunkbasesettingsTemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -2091,7 +2171,8 @@ type GetTelephonyProvidersEdgesTrunksOptions struct {
 	TrunkType   *string
 }
 
-// GetTelephonyProvidersEdgesTrunks: Get the list of available trunks.
+// GetTelephonyProvidersEdgesTrunks calls the GET /api/v2/telephony/providers/edges/trunks endpoint.
+// Get the list of available trunks.
 //
 // Trunks are created by assigning trunk base settings to an Edge or Edge Group.
 func GetTelephonyProvidersEdgesTrunks(
@@ -2132,7 +2213,8 @@ func GetTelephonyProvidersEdgesTrunks(
 	return out, nil
 }
 
-// GetTelephonyProvidersEdgesTrunksMetrics: Get the metrics for a list of trunks.
+// GetTelephonyProvidersEdgesTrunksMetrics calls the GET /api/v2/telephony/providers/edges/trunks/metrics endpoint.
+// Get the metrics for a list of trunks.
 func GetTelephonyProvidersEdgesTrunksMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -2155,7 +2237,8 @@ type GetTelephonyProvidersEdgesTrunkswithrecordingOptions struct {
 	TrunkType *string
 }
 
-// GetTelephonyProvidersEdgesTrunkswithrecording: Get Counts of trunks that have recording disabled or enabled
+// GetTelephonyProvidersEdgesTrunkswithrecording calls the GET /api/v2/telephony/providers/edges/trunkswithrecording endpoint.
+// Get Counts of trunks that have recording disabled or enabled
 func GetTelephonyProvidersEdgesTrunkswithrecording(
 	ctx context.Context,
 	c *client.Client,
@@ -2176,7 +2259,8 @@ func GetTelephonyProvidersEdgesTrunkswithrecording(
 	return out, nil
 }
 
-// GetTelephonyTrunkbasesettingMetrics: Get the trunkbase metrics.
+// GetTelephonyTrunkbasesettingMetrics calls the GET /api/v2/telephony/trunkbasesettings/{trunkBaseId}/metrics endpoint.
+// Get the trunkbase metrics.
 func GetTelephonyTrunkbasesettingMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -2193,7 +2277,8 @@ func GetTelephonyTrunkbasesettingMetrics(
 	return out, nil
 }
 
-// GetTelephonyTrunkbasesettingsMetrics: Get the trunkbase metrics for the specified ids.
+// GetTelephonyTrunkbasesettingsMetrics calls the GET /api/v2/telephony/trunkbasesettings/metrics endpoint.
+// Get the trunkbase metrics for the specified ids.
 func GetTelephonyTrunkbasesettingsMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -2212,7 +2297,8 @@ func GetTelephonyTrunkbasesettingsMetrics(
 	return out, nil
 }
 
-// PatchTelephonyProvidersEdgesSiteSiteconnections: Disable site connections for a site.
+// PatchTelephonyProvidersEdgesSiteSiteconnections calls the PATCH /api/v2/telephony/providers/edges/sites/{siteId}/siteconnections endpoint.
+// Disable site connections for a site.
 func PatchTelephonyProvidersEdgesSiteSiteconnections(
 	ctx context.Context,
 	c *client.Client,
@@ -2230,7 +2316,8 @@ func PatchTelephonyProvidersEdgesSiteSiteconnections(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeDiagnosticNslookup: Nslookup request command to collect networking-related information from an Edge for a target IP or host.
+// PostTelephonyProvidersEdgeDiagnosticNslookup calls the POST /api/v2/telephony/providers/edges/{edgeId}/diagnostic/nslookup endpoint.
+// Nslookup request command to collect networking-related information from an Edge for a target IP or host.
 func PostTelephonyProvidersEdgeDiagnosticNslookup(
 	ctx context.Context,
 	c *client.Client,
@@ -2248,7 +2335,8 @@ func PostTelephonyProvidersEdgeDiagnosticNslookup(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeDiagnosticPing: Ping Request command to collect networking-related information from an Edge for a target IP or host.
+// PostTelephonyProvidersEdgeDiagnosticPing calls the POST /api/v2/telephony/providers/edges/{edgeId}/diagnostic/ping endpoint.
+// Ping Request command to collect networking-related information from an Edge for a target IP or host.
 func PostTelephonyProvidersEdgeDiagnosticPing(
 	ctx context.Context,
 	c *client.Client,
@@ -2266,7 +2354,8 @@ func PostTelephonyProvidersEdgeDiagnosticPing(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeDiagnosticRoute: Route request command to collect networking-related information from an Edge for a target IP or host.
+// PostTelephonyProvidersEdgeDiagnosticRoute calls the POST /api/v2/telephony/providers/edges/{edgeId}/diagnostic/route endpoint.
+// Route request command to collect networking-related information from an Edge for a target IP or host.
 func PostTelephonyProvidersEdgeDiagnosticRoute(
 	ctx context.Context,
 	c *client.Client,
@@ -2284,7 +2373,8 @@ func PostTelephonyProvidersEdgeDiagnosticRoute(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeDiagnosticTracepath: Tracepath request command to collect networking-related information from an Edge for a target IP or host.
+// PostTelephonyProvidersEdgeDiagnosticTracepath calls the POST /api/v2/telephony/providers/edges/{edgeId}/diagnostic/tracepath endpoint.
+// Tracepath request command to collect networking-related information from an Edge for a target IP or host.
 func PostTelephonyProvidersEdgeDiagnosticTracepath(
 	ctx context.Context,
 	c *client.Client,
@@ -2302,7 +2392,8 @@ func PostTelephonyProvidersEdgeDiagnosticTracepath(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeLogicalinterfaces: Create an edge logical interface.
+// PostTelephonyProvidersEdgeLogicalinterfaces calls the POST /api/v2/telephony/providers/edges/{edgeId}/logicalinterfaces endpoint.
+// Create an edge logical interface.
 //
 // Create
 func PostTelephonyProvidersEdgeLogicalinterfaces(
@@ -2322,7 +2413,8 @@ func PostTelephonyProvidersEdgeLogicalinterfaces(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeLogsJobUpload: Request that the specified fileIds be uploaded from the Edge.
+// PostTelephonyProvidersEdgeLogsJobUpload calls the POST /api/v2/telephony/providers/edges/{edgeId}/logs/jobs/{jobId}/upload endpoint.
+// Request that the specified fileIds be uploaded from the Edge.
 func PostTelephonyProvidersEdgeLogsJobUpload(
 	ctx context.Context,
 	c *client.Client,
@@ -2338,7 +2430,8 @@ func PostTelephonyProvidersEdgeLogsJobUpload(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostTelephonyProvidersEdgeLogsJobs: Create a job to upload a list of Edge logs.
+// PostTelephonyProvidersEdgeLogsJobs calls the POST /api/v2/telephony/providers/edges/{edgeId}/logs/jobs endpoint.
+// Create a job to upload a list of Edge logs.
 func PostTelephonyProvidersEdgeLogsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2356,7 +2449,8 @@ func PostTelephonyProvidersEdgeLogsJobs(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeOfflineconfiguration: Create a file that can be used to configure a hardware Edge's settings.
+// PostTelephonyProvidersEdgeOfflineconfiguration calls the POST /api/v2/telephony/providers/edges/{edgeId}/offlineconfiguration endpoint.
+// Create a file that can be used to configure a hardware Edge's settings.
 func PostTelephonyProvidersEdgeOfflineconfiguration(
 	ctx context.Context,
 	c *client.Client,
@@ -2374,7 +2468,8 @@ func PostTelephonyProvidersEdgeOfflineconfiguration(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeReboot: Reboot an Edge
+// PostTelephonyProvidersEdgeReboot calls the POST /api/v2/telephony/providers/edges/{edgeId}/reboot endpoint.
+// Reboot an Edge
 func PostTelephonyProvidersEdgeReboot(
 	ctx context.Context,
 	c *client.Client,
@@ -2392,7 +2487,8 @@ func PostTelephonyProvidersEdgeReboot(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeSoftwareupdate: Starts a software update for this edge.
+// PostTelephonyProvidersEdgeSoftwareupdate calls the POST /api/v2/telephony/providers/edges/{edgeId}/softwareupdate endpoint.
+// Starts a software update for this edge.
 func PostTelephonyProvidersEdgeSoftwareupdate(
 	ctx context.Context,
 	c *client.Client,
@@ -2410,7 +2506,8 @@ func PostTelephonyProvidersEdgeSoftwareupdate(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeStatuscode: Take an Edge in or out of service
+// PostTelephonyProvidersEdgeStatuscode calls the POST /api/v2/telephony/providers/edges/{edgeId}/statuscode endpoint.
+// Take an Edge in or out of service
 func PostTelephonyProvidersEdgeStatuscode(
 	ctx context.Context,
 	c *client.Client,
@@ -2428,7 +2525,8 @@ func PostTelephonyProvidersEdgeStatuscode(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgeUnpair: Unpair an Edge
+// PostTelephonyProvidersEdgeUnpair calls the POST /api/v2/telephony/providers/edges/{edgeId}/unpair endpoint.
+// Unpair an Edge
 func PostTelephonyProvidersEdgeUnpair(
 	ctx context.Context,
 	c *client.Client,
@@ -2445,7 +2543,8 @@ func PostTelephonyProvidersEdgeUnpair(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdges: Create an edge.
+// PostTelephonyProvidersEdges calls the POST /api/v2/telephony/providers/edges endpoint.
+// Create an edge.
 func PostTelephonyProvidersEdges(
 	ctx context.Context,
 	c *client.Client,
@@ -2461,7 +2560,8 @@ func PostTelephonyProvidersEdges(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesAddressvalidation: Validates a street address
+// PostTelephonyProvidersEdgesAddressvalidation calls the POST /api/v2/telephony/providers/edges/addressvalidation endpoint.
+// Validates a street address
 func PostTelephonyProvidersEdgesAddressvalidation(
 	ctx context.Context,
 	c *client.Client,
@@ -2477,7 +2577,8 @@ func PostTelephonyProvidersEdgesAddressvalidation(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesCertificateauthorities: Create a certificate authority.
+// PostTelephonyProvidersEdgesCertificateauthorities calls the POST /api/v2/telephony/providers/edges/certificateauthorities endpoint.
+// Create a certificate authority.
 func PostTelephonyProvidersEdgesCertificateauthorities(
 	ctx context.Context,
 	c *client.Client,
@@ -2493,7 +2594,8 @@ func PostTelephonyProvidersEdgesCertificateauthorities(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesDidpools: Create a new DID pool
+// PostTelephonyProvidersEdgesDidpools calls the POST /api/v2/telephony/providers/edges/didpools endpoint.
+// Create a new DID pool
 func PostTelephonyProvidersEdgesDidpools(
 	ctx context.Context,
 	c *client.Client,
@@ -2509,7 +2611,8 @@ func PostTelephonyProvidersEdgesDidpools(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesEdgegroups: Create an edge group.
+// PostTelephonyProvidersEdgesEdgegroups calls the POST /api/v2/telephony/providers/edges/edgegroups endpoint.
+// Create an edge group.
 func PostTelephonyProvidersEdgesEdgegroups(
 	ctx context.Context,
 	c *client.Client,
@@ -2525,7 +2628,8 @@ func PostTelephonyProvidersEdgesEdgegroups(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesExtensionpools: Create a new extension pool
+// PostTelephonyProvidersEdgesExtensionpools calls the POST /api/v2/telephony/providers/edges/extensionpools endpoint.
+// Create a new extension pool
 func PostTelephonyProvidersEdgesExtensionpools(
 	ctx context.Context,
 	c *client.Client,
@@ -2541,7 +2645,8 @@ func PostTelephonyProvidersEdgesExtensionpools(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesPhoneReboot: Reboot a Phone
+// PostTelephonyProvidersEdgesPhoneReboot calls the POST /api/v2/telephony/providers/edges/phones/{phoneId}/reboot endpoint.
+// Reboot a Phone
 func PostTelephonyProvidersEdgesPhoneReboot(
 	ctx context.Context,
 	c *client.Client,
@@ -2554,7 +2659,8 @@ func PostTelephonyProvidersEdgesPhoneReboot(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostTelephonyProvidersEdgesPhonebasesettings: Create a new Phone Base Settings object
+// PostTelephonyProvidersEdgesPhonebasesettings calls the POST /api/v2/telephony/providers/edges/phonebasesettings endpoint.
+// Create a new Phone Base Settings object
 func PostTelephonyProvidersEdgesPhonebasesettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2570,7 +2676,8 @@ func PostTelephonyProvidersEdgesPhonebasesettings(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesPhones: Create a new Phone
+// PostTelephonyProvidersEdgesPhones calls the POST /api/v2/telephony/providers/edges/phones endpoint.
+// Create a new Phone
 func PostTelephonyProvidersEdgesPhones(
 	ctx context.Context,
 	c *client.Client,
@@ -2586,7 +2693,8 @@ func PostTelephonyProvidersEdgesPhones(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesPhonesReboot: Reboot Multiple Phones
+// PostTelephonyProvidersEdgesPhonesReboot calls the POST /api/v2/telephony/providers/edges/phones/reboot endpoint.
+// Reboot Multiple Phones
 func PostTelephonyProvidersEdgesPhonesReboot(
 	ctx context.Context,
 	c *client.Client,
@@ -2598,7 +2706,8 @@ func PostTelephonyProvidersEdgesPhonesReboot(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostTelephonyProvidersEdgesSiteOutboundroutes: Create outbound route
+// PostTelephonyProvidersEdgesSiteOutboundroutes calls the POST /api/v2/telephony/providers/edges/sites/{siteId}/outboundroutes endpoint.
+// Create outbound route
 func PostTelephonyProvidersEdgesSiteOutboundroutes(
 	ctx context.Context,
 	c *client.Client,
@@ -2616,7 +2725,8 @@ func PostTelephonyProvidersEdgesSiteOutboundroutes(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesSites: Create a Site.
+// PostTelephonyProvidersEdgesSites calls the POST /api/v2/telephony/providers/edges/sites endpoint.
+// Create a Site.
 func PostTelephonyProvidersEdgesSites(
 	ctx context.Context,
 	c *client.Client,
@@ -2632,7 +2742,8 @@ func PostTelephonyProvidersEdgesSites(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesSitesSearch: Search sites
+// PostTelephonyProvidersEdgesSitesSearch calls the POST /api/v2/telephony/providers/edges/sites/search endpoint.
+// Search sites
 func PostTelephonyProvidersEdgesSitesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -2648,7 +2759,8 @@ func PostTelephonyProvidersEdgesSitesSearch(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesTrunkbasesettings: Create a Trunk Base Settings object
+// PostTelephonyProvidersEdgesTrunkbasesettings calls the POST /api/v2/telephony/providers/edges/trunkbasesettings endpoint.
+// Create a Trunk Base Settings object
 func PostTelephonyProvidersEdgesTrunkbasesettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2664,7 +2776,8 @@ func PostTelephonyProvidersEdgesTrunkbasesettings(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesTrunkbasesettingsSearch: Search Trunk Base Settings
+// PostTelephonyProvidersEdgesTrunkbasesettingsSearch calls the POST /api/v2/telephony/providers/edges/trunkbasesettings/search endpoint.
+// Search Trunk Base Settings
 //
 // Managed properties will not be returned unless the user is assigned the internal:trunk:edit permission.
 func PostTelephonyProvidersEdgesTrunkbasesettingsSearch(
@@ -2682,7 +2795,8 @@ func PostTelephonyProvidersEdgesTrunkbasesettingsSearch(
 	return out, nil
 }
 
-// PostTelephonyProvidersEdgesTrunksSearch: Search for trunks
+// PostTelephonyProvidersEdgesTrunksSearch calls the POST /api/v2/telephony/providers/edges/trunks/search endpoint.
+// Search for trunks
 func PostTelephonyProvidersEdgesTrunksSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -2698,7 +2812,8 @@ func PostTelephonyProvidersEdgesTrunksSearch(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdge: Update a edge.
+// PutTelephonyProvidersEdge calls the PUT /api/v2/telephony/providers/edges/{edgeId} endpoint.
+// Update a edge.
 func PutTelephonyProvidersEdge(
 	ctx context.Context,
 	c *client.Client,
@@ -2716,7 +2831,8 @@ func PutTelephonyProvidersEdge(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgeLogicalinterface: Update an edge logical interface.
+// PutTelephonyProvidersEdgeLogicalinterface calls the PUT /api/v2/telephony/providers/edges/{edgeId}/logicalinterfaces/{interfaceId} endpoint.
+// Update an edge logical interface.
 func PutTelephonyProvidersEdgeLogicalinterface(
 	ctx context.Context,
 	c *client.Client,
@@ -2736,7 +2852,8 @@ func PutTelephonyProvidersEdgeLogicalinterface(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesAlertablepresences: Creates or updates alertable presences overrides.
+// PutTelephonyProvidersEdgesAlertablepresences calls the PUT /api/v2/telephony/providers/edges/alertablepresences endpoint.
+// Creates or updates alertable presences overrides.
 func PutTelephonyProvidersEdgesAlertablepresences(
 	ctx context.Context,
 	c *client.Client,
@@ -2748,7 +2865,8 @@ func PutTelephonyProvidersEdgesAlertablepresences(
 	return c.DoJSON(ctx, "PUT", path, query, body, nil)
 }
 
-// PutTelephonyProvidersEdgesCertificateauthority: Update a certificate authority.
+// PutTelephonyProvidersEdgesCertificateauthority calls the PUT /api/v2/telephony/providers/edges/certificateauthorities/{certificateId} endpoint.
+// Update a certificate authority.
 func PutTelephonyProvidersEdgesCertificateauthority(
 	ctx context.Context,
 	c *client.Client,
@@ -2766,7 +2884,8 @@ func PutTelephonyProvidersEdgesCertificateauthority(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesDidpool: Update a DID Pool by ID.
+// PutTelephonyProvidersEdgesDidpool calls the PUT /api/v2/telephony/providers/edges/didpools/{didPoolId} endpoint.
+// Update a DID Pool by ID.
 func PutTelephonyProvidersEdgesDidpool(
 	ctx context.Context,
 	c *client.Client,
@@ -2784,7 +2903,8 @@ func PutTelephonyProvidersEdgesDidpool(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesEdgegroup: Update an edge group.
+// PutTelephonyProvidersEdgesEdgegroup calls the PUT /api/v2/telephony/providers/edges/edgegroups/{edgeGroupId} endpoint.
+// Update an edge group.
 func PutTelephonyProvidersEdgesEdgegroup(
 	ctx context.Context,
 	c *client.Client,
@@ -2802,7 +2922,8 @@ func PutTelephonyProvidersEdgesEdgegroup(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesEdgegroupEdgetrunkbase: Update the edge trunk base associated with the edge group
+// PutTelephonyProvidersEdgesEdgegroupEdgetrunkbase calls the PUT /api/v2/telephony/providers/edges/edgegroups/{edgegroupId}/edgetrunkbases/{edgetrunkbaseId} endpoint.
+// Update the edge trunk base associated with the edge group
 func PutTelephonyProvidersEdgesEdgegroupEdgetrunkbase(
 	ctx context.Context,
 	c *client.Client,
@@ -2822,7 +2943,8 @@ func PutTelephonyProvidersEdgesEdgegroupEdgetrunkbase(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesExtensionpool: Update an extension pool by ID
+// PutTelephonyProvidersEdgesExtensionpool calls the PUT /api/v2/telephony/providers/edges/extensionpools/{extensionPoolId} endpoint.
+// Update an extension pool by ID
 func PutTelephonyProvidersEdgesExtensionpool(
 	ctx context.Context,
 	c *client.Client,
@@ -2840,7 +2962,8 @@ func PutTelephonyProvidersEdgesExtensionpool(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesPhone: Update a Phone by ID
+// PutTelephonyProvidersEdgesPhone calls the PUT /api/v2/telephony/providers/edges/phones/{phoneId} endpoint.
+// Update a Phone by ID
 func PutTelephonyProvidersEdgesPhone(
 	ctx context.Context,
 	c *client.Client,
@@ -2858,7 +2981,8 @@ func PutTelephonyProvidersEdgesPhone(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesPhonebasesetting: Update a Phone Base Settings by ID
+// PutTelephonyProvidersEdgesPhonebasesetting calls the PUT /api/v2/telephony/providers/edges/phonebasesettings/{phoneBaseId} endpoint.
+// Update a Phone Base Settings by ID
 func PutTelephonyProvidersEdgesPhonebasesetting(
 	ctx context.Context,
 	c *client.Client,
@@ -2876,7 +3000,8 @@ func PutTelephonyProvidersEdgesPhonebasesetting(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesSite: Update a Site by ID.
+// PutTelephonyProvidersEdgesSite calls the PUT /api/v2/telephony/providers/edges/sites/{siteId} endpoint.
+// Update a Site by ID.
 func PutTelephonyProvidersEdgesSite(
 	ctx context.Context,
 	c *client.Client,
@@ -2894,7 +3019,8 @@ func PutTelephonyProvidersEdgesSite(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesSiteNumberplans: Update the list of Number Plans. A user can update maximum 200 number plans at a time.
+// PutTelephonyProvidersEdgesSiteNumberplans calls the PUT /api/v2/telephony/providers/edges/sites/{siteId}/numberplans endpoint.
+// Update the list of Number Plans. A user can update maximum 200 number plans at a time.
 func PutTelephonyProvidersEdgesSiteNumberplans(
 	ctx context.Context,
 	c *client.Client,
@@ -2912,7 +3038,8 @@ func PutTelephonyProvidersEdgesSiteNumberplans(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesSiteOutboundroute: Update outbound route
+// PutTelephonyProvidersEdgesSiteOutboundroute calls the PUT /api/v2/telephony/providers/edges/sites/{siteId}/outboundroutes/{outboundRouteId} endpoint.
+// Update outbound route
 func PutTelephonyProvidersEdgesSiteOutboundroute(
 	ctx context.Context,
 	c *client.Client,
@@ -2932,7 +3059,8 @@ func PutTelephonyProvidersEdgesSiteOutboundroute(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesSiteSiteconnections: Update site connections for a site.
+// PutTelephonyProvidersEdgesSiteSiteconnections calls the PUT /api/v2/telephony/providers/edges/sites/{siteId}/siteconnections endpoint.
+// Update site connections for a site.
 func PutTelephonyProvidersEdgesSiteSiteconnections(
 	ctx context.Context,
 	c *client.Client,
@@ -2950,7 +3078,8 @@ func PutTelephonyProvidersEdgesSiteSiteconnections(
 	return out, nil
 }
 
-// PutTelephonyProvidersEdgesTrunkbasesetting: Update a Trunk Base Settings object by ID
+// PutTelephonyProvidersEdgesTrunkbasesetting calls the PUT /api/v2/telephony/providers/edges/trunkbasesettings/{trunkBaseSettingsId} endpoint.
+// Update a Trunk Base Settings object by ID
 func PutTelephonyProvidersEdgesTrunkbasesetting(
 	ctx context.Context,
 	c *client.Client,

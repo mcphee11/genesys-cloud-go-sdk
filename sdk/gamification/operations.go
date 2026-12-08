@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteEmployeeperformanceExternalmetricsDefinition: Delete an External Metric Definition
+// DeleteEmployeeperformanceExternalmetricsDefinition calls the DELETE /api/v2/employeeperformance/externalmetrics/definitions/{metricId} endpoint.
+// Delete an External Metric Definition
 func DeleteEmployeeperformanceExternalmetricsDefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteEmployeeperformanceExternalmetricsDefinition(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteGamificationContest: Delete a Contest by Id
+// DeleteGamificationContest calls the DELETE /api/v2/gamification/contests/{contestId} endpoint.
+// Delete a Contest by Id
 func DeleteGamificationContest(
 	ctx context.Context,
 	c *client.Client,
@@ -35,7 +37,8 @@ func DeleteGamificationContest(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetEmployeeperformanceExternalmetricsDefinition: Get an External Metric Definition
+// GetEmployeeperformanceExternalmetricsDefinition calls the GET /api/v2/employeeperformance/externalmetrics/definitions/{metricId} endpoint.
+// Get an External Metric Definition
 func GetEmployeeperformanceExternalmetricsDefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -57,7 +60,8 @@ type GetEmployeeperformanceExternalmetricsDefinitionsOptions struct {
 	PageNumber *int
 }
 
-// GetEmployeeperformanceExternalmetricsDefinitions: Get a list of External Metric Definitions of an organization, sorted by name in ascending order
+// GetEmployeeperformanceExternalmetricsDefinitions calls the GET /api/v2/employeeperformance/externalmetrics/definitions endpoint.
+// Get a list of External Metric Definitions of an organization, sorted by name in ascending order
 func GetEmployeeperformanceExternalmetricsDefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -81,7 +85,8 @@ func GetEmployeeperformanceExternalmetricsDefinitions(
 	return out, nil
 }
 
-// GetGamificationContest: Get a Contest by Id
+// GetGamificationContest calls the GET /api/v2/gamification/contests/{contestId} endpoint.
+// Get a Contest by Id
 func GetGamificationContest(
 	ctx context.Context,
 	c *client.Client,
@@ -105,7 +110,8 @@ type GetGamificationContestAgentsScoresOptions struct {
 	ReturnsView *string
 }
 
-// GetGamificationContestAgentsScores: Get Contest Scores (Admin)
+// GetGamificationContestAgentsScores calls the GET /api/v2/gamification/contests/{contestId}/agents/scores endpoint.
+// Get Contest Scores (Admin)
 func GetGamificationContestAgentsScores(
 	ctx context.Context,
 	c *client.Client,
@@ -144,7 +150,8 @@ type GetGamificationContestAgentsScoresMeOptions struct {
 	ReturnsView *string
 }
 
-// GetGamificationContestAgentsScoresMe: Get Contest Scores for the requesting Agent/Supervisor
+// GetGamificationContestAgentsScoresMe calls the GET /api/v2/gamification/contests/{contestId}/agents/scores/me endpoint.
+// Get Contest Scores for the requesting Agent/Supervisor
 func GetGamificationContestAgentsScoresMe(
 	ctx context.Context,
 	c *client.Client,
@@ -176,7 +183,8 @@ func GetGamificationContestAgentsScoresMe(
 	return out, nil
 }
 
-// GetGamificationContestAgentsScoresTrends: Get a Contest Score Trend (Average Trend)
+// GetGamificationContestAgentsScoresTrends calls the GET /api/v2/gamification/contests/{contestId}/agents/scores/trends endpoint.
+// Get a Contest Score Trend (Average Trend)
 func GetGamificationContestAgentsScoresTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -193,7 +201,8 @@ func GetGamificationContestAgentsScoresTrends(
 	return out, nil
 }
 
-// GetGamificationContestAgentsScoresTrendsMe: Get a Contest Score Trend for the requesting Agent
+// GetGamificationContestAgentsScoresTrendsMe calls the GET /api/v2/gamification/contests/{contestId}/agents/scores/trends/me endpoint.
+// Get a Contest Score Trend for the requesting Agent
 func GetGamificationContestAgentsScoresTrendsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -210,7 +219,8 @@ func GetGamificationContestAgentsScoresTrendsMe(
 	return out, nil
 }
 
-// GetGamificationContestPrizeimage: Get a Contest Prize Image by Id
+// GetGamificationContestPrizeimage calls the GET /api/v2/gamification/contests/{contestId}/prizeimages/{prizeImageId} endpoint.
+// Get a Contest Prize Image by Id
 func GetGamificationContestPrizeimage(
 	ctx context.Context,
 	c *client.Client,
@@ -239,7 +249,8 @@ type GetGamificationContestsOptions struct {
 	SortOrder  *string
 }
 
-// GetGamificationContests: Get a List of Contests (Admin)
+// GetGamificationContests calls the GET /api/v2/gamification/contests endpoint.
+// Get a List of Contests (Admin)
 func GetGamificationContests(
 	ctx context.Context,
 	c *client.Client,
@@ -291,7 +302,8 @@ type GetGamificationContestsMeOptions struct {
 	View       *string
 }
 
-// GetGamificationContestsMe: Get a List of Contests (Agent/Supervisor)
+// GetGamificationContestsMe calls the GET /api/v2/gamification/contests/me endpoint.
+// Get a List of Contests (Agent/Supervisor)
 func GetGamificationContestsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -345,7 +357,8 @@ type GetGamificationInsightsOptions struct {
 	ReportsTo    *string
 }
 
-// GetGamificationInsights: Get insights summary
+// GetGamificationInsights calls the GET /api/v2/gamification/insights endpoint.
+// Get insights summary
 func GetGamificationInsights(
 	ctx context.Context,
 	c *client.Client,
@@ -404,7 +417,8 @@ func GetGamificationInsights(
 	return out, nil
 }
 
-// GetGamificationInsightsDetails: Get insights details for the current user
+// GetGamificationInsightsDetails calls the GET /api/v2/gamification/insights/details endpoint.
+// Get insights details for the current user
 func GetGamificationInsightsDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -439,7 +453,8 @@ func GetGamificationInsightsDetails(
 	return out, nil
 }
 
-// GetGamificationInsightsGroupsTrends: Get insights overall trend for the current user
+// GetGamificationInsightsGroupsTrends calls the GET /api/v2/gamification/insights/groups/trends endpoint.
+// Get insights overall trend for the current user
 func GetGamificationInsightsGroupsTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -482,7 +497,8 @@ func GetGamificationInsightsGroupsTrends(
 	return out, nil
 }
 
-// GetGamificationInsightsGroupsTrendsAll: Get insights overall trend
+// GetGamificationInsightsGroupsTrendsAll calls the GET /api/v2/gamification/insights/groups/trends/all endpoint.
+// Get insights overall trend
 func GetGamificationInsightsGroupsTrendsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -530,7 +546,8 @@ type GetGamificationInsightsManagersOptions struct {
 	PageNumber *int
 }
 
-// GetGamificationInsightsManagers: Query managers in a profile during a period of time
+// GetGamificationInsightsManagers calls the GET /api/v2/gamification/insights/managers endpoint.
+// Query managers in a profile during a period of time
 func GetGamificationInsightsManagers(
 	ctx context.Context,
 	c *client.Client,
@@ -574,7 +591,8 @@ type GetGamificationInsightsMembersOptions struct {
 	ReportsTo *string
 }
 
-// GetGamificationInsightsMembers: Query users in a profile during a period of time
+// GetGamificationInsightsMembers calls the GET /api/v2/gamification/insights/members endpoint.
+// Query users in a profile during a period of time
 func GetGamificationInsightsMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -618,7 +636,8 @@ type GetGamificationInsightsRankingsOptions struct {
 	ReportsTo    *string
 }
 
-// GetGamificationInsightsRankings: Get insights rankings
+// GetGamificationInsightsRankings calls the GET /api/v2/gamification/insights/rankings endpoint.
+// Get insights rankings
 func GetGamificationInsightsRankings(
 	ctx context.Context,
 	c *client.Client,
@@ -672,7 +691,8 @@ func GetGamificationInsightsRankings(
 	return out, nil
 }
 
-// GetGamificationInsightsTrends: Get insights user trend for the current user
+// GetGamificationInsightsTrends calls the GET /api/v2/gamification/insights/trends endpoint.
+// Get insights user trend for the current user
 func GetGamificationInsightsTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -715,7 +735,8 @@ func GetGamificationInsightsTrends(
 	return out, nil
 }
 
-// GetGamificationInsightsUserDetails: Get insights details for the user
+// GetGamificationInsightsUserDetails calls the GET /api/v2/gamification/insights/users/{userId}/details endpoint.
+// Get insights details for the user
 func GetGamificationInsightsUserDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -752,7 +773,8 @@ func GetGamificationInsightsUserDetails(
 	return out, nil
 }
 
-// GetGamificationInsightsUserTrends: Get insights user trend for the user
+// GetGamificationInsightsUserTrends calls the GET /api/v2/gamification/insights/users/{userId}/trends endpoint.
+// Get insights user trend for the user
 func GetGamificationInsightsUserTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -801,7 +823,8 @@ type GetGamificationLeaderboardOptions struct {
 	MetricId *string
 }
 
-// GetGamificationLeaderboard: Leaderboard of the requesting user's division or performance profile
+// GetGamificationLeaderboard calls the GET /api/v2/gamification/leaderboard endpoint.
+// Leaderboard of the requesting user's division or performance profile
 func GetGamificationLeaderboard(
 	ctx context.Context,
 	c *client.Client,
@@ -834,7 +857,8 @@ type GetGamificationLeaderboardAllOptions struct {
 	MetricId *string
 }
 
-// GetGamificationLeaderboardAll: Leaderboard by filter type
+// GetGamificationLeaderboardAll calls the GET /api/v2/gamification/leaderboard/all endpoint.
+// Leaderboard by filter type
 func GetGamificationLeaderboardAll(
 	ctx context.Context,
 	c *client.Client,
@@ -871,7 +895,8 @@ func GetGamificationLeaderboardAll(
 	return out, nil
 }
 
-// GetGamificationLeaderboardAllBestpoints: Best Points by division or performance profile
+// GetGamificationLeaderboardAllBestpoints calls the GET /api/v2/gamification/leaderboard/all/bestpoints endpoint.
+// Best Points by division or performance profile
 func GetGamificationLeaderboardAllBestpoints(
 	ctx context.Context,
 	c *client.Client,
@@ -894,7 +919,8 @@ func GetGamificationLeaderboardAllBestpoints(
 	return out, nil
 }
 
-// GetGamificationLeaderboardBestpoints: Best Points of the requesting user's current performance profile or division
+// GetGamificationLeaderboardBestpoints calls the GET /api/v2/gamification/leaderboard/bestpoints endpoint.
+// Best Points of the requesting user's current performance profile or division
 func GetGamificationLeaderboardBestpoints(
 	ctx context.Context,
 	c *client.Client,
@@ -909,7 +935,8 @@ func GetGamificationLeaderboardBestpoints(
 	return out, nil
 }
 
-// GetGamificationMetricdefinition: Metric definition by id
+// GetGamificationMetricdefinition calls the GET /api/v2/gamification/metricdefinitions/{metricDefinitionId} endpoint.
+// Metric definition by id
 func GetGamificationMetricdefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -926,7 +953,8 @@ func GetGamificationMetricdefinition(
 	return out, nil
 }
 
-// GetGamificationMetricdefinitions: All metric definitions
+// GetGamificationMetricdefinitions calls the GET /api/v2/gamification/metricdefinitions endpoint.
+// All metric definitions
 //
 // Retrieves the metric definitions and their corresponding default objectives used to create a gamified metric
 func GetGamificationMetricdefinitions(
@@ -943,7 +971,8 @@ func GetGamificationMetricdefinitions(
 	return out, nil
 }
 
-// GetGamificationProfile: Performance profile by id
+// GetGamificationProfile calls the GET /api/v2/gamification/profiles/{profileId} endpoint.
+// Performance profile by id
 func GetGamificationProfile(
 	ctx context.Context,
 	c *client.Client,
@@ -960,7 +989,8 @@ func GetGamificationProfile(
 	return out, nil
 }
 
-// GetGamificationProfileMembers: Members of a given performance profile
+// GetGamificationProfileMembers calls the GET /api/v2/gamification/profiles/{profileId}/members endpoint.
+// Members of a given performance profile
 func GetGamificationProfileMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -981,7 +1011,8 @@ type GetGamificationProfileMetricOptions struct {
 	Workday *string
 }
 
-// GetGamificationProfileMetric: Performance profile gamified metric by id
+// GetGamificationProfileMetric calls the GET /api/v2/gamification/profiles/{profileId}/metrics/{metricId} endpoint.
+// Performance profile gamified metric by id
 func GetGamificationProfileMetric(
 	ctx context.Context,
 	c *client.Client,
@@ -1012,7 +1043,8 @@ type GetGamificationProfileMetricsOptions struct {
 	MetricIds *string
 }
 
-// GetGamificationProfileMetrics: All gamified metrics for a given performance profile
+// GetGamificationProfileMetrics calls the GET /api/v2/gamification/profiles/{profileId}/metrics endpoint.
+// All gamified metrics for a given performance profile
 func GetGamificationProfileMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -1047,7 +1079,8 @@ type GetGamificationProfileMetricsObjectivedetailsOptions struct {
 	Workday *string
 }
 
-// GetGamificationProfileMetricsObjectivedetails: All metrics for a given performance profile with objective details such as order and maxPoints
+// GetGamificationProfileMetricsObjectivedetails calls the GET /api/v2/gamification/profiles/{profileId}/metrics/objectivedetails endpoint.
+// All metrics for a given performance profile with objective details such as order and maxPoints
 func GetGamificationProfileMetricsObjectivedetails(
 	ctx context.Context,
 	c *client.Client,
@@ -1070,7 +1103,8 @@ func GetGamificationProfileMetricsObjectivedetails(
 	return out, nil
 }
 
-// GetGamificationProfiles: All performance profiles
+// GetGamificationProfiles calls the GET /api/v2/gamification/profiles endpoint.
+// All performance profiles
 func GetGamificationProfiles(
 	ctx context.Context,
 	c *client.Client,
@@ -1089,7 +1123,8 @@ type GetGamificationProfilesUserOptions struct {
 	Workday *string
 }
 
-// GetGamificationProfilesUser: Performance profile of a user
+// GetGamificationProfilesUser calls the GET /api/v2/gamification/profiles/users/{userId} endpoint.
+// Performance profile of a user
 func GetGamificationProfilesUser(
 	ctx context.Context,
 	c *client.Client,
@@ -1116,7 +1151,8 @@ type GetGamificationProfilesUsersMeOptions struct {
 	Workday *string
 }
 
-// GetGamificationProfilesUsersMe: Performance profile of the requesting user
+// GetGamificationProfilesUsersMe calls the GET /api/v2/gamification/profiles/users/me endpoint.
+// Performance profile of the requesting user
 func GetGamificationProfilesUsersMe(
 	ctx context.Context,
 	c *client.Client,
@@ -1141,7 +1177,8 @@ type GetGamificationScorecardsOptions struct {
 	Expand []string
 }
 
-// GetGamificationScorecards: Workday performance metrics of the requesting user
+// GetGamificationScorecards calls the GET /api/v2/gamification/scorecards endpoint.
+// Workday performance metrics of the requesting user
 func GetGamificationScorecards(
 	ctx context.Context,
 	c *client.Client,
@@ -1168,7 +1205,8 @@ func GetGamificationScorecards(
 	return out, nil
 }
 
-// GetGamificationScorecardsAttendance: Attendance status metrics of the requesting user
+// GetGamificationScorecardsAttendance calls the GET /api/v2/gamification/scorecards/attendance endpoint.
+// Attendance status metrics of the requesting user
 func GetGamificationScorecardsAttendance(
 	ctx context.Context,
 	c *client.Client,
@@ -1191,7 +1229,8 @@ func GetGamificationScorecardsAttendance(
 	return out, nil
 }
 
-// GetGamificationScorecardsBestpoints: Best points of the requesting user
+// GetGamificationScorecardsBestpoints calls the GET /api/v2/gamification/scorecards/bestpoints endpoint.
+// Best points of the requesting user
 func GetGamificationScorecardsBestpoints(
 	ctx context.Context,
 	c *client.Client,
@@ -1206,7 +1245,8 @@ func GetGamificationScorecardsBestpoints(
 	return out, nil
 }
 
-// GetGamificationScorecardsPointsAlltime: All-time points of the requesting user
+// GetGamificationScorecardsPointsAlltime calls the GET /api/v2/gamification/scorecards/points/alltime endpoint.
+// All-time points of the requesting user
 func GetGamificationScorecardsPointsAlltime(
 	ctx context.Context,
 	c *client.Client,
@@ -1225,7 +1265,8 @@ func GetGamificationScorecardsPointsAlltime(
 	return out, nil
 }
 
-// GetGamificationScorecardsPointsAverage: Average points of the requesting user's division or performance profile
+// GetGamificationScorecardsPointsAverage calls the GET /api/v2/gamification/scorecards/points/average endpoint.
+// Average points of the requesting user's division or performance profile
 func GetGamificationScorecardsPointsAverage(
 	ctx context.Context,
 	c *client.Client,
@@ -1248,7 +1289,8 @@ type GetGamificationScorecardsPointsTrendsOptions struct {
 	DayOfWeek *string
 }
 
-// GetGamificationScorecardsPointsTrends: Points trends of the requesting user
+// GetGamificationScorecardsPointsTrends calls the GET /api/v2/gamification/scorecards/points/trends endpoint.
+// Points trends of the requesting user
 func GetGamificationScorecardsPointsTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -1282,7 +1324,8 @@ type GetGamificationScorecardsProfileMetricUserValuesTrendsOptions struct {
 	TimeZone         *string
 }
 
-// GetGamificationScorecardsProfileMetricUserValuesTrends: Average performance values trends by metric of a user
+// GetGamificationScorecardsProfileMetricUserValuesTrends calls the GET /api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/users/{userId}/values/trends endpoint.
+// Average performance values trends by metric of a user
 func GetGamificationScorecardsProfileMetricUserValuesTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -1326,7 +1369,8 @@ type GetGamificationScorecardsProfileMetricUsersValuesTrendsOptions struct {
 	TimeZone         *string
 }
 
-// GetGamificationScorecardsProfileMetricUsersValuesTrends: Average performance values trends by metric of a division or a performance profile
+// GetGamificationScorecardsProfileMetricUsersValuesTrends calls the GET /api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/users/values/trends endpoint.
+// Average performance values trends by metric of a division or a performance profile
 func GetGamificationScorecardsProfileMetricUsersValuesTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -1375,7 +1419,8 @@ type GetGamificationScorecardsProfileMetricValuesTrendsOptions struct {
 	TimeZone         *string
 }
 
-// GetGamificationScorecardsProfileMetricValuesTrends: Average performance values trends by metric of the requesting user
+// GetGamificationScorecardsProfileMetricValuesTrends calls the GET /api/v2/gamification/scorecards/profiles/{profileId}/metrics/{metricId}/values/trends endpoint.
+// Average performance values trends by metric of the requesting user
 func GetGamificationScorecardsProfileMetricValuesTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -1418,7 +1463,8 @@ type GetGamificationScorecardsUserOptions struct {
 	Expand []string
 }
 
-// GetGamificationScorecardsUser: Workday performance metrics for a user
+// GetGamificationScorecardsUser calls the GET /api/v2/gamification/scorecards/users/{userId} endpoint.
+// Workday performance metrics for a user
 func GetGamificationScorecardsUser(
 	ctx context.Context,
 	c *client.Client,
@@ -1447,7 +1493,8 @@ func GetGamificationScorecardsUser(
 	return out, nil
 }
 
-// GetGamificationScorecardsUserAttendance: Attendance status metrics for a user
+// GetGamificationScorecardsUserAttendance calls the GET /api/v2/gamification/scorecards/users/{userId}/attendance endpoint.
+// Attendance status metrics for a user
 func GetGamificationScorecardsUserAttendance(
 	ctx context.Context,
 	c *client.Client,
@@ -1472,7 +1519,8 @@ func GetGamificationScorecardsUserAttendance(
 	return out, nil
 }
 
-// GetGamificationScorecardsUserBestpoints: Best points of a user
+// GetGamificationScorecardsUserBestpoints calls the GET /api/v2/gamification/scorecards/users/{userId}/bestpoints endpoint.
+// Best points of a user
 func GetGamificationScorecardsUserBestpoints(
 	ctx context.Context,
 	c *client.Client,
@@ -1489,7 +1537,8 @@ func GetGamificationScorecardsUserBestpoints(
 	return out, nil
 }
 
-// GetGamificationScorecardsUserPointsAlltime: All-time points for a user
+// GetGamificationScorecardsUserPointsAlltime calls the GET /api/v2/gamification/scorecards/users/{userId}/points/alltime endpoint.
+// All-time points for a user
 func GetGamificationScorecardsUserPointsAlltime(
 	ctx context.Context,
 	c *client.Client,
@@ -1514,7 +1563,8 @@ type GetGamificationScorecardsUserPointsTrendsOptions struct {
 	DayOfWeek *string
 }
 
-// GetGamificationScorecardsUserPointsTrends: Points trend for a user
+// GetGamificationScorecardsUserPointsTrends calls the GET /api/v2/gamification/scorecards/users/{userId}/points/trends endpoint.
+// Points trend for a user
 func GetGamificationScorecardsUserPointsTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -1549,7 +1599,8 @@ type GetGamificationScorecardsUserValuesTrendsOptions struct {
 	TimeZone *string
 }
 
-// GetGamificationScorecardsUserValuesTrends: Values trends of a user
+// GetGamificationScorecardsUserValuesTrends calls the GET /api/v2/gamification/scorecards/users/{userId}/values/trends endpoint.
+// Values trends of a user
 func GetGamificationScorecardsUserValuesTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -1580,7 +1631,8 @@ func GetGamificationScorecardsUserValuesTrends(
 	return out, nil
 }
 
-// GetGamificationScorecardsUsersPointsAverage: Workday average points by target group
+// GetGamificationScorecardsUsersPointsAverage calls the GET /api/v2/gamification/scorecards/users/points/average endpoint.
+// Workday average points by target group
 func GetGamificationScorecardsUsersPointsAverage(
 	ctx context.Context,
 	c *client.Client,
@@ -1611,7 +1663,8 @@ type GetGamificationScorecardsUsersValuesAverageOptions struct {
 	TimeZone *string
 }
 
-// GetGamificationScorecardsUsersValuesAverage: Workday average values by target group
+// GetGamificationScorecardsUsersValuesAverage calls the GET /api/v2/gamification/scorecards/users/values/average endpoint.
+// Workday average values by target group
 func GetGamificationScorecardsUsersValuesAverage(
 	ctx context.Context,
 	c *client.Client,
@@ -1648,7 +1701,8 @@ type GetGamificationScorecardsUsersValuesTrendsOptions struct {
 	TimeZone *string
 }
 
-// GetGamificationScorecardsUsersValuesTrends: Values trend by target group
+// GetGamificationScorecardsUsersValuesTrends calls the GET /api/v2/gamification/scorecards/users/values/trends endpoint.
+// Values trend by target group
 func GetGamificationScorecardsUsersValuesTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -1689,7 +1743,8 @@ type GetGamificationScorecardsValuesAverageOptions struct {
 	TimeZone *string
 }
 
-// GetGamificationScorecardsValuesAverage: Average values of the requesting user's division or performance profile
+// GetGamificationScorecardsValuesAverage calls the GET /api/v2/gamification/scorecards/values/average endpoint.
+// Average values of the requesting user's division or performance profile
 func GetGamificationScorecardsValuesAverage(
 	ctx context.Context,
 	c *client.Client,
@@ -1720,7 +1775,8 @@ type GetGamificationScorecardsValuesTrendsOptions struct {
 	TimeZone         *string
 }
 
-// GetGamificationScorecardsValuesTrends: Values trends of the requesting user or group
+// GetGamificationScorecardsValuesTrends calls the GET /api/v2/gamification/scorecards/values/trends endpoint.
+// Values trends of the requesting user or group
 func GetGamificationScorecardsValuesTrends(
 	ctx context.Context,
 	c *client.Client,
@@ -1755,7 +1811,8 @@ func GetGamificationScorecardsValuesTrends(
 	return out, nil
 }
 
-// GetGamificationStatus: Gamification activation status
+// GetGamificationStatus calls the GET /api/v2/gamification/status endpoint.
+// Gamification activation status
 func GetGamificationStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -1770,7 +1827,8 @@ func GetGamificationStatus(
 	return out, nil
 }
 
-// GetGamificationTemplate: Objective template by id
+// GetGamificationTemplate calls the GET /api/v2/gamification/templates/{templateId} endpoint.
+// Objective template by id
 func GetGamificationTemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -1787,7 +1845,8 @@ func GetGamificationTemplate(
 	return out, nil
 }
 
-// GetGamificationTemplates: All objective templates
+// GetGamificationTemplates calls the GET /api/v2/gamification/templates endpoint.
+// All objective templates
 func GetGamificationTemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -1802,7 +1861,8 @@ func GetGamificationTemplates(
 	return out, nil
 }
 
-// PatchEmployeeperformanceExternalmetricsDefinition: Update External Metric Definition
+// PatchEmployeeperformanceExternalmetricsDefinition calls the PATCH /api/v2/employeeperformance/externalmetrics/definitions/{metricId} endpoint.
+// Update External Metric Definition
 func PatchEmployeeperformanceExternalmetricsDefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -1820,7 +1880,8 @@ func PatchEmployeeperformanceExternalmetricsDefinition(
 	return out, nil
 }
 
-// PatchGamificationContest: Finalize a Contest by Id
+// PatchGamificationContest calls the PATCH /api/v2/gamification/contests/{contestId} endpoint.
+// Finalize a Contest by Id
 func PatchGamificationContest(
 	ctx context.Context,
 	c *client.Client,
@@ -1838,7 +1899,8 @@ func PatchGamificationContest(
 	return out, nil
 }
 
-// PostEmployeeperformanceExternalmetricsData: Write External Metric Data
+// PostEmployeeperformanceExternalmetricsData calls the POST /api/v2/employeeperformance/externalmetrics/data endpoint.
+// Write External Metric Data
 func PostEmployeeperformanceExternalmetricsData(
 	ctx context.Context,
 	c *client.Client,
@@ -1854,7 +1916,8 @@ func PostEmployeeperformanceExternalmetricsData(
 	return out, nil
 }
 
-// PostEmployeeperformanceExternalmetricsDefinitions: Create External Metric Definition
+// PostEmployeeperformanceExternalmetricsDefinitions calls the POST /api/v2/employeeperformance/externalmetrics/definitions endpoint.
+// Create External Metric Definition
 func PostEmployeeperformanceExternalmetricsDefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -1870,7 +1933,8 @@ func PostEmployeeperformanceExternalmetricsDefinitions(
 	return out, nil
 }
 
-// PostGamificationContests: Creates a Contest
+// PostGamificationContests calls the POST /api/v2/gamification/contests endpoint.
+// Creates a Contest
 func PostGamificationContests(
 	ctx context.Context,
 	c *client.Client,
@@ -1886,7 +1950,8 @@ func PostGamificationContests(
 	return out, nil
 }
 
-// PostGamificationContestsUploadsPrizeimages: Generates pre-signed URL to upload a prize image for gamification contests
+// PostGamificationContestsUploadsPrizeimages calls the POST /api/v2/gamification/contests/uploads/prizeimages endpoint.
+// Generates pre-signed URL to upload a prize image for gamification contests
 func PostGamificationContestsUploadsPrizeimages(
 	ctx context.Context,
 	c *client.Client,
@@ -1902,7 +1967,8 @@ func PostGamificationContestsUploadsPrizeimages(
 	return out, nil
 }
 
-// PostGamificationProfileActivate: Activate a performance profile
+// PostGamificationProfileActivate calls the POST /api/v2/gamification/profiles/{profileId}/activate endpoint.
+// Activate a performance profile
 func PostGamificationProfileActivate(
 	ctx context.Context,
 	c *client.Client,
@@ -1919,7 +1985,8 @@ func PostGamificationProfileActivate(
 	return out, nil
 }
 
-// PostGamificationProfileDeactivate: Deactivate a performance profile
+// PostGamificationProfileDeactivate calls the POST /api/v2/gamification/profiles/{profileId}/deactivate endpoint.
+// Deactivate a performance profile
 func PostGamificationProfileDeactivate(
 	ctx context.Context,
 	c *client.Client,
@@ -1936,7 +2003,8 @@ func PostGamificationProfileDeactivate(
 	return out, nil
 }
 
-// PostGamificationProfileMembers: Assign members to a given performance profile
+// PostGamificationProfileMembers calls the POST /api/v2/gamification/profiles/{profileId}/members endpoint.
+// Assign members to a given performance profile
 func PostGamificationProfileMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -1954,7 +2022,8 @@ func PostGamificationProfileMembers(
 	return out, nil
 }
 
-// PostGamificationProfileMembersValidate: Validate member assignment
+// PostGamificationProfileMembersValidate calls the POST /api/v2/gamification/profiles/{profileId}/members/validate endpoint.
+// Validate member assignment
 func PostGamificationProfileMembersValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -1972,7 +2041,8 @@ func PostGamificationProfileMembersValidate(
 	return out, nil
 }
 
-// PostGamificationProfileMetricLink: Creates a linked metric
+// PostGamificationProfileMetricLink calls the POST /api/v2/gamification/profiles/{sourceProfileId}/metrics/{sourceMetricId}/link endpoint.
+// Creates a linked metric
 func PostGamificationProfileMetricLink(
 	ctx context.Context,
 	c *client.Client,
@@ -1992,7 +2062,8 @@ func PostGamificationProfileMetricLink(
 	return out, nil
 }
 
-// PostGamificationProfileMetrics: Creates a gamified metric with a given metric definition and metric objective under in a performance profile
+// PostGamificationProfileMetrics calls the POST /api/v2/gamification/profiles/{profileId}/metrics endpoint.
+// Creates a gamified metric with a given metric definition and metric objective under in a performance profile
 func PostGamificationProfileMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -2014,7 +2085,8 @@ type PostGamificationProfilesOptions struct {
 	CopyMetrics *bool
 }
 
-// PostGamificationProfiles: Create a new custom performance profile
+// PostGamificationProfiles calls the POST /api/v2/gamification/profiles endpoint.
+// Create a new custom performance profile
 func PostGamificationProfiles(
 	ctx context.Context,
 	c *client.Client,
@@ -2036,7 +2108,8 @@ func PostGamificationProfiles(
 	return out, nil
 }
 
-// PostGamificationProfilesUserQuery: Query performance profiles in date range for a user
+// PostGamificationProfilesUserQuery calls the POST /api/v2/gamification/profiles/users/{userId}/query endpoint.
+// Query performance profiles in date range for a user
 func PostGamificationProfilesUserQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2054,7 +2127,8 @@ func PostGamificationProfilesUserQuery(
 	return out, nil
 }
 
-// PostGamificationProfilesUsersMeQuery: Query performance profiles in date range for the current user
+// PostGamificationProfilesUsersMeQuery calls the POST /api/v2/gamification/profiles/users/me/query endpoint.
+// Query performance profiles in date range for the current user
 func PostGamificationProfilesUsersMeQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2070,7 +2144,8 @@ func PostGamificationProfilesUsersMeQuery(
 	return out, nil
 }
 
-// PutGamificationContest: Update a Contest by Id
+// PutGamificationContest calls the PUT /api/v2/gamification/contests/{contestId} endpoint.
+// Update a Contest by Id
 func PutGamificationContest(
 	ctx context.Context,
 	c *client.Client,
@@ -2088,7 +2163,8 @@ func PutGamificationContest(
 	return out, nil
 }
 
-// PutGamificationProfile: Updates a performance profile
+// PutGamificationProfile calls the PUT /api/v2/gamification/profiles/{profileId} endpoint.
+// Updates a performance profile
 func PutGamificationProfile(
 	ctx context.Context,
 	c *client.Client,
@@ -2106,7 +2182,8 @@ func PutGamificationProfile(
 	return out, nil
 }
 
-// PutGamificationProfileMetric: Updates a metric in performance profile
+// PutGamificationProfileMetric calls the PUT /api/v2/gamification/profiles/{profileId}/metrics/{metricId} endpoint.
+// Updates a metric in performance profile
 func PutGamificationProfileMetric(
 	ctx context.Context,
 	c *client.Client,
@@ -2126,7 +2203,8 @@ func PutGamificationProfileMetric(
 	return out, nil
 }
 
-// PutGamificationStatus: Update gamification activation status
+// PutGamificationStatus calls the PUT /api/v2/gamification/status endpoint.
+// Update gamification activation status
 func PutGamificationStatus(
 	ctx context.Context,
 	c *client.Client,

@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteUsersAgentuiAgentsAutoanswerAgentIdSettings: Delete agent auto answer settings
+// DeleteUsersAgentuiAgentsAutoanswerAgentIdSettings calls the DELETE /api/v2/users/agentui/agents/autoanswer/{agentId}/settings endpoint.
+// Delete agent auto answer settings
 func DeleteUsersAgentuiAgentsAutoanswerAgentIdSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteUsersAgentuiAgentsAutoanswerAgentIdSettings(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetUsersAgentuiAgentsAutoanswerAgentIdSettings: Get agent auto answer settings
+// GetUsersAgentuiAgentsAutoanswerAgentIdSettings calls the GET /api/v2/users/agentui/agents/autoanswer/{agentId}/settings endpoint.
+// Get agent auto answer settings
 func GetUsersAgentuiAgentsAutoanswerAgentIdSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func GetUsersAgentuiAgentsAutoanswerAgentIdSettings(
 	return out, nil
 }
 
-// PatchUsersAgentuiAgentsAutoanswerAgentIdSettings: Update agent auto answer settings
+// PatchUsersAgentuiAgentsAutoanswerAgentIdSettings calls the PATCH /api/v2/users/agentui/agents/autoanswer/{agentId}/settings endpoint.
+// Update agent auto answer settings
 func PatchUsersAgentuiAgentsAutoanswerAgentIdSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -57,7 +60,8 @@ func PatchUsersAgentuiAgentsAutoanswerAgentIdSettings(
 	return out, nil
 }
 
-// PutUsersAgentuiAgentsAutoanswerAgentIdSettings: Set agent auto answer settings
+// PutUsersAgentuiAgentsAutoanswerAgentIdSettings calls the PUT /api/v2/users/agentui/agents/autoanswer/{agentId}/settings endpoint.
+// Set agent auto answer settings
 func PutUsersAgentuiAgentsAutoanswerAgentIdSettings(
 	ctx context.Context,
 	c *client.Client,

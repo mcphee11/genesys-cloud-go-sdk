@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteLanguageunderstandingDomain: Delete an NLU Domain.
+// DeleteLanguageunderstandingDomain calls the DELETE /api/v2/languageunderstanding/domains/{domainId} endpoint.
+// Delete an NLU Domain.
 func DeleteLanguageunderstandingDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteLanguageunderstandingDomain(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteLanguageunderstandingDomainFeedbackFeedbackId: Delete the feedback on the NLU Domain Version.
+// DeleteLanguageunderstandingDomainFeedbackFeedbackId calls the DELETE /api/v2/languageunderstanding/domains/{domainId}/feedback/{feedbackId} endpoint.
+// Delete the feedback on the NLU Domain Version.
 func DeleteLanguageunderstandingDomainFeedbackFeedbackId(
 	ctx context.Context,
 	c *client.Client,
@@ -37,7 +39,8 @@ func DeleteLanguageunderstandingDomainFeedbackFeedbackId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteLanguageunderstandingDomainVersion: Delete an NLU Domain Version
+// DeleteLanguageunderstandingDomainVersion calls the DELETE /api/v2/languageunderstanding/domains/{domainId}/versions/{domainVersionId} endpoint.
+// Delete an NLU Domain Version
 func DeleteLanguageunderstandingDomainVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -52,7 +55,8 @@ func DeleteLanguageunderstandingDomainVersion(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteLanguageunderstandingMiner: Delete a miner.
+// DeleteLanguageunderstandingMiner calls the DELETE /api/v2/languageunderstanding/miners/{minerId} endpoint.
+// Delete a miner.
 func DeleteLanguageunderstandingMiner(
 	ctx context.Context,
 	c *client.Client,
@@ -65,7 +69,8 @@ func DeleteLanguageunderstandingMiner(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteLanguageunderstandingMinerDraft: Delete a draft
+// DeleteLanguageunderstandingMinerDraft calls the DELETE /api/v2/languageunderstanding/miners/{minerId}/drafts/{draftId} endpoint.
+// Delete a draft
 func DeleteLanguageunderstandingMinerDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -80,7 +85,8 @@ func DeleteLanguageunderstandingMinerDraft(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetLanguageunderstandingDomain: Find an NLU Domain.
+// GetLanguageunderstandingDomain calls the GET /api/v2/languageunderstanding/domains/{domainId} endpoint.
+// Find an NLU Domain.
 func GetLanguageunderstandingDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -112,7 +118,8 @@ type GetLanguageunderstandingDomainFeedbackOptions struct {
 	Fields                    []string
 }
 
-// GetLanguageunderstandingDomainFeedback: Get all feedback in the given NLU Domain Version.
+// GetLanguageunderstandingDomainFeedback calls the GET /api/v2/languageunderstanding/domains/{domainId}/feedback endpoint.
+// Get all feedback in the given NLU Domain Version.
 func GetLanguageunderstandingDomainFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -174,7 +181,8 @@ type GetLanguageunderstandingDomainFeedbackFeedbackIdOptions struct {
 	Fields []string
 }
 
-// GetLanguageunderstandingDomainFeedbackFeedbackId: Find a Feedback
+// GetLanguageunderstandingDomainFeedbackFeedbackId calls the GET /api/v2/languageunderstanding/domains/{domainId}/feedback/{feedbackId} endpoint.
+// Find a Feedback
 func GetLanguageunderstandingDomainFeedbackFeedbackId(
 	ctx context.Context,
 	c *client.Client,
@@ -205,7 +213,8 @@ type GetLanguageunderstandingDomainVersionOptions struct {
 	IncludeUtterances *bool
 }
 
-// GetLanguageunderstandingDomainVersion: Find an NLU Domain Version.
+// GetLanguageunderstandingDomainVersion calls the GET /api/v2/languageunderstanding/domains/{domainId}/versions/{domainVersionId} endpoint.
+// Find an NLU Domain Version.
 func GetLanguageunderstandingDomainVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -230,7 +239,8 @@ func GetLanguageunderstandingDomainVersion(
 	return out, nil
 }
 
-// GetLanguageunderstandingDomainVersionReport: Retrieved quality report for the specified NLU Domain Version
+// GetLanguageunderstandingDomainVersionReport calls the GET /api/v2/languageunderstanding/domains/{domainId}/versions/{domainVersionId}/report endpoint.
+// Retrieved quality report for the specified NLU Domain Version
 func GetLanguageunderstandingDomainVersionReport(
 	ctx context.Context,
 	c *client.Client,
@@ -255,7 +265,8 @@ type GetLanguageunderstandingDomainVersionsOptions struct {
 	PageSize          *int
 }
 
-// GetLanguageunderstandingDomainVersions: Get all NLU Domain Versions for a given Domain.
+// GetLanguageunderstandingDomainVersions calls the GET /api/v2/languageunderstanding/domains/{domainId}/versions endpoint.
+// Get all NLU Domain Versions for a given Domain.
 func GetLanguageunderstandingDomainVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -289,7 +300,8 @@ type GetLanguageunderstandingDomainsOptions struct {
 	PageSize   *int
 }
 
-// GetLanguageunderstandingDomains: Get all NLU Domains.
+// GetLanguageunderstandingDomains calls the GET /api/v2/languageunderstanding/domains endpoint.
+// Get all NLU Domains.
 func GetLanguageunderstandingDomains(
 	ctx context.Context,
 	c *client.Client,
@@ -321,7 +333,8 @@ type GetLanguageunderstandingIgnorephraseOptions struct {
 	SortBy     *string
 }
 
-// GetLanguageunderstandingIgnorephrase: Get list of all ignored phrases of the specified language code
+// GetLanguageunderstandingIgnorephrase calls the GET /api/v2/languageunderstanding/ignorephrases/{languageCode} endpoint.
+// Get list of all ignored phrases of the specified language code
 func GetLanguageunderstandingIgnorephrase(
 	ctx context.Context,
 	c *client.Client,
@@ -364,7 +377,8 @@ type GetLanguageunderstandingIgnoretopicOptions struct {
 	SortBy     *string
 }
 
-// GetLanguageunderstandingIgnoretopic: Get list of all ignored topics of the specified language code
+// GetLanguageunderstandingIgnoretopic calls the GET /api/v2/languageunderstanding/ignoretopics/{languageCode} endpoint.
+// Get list of all ignored topics of the specified language code
 func GetLanguageunderstandingIgnoretopic(
 	ctx context.Context,
 	c *client.Client,
@@ -399,7 +413,8 @@ func GetLanguageunderstandingIgnoretopic(
 	return out, nil
 }
 
-// GetLanguageunderstandingMiner: Get information about a miner.
+// GetLanguageunderstandingMiner calls the GET /api/v2/languageunderstanding/miners/{minerId} endpoint.
+// Get information about a miner.
 func GetLanguageunderstandingMiner(
 	ctx context.Context,
 	c *client.Client,
@@ -421,7 +436,8 @@ type GetLanguageunderstandingMinerDraftOptions struct {
 	DraftTopicId  *string
 }
 
-// GetLanguageunderstandingMinerDraft: Get information about a draft.
+// GetLanguageunderstandingMinerDraft calls the GET /api/v2/languageunderstanding/miners/{minerId}/drafts/{draftId} endpoint.
+// Get information about a draft.
 func GetLanguageunderstandingMinerDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -449,7 +465,8 @@ func GetLanguageunderstandingMinerDraft(
 	return out, nil
 }
 
-// GetLanguageunderstandingMinerDrafts: Retrieve the list of drafts created.
+// GetLanguageunderstandingMinerDrafts calls the GET /api/v2/languageunderstanding/miners/{minerId}/drafts endpoint.
+// Retrieve the list of drafts created.
 func GetLanguageunderstandingMinerDrafts(
 	ctx context.Context,
 	c *client.Client,
@@ -470,7 +487,8 @@ type GetLanguageunderstandingMinerIntentOptions struct {
 	Expand *string
 }
 
-// GetLanguageunderstandingMinerIntent: Get information about a mined intent
+// GetLanguageunderstandingMinerIntent calls the GET /api/v2/languageunderstanding/miners/{minerId}/intents/{intentId} endpoint.
+// Get information about a mined intent
 func GetLanguageunderstandingMinerIntent(
 	ctx context.Context,
 	c *client.Client,
@@ -499,7 +517,8 @@ type GetLanguageunderstandingMinerIntentsOptions struct {
 	Expand *string
 }
 
-// GetLanguageunderstandingMinerIntents: Retrieve a list of mined intents.
+// GetLanguageunderstandingMinerIntents calls the GET /api/v2/languageunderstanding/miners/{minerId}/intents endpoint.
+// Retrieve a list of mined intents.
 func GetLanguageunderstandingMinerIntents(
 	ctx context.Context,
 	c *client.Client,
@@ -526,7 +545,8 @@ type GetLanguageunderstandingMinerTopicOptions struct {
 	Expand *string
 }
 
-// GetLanguageunderstandingMinerTopic: Retrieves details of a particular topic.
+// GetLanguageunderstandingMinerTopic calls the GET /api/v2/languageunderstanding/miners/{minerId}/topics/{topicId} endpoint.
+// Retrieves details of a particular topic.
 func GetLanguageunderstandingMinerTopic(
 	ctx context.Context,
 	c *client.Client,
@@ -551,7 +571,8 @@ func GetLanguageunderstandingMinerTopic(
 	return out, nil
 }
 
-// GetLanguageunderstandingMinerTopicPhrase: Retrieves utterances related to a phrase in a topic.
+// GetLanguageunderstandingMinerTopicPhrase calls the GET /api/v2/languageunderstanding/miners/{minerId}/topics/{topicId}/phrases/{phraseId} endpoint.
+// Retrieves utterances related to a phrase in a topic.
 func GetLanguageunderstandingMinerTopicPhrase(
 	ctx context.Context,
 	c *client.Client,
@@ -572,7 +593,8 @@ func GetLanguageunderstandingMinerTopicPhrase(
 	return out, nil
 }
 
-// GetLanguageunderstandingMinerTopics: Retrieve a list of mined topics.
+// GetLanguageunderstandingMinerTopics calls the GET /api/v2/languageunderstanding/miners/{minerId}/topics endpoint.
+// Retrieve a list of mined topics.
 func GetLanguageunderstandingMinerTopics(
 	ctx context.Context,
 	c *client.Client,
@@ -593,7 +615,8 @@ type GetLanguageunderstandingMinersOptions struct {
 	MinerType *string
 }
 
-// GetLanguageunderstandingMiners: Retrieve the list of miners created.
+// GetLanguageunderstandingMiners calls the GET /api/v2/languageunderstanding/miners endpoint.
+// Retrieve the list of miners created.
 func GetLanguageunderstandingMiners(
 	ctx context.Context,
 	c *client.Client,
@@ -614,7 +637,8 @@ func GetLanguageunderstandingMiners(
 	return out, nil
 }
 
-// GetLanguageunderstandingSettings: Get Organization Configuration
+// GetLanguageunderstandingSettings calls the GET /api/v2/languageunderstanding/settings endpoint.
+// Get Organization Configuration
 func GetLanguageunderstandingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -629,7 +653,8 @@ func GetLanguageunderstandingSettings(
 	return out, nil
 }
 
-// PatchLanguageunderstandingDomain: Update an NLU Domain.
+// PatchLanguageunderstandingDomain calls the PATCH /api/v2/languageunderstanding/domains/{domainId} endpoint.
+// Update an NLU Domain.
 func PatchLanguageunderstandingDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -647,7 +672,8 @@ func PatchLanguageunderstandingDomain(
 	return out, nil
 }
 
-// PatchLanguageunderstandingMinerDraft: Save information for the draft. Either topic draft or intent draft should be sent.
+// PatchLanguageunderstandingMinerDraft calls the PATCH /api/v2/languageunderstanding/miners/{minerId}/drafts/{draftId} endpoint.
+// Save information for the draft. Either topic draft or intent draft should be sent.
 func PatchLanguageunderstandingMinerDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -667,7 +693,8 @@ func PatchLanguageunderstandingMinerDraft(
 	return out, nil
 }
 
-// PostLanguageunderstandingDomainFeedback: Create feedback for the NLU Domain Version.
+// PostLanguageunderstandingDomainFeedback calls the POST /api/v2/languageunderstanding/domains/{domainId}/feedback endpoint.
+// Create feedback for the NLU Domain Version.
 func PostLanguageunderstandingDomainFeedback(
 	ctx context.Context,
 	c *client.Client,
@@ -685,7 +712,8 @@ func PostLanguageunderstandingDomainFeedback(
 	return out, nil
 }
 
-// PostLanguageunderstandingDomainVersionDetect: Detect intent, entities, etc. in the submitted text using the specified NLU domain version.
+// PostLanguageunderstandingDomainVersionDetect calls the POST /api/v2/languageunderstanding/domains/{domainId}/versions/{domainVersionId}/detect endpoint.
+// Detect intent, entities, etc. in the submitted text using the specified NLU domain version.
 func PostLanguageunderstandingDomainVersionDetect(
 	ctx context.Context,
 	c *client.Client,
@@ -705,7 +733,8 @@ func PostLanguageunderstandingDomainVersionDetect(
 	return out, nil
 }
 
-// PostLanguageunderstandingDomainVersionPublish: Publish the draft NLU Domain Version.
+// PostLanguageunderstandingDomainVersionPublish calls the POST /api/v2/languageunderstanding/domains/{domainId}/versions/{domainVersionId}/publish endpoint.
+// Publish the draft NLU Domain Version.
 func PostLanguageunderstandingDomainVersionPublish(
 	ctx context.Context,
 	c *client.Client,
@@ -724,7 +753,8 @@ func PostLanguageunderstandingDomainVersionPublish(
 	return out, nil
 }
 
-// PostLanguageunderstandingDomainVersionTrain: Train the draft NLU Domain Version.
+// PostLanguageunderstandingDomainVersionTrain calls the POST /api/v2/languageunderstanding/domains/{domainId}/versions/{domainVersionId}/train endpoint.
+// Train the draft NLU Domain Version.
 func PostLanguageunderstandingDomainVersionTrain(
 	ctx context.Context,
 	c *client.Client,
@@ -747,7 +777,8 @@ type PostLanguageunderstandingDomainVersionsOptions struct {
 	IncludeUtterances *bool
 }
 
-// PostLanguageunderstandingDomainVersions: Create an NLU Domain Version.
+// PostLanguageunderstandingDomainVersions calls the POST /api/v2/languageunderstanding/domains/{domainId}/versions endpoint.
+// Create an NLU Domain Version.
 func PostLanguageunderstandingDomainVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -771,7 +802,8 @@ func PostLanguageunderstandingDomainVersions(
 	return out, nil
 }
 
-// PostLanguageunderstandingDomains: Create an NLU Domain.
+// PostLanguageunderstandingDomains calls the POST /api/v2/languageunderstanding/domains endpoint.
+// Create an NLU Domain.
 func PostLanguageunderstandingDomains(
 	ctx context.Context,
 	c *client.Client,
@@ -787,7 +819,8 @@ func PostLanguageunderstandingDomains(
 	return out, nil
 }
 
-// PostLanguageunderstandingIgnorephrase: Add phrases to the ignored phrases list
+// PostLanguageunderstandingIgnorephrase calls the POST /api/v2/languageunderstanding/ignorephrases/{languageCode} endpoint.
+// Add phrases to the ignored phrases list
 func PostLanguageunderstandingIgnorephrase(
 	ctx context.Context,
 	c *client.Client,
@@ -805,7 +838,8 @@ func PostLanguageunderstandingIgnorephrase(
 	return out, nil
 }
 
-// PostLanguageunderstandingIgnorephraseRemove: Delete ignored phrases
+// PostLanguageunderstandingIgnorephraseRemove calls the POST /api/v2/languageunderstanding/ignorephrases/{languageCode}/remove endpoint.
+// Delete ignored phrases
 func PostLanguageunderstandingIgnorephraseRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -819,7 +853,8 @@ func PostLanguageunderstandingIgnorephraseRemove(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostLanguageunderstandingIgnoretopic: Add topics to the ignored topics list
+// PostLanguageunderstandingIgnoretopic calls the POST /api/v2/languageunderstanding/ignoretopics/{languageCode} endpoint.
+// Add topics to the ignored topics list
 func PostLanguageunderstandingIgnoretopic(
 	ctx context.Context,
 	c *client.Client,
@@ -837,7 +872,8 @@ func PostLanguageunderstandingIgnoretopic(
 	return out, nil
 }
 
-// PostLanguageunderstandingIgnoretopicRemove: Delete ignored topics
+// PostLanguageunderstandingIgnoretopicRemove calls the POST /api/v2/languageunderstanding/ignoretopics/{languageCode}/remove endpoint.
+// Delete ignored topics
 func PostLanguageunderstandingIgnoretopicRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -851,7 +887,8 @@ func PostLanguageunderstandingIgnoretopicRemove(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostLanguageunderstandingMinerDrafts: Create a new draft resource.
+// PostLanguageunderstandingMinerDrafts calls the POST /api/v2/languageunderstanding/miners/{minerId}/drafts endpoint.
+// Create a new draft resource.
 func PostLanguageunderstandingMinerDrafts(
 	ctx context.Context,
 	c *client.Client,
@@ -869,7 +906,8 @@ func PostLanguageunderstandingMinerDrafts(
 	return out, nil
 }
 
-// PostLanguageunderstandingMinerExecute: Start the mining process. Specify date range pair with mediaType, queueIds, participantType for mining data from Genesys Cloud. Specify only uploadKey for mining through an external file.
+// PostLanguageunderstandingMinerExecute calls the POST /api/v2/languageunderstanding/miners/{minerId}/execute endpoint.
+// Start the mining process. Specify date range pair with mediaType, queueIds, participantType for mining data from Genesys Cloud. Specify only uploadKey for mining through an external file.
 func PostLanguageunderstandingMinerExecute(
 	ctx context.Context,
 	c *client.Client,
@@ -887,7 +925,8 @@ func PostLanguageunderstandingMinerExecute(
 	return out, nil
 }
 
-// PostLanguageunderstandingMiners: Create a unique miner.
+// PostLanguageunderstandingMiners calls the POST /api/v2/languageunderstanding/miners endpoint.
+// Create a unique miner.
 func PostLanguageunderstandingMiners(
 	ctx context.Context,
 	c *client.Client,
@@ -903,7 +942,8 @@ func PostLanguageunderstandingMiners(
 	return out, nil
 }
 
-// PutLanguageunderstandingDomainVersion: Update an NLU Domain Version.
+// PutLanguageunderstandingDomainVersion calls the PUT /api/v2/languageunderstanding/domains/{domainId}/versions/{domainVersionId} endpoint.
+// Update an NLU Domain Version.
 func PutLanguageunderstandingDomainVersion(
 	ctx context.Context,
 	c *client.Client,

@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteLearningAssignment: Delete a learning assignment
+// DeleteLearningAssignment calls the DELETE /api/v2/learning/assignments/{assignmentId} endpoint.
+// Delete a learning assignment
 func DeleteLearningAssignment(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteLearningAssignment(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteLearningModule: Delete a learning module
+// DeleteLearningModule calls the DELETE /api/v2/learning/modules/{moduleId} endpoint.
+// Delete a learning module
 //
 // This will delete a learning module if it is unpublished or it will delete a published and archived learning module
 func DeleteLearningModule(
@@ -41,7 +43,8 @@ type GetLearningAssignmentOptions struct {
 	Expand []string
 }
 
-// GetLearningAssignment: Get Learning Assignment
+// GetLearningAssignment calls the GET /api/v2/learning/assignments/{assignmentId} endpoint.
+// Get Learning Assignment
 //
 // Permission not required if you are the assigned user of the learning assignment
 func GetLearningAssignment(
@@ -74,7 +77,8 @@ type GetLearningAssignmentStepOptions struct {
 	Expand                        []string
 }
 
-// GetLearningAssignmentStep: Get Learning Assignment Step
+// GetLearningAssignmentStep calls the GET /api/v2/learning/assignments/{assignmentId}/steps/{stepId} endpoint.
+// Get Learning Assignment Step
 //
 // Permission not required if you are the assigned user of the learning assignment
 func GetLearningAssignmentStep(
@@ -127,7 +131,8 @@ type GetLearningAssignmentsOptions struct {
 	Expand             []string
 }
 
-// GetLearningAssignments: List of Learning module Assignments
+// GetLearningAssignments calls the GET /api/v2/learning/assignments endpoint.
+// List of Learning module Assignments
 //
 // Either moduleId or user value is required
 func GetLearningAssignments(
@@ -217,7 +222,8 @@ type GetLearningAssignmentsMeOptions struct {
 	Expand             []string
 }
 
-// GetLearningAssignmentsMe: List of Learning Assignments assigned to current user
+// GetLearningAssignmentsMe calls the GET /api/v2/learning/assignments/me endpoint.
+// List of Learning Assignments assigned to current user
 func GetLearningAssignmentsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -287,7 +293,8 @@ type GetLearningModuleOptions struct {
 	Expand []string
 }
 
-// GetLearningModule: Get a learning module
+// GetLearningModule calls the GET /api/v2/learning/modules/{moduleId} endpoint.
+// Get a learning module
 func GetLearningModule(
 	ctx context.Context,
 	c *client.Client,
@@ -312,7 +319,8 @@ func GetLearningModule(
 	return out, nil
 }
 
-// GetLearningModuleJob: Get a specific Learning Module job status
+// GetLearningModuleJob calls the GET /api/v2/learning/modules/{moduleId}/jobs/{jobId} endpoint.
+// Get a specific Learning Module job status
 func GetLearningModuleJob(
 	ctx context.Context,
 	c *client.Client,
@@ -331,7 +339,8 @@ func GetLearningModuleJob(
 	return out, nil
 }
 
-// GetLearningModulePreview: Get a learning module preview
+// GetLearningModulePreview calls the GET /api/v2/learning/modules/{moduleId}/preview endpoint.
+// Get a learning module preview
 func GetLearningModulePreview(
 	ctx context.Context,
 	c *client.Client,
@@ -348,7 +357,8 @@ func GetLearningModulePreview(
 	return out, nil
 }
 
-// GetLearningModuleRule: Get a learning module rule
+// GetLearningModuleRule calls the GET /api/v2/learning/modules/{moduleId}/rule endpoint.
+// Get a learning module rule
 func GetLearningModuleRule(
 	ctx context.Context,
 	c *client.Client,
@@ -369,7 +379,8 @@ type GetLearningModuleVersionOptions struct {
 	Expand []string
 }
 
-// GetLearningModuleVersion: Get specific version of a published module
+// GetLearningModuleVersion calls the GET /api/v2/learning/modules/{moduleId}/versions/{versionId} endpoint.
+// Get specific version of a published module
 func GetLearningModuleVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -408,7 +419,8 @@ type GetLearningModulesOptions struct {
 	ExternalIds []string
 }
 
-// GetLearningModules: Get all learning modules of an organization
+// GetLearningModules calls the GET /api/v2/learning/modules endpoint.
+// Get all learning modules of an organization
 func GetLearningModules(
 	ctx context.Context,
 	c *client.Client,
@@ -470,7 +482,8 @@ type GetLearningModulesAssignmentsOptions struct {
 	Expand           []string
 }
 
-// GetLearningModulesAssignments: Get all learning modules of an organization including assignments for a specific user
+// GetLearningModulesAssignments calls the GET /api/v2/learning/modules/assignments endpoint.
+// Get all learning modules of an organization including assignments for a specific user
 func GetLearningModulesAssignments(
 	ctx context.Context,
 	c *client.Client,
@@ -516,7 +529,8 @@ func GetLearningModulesAssignments(
 	return out, nil
 }
 
-// GetLearningModulesCoverartCoverArtId: Get a specific Learning Module cover art using ID
+// GetLearningModulesCoverartCoverArtId calls the GET /api/v2/learning/modules/coverart/{coverArtId} endpoint.
+// Get a specific Learning Module cover art using ID
 func GetLearningModulesCoverartCoverArtId(
 	ctx context.Context,
 	c *client.Client,
@@ -533,7 +547,8 @@ func GetLearningModulesCoverartCoverArtId(
 	return out, nil
 }
 
-// GetLearningScheduleslotsJob: Retrieve the status of the job for the slots where a learning activity can be scheduled.
+// GetLearningScheduleslotsJob calls the GET /api/v2/learning/scheduleslots/jobs/{jobId} endpoint.
+// Retrieve the status of the job for the slots where a learning activity can be scheduled.
 func GetLearningScheduleslotsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -550,7 +565,8 @@ func GetLearningScheduleslotsJob(
 	return out, nil
 }
 
-// GetLearningScormScormId: Get Learning SCORM Result
+// GetLearningScormScormId calls the GET /api/v2/learning/scorm/{scormId} endpoint.
+// Get Learning SCORM Result
 func GetLearningScormScormId(
 	ctx context.Context,
 	c *client.Client,
@@ -567,7 +583,8 @@ func GetLearningScormScormId(
 	return out, nil
 }
 
-// PatchLearningAssignment: Update Learning Assignment
+// PatchLearningAssignment calls the PATCH /api/v2/learning/assignments/{assignmentId} endpoint.
+// Update Learning Assignment
 func PatchLearningAssignment(
 	ctx context.Context,
 	c *client.Client,
@@ -585,7 +602,8 @@ func PatchLearningAssignment(
 	return out, nil
 }
 
-// PatchLearningAssignmentReschedule: Reschedule Learning Assignment
+// PatchLearningAssignmentReschedule calls the PATCH /api/v2/learning/assignments/{assignmentId}/reschedule endpoint.
+// Reschedule Learning Assignment
 func PatchLearningAssignmentReschedule(
 	ctx context.Context,
 	c *client.Client,
@@ -603,7 +621,8 @@ func PatchLearningAssignmentReschedule(
 	return out, nil
 }
 
-// PatchLearningAssignmentStep: Update Learning Assignment Step
+// PatchLearningAssignmentStep calls the PATCH /api/v2/learning/assignments/{assignmentId}/steps/{stepId} endpoint.
+// Update Learning Assignment Step
 //
 // Permission not required if you are the assigned user of the learning assignment
 func PatchLearningAssignmentStep(
@@ -625,7 +644,8 @@ func PatchLearningAssignmentStep(
 	return out, nil
 }
 
-// PatchLearningModuleUserAssignments: Update an external assignment for a specific user
+// PatchLearningModuleUserAssignments calls the PATCH /api/v2/learning/modules/{moduleId}/users/{userId}/assignments endpoint.
+// Update an external assignment for a specific user
 func PatchLearningModuleUserAssignments(
 	ctx context.Context,
 	c *client.Client,
@@ -645,7 +665,8 @@ func PatchLearningModuleUserAssignments(
 	return out, nil
 }
 
-// PostLearningAssessmentsScoring: Score learning assessment for preview
+// PostLearningAssessmentsScoring calls the POST /api/v2/learning/assessments/scoring endpoint.
+// Score learning assessment for preview
 func PostLearningAssessmentsScoring(
 	ctx context.Context,
 	c *client.Client,
@@ -661,7 +682,8 @@ func PostLearningAssessmentsScoring(
 	return out, nil
 }
 
-// PostLearningAssignmentReassign: Reassign Learning Assignment
+// PostLearningAssignmentReassign calls the POST /api/v2/learning/assignments/{assignmentId}/reassign endpoint.
+// Reassign Learning Assignment
 //
 // This will reassign the state of the assignment to 'Assigned' and update the assignment to the latest version of the module
 func PostLearningAssignmentReassign(
@@ -680,7 +702,8 @@ func PostLearningAssignmentReassign(
 	return out, nil
 }
 
-// PostLearningAssignmentReset: Reset Learning Assignment
+// PostLearningAssignmentReset calls the POST /api/v2/learning/assignments/{assignmentId}/reset endpoint.
+// Reset Learning Assignment
 //
 // This will reset the state of the assignment to 'Assigned' and remove the version of Learning module associated with the assignment
 func PostLearningAssignmentReset(
@@ -699,7 +722,8 @@ func PostLearningAssignmentReset(
 	return out, nil
 }
 
-// PostLearningAssignments: Create Learning Assignment
+// PostLearningAssignments calls the POST /api/v2/learning/assignments endpoint.
+// Create Learning Assignment
 func PostLearningAssignments(
 	ctx context.Context,
 	c *client.Client,
@@ -715,7 +739,8 @@ func PostLearningAssignments(
 	return out, nil
 }
 
-// PostLearningAssignmentsAggregatesQuery: Retrieve aggregated assignment data
+// PostLearningAssignmentsAggregatesQuery calls the POST /api/v2/learning/assignments/aggregates/query endpoint.
+// Retrieve aggregated assignment data
 func PostLearningAssignmentsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -731,7 +756,8 @@ func PostLearningAssignmentsAggregatesQuery(
 	return out, nil
 }
 
-// PostLearningAssignmentsBulkadd: Add multiple learning assignments
+// PostLearningAssignmentsBulkadd calls the POST /api/v2/learning/assignments/bulkadd endpoint.
+// Add multiple learning assignments
 func PostLearningAssignmentsBulkadd(
 	ctx context.Context,
 	c *client.Client,
@@ -747,7 +773,8 @@ func PostLearningAssignmentsBulkadd(
 	return out, nil
 }
 
-// PostLearningAssignmentsBulkremove: Remove multiple Learning Assignments
+// PostLearningAssignmentsBulkremove calls the POST /api/v2/learning/assignments/bulkremove endpoint.
+// Remove multiple Learning Assignments
 func PostLearningAssignmentsBulkremove(
 	ctx context.Context,
 	c *client.Client,
@@ -763,7 +790,8 @@ func PostLearningAssignmentsBulkremove(
 	return out, nil
 }
 
-// PostLearningModuleJobs: Starts a specified operation on learning module
+// PostLearningModuleJobs calls the POST /api/v2/learning/modules/{moduleId}/jobs endpoint.
+// Starts a specified operation on learning module
 //
 // This will initiate operation specified in the request body for a learning module
 func PostLearningModuleJobs(
@@ -783,7 +811,8 @@ func PostLearningModuleJobs(
 	return out, nil
 }
 
-// PostLearningModulePublish: Publish a Learning module
+// PostLearningModulePublish calls the POST /api/v2/learning/modules/{moduleId}/publish endpoint.
+// Publish a Learning module
 func PostLearningModulePublish(
 	ctx context.Context,
 	c *client.Client,
@@ -801,7 +830,8 @@ func PostLearningModulePublish(
 	return out, nil
 }
 
-// PostLearningModules: Create a new learning module
+// PostLearningModules calls the POST /api/v2/learning/modules endpoint.
+// Create a new learning module
 //
 // This will create a new unpublished learning module with the specified fields.
 func PostLearningModules(
@@ -819,7 +849,8 @@ func PostLearningModules(
 	return out, nil
 }
 
-// PostLearningRulesQuery: Get users for learning module rule
+// PostLearningRulesQuery calls the POST /api/v2/learning/rules/query endpoint.
+// Get users for learning module rule
 //
 // This will get the users who matches the given rule.
 func PostLearningRulesQuery(
@@ -841,7 +872,8 @@ func PostLearningRulesQuery(
 	return out, nil
 }
 
-// PostLearningScheduleslotsJobs: Start job to retrieve slots where a learning activity can be scheduled.
+// PostLearningScheduleslotsJobs calls the POST /api/v2/learning/scheduleslots/jobs endpoint.
+// Start job to retrieve slots where a learning activity can be scheduled.
 func PostLearningScheduleslotsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -857,7 +889,8 @@ func PostLearningScheduleslotsJobs(
 	return out, nil
 }
 
-// PostLearningScheduleslotsQuery: Get list of possible slots where a learning activity can be scheduled.
+// PostLearningScheduleslotsQuery calls the POST /api/v2/learning/scheduleslots/query endpoint.
+// Get list of possible slots where a learning activity can be scheduled.
 func PostLearningScheduleslotsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -873,7 +906,8 @@ func PostLearningScheduleslotsQuery(
 	return out, nil
 }
 
-// PostLearningScorm: Create a SCORM package upload request
+// PostLearningScorm calls the POST /api/v2/learning/scorm endpoint.
+// Create a SCORM package upload request
 func PostLearningScorm(
 	ctx context.Context,
 	c *client.Client,
@@ -889,7 +923,8 @@ func PostLearningScorm(
 	return out, nil
 }
 
-// PutLearningModule: Update a learning module
+// PutLearningModule calls the PUT /api/v2/learning/modules/{moduleId} endpoint.
+// Update a learning module
 //
 // This will update the name, description, completion time in days and inform steps for a learning module
 func PutLearningModule(
@@ -909,7 +944,8 @@ func PutLearningModule(
 	return out, nil
 }
 
-// PutLearningModulePreview: Update a learning module preview
+// PutLearningModulePreview calls the PUT /api/v2/learning/modules/{moduleId}/preview endpoint.
+// Update a learning module preview
 //
 // This will update a learning module preview
 func PutLearningModulePreview(
@@ -933,7 +969,8 @@ type PutLearningModuleRuleOptions struct {
 	Assign *bool
 }
 
-// PutLearningModuleRule: Update a learning module rule
+// PutLearningModuleRule calls the PUT /api/v2/learning/modules/{moduleId}/rule endpoint.
+// Update a learning module rule
 //
 // This will update a learning module rule with the specified fields.
 func PutLearningModuleRule(

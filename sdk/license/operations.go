@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetLicenseDefinition: Get PureCloud license definition.
+// GetLicenseDefinition calls the GET /api/v2/license/definitions/{licenseId} endpoint.
+// Get PureCloud license definition.
 func GetLicenseDefinition(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func GetLicenseDefinition(
 	return out, nil
 }
 
-// GetLicenseDefinitions: Get all PureCloud license definitions available for the organization.
+// GetLicenseDefinitions calls the GET /api/v2/license/definitions endpoint.
+// Get all PureCloud license definitions available for the organization.
 func GetLicenseDefinitions(
 	ctx context.Context,
 	c *client.Client,
@@ -41,7 +43,8 @@ func GetLicenseDefinitions(
 	return out, nil
 }
 
-// GetLicenseToggle: Deprecated - no alternative required. This operation will always return 'true' for requested toggles
+// GetLicenseToggle calls the GET /api/v2/license/toggles/{featureName} endpoint.
+// Deprecated - no alternative required. This operation will always return 'true' for requested toggles
 func GetLicenseToggle(
 	ctx context.Context,
 	c *client.Client,
@@ -58,7 +61,8 @@ func GetLicenseToggle(
 	return out, nil
 }
 
-// GetLicenseUser: Get licenses for specified user.
+// GetLicenseUser calls the GET /api/v2/license/users/{userId} endpoint.
+// Get licenses for specified user.
 func GetLicenseUser(
 	ctx context.Context,
 	c *client.Client,
@@ -80,7 +84,8 @@ type GetLicenseUsersOptions struct {
 	PageNumber *int
 }
 
-// GetLicenseUsers: Get a page of users and their licenses
+// GetLicenseUsers calls the GET /api/v2/license/users endpoint.
+// Get a page of users and their licenses
 //
 // Retrieve a page of users in an organization along with the licenses they possess.
 func GetLicenseUsers(
@@ -106,7 +111,8 @@ func GetLicenseUsers(
 	return out, nil
 }
 
-// PostLicenseInfer: Get a list of licenses inferred based on a list of roleIds
+// PostLicenseInfer calls the POST /api/v2/license/infer endpoint.
+// Get a list of licenses inferred based on a list of roleIds
 func PostLicenseInfer(
 	ctx context.Context,
 	c *client.Client,
@@ -122,7 +128,8 @@ func PostLicenseInfer(
 	return out, nil
 }
 
-// PostLicenseOrganization: Update the organization's license assignments in a batch.
+// PostLicenseOrganization calls the POST /api/v2/license/organization endpoint.
+// Update the organization's license assignments in a batch.
 func PostLicenseOrganization(
 	ctx context.Context,
 	c *client.Client,
@@ -138,7 +145,8 @@ func PostLicenseOrganization(
 	return out, nil
 }
 
-// PostLicenseToggle: Deprecated. No alternative required - this endpoint has no effect
+// PostLicenseToggle calls the POST /api/v2/license/toggles/{featureName} endpoint.
+// Deprecated. No alternative required - this endpoint has no effect
 func PostLicenseToggle(
 	ctx context.Context,
 	c *client.Client,
@@ -155,7 +163,8 @@ func PostLicenseToggle(
 	return out, nil
 }
 
-// PostLicenseUsers: Fetch user licenses in a batch.
+// PostLicenseUsers calls the POST /api/v2/license/users endpoint.
+// Fetch user licenses in a batch.
 func PostLicenseUsers(
 	ctx context.Context,
 	c *client.Client,

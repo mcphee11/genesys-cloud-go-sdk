@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteUserrecording: Delete a user recording.
+// DeleteUserrecording calls the DELETE /api/v2/userrecordings/{recordingId} endpoint.
+// Delete a user recording.
 func DeleteUserrecording(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ type GetUserrecordingOptions struct {
 	Expand []string
 }
 
-// GetUserrecording: Get a user recording.
+// GetUserrecording calls the GET /api/v2/userrecordings/{recordingId} endpoint.
+// Get a user recording.
 func GetUserrecording(
 	ctx context.Context,
 	c *client.Client,
@@ -55,7 +57,8 @@ type GetUserrecordingTranscodingOptions struct {
 	FormatId *string
 }
 
-// GetUserrecordingTranscoding: Download a user recording.
+// GetUserrecordingTranscoding calls the GET /api/v2/userrecordings/{recordingId}/transcoding endpoint.
+// Download a user recording.
 func GetUserrecordingTranscoding(
 	ctx context.Context,
 	c *client.Client,
@@ -84,7 +87,8 @@ type GetUserrecordingsOptions struct {
 	Expand     []string
 }
 
-// GetUserrecordings: Get a list of user recordings.
+// GetUserrecordings calls the GET /api/v2/userrecordings endpoint.
+// Get a list of user recordings.
 func GetUserrecordings(
 	ctx context.Context,
 	c *client.Client,
@@ -113,7 +117,8 @@ func GetUserrecordings(
 	return out, nil
 }
 
-// GetUserrecordingsSummary: Get user recording summary
+// GetUserrecordingsSummary calls the GET /api/v2/userrecordings/summary endpoint.
+// Get user recording summary
 func GetUserrecordingsSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -132,7 +137,8 @@ type PutUserrecordingOptions struct {
 	Expand []string
 }
 
-// PutUserrecording: Update a user recording.
+// PutUserrecording calls the PUT /api/v2/userrecordings/{recordingId} endpoint.
+// Update a user recording.
 func PutUserrecording(
 	ctx context.Context,
 	c *client.Client,

@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteAnalyticsActionsAggregatesJob: Delete/cancel an async request for action aggregates
+// DeleteAnalyticsActionsAggregatesJob calls the DELETE /api/v2/analytics/actions/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for action aggregates
 func DeleteAnalyticsActionsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteAnalyticsActionsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsAgentcopilotsAggregatesJob: Delete/cancel an async request for agent copilot aggregates
+// DeleteAnalyticsAgentcopilotsAggregatesJob calls the DELETE /api/v2/analytics/agentcopilots/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for agent copilot aggregates
 func DeleteAnalyticsAgentcopilotsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -35,7 +37,8 @@ func DeleteAnalyticsAgentcopilotsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsAgenticvirtualagentsAggregatesJob: Delete/cancel an async request for agentic virtual agent aggregates
+// DeleteAnalyticsAgenticvirtualagentsAggregatesJob calls the DELETE /api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for agentic virtual agent aggregates
 func DeleteAnalyticsAgenticvirtualagentsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -48,7 +51,8 @@ func DeleteAnalyticsAgenticvirtualagentsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsBotsAggregatesJob: Delete/cancel an async request for bot aggregates
+// DeleteAnalyticsBotsAggregatesJob calls the DELETE /api/v2/analytics/bots/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for bot aggregates
 func DeleteAnalyticsBotsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -61,7 +65,8 @@ func DeleteAnalyticsBotsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsCasemanagementAggregatesJob: Delete/cancel an async request for case management aggregates
+// DeleteAnalyticsCasemanagementAggregatesJob calls the DELETE /api/v2/analytics/casemanagement/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for case management aggregates
 func DeleteAnalyticsCasemanagementAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -74,7 +79,8 @@ func DeleteAnalyticsCasemanagementAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsConversationsAggregatesJob: Delete/cancel an async request for conversation aggregates
+// DeleteAnalyticsConversationsAggregatesJob calls the DELETE /api/v2/analytics/conversations/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for conversation aggregates
 func DeleteAnalyticsConversationsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -87,7 +93,8 @@ func DeleteAnalyticsConversationsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsConversationsDetailsJob: Delete/cancel an async details job
+// DeleteAnalyticsConversationsDetailsJob calls the DELETE /api/v2/analytics/conversations/details/jobs/{jobId} endpoint.
+// Delete/cancel an async details job
 func DeleteAnalyticsConversationsDetailsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -100,7 +107,8 @@ func DeleteAnalyticsConversationsDetailsJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsCopilotsAggregatesJob: Delete/cancel an async request for copilot aggregates
+// DeleteAnalyticsCopilotsAggregatesJob calls the DELETE /api/v2/analytics/copilots/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for copilot aggregates
 func DeleteAnalyticsCopilotsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -113,7 +121,8 @@ func DeleteAnalyticsCopilotsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsEvaluationsAggregatesJob: Delete/cancel an async request for evaluation aggregates
+// DeleteAnalyticsEvaluationsAggregatesJob calls the DELETE /api/v2/analytics/evaluations/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for evaluation aggregates
 func DeleteAnalyticsEvaluationsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -126,7 +135,8 @@ func DeleteAnalyticsEvaluationsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsFlowexecutionsAggregatesJob: Delete/cancel an async request for flow execution aggregates
+// DeleteAnalyticsFlowexecutionsAggregatesJob calls the DELETE /api/v2/analytics/flowexecutions/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for flow execution aggregates
 func DeleteAnalyticsFlowexecutionsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -139,7 +149,8 @@ func DeleteAnalyticsFlowexecutionsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsFlowsAggregatesJob: Delete/cancel an async request for flow aggregates
+// DeleteAnalyticsFlowsAggregatesJob calls the DELETE /api/v2/analytics/flows/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for flow aggregates
 func DeleteAnalyticsFlowsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -152,7 +163,8 @@ func DeleteAnalyticsFlowsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsJourneysAggregatesJob: Delete/cancel an async request for journey aggregates
+// DeleteAnalyticsJourneysAggregatesJob calls the DELETE /api/v2/analytics/journeys/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for journey aggregates
 func DeleteAnalyticsJourneysAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -165,7 +177,8 @@ func DeleteAnalyticsJourneysAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsKnowledgeAggregatesJob: Delete/cancel an async request for knowledge aggregates
+// DeleteAnalyticsKnowledgeAggregatesJob calls the DELETE /api/v2/analytics/knowledge/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for knowledge aggregates
 func DeleteAnalyticsKnowledgeAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -178,7 +191,8 @@ func DeleteAnalyticsKnowledgeAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsKpiattributionsAggregatesJob: Delete/cancel an async request for KPI attribution aggregates
+// DeleteAnalyticsKpiattributionsAggregatesJob calls the DELETE /api/v2/analytics/kpiattributions/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for KPI attribution aggregates
 func DeleteAnalyticsKpiattributionsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -191,7 +205,8 @@ func DeleteAnalyticsKpiattributionsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsResolutionsAggregatesJob: Delete/cancel an async request for resolution aggregates
+// DeleteAnalyticsResolutionsAggregatesJob calls the DELETE /api/v2/analytics/resolutions/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for resolution aggregates
 func DeleteAnalyticsResolutionsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -204,7 +219,8 @@ func DeleteAnalyticsResolutionsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsSummariesAggregatesJob: Delete/cancel an async request for summary aggregates
+// DeleteAnalyticsSummariesAggregatesJob calls the DELETE /api/v2/analytics/summaries/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for summary aggregates
 func DeleteAnalyticsSummariesAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -217,7 +233,8 @@ func DeleteAnalyticsSummariesAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsSurveysAggregatesJob: Delete/cancel an async request for survey aggregates
+// DeleteAnalyticsSurveysAggregatesJob calls the DELETE /api/v2/analytics/surveys/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for survey aggregates
 func DeleteAnalyticsSurveysAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -230,7 +247,8 @@ func DeleteAnalyticsSurveysAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsTaskmanagementAggregatesJob: Delete/cancel an async request for task management aggregates
+// DeleteAnalyticsTaskmanagementAggregatesJob calls the DELETE /api/v2/analytics/taskmanagement/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for task management aggregates
 func DeleteAnalyticsTaskmanagementAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -243,7 +261,8 @@ func DeleteAnalyticsTaskmanagementAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsTranscriptsAggregatesJob: Delete/cancel an async request for transcript aggregates
+// DeleteAnalyticsTranscriptsAggregatesJob calls the DELETE /api/v2/analytics/transcripts/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for transcript aggregates
 func DeleteAnalyticsTranscriptsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -256,7 +275,8 @@ func DeleteAnalyticsTranscriptsAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsUsersAggregatesJob: Delete/cancel an async request for user aggregates
+// DeleteAnalyticsUsersAggregatesJob calls the DELETE /api/v2/analytics/users/aggregates/jobs/{jobId} endpoint.
+// Delete/cancel an async request for user aggregates
 func DeleteAnalyticsUsersAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -269,7 +289,8 @@ func DeleteAnalyticsUsersAggregatesJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteAnalyticsUsersDetailsJob: Delete/cancel an async request
+// DeleteAnalyticsUsersDetailsJob calls the DELETE /api/v2/analytics/users/details/jobs/{jobId} endpoint.
+// Delete/cancel an async request
 func DeleteAnalyticsUsersDetailsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -282,7 +303,8 @@ func DeleteAnalyticsUsersDetailsJob(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetAnalyticsActionsAggregatesJob: Get status for async query for action aggregates
+// GetAnalyticsActionsAggregatesJob calls the GET /api/v2/analytics/actions/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for action aggregates
 func GetAnalyticsActionsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -303,7 +325,8 @@ type GetAnalyticsActionsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsActionsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsActionsAggregatesJobResults calls the GET /api/v2/analytics/actions/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsActionsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -326,7 +349,8 @@ func GetAnalyticsActionsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsAgentStatus: Get an agent and their active sessions by user ID
+// GetAnalyticsAgentStatus calls the GET /api/v2/analytics/agents/{userId}/status endpoint.
+// Get an agent and their active sessions by user ID
 func GetAnalyticsAgentStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -343,7 +367,8 @@ func GetAnalyticsAgentStatus(
 	return out, nil
 }
 
-// GetAnalyticsAgentcopilotsAggregatesJob: Get status for async query for agent copilot aggregates
+// GetAnalyticsAgentcopilotsAggregatesJob calls the GET /api/v2/analytics/agentcopilots/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for agent copilot aggregates
 func GetAnalyticsAgentcopilotsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -364,7 +389,8 @@ type GetAnalyticsAgentcopilotsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsAgentcopilotsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsAgentcopilotsAggregatesJobResults calls the GET /api/v2/analytics/agentcopilots/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsAgentcopilotsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -387,7 +413,8 @@ func GetAnalyticsAgentcopilotsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsAgenticvirtualagentsAggregatesJob: Get status for async query for agentic virtual agent aggregates
+// GetAnalyticsAgenticvirtualagentsAggregatesJob calls the GET /api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for agentic virtual agent aggregates
 func GetAnalyticsAgenticvirtualagentsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -408,7 +435,8 @@ type GetAnalyticsAgenticvirtualagentsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsAgenticvirtualagentsAggregatesJobResults: Fetch a page of results for an async agentic virtual agent aggregates query
+// GetAnalyticsAgenticvirtualagentsAggregatesJobResults calls the GET /api/v2/analytics/agenticvirtualagents/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async agentic virtual agent aggregates query
 func GetAnalyticsAgenticvirtualagentsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -441,7 +469,8 @@ type GetAnalyticsBotflowDivisionsReportingturnsOptions struct {
 	AskActionResults *string
 }
 
-// GetAnalyticsBotflowDivisionsReportingturns: Get Reporting Turns (division aware).
+// GetAnalyticsBotflowDivisionsReportingturns calls the GET /api/v2/analytics/botflows/{botFlowId}/divisions/reportingturns endpoint.
+// Get Reporting Turns (division aware).
 //
 // Returns the reporting turns for the specified flow, filtered by the clients divisions and grouped by session, in reverse chronological order from the date the session was created, with the reporting turns from the most recent session appearing at the start of the list. It is expected that the client will URL encode the request URI once only. For pagination, clients should keep sending requests using the value of 'nextUri' in the response, until it's no longer present, only then have all items have been returned. The 'nextUri' value in the response is already URL encoded (so it doesn't need to be encoded again). Note: resources returned by this endpoint are not persisted indefinitely, as they are deleted after approximately, but not before, 10 days.
 func GetAnalyticsBotflowDivisionsReportingturns(
@@ -494,7 +523,8 @@ type GetAnalyticsBotflowReportingturnsOptions struct {
 	AskActionResults *string
 }
 
-// GetAnalyticsBotflowReportingturns: Get Reporting Turns.
+// GetAnalyticsBotflowReportingturns calls the GET /api/v2/analytics/botflows/{botFlowId}/reportingturns endpoint.
+// Get Reporting Turns.
 //
 // Deprecated: Please use GET /analytics/botflows/{botFlowId}/divisions/reportingturns instead. Returns the reporting turns grouped by session, in reverse chronological order from the date the session was created, with the reporting turns from the most recent session appearing at the start of the list. It is expected that the client will URL encode the request URI once only. For pagination, clients should keep sending requests using the value of 'nextUri' in the response, until it's no longer present, only then have all items have been returned. The 'nextUri' value in the response is already URL encoded (so it doesn't need to be encoded again). Note: resources returned by this endpoint are not persisted indefinitely, as they are deleted after approximately, but not before, 10 days.
 //
@@ -547,7 +577,8 @@ type GetAnalyticsBotflowSessionsOptions struct {
 	EndLanguage         *string
 }
 
-// GetAnalyticsBotflowSessions: Get Bot Flow Sessions.
+// GetAnalyticsBotflowSessions calls the GET /api/v2/analytics/botflows/{botFlowId}/sessions endpoint.
+// Get Bot Flow Sessions.
 //
 // Returns the bot flow sessions in reverse chronological order from the date they were created. It is expected that the client will URL encode the request URI once only. For pagination, clients should keep sending requests using the value of 'nextUri' in the response, until it's no longer present, only then have all items have been returned. The 'nextUri' value in the response is already URL encoded (so it doesn't need to be encoded again). Note: resources returned by this endpoint are not persisted indefinitely, as they are deleted after approximately, but not before, 10 days.
 func GetAnalyticsBotflowSessions(
@@ -584,7 +615,8 @@ func GetAnalyticsBotflowSessions(
 	return out, nil
 }
 
-// GetAnalyticsBotsAggregatesJob: Get status for async query for bot aggregates
+// GetAnalyticsBotsAggregatesJob calls the GET /api/v2/analytics/bots/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for bot aggregates
 func GetAnalyticsBotsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -605,7 +637,8 @@ type GetAnalyticsBotsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsBotsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsBotsAggregatesJobResults calls the GET /api/v2/analytics/bots/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsBotsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -628,7 +661,8 @@ func GetAnalyticsBotsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsCasemanagementAggregatesJob: Get status for async query for case management aggregates
+// GetAnalyticsCasemanagementAggregatesJob calls the GET /api/v2/analytics/casemanagement/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for case management aggregates
 func GetAnalyticsCasemanagementAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -649,7 +683,8 @@ type GetAnalyticsCasemanagementAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsCasemanagementAggregatesJobResults: Fetch a page of results for an async case management query
+// GetAnalyticsCasemanagementAggregatesJobResults calls the GET /api/v2/analytics/casemanagement/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async case management query
 func GetAnalyticsCasemanagementAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -672,7 +707,8 @@ func GetAnalyticsCasemanagementAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsConversationDetails: Get a conversation by id
+// GetAnalyticsConversationDetails calls the GET /api/v2/analytics/conversations/{conversationId}/details endpoint.
+// Get a conversation by id
 func GetAnalyticsConversationDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -689,7 +725,8 @@ func GetAnalyticsConversationDetails(
 	return out, nil
 }
 
-// GetAnalyticsConversationsAggregatesJob: Get status for async query for conversation aggregates
+// GetAnalyticsConversationsAggregatesJob calls the GET /api/v2/analytics/conversations/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for conversation aggregates
 func GetAnalyticsConversationsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -710,7 +747,8 @@ type GetAnalyticsConversationsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsConversationsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsConversationsAggregatesJobResults calls the GET /api/v2/analytics/conversations/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsConversationsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -737,7 +775,8 @@ type GetAnalyticsConversationsDetailsOptions struct {
 	Id []string
 }
 
-// GetAnalyticsConversationsDetails: Gets multiple conversations by id
+// GetAnalyticsConversationsDetails calls the GET /api/v2/analytics/conversations/details endpoint.
+// Gets multiple conversations by id
 func GetAnalyticsConversationsDetails(
 	ctx context.Context,
 	c *client.Client,
@@ -760,7 +799,8 @@ func GetAnalyticsConversationsDetails(
 	return out, nil
 }
 
-// GetAnalyticsConversationsDetailsJob: Get status for async query for conversation details
+// GetAnalyticsConversationsDetailsJob calls the GET /api/v2/analytics/conversations/details/jobs/{jobId} endpoint.
+// Get status for async query for conversation details
 func GetAnalyticsConversationsDetailsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -782,7 +822,8 @@ type GetAnalyticsConversationsDetailsJobResultsOptions struct {
 	PageSize *int
 }
 
-// GetAnalyticsConversationsDetailsJobResults: Fetch a page of results for an async details job
+// GetAnalyticsConversationsDetailsJobResults calls the GET /api/v2/analytics/conversations/details/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async details job
 func GetAnalyticsConversationsDetailsJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -808,7 +849,8 @@ func GetAnalyticsConversationsDetailsJobResults(
 	return out, nil
 }
 
-// GetAnalyticsConversationsDetailsJobsAvailability: Lookup the datalake availability date and time
+// GetAnalyticsConversationsDetailsJobsAvailability calls the GET /api/v2/analytics/conversations/details/jobs/availability endpoint.
+// Lookup the datalake availability date and time
 func GetAnalyticsConversationsDetailsJobsAvailability(
 	ctx context.Context,
 	c *client.Client,
@@ -823,7 +865,8 @@ func GetAnalyticsConversationsDetailsJobsAvailability(
 	return out, nil
 }
 
-// GetAnalyticsCopilotsAggregatesJob: Get status for async query for copilot aggregates
+// GetAnalyticsCopilotsAggregatesJob calls the GET /api/v2/analytics/copilots/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for copilot aggregates
 func GetAnalyticsCopilotsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -844,7 +887,8 @@ type GetAnalyticsCopilotsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsCopilotsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsCopilotsAggregatesJobResults calls the GET /api/v2/analytics/copilots/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsCopilotsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -867,7 +911,8 @@ func GetAnalyticsCopilotsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsDataextractionDownload: Get analytics data warehouse file download
+// GetAnalyticsDataextractionDownload calls the GET /api/v2/analytics/dataextraction/downloads/{downloadId} endpoint.
+// Get analytics data warehouse file download
 func GetAnalyticsDataextractionDownload(
 	ctx context.Context,
 	c *client.Client,
@@ -889,7 +934,8 @@ type GetAnalyticsDataextractionDownloadsMetadataOptions struct {
 	DateEnd    *string
 }
 
-// GetAnalyticsDataextractionDownloadsMetadata: Get metadata on files available for extraction
+// GetAnalyticsDataextractionDownloadsMetadata calls the GET /api/v2/analytics/dataextraction/downloads/metadata endpoint.
+// Get metadata on files available for extraction
 func GetAnalyticsDataextractionDownloadsMetadata(
 	ctx context.Context,
 	c *client.Client,
@@ -925,7 +971,8 @@ func GetAnalyticsDataextractionDownloadsMetadata(
 	return out, nil
 }
 
-// GetAnalyticsDataretentionSettings: Get analytics data retention setting
+// GetAnalyticsDataretentionSettings calls the GET /api/v2/analytics/dataretention/settings endpoint.
+// Get analytics data retention setting
 func GetAnalyticsDataretentionSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -940,7 +987,8 @@ func GetAnalyticsDataretentionSettings(
 	return out, nil
 }
 
-// GetAnalyticsEvaluationsAggregatesJob: Get status for async query for evaluation aggregates
+// GetAnalyticsEvaluationsAggregatesJob calls the GET /api/v2/analytics/evaluations/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for evaluation aggregates
 func GetAnalyticsEvaluationsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -961,7 +1009,8 @@ type GetAnalyticsEvaluationsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsEvaluationsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsEvaluationsAggregatesJobResults calls the GET /api/v2/analytics/evaluations/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsEvaluationsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -984,7 +1033,8 @@ func GetAnalyticsEvaluationsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsFlowexecutionsAggregatesJob: Get status for async query for flow execution aggregates
+// GetAnalyticsFlowexecutionsAggregatesJob calls the GET /api/v2/analytics/flowexecutions/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for flow execution aggregates
 func GetAnalyticsFlowexecutionsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1005,7 +1055,8 @@ type GetAnalyticsFlowexecutionsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsFlowexecutionsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsFlowexecutionsAggregatesJobResults calls the GET /api/v2/analytics/flowexecutions/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsFlowexecutionsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1028,7 +1079,8 @@ func GetAnalyticsFlowexecutionsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsFlowsAggregatesJob: Get status for async query for Flow aggregates
+// GetAnalyticsFlowsAggregatesJob calls the GET /api/v2/analytics/flows/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for Flow aggregates
 func GetAnalyticsFlowsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1049,7 +1101,8 @@ type GetAnalyticsFlowsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsFlowsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsFlowsAggregatesJobResults calls the GET /api/v2/analytics/flows/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsFlowsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1072,7 +1125,8 @@ func GetAnalyticsFlowsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsJourneysAggregatesJob: Get status for async query for journey aggregates
+// GetAnalyticsJourneysAggregatesJob calls the GET /api/v2/analytics/journeys/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for journey aggregates
 func GetAnalyticsJourneysAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1093,7 +1147,8 @@ type GetAnalyticsJourneysAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsJourneysAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsJourneysAggregatesJobResults calls the GET /api/v2/analytics/journeys/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsJourneysAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1116,7 +1171,8 @@ func GetAnalyticsJourneysAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsKnowledgeAggregatesJob: Get status for async query for knowledge aggregates
+// GetAnalyticsKnowledgeAggregatesJob calls the GET /api/v2/analytics/knowledge/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for knowledge aggregates
 func GetAnalyticsKnowledgeAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1137,7 +1193,8 @@ type GetAnalyticsKnowledgeAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsKnowledgeAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsKnowledgeAggregatesJobResults calls the GET /api/v2/analytics/knowledge/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsKnowledgeAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1160,7 +1217,8 @@ func GetAnalyticsKnowledgeAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsKpiattributionsAggregatesJob: Get status for async query for KPI attribution aggregates
+// GetAnalyticsKpiattributionsAggregatesJob calls the GET /api/v2/analytics/kpiattributions/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for KPI attribution aggregates
 func GetAnalyticsKpiattributionsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1181,7 +1239,8 @@ type GetAnalyticsKpiattributionsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsKpiattributionsAggregatesJobResults: Fetch a page of results for an async KPI attribution aggregates query
+// GetAnalyticsKpiattributionsAggregatesJobResults calls the GET /api/v2/analytics/kpiattributions/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async KPI attribution aggregates query
 func GetAnalyticsKpiattributionsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1204,7 +1263,8 @@ func GetAnalyticsKpiattributionsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsReportingDashboardsUser: Get dashboards summary for a user
+// GetAnalyticsReportingDashboardsUser calls the GET /api/v2/analytics/reporting/dashboards/users/{userId} endpoint.
+// Get dashboards summary for a user
 func GetAnalyticsReportingDashboardsUser(
 	ctx context.Context,
 	c *client.Client,
@@ -1230,7 +1290,8 @@ type GetAnalyticsReportingDashboardsUsersOptions struct {
 	DeletedOnly *bool
 }
 
-// GetAnalyticsReportingDashboardsUsers: Get dashboards summary for users in a org
+// GetAnalyticsReportingDashboardsUsers calls the GET /api/v2/analytics/reporting/dashboards/users endpoint.
+// Get dashboards summary for users in a org
 func GetAnalyticsReportingDashboardsUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -1273,7 +1334,8 @@ type GetAnalyticsReportingExportsOptions struct {
 	PageSize   *int
 }
 
-// GetAnalyticsReportingExports: Get all view export requests for a user
+// GetAnalyticsReportingExports calls the GET /api/v2/analytics/reporting/exports endpoint.
+// Get all view export requests for a user
 func GetAnalyticsReportingExports(
 	ctx context.Context,
 	c *client.Client,
@@ -1297,7 +1359,8 @@ func GetAnalyticsReportingExports(
 	return out, nil
 }
 
-// GetAnalyticsReportingExportsMetadata: Get all export metadata
+// GetAnalyticsReportingExportsMetadata calls the GET /api/v2/analytics/reporting/exports/metadata endpoint.
+// Get all export metadata
 func GetAnalyticsReportingExportsMetadata(
 	ctx context.Context,
 	c *client.Client,
@@ -1312,7 +1375,8 @@ func GetAnalyticsReportingExportsMetadata(
 	return out, nil
 }
 
-// GetAnalyticsReportingSettings: Get AnalyticsReportingSettings for an organization
+// GetAnalyticsReportingSettings calls the GET /api/v2/analytics/reporting/settings endpoint.
+// Get AnalyticsReportingSettings for an organization
 func GetAnalyticsReportingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1335,7 +1399,8 @@ type GetAnalyticsReportingSettingsDashboardsQueryOptions struct {
 	PageSize       *int
 }
 
-// GetAnalyticsReportingSettingsDashboardsQuery: Get list of dashboard configurations
+// GetAnalyticsReportingSettingsDashboardsQuery calls the GET /api/v2/analytics/reporting/settings/dashboards/query endpoint.
+// Get list of dashboard configurations
 func GetAnalyticsReportingSettingsDashboardsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1386,7 +1451,8 @@ type GetAnalyticsReportingSettingsUserDashboardsOptions struct {
 	Name         *string
 }
 
-// GetAnalyticsReportingSettingsUserDashboards: Get list of dashboards for an user
+// GetAnalyticsReportingSettingsUserDashboards calls the GET /api/v2/analytics/reporting/settings/users/{userId}/dashboards endpoint.
+// Get list of dashboards for an user
 func GetAnalyticsReportingSettingsUserDashboards(
 	ctx context.Context,
 	c *client.Client,
@@ -1427,7 +1493,8 @@ func GetAnalyticsReportingSettingsUserDashboards(
 	return out, nil
 }
 
-// GetAnalyticsResolutionsAggregatesJob: Get status for async query for resolution aggregates
+// GetAnalyticsResolutionsAggregatesJob calls the GET /api/v2/analytics/resolutions/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for resolution aggregates
 func GetAnalyticsResolutionsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1448,7 +1515,8 @@ type GetAnalyticsResolutionsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsResolutionsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsResolutionsAggregatesJobResults calls the GET /api/v2/analytics/resolutions/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsResolutionsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1471,7 +1539,8 @@ func GetAnalyticsResolutionsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsSummariesAggregatesJob: Get status for async query for summary aggregates
+// GetAnalyticsSummariesAggregatesJob calls the GET /api/v2/analytics/summaries/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for summary aggregates
 func GetAnalyticsSummariesAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1492,7 +1561,8 @@ type GetAnalyticsSummariesAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsSummariesAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsSummariesAggregatesJobResults calls the GET /api/v2/analytics/summaries/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsSummariesAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1515,7 +1585,8 @@ func GetAnalyticsSummariesAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsSurveysAggregatesJob: Get status for async query for survey aggregates
+// GetAnalyticsSurveysAggregatesJob calls the GET /api/v2/analytics/surveys/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for survey aggregates
 func GetAnalyticsSurveysAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1536,7 +1607,8 @@ type GetAnalyticsSurveysAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsSurveysAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsSurveysAggregatesJobResults calls the GET /api/v2/analytics/surveys/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsSurveysAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1559,7 +1631,8 @@ func GetAnalyticsSurveysAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsTaskmanagementAggregatesJob: Get status for async query for task management aggregates
+// GetAnalyticsTaskmanagementAggregatesJob calls the GET /api/v2/analytics/taskmanagement/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for task management aggregates
 func GetAnalyticsTaskmanagementAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1580,7 +1653,8 @@ type GetAnalyticsTaskmanagementAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsTaskmanagementAggregatesJobResults: Fetch a page of results for an async task management query
+// GetAnalyticsTaskmanagementAggregatesJobResults calls the GET /api/v2/analytics/taskmanagement/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async task management query
 func GetAnalyticsTaskmanagementAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1603,7 +1677,8 @@ func GetAnalyticsTaskmanagementAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsTranscriptsAggregatesJob: Get status for async query for transcript aggregates
+// GetAnalyticsTranscriptsAggregatesJob calls the GET /api/v2/analytics/transcripts/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for transcript aggregates
 func GetAnalyticsTranscriptsAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1624,7 +1699,8 @@ type GetAnalyticsTranscriptsAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsTranscriptsAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsTranscriptsAggregatesJobResults calls the GET /api/v2/analytics/transcripts/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsTranscriptsAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1647,7 +1723,8 @@ func GetAnalyticsTranscriptsAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsUsersAggregatesJob: Get status for async query for user aggregates
+// GetAnalyticsUsersAggregatesJob calls the GET /api/v2/analytics/users/aggregates/jobs/{jobId} endpoint.
+// Get status for async query for user aggregates
 func GetAnalyticsUsersAggregatesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1668,7 +1745,8 @@ type GetAnalyticsUsersAggregatesJobResultsOptions struct {
 	Cursor *string
 }
 
-// GetAnalyticsUsersAggregatesJobResults: Fetch a page of results for an async aggregates query
+// GetAnalyticsUsersAggregatesJobResults calls the GET /api/v2/analytics/users/aggregates/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async aggregates query
 func GetAnalyticsUsersAggregatesJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1691,7 +1769,8 @@ func GetAnalyticsUsersAggregatesJobResults(
 	return out, nil
 }
 
-// GetAnalyticsUsersDetailsJob: Get status for async query for user details
+// GetAnalyticsUsersDetailsJob calls the GET /api/v2/analytics/users/details/jobs/{jobId} endpoint.
+// Get status for async query for user details
 func GetAnalyticsUsersDetailsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1713,7 +1792,8 @@ type GetAnalyticsUsersDetailsJobResultsOptions struct {
 	PageSize *int
 }
 
-// GetAnalyticsUsersDetailsJobResults: Fetch a page of results for an async query
+// GetAnalyticsUsersDetailsJobResults calls the GET /api/v2/analytics/users/details/jobs/{jobId}/results endpoint.
+// Fetch a page of results for an async query
 func GetAnalyticsUsersDetailsJobResults(
 	ctx context.Context,
 	c *client.Client,
@@ -1739,7 +1819,8 @@ func GetAnalyticsUsersDetailsJobResults(
 	return out, nil
 }
 
-// GetAnalyticsUsersDetailsJobsAvailability: Lookup the datalake availability date and time
+// GetAnalyticsUsersDetailsJobsAvailability calls the GET /api/v2/analytics/users/details/jobs/availability endpoint.
+// Lookup the datalake availability date and time
 func GetAnalyticsUsersDetailsJobsAvailability(
 	ctx context.Context,
 	c *client.Client,
@@ -1754,7 +1835,8 @@ func GetAnalyticsUsersDetailsJobsAvailability(
 	return out, nil
 }
 
-// PatchAnalyticsReportingSettings: Patch AnalyticsReportingSettings values for an organization
+// PatchAnalyticsReportingSettings calls the PATCH /api/v2/analytics/reporting/settings endpoint.
+// Patch AnalyticsReportingSettings values for an organization
 func PatchAnalyticsReportingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1770,7 +1852,8 @@ func PatchAnalyticsReportingSettings(
 	return out, nil
 }
 
-// PostAnalyticsActionsAggregatesJobs: Query for action aggregates asynchronously
+// PostAnalyticsActionsAggregatesJobs calls the POST /api/v2/analytics/actions/aggregates/jobs endpoint.
+// Query for action aggregates asynchronously
 func PostAnalyticsActionsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1786,7 +1869,8 @@ func PostAnalyticsActionsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsActionsAggregatesQuery: Query for action aggregates
+// PostAnalyticsActionsAggregatesQuery calls the POST /api/v2/analytics/actions/aggregates/query endpoint.
+// Query for action aggregates
 func PostAnalyticsActionsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1802,7 +1886,8 @@ func PostAnalyticsActionsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsAgentcopilotsAggregatesJobs: Query for agent copilot aggregates asynchronously
+// PostAnalyticsAgentcopilotsAggregatesJobs calls the POST /api/v2/analytics/agentcopilots/aggregates/jobs endpoint.
+// Query for agent copilot aggregates asynchronously
 func PostAnalyticsAgentcopilotsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1818,7 +1903,8 @@ func PostAnalyticsAgentcopilotsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsAgentcopilotsAggregatesQuery: Query for agent copilot aggregates
+// PostAnalyticsAgentcopilotsAggregatesQuery calls the POST /api/v2/analytics/agentcopilots/aggregates/query endpoint.
+// Query for agent copilot aggregates
 func PostAnalyticsAgentcopilotsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1834,7 +1920,8 @@ func PostAnalyticsAgentcopilotsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsAgenticvirtualagentsAggregatesJobs: Query for agentic virtual agent aggregates asynchronously
+// PostAnalyticsAgenticvirtualagentsAggregatesJobs calls the POST /api/v2/analytics/agenticvirtualagents/aggregates/jobs endpoint.
+// Query for agentic virtual agent aggregates asynchronously
 func PostAnalyticsAgenticvirtualagentsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1850,7 +1937,8 @@ func PostAnalyticsAgenticvirtualagentsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsAgenticvirtualagentsAggregatesQuery: Query for agentic virtual agent aggregates
+// PostAnalyticsAgenticvirtualagentsAggregatesQuery calls the POST /api/v2/analytics/agenticvirtualagents/aggregates/query endpoint.
+// Query for agentic virtual agent aggregates
 func PostAnalyticsAgenticvirtualagentsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1870,7 +1958,8 @@ type PostAnalyticsAgentsStatusCountsOptions struct {
 	GroupBy []string
 }
 
-// PostAnalyticsAgentsStatusCounts: Count agents by different groupings
+// PostAnalyticsAgentsStatusCounts calls the POST /api/v2/analytics/agents/status/counts endpoint.
+// Count agents by different groupings
 func PostAnalyticsAgentsStatusCounts(
 	ctx context.Context,
 	c *client.Client,
@@ -1894,7 +1983,8 @@ func PostAnalyticsAgentsStatusCounts(
 	return out, nil
 }
 
-// PostAnalyticsAgentsStatusQuery: Retrieve the top 50 agents matching the query filters
+// PostAnalyticsAgentsStatusQuery calls the POST /api/v2/analytics/agents/status/query endpoint.
+// Retrieve the top 50 agents matching the query filters
 func PostAnalyticsAgentsStatusQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1910,7 +2000,8 @@ func PostAnalyticsAgentsStatusQuery(
 	return out, nil
 }
 
-// PostAnalyticsBotsAggregatesJobs: Query for bot aggregates asynchronously
+// PostAnalyticsBotsAggregatesJobs calls the POST /api/v2/analytics/bots/aggregates/jobs endpoint.
+// Query for bot aggregates asynchronously
 func PostAnalyticsBotsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1926,7 +2017,8 @@ func PostAnalyticsBotsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsBotsAggregatesQuery: Query for bot aggregates
+// PostAnalyticsBotsAggregatesQuery calls the POST /api/v2/analytics/bots/aggregates/query endpoint.
+// Query for bot aggregates
 func PostAnalyticsBotsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1942,7 +2034,8 @@ func PostAnalyticsBotsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsCasemanagementAggregatesJobs: Query for case management aggregates asynchronously
+// PostAnalyticsCasemanagementAggregatesJobs calls the POST /api/v2/analytics/casemanagement/aggregates/jobs endpoint.
+// Query for case management aggregates asynchronously
 func PostAnalyticsCasemanagementAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1958,7 +2051,8 @@ func PostAnalyticsCasemanagementAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsCasemanagementAggregatesQuery: Query for case management aggregates
+// PostAnalyticsCasemanagementAggregatesQuery calls the POST /api/v2/analytics/casemanagement/aggregates/query endpoint.
+// Query for case management aggregates
 func PostAnalyticsCasemanagementAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1974,7 +2068,8 @@ func PostAnalyticsCasemanagementAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsConversationDetailsProperties: Index conversation properties
+// PostAnalyticsConversationDetailsProperties calls the POST /api/v2/analytics/conversations/{conversationId}/details/properties endpoint.
+// Index conversation properties
 func PostAnalyticsConversationDetailsProperties(
 	ctx context.Context,
 	c *client.Client,
@@ -1997,7 +2092,8 @@ type PostAnalyticsConversationsActivityQueryOptions struct {
 	PageNumber *int
 }
 
-// PostAnalyticsConversationsActivityQuery: Query for conversation activity observations
+// PostAnalyticsConversationsActivityQuery calls the POST /api/v2/analytics/conversations/activity/query endpoint.
+// Query for conversation activity observations
 func PostAnalyticsConversationsActivityQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2022,7 +2118,8 @@ func PostAnalyticsConversationsActivityQuery(
 	return out, nil
 }
 
-// PostAnalyticsConversationsAggregatesJobs: Query for conversation aggregates asynchronously
+// PostAnalyticsConversationsAggregatesJobs calls the POST /api/v2/analytics/conversations/aggregates/jobs endpoint.
+// Query for conversation aggregates asynchronously
 func PostAnalyticsConversationsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2038,7 +2135,8 @@ func PostAnalyticsConversationsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsConversationsAggregatesQuery: Query for conversation aggregates
+// PostAnalyticsConversationsAggregatesQuery calls the POST /api/v2/analytics/conversations/aggregates/query endpoint.
+// Query for conversation aggregates
 func PostAnalyticsConversationsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2054,7 +2152,8 @@ func PostAnalyticsConversationsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsConversationsDetailsJobs: Query for conversation details asynchronously
+// PostAnalyticsConversationsDetailsJobs calls the POST /api/v2/analytics/conversations/details/jobs endpoint.
+// Query for conversation details asynchronously
 func PostAnalyticsConversationsDetailsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2070,7 +2169,8 @@ func PostAnalyticsConversationsDetailsJobs(
 	return out, nil
 }
 
-// PostAnalyticsConversationsDetailsQuery: Query for conversation details
+// PostAnalyticsConversationsDetailsQuery calls the POST /api/v2/analytics/conversations/details/query endpoint.
+// Query for conversation details
 func PostAnalyticsConversationsDetailsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2086,7 +2186,8 @@ func PostAnalyticsConversationsDetailsQuery(
 	return out, nil
 }
 
-// PostAnalyticsCopilotsAggregatesJobs: Query for copilot aggregates asynchronously
+// PostAnalyticsCopilotsAggregatesJobs calls the POST /api/v2/analytics/copilots/aggregates/jobs endpoint.
+// Query for copilot aggregates asynchronously
 func PostAnalyticsCopilotsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2102,7 +2203,8 @@ func PostAnalyticsCopilotsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsCopilotsAggregatesQuery: Query for copilot aggregates
+// PostAnalyticsCopilotsAggregatesQuery calls the POST /api/v2/analytics/copilots/aggregates/query endpoint.
+// Query for copilot aggregates
 func PostAnalyticsCopilotsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2118,7 +2220,8 @@ func PostAnalyticsCopilotsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsDataextractionDownloadsBulk: Get download URLs for analytics data warehouse files
+// PostAnalyticsDataextractionDownloadsBulk calls the POST /api/v2/analytics/dataextraction/downloads/bulk endpoint.
+// Get download URLs for analytics data warehouse files
 func PostAnalyticsDataextractionDownloadsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -2134,7 +2237,8 @@ func PostAnalyticsDataextractionDownloadsBulk(
 	return out, nil
 }
 
-// PostAnalyticsEvaluationsAggregatesJobs: Query for evaluation aggregates asynchronously
+// PostAnalyticsEvaluationsAggregatesJobs calls the POST /api/v2/analytics/evaluations/aggregates/jobs endpoint.
+// Query for evaluation aggregates asynchronously
 func PostAnalyticsEvaluationsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2150,7 +2254,8 @@ func PostAnalyticsEvaluationsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsEvaluationsAggregatesQuery: Query for evaluation aggregates
+// PostAnalyticsEvaluationsAggregatesQuery calls the POST /api/v2/analytics/evaluations/aggregates/query endpoint.
+// Query for evaluation aggregates
 func PostAnalyticsEvaluationsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2166,7 +2271,8 @@ func PostAnalyticsEvaluationsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsFlowexecutionsAggregatesJobs: Query for flow execution aggregates asynchronously
+// PostAnalyticsFlowexecutionsAggregatesJobs calls the POST /api/v2/analytics/flowexecutions/aggregates/jobs endpoint.
+// Query for flow execution aggregates asynchronously
 func PostAnalyticsFlowexecutionsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2182,7 +2288,8 @@ func PostAnalyticsFlowexecutionsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsFlowexecutionsAggregatesQuery: Query for flow execution aggregates
+// PostAnalyticsFlowexecutionsAggregatesQuery calls the POST /api/v2/analytics/flowexecutions/aggregates/query endpoint.
+// Query for flow execution aggregates
 func PostAnalyticsFlowexecutionsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2203,7 +2310,8 @@ type PostAnalyticsFlowsActivityQueryOptions struct {
 	PageNumber *int
 }
 
-// PostAnalyticsFlowsActivityQuery: Query for flow activity observations
+// PostAnalyticsFlowsActivityQuery calls the POST /api/v2/analytics/flows/activity/query endpoint.
+// Query for flow activity observations
 func PostAnalyticsFlowsActivityQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2228,7 +2336,8 @@ func PostAnalyticsFlowsActivityQuery(
 	return out, nil
 }
 
-// PostAnalyticsFlowsAggregatesJobs: Query for flow aggregates asynchronously
+// PostAnalyticsFlowsAggregatesJobs calls the POST /api/v2/analytics/flows/aggregates/jobs endpoint.
+// Query for flow aggregates asynchronously
 func PostAnalyticsFlowsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2244,7 +2353,8 @@ func PostAnalyticsFlowsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsFlowsAggregatesQuery: Query for flow aggregates
+// PostAnalyticsFlowsAggregatesQuery calls the POST /api/v2/analytics/flows/aggregates/query endpoint.
+// Query for flow aggregates
 func PostAnalyticsFlowsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2260,7 +2370,8 @@ func PostAnalyticsFlowsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsFlowsObservationsQuery: Query for flow observations
+// PostAnalyticsFlowsObservationsQuery calls the POST /api/v2/analytics/flows/observations/query endpoint.
+// Query for flow observations
 func PostAnalyticsFlowsObservationsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2276,7 +2387,8 @@ func PostAnalyticsFlowsObservationsQuery(
 	return out, nil
 }
 
-// PostAnalyticsJourneysAggregatesJobs: Query for journey aggregates asynchronously
+// PostAnalyticsJourneysAggregatesJobs calls the POST /api/v2/analytics/journeys/aggregates/jobs endpoint.
+// Query for journey aggregates asynchronously
 func PostAnalyticsJourneysAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2292,7 +2404,8 @@ func PostAnalyticsJourneysAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsJourneysAggregatesQuery: Query for journey aggregates
+// PostAnalyticsJourneysAggregatesQuery calls the POST /api/v2/analytics/journeys/aggregates/query endpoint.
+// Query for journey aggregates
 func PostAnalyticsJourneysAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2308,7 +2421,8 @@ func PostAnalyticsJourneysAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsKnowledgeAggregatesJobs: Query for knowledge aggregates asynchronously
+// PostAnalyticsKnowledgeAggregatesJobs calls the POST /api/v2/analytics/knowledge/aggregates/jobs endpoint.
+// Query for knowledge aggregates asynchronously
 func PostAnalyticsKnowledgeAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2324,7 +2438,8 @@ func PostAnalyticsKnowledgeAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsKnowledgeAggregatesQuery: Query for knowledge aggregates
+// PostAnalyticsKnowledgeAggregatesQuery calls the POST /api/v2/analytics/knowledge/aggregates/query endpoint.
+// Query for knowledge aggregates
 func PostAnalyticsKnowledgeAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2340,7 +2455,8 @@ func PostAnalyticsKnowledgeAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsKpiattributionsAggregatesJobs: Query for KPI attribution aggregates asynchronously
+// PostAnalyticsKpiattributionsAggregatesJobs calls the POST /api/v2/analytics/kpiattributions/aggregates/jobs endpoint.
+// Query for KPI attribution aggregates asynchronously
 func PostAnalyticsKpiattributionsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2356,7 +2472,8 @@ func PostAnalyticsKpiattributionsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsKpiattributionsAggregatesQuery: Query for KPI attribution aggregates
+// PostAnalyticsKpiattributionsAggregatesQuery calls the POST /api/v2/analytics/kpiattributions/aggregates/query endpoint.
+// Query for KPI attribution aggregates
 func PostAnalyticsKpiattributionsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2372,7 +2489,8 @@ func PostAnalyticsKpiattributionsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsQueuesObservationsQuery: Query for queue observations
+// PostAnalyticsQueuesObservationsQuery calls the POST /api/v2/analytics/queues/observations/query endpoint.
+// Query for queue observations
 func PostAnalyticsQueuesObservationsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2388,7 +2506,8 @@ func PostAnalyticsQueuesObservationsQuery(
 	return out, nil
 }
 
-// PostAnalyticsRatelimitsAggregatesQuery: Query for limits rate limit aggregates. Data populated when limits reach 90% of the maximum. Not a source of truth for limits hit but a best effort estimate.
+// PostAnalyticsRatelimitsAggregatesQuery calls the POST /api/v2/analytics/ratelimits/aggregates/query endpoint.
+// Query for limits rate limit aggregates. Data populated when limits reach 90% of the maximum. Not a source of truth for limits hit but a best effort estimate.
 //
 // The 'max' property can be used to determine estimated rate limit value hit. See https://developer.genesys.cloud/organization/organization/limits#available-limits for limits that are trackable (Operational Events Enabled).
 func PostAnalyticsRatelimitsAggregatesQuery(
@@ -2406,7 +2525,8 @@ func PostAnalyticsRatelimitsAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsReportingDashboardsUsersBulkRemove: Bulk soft delete dashboards owned by other user(s)
+// PostAnalyticsReportingDashboardsUsersBulkRemove calls the POST /api/v2/analytics/reporting/dashboards/users/bulk/remove endpoint.
+// Bulk soft delete dashboards owned by other user(s)
 func PostAnalyticsReportingDashboardsUsersBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -2418,7 +2538,8 @@ func PostAnalyticsReportingDashboardsUsersBulkRemove(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostAnalyticsReportingExports: Generate a view export request
+// PostAnalyticsReportingExports calls the POST /api/v2/analytics/reporting/exports endpoint.
+// Generate a view export request
 //
 // This API creates a reporting export but the desired way to export analytics data is to use the analytics query APIs instead
 func PostAnalyticsReportingExports(
@@ -2436,7 +2557,8 @@ func PostAnalyticsReportingExports(
 	return out, nil
 }
 
-// PostAnalyticsReportingSettingsDashboardsBulkRemove: Bulk soft delete dashboard configurations
+// PostAnalyticsReportingSettingsDashboardsBulkRemove calls the POST /api/v2/analytics/reporting/settings/dashboards/bulk/remove endpoint.
+// Bulk soft delete dashboard configurations
 func PostAnalyticsReportingSettingsDashboardsBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -2448,7 +2570,8 @@ func PostAnalyticsReportingSettingsDashboardsBulkRemove(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostAnalyticsReportingSettingsDashboardsQuery: Query dashboard configurations
+// PostAnalyticsReportingSettingsDashboardsQuery calls the POST /api/v2/analytics/reporting/settings/dashboards/query endpoint.
+// Query dashboard configurations
 func PostAnalyticsReportingSettingsDashboardsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2464,7 +2587,8 @@ func PostAnalyticsReportingSettingsDashboardsQuery(
 	return out, nil
 }
 
-// PostAnalyticsResolutionsAggregatesJobs: Query for resolution aggregates asynchronously
+// PostAnalyticsResolutionsAggregatesJobs calls the POST /api/v2/analytics/resolutions/aggregates/jobs endpoint.
+// Query for resolution aggregates asynchronously
 func PostAnalyticsResolutionsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2480,7 +2604,8 @@ func PostAnalyticsResolutionsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsResolutionsAggregatesQuery: Query for resolution aggregates
+// PostAnalyticsResolutionsAggregatesQuery calls the POST /api/v2/analytics/resolutions/aggregates/query endpoint.
+// Query for resolution aggregates
 func PostAnalyticsResolutionsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2501,7 +2626,8 @@ type PostAnalyticsRoutingActivityQueryOptions struct {
 	PageNumber *int
 }
 
-// PostAnalyticsRoutingActivityQuery: Query for user activity observations
+// PostAnalyticsRoutingActivityQuery calls the POST /api/v2/analytics/routing/activity/query endpoint.
+// Query for user activity observations
 func PostAnalyticsRoutingActivityQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2526,7 +2652,8 @@ func PostAnalyticsRoutingActivityQuery(
 	return out, nil
 }
 
-// PostAnalyticsSummariesAggregatesJobs: Query for summary aggregates asynchronously
+// PostAnalyticsSummariesAggregatesJobs calls the POST /api/v2/analytics/summaries/aggregates/jobs endpoint.
+// Query for summary aggregates asynchronously
 func PostAnalyticsSummariesAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2542,7 +2669,8 @@ func PostAnalyticsSummariesAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsSummariesAggregatesQuery: Query for summary aggregates
+// PostAnalyticsSummariesAggregatesQuery calls the POST /api/v2/analytics/summaries/aggregates/query endpoint.
+// Query for summary aggregates
 func PostAnalyticsSummariesAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2558,7 +2686,8 @@ func PostAnalyticsSummariesAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsSurveysAggregatesJobs: Query for survey aggregates asynchronously
+// PostAnalyticsSurveysAggregatesJobs calls the POST /api/v2/analytics/surveys/aggregates/jobs endpoint.
+// Query for survey aggregates asynchronously
 func PostAnalyticsSurveysAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2574,7 +2703,8 @@ func PostAnalyticsSurveysAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsSurveysAggregatesQuery: Query for survey aggregates
+// PostAnalyticsSurveysAggregatesQuery calls the POST /api/v2/analytics/surveys/aggregates/query endpoint.
+// Query for survey aggregates
 func PostAnalyticsSurveysAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2590,7 +2720,8 @@ func PostAnalyticsSurveysAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsTaskmanagementAggregatesJobs: Query for task management aggregates asynchronously
+// PostAnalyticsTaskmanagementAggregatesJobs calls the POST /api/v2/analytics/taskmanagement/aggregates/jobs endpoint.
+// Query for task management aggregates asynchronously
 func PostAnalyticsTaskmanagementAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2606,7 +2737,8 @@ func PostAnalyticsTaskmanagementAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsTaskmanagementAggregatesQuery: Query for task management aggregates
+// PostAnalyticsTaskmanagementAggregatesQuery calls the POST /api/v2/analytics/taskmanagement/aggregates/query endpoint.
+// Query for task management aggregates
 func PostAnalyticsTaskmanagementAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2627,7 +2759,8 @@ type PostAnalyticsTaskmanagementMetricsQueryOptions struct {
 	PageSize *int
 }
 
-// PostAnalyticsTaskmanagementMetricsQuery: Query for task management observations
+// PostAnalyticsTaskmanagementMetricsQuery calls the POST /api/v2/analytics/taskmanagement/metrics/query endpoint.
+// Query for task management observations
 func PostAnalyticsTaskmanagementMetricsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2657,7 +2790,8 @@ type PostAnalyticsTeamsActivityQueryOptions struct {
 	PageNumber *int
 }
 
-// PostAnalyticsTeamsActivityQuery: Query for team activity observations
+// PostAnalyticsTeamsActivityQuery calls the POST /api/v2/analytics/teams/activity/query endpoint.
+// Query for team activity observations
 func PostAnalyticsTeamsActivityQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2682,7 +2816,8 @@ func PostAnalyticsTeamsActivityQuery(
 	return out, nil
 }
 
-// PostAnalyticsTranscriptsAggregatesJobs: Query for transcript aggregates asynchronously
+// PostAnalyticsTranscriptsAggregatesJobs calls the POST /api/v2/analytics/transcripts/aggregates/jobs endpoint.
+// Query for transcript aggregates asynchronously
 func PostAnalyticsTranscriptsAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2698,7 +2833,8 @@ func PostAnalyticsTranscriptsAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsTranscriptsAggregatesQuery: Query for transcript aggregates
+// PostAnalyticsTranscriptsAggregatesQuery calls the POST /api/v2/analytics/transcripts/aggregates/query endpoint.
+// Query for transcript aggregates
 func PostAnalyticsTranscriptsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2719,7 +2855,8 @@ type PostAnalyticsUsersActivityQueryOptions struct {
 	PageNumber *int
 }
 
-// PostAnalyticsUsersActivityQuery: Query for user activity observations
+// PostAnalyticsUsersActivityQuery calls the POST /api/v2/analytics/users/activity/query endpoint.
+// Query for user activity observations
 func PostAnalyticsUsersActivityQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2744,7 +2881,8 @@ func PostAnalyticsUsersActivityQuery(
 	return out, nil
 }
 
-// PostAnalyticsUsersAggregatesJobs: Query for user aggregates asynchronously
+// PostAnalyticsUsersAggregatesJobs calls the POST /api/v2/analytics/users/aggregates/jobs endpoint.
+// Query for user aggregates asynchronously
 func PostAnalyticsUsersAggregatesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2760,7 +2898,8 @@ func PostAnalyticsUsersAggregatesJobs(
 	return out, nil
 }
 
-// PostAnalyticsUsersAggregatesQuery: Query for user aggregates
+// PostAnalyticsUsersAggregatesQuery calls the POST /api/v2/analytics/users/aggregates/query endpoint.
+// Query for user aggregates
 func PostAnalyticsUsersAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2776,7 +2915,8 @@ func PostAnalyticsUsersAggregatesQuery(
 	return out, nil
 }
 
-// PostAnalyticsUsersDetailsJobs: Query for user details asynchronously
+// PostAnalyticsUsersDetailsJobs calls the POST /api/v2/analytics/users/details/jobs endpoint.
+// Query for user details asynchronously
 func PostAnalyticsUsersDetailsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2792,7 +2932,8 @@ func PostAnalyticsUsersDetailsJobs(
 	return out, nil
 }
 
-// PostAnalyticsUsersDetailsQuery: Query for user details
+// PostAnalyticsUsersDetailsQuery calls the POST /api/v2/analytics/users/details/query endpoint.
+// Query for user details
 func PostAnalyticsUsersDetailsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2808,7 +2949,8 @@ func PostAnalyticsUsersDetailsQuery(
 	return out, nil
 }
 
-// PostAnalyticsUsersObservationsQuery: Query for user observations
+// PostAnalyticsUsersObservationsQuery calls the POST /api/v2/analytics/users/observations/query endpoint.
+// Query for user observations
 func PostAnalyticsUsersObservationsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2824,7 +2966,8 @@ func PostAnalyticsUsersObservationsQuery(
 	return out, nil
 }
 
-// PutAnalyticsDataretentionSettings: Update analytics data retention setting
+// PutAnalyticsDataretentionSettings calls the PUT /api/v2/analytics/dataretention/settings endpoint.
+// Update analytics data retention setting
 func PutAnalyticsDataretentionSettings(
 	ctx context.Context,
 	c *client.Client,

@@ -7,7 +7,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetCarrierservicesIntegrationsEmergencylocationsMe: Get location for the logged in user
+// GetCarrierservicesIntegrationsEmergencylocationsMe calls the GET /api/v2/carrierservices/integrations/emergencylocations/me endpoint.
+// Get location for the logged in user
 func GetCarrierservicesIntegrationsEmergencylocationsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func GetCarrierservicesIntegrationsEmergencylocationsMe(
 	return out, nil
 }
 
-// PostCarrierservicesIntegrationsEmergencylocationsMe: Set current location for the logged in user
+// PostCarrierservicesIntegrationsEmergencylocationsMe calls the POST /api/v2/carrierservices/integrations/emergencylocations/me endpoint.
+// Set current location for the logged in user
 func PostCarrierservicesIntegrationsEmergencylocationsMe(
 	ctx context.Context,
 	c *client.Client,

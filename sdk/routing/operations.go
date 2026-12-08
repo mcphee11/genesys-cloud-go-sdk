@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteRoutingAssessment: Delete single benefit assessment.
+// DeleteRoutingAssessment calls the DELETE /api/v2/routing/assessments/{assessmentId} endpoint.
+// Delete single benefit assessment.
 func DeleteRoutingAssessment(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteRoutingAssessment(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingDirectroutingbackupSettingsMe: Delete the user's Direct Routing Backup settings and revert to the Direct Routing Queue default.
+// DeleteRoutingDirectroutingbackupSettingsMe calls the DELETE /api/v2/routing/directroutingbackup/settings/me endpoint.
+// Delete the user's Direct Routing Backup settings and revert to the Direct Routing Queue default.
 func DeleteRoutingDirectroutingbackupSettingsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -33,7 +35,8 @@ func DeleteRoutingDirectroutingbackupSettingsMe(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingEmailDomain: Delete a domain
+// DeleteRoutingEmailDomain calls the DELETE /api/v2/routing/email/domains/{domainId} endpoint.
+// Delete a domain
 func DeleteRoutingEmailDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -46,7 +49,8 @@ func DeleteRoutingEmailDomain(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingEmailDomainRoute: Delete a route
+// DeleteRoutingEmailDomainRoute calls the DELETE /api/v2/routing/email/domains/{domainName}/routes/{routeId} endpoint.
+// Delete a route
 func DeleteRoutingEmailDomainRoute(
 	ctx context.Context,
 	c *client.Client,
@@ -65,7 +69,8 @@ func DeleteRoutingEmailDomainRoute(
 	return out, nil
 }
 
-// DeleteRoutingEmailOutboundDomain: Delete an outbound domain
+// DeleteRoutingEmailOutboundDomain calls the DELETE /api/v2/routing/email/outbound/domains/{domainId} endpoint.
+// Delete an outbound domain
 func DeleteRoutingEmailOutboundDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -78,7 +83,8 @@ func DeleteRoutingEmailOutboundDomain(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingEmailSettingEmailSettingId: Delete an email setting. Removes the email setting and its associated settings
+// DeleteRoutingEmailSettingEmailSettingId calls the DELETE /api/v2/routing/email/setting/{emailSettingId} endpoint.
+// Delete an email setting. Removes the email setting and its associated settings
 func DeleteRoutingEmailSettingEmailSettingId(
 	ctx context.Context,
 	c *client.Client,
@@ -91,7 +97,8 @@ func DeleteRoutingEmailSettingEmailSettingId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingLanguage: Delete a routing language
+// DeleteRoutingLanguage calls the DELETE /api/v2/routing/languages/{languageId} endpoint.
+// Delete a routing language
 func DeleteRoutingLanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -104,7 +111,8 @@ func DeleteRoutingLanguage(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingPredictor: Delete single predictor.
+// DeleteRoutingPredictor calls the DELETE /api/v2/routing/predictors/{predictorId} endpoint.
+// Delete single predictor.
 func DeleteRoutingPredictor(
 	ctx context.Context,
 	c *client.Client,
@@ -117,7 +125,8 @@ func DeleteRoutingPredictor(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingPredictorsKeyperformanceindicator: Delete a custom Key Performance Indicator.
+// DeleteRoutingPredictorsKeyperformanceindicator calls the DELETE /api/v2/routing/predictors/keyperformanceindicators/{kpiId} endpoint.
+// Delete a custom Key Performance Indicator.
 func DeleteRoutingPredictorsKeyperformanceindicator(
 	ctx context.Context,
 	c *client.Client,
@@ -134,7 +143,8 @@ type DeleteRoutingQueueOptions struct {
 	ForceDelete *bool
 }
 
-// DeleteRoutingQueue: Delete a queue
+// DeleteRoutingQueue calls the DELETE /api/v2/routing/queues/{queueId} endpoint.
+// Delete a queue
 func DeleteRoutingQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -153,7 +163,8 @@ func DeleteRoutingQueue(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingQueueMember: Delete a queue member.
+// DeleteRoutingQueueMember calls the DELETE /api/v2/routing/queues/{queueId}/members/{memberId} endpoint.
+// Delete a queue member.
 func DeleteRoutingQueueMember(
 	ctx context.Context,
 	c *client.Client,
@@ -168,7 +179,8 @@ func DeleteRoutingQueueMember(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingQueueUser: DEPRECATED: use DELETE /routing/queues/{queueId}/members/{memberId}.  Delete queue member.
+// DeleteRoutingQueueUser calls the DELETE /api/v2/routing/queues/{queueId}/users/{memberId} endpoint.
+// DEPRECATED: use DELETE /routing/queues/{queueId}/members/{memberId}.  Delete queue member.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteRoutingQueueUser(
@@ -185,7 +197,8 @@ func DeleteRoutingQueueUser(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingQueueWrapupcode: Delete a wrap-up code from a queue
+// DeleteRoutingQueueWrapupcode calls the DELETE /api/v2/routing/queues/{queueId}/wrapupcodes/{codeId} endpoint.
+// Delete a wrap-up code from a queue
 func DeleteRoutingQueueWrapupcode(
 	ctx context.Context,
 	c *client.Client,
@@ -200,7 +213,8 @@ func DeleteRoutingQueueWrapupcode(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingSettings: Delete an organization's routing settings
+// DeleteRoutingSettings calls the DELETE /api/v2/routing/settings endpoint.
+// Delete an organization's routing settings
 func DeleteRoutingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -211,7 +225,8 @@ func DeleteRoutingSettings(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingSkill: Delete Routing Skill
+// DeleteRoutingSkill calls the DELETE /api/v2/routing/skills/{skillId} endpoint.
+// Delete Routing Skill
 func DeleteRoutingSkill(
 	ctx context.Context,
 	c *client.Client,
@@ -224,7 +239,8 @@ func DeleteRoutingSkill(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingSkillexpression: Archive a skill expression to remove it from the set of active expressions
+// DeleteRoutingSkillexpression calls the DELETE /api/v2/routing/skillexpressions/{expressionId} endpoint.
+// Archive a skill expression to remove it from the set of active expressions
 func DeleteRoutingSkillexpression(
 	ctx context.Context,
 	c *client.Client,
@@ -241,7 +257,8 @@ type DeleteRoutingSkillexpressionsOptions struct {
 	Id []string
 }
 
-// DeleteRoutingSkillexpressions: Archive a set of skill expressions to remove them from the set of active expressions
+// DeleteRoutingSkillexpressions calls the DELETE /api/v2/routing/skillexpressions endpoint.
+// Archive a set of skill expressions to remove them from the set of active expressions
 func DeleteRoutingSkillexpressions(
 	ctx context.Context,
 	c *client.Client,
@@ -260,7 +277,8 @@ func DeleteRoutingSkillexpressions(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingSkillgroup: Remove skill group definition
+// DeleteRoutingSkillgroup calls the DELETE /api/v2/routing/skillgroups/{skillGroupId} endpoint.
+// Remove skill group definition
 func DeleteRoutingSkillgroup(
 	ctx context.Context,
 	c *client.Client,
@@ -273,7 +291,8 @@ func DeleteRoutingSkillgroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingSmsAddress: Delete an Address by Id for SMS
+// DeleteRoutingSmsAddress calls the DELETE /api/v2/routing/sms/addresses/{addressId} endpoint.
+// Delete an Address by Id for SMS
 func DeleteRoutingSmsAddress(
 	ctx context.Context,
 	c *client.Client,
@@ -286,7 +305,8 @@ func DeleteRoutingSmsAddress(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingSmsPhonenumber: Delete a phone number provisioned for SMS.
+// DeleteRoutingSmsPhonenumber calls the DELETE /api/v2/routing/sms/phonenumbers/{phoneNumberId} endpoint.
+// Delete a phone number provisioned for SMS.
 func DeleteRoutingSmsPhonenumber(
 	ctx context.Context,
 	c *client.Client,
@@ -299,7 +319,8 @@ func DeleteRoutingSmsPhonenumber(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingUserDirectroutingbackupSettings: Delete the user's Direct Routing Backup settings and revert to the Direct Routing Queue default.
+// DeleteRoutingUserDirectroutingbackupSettings calls the DELETE /api/v2/routing/users/{userId}/directroutingbackup/settings endpoint.
+// Delete the user's Direct Routing Backup settings and revert to the Direct Routing Queue default.
 func DeleteRoutingUserDirectroutingbackupSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -312,7 +333,8 @@ func DeleteRoutingUserDirectroutingbackupSettings(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingUserUtilization: Delete the user's max utilization settings and revert to the organization-wide default.
+// DeleteRoutingUserUtilization calls the DELETE /api/v2/routing/users/{userId}/utilization endpoint.
+// Delete the user's max utilization settings and revert to the organization-wide default.
 func DeleteRoutingUserUtilization(
 	ctx context.Context,
 	c *client.Client,
@@ -325,7 +347,8 @@ func DeleteRoutingUserUtilization(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingUtilization: Delete the organization-wide max utilization settings and revert to the system default.
+// DeleteRoutingUtilization calls the DELETE /api/v2/routing/utilization endpoint.
+// Delete the organization-wide max utilization settings and revert to the system default.
 func DeleteRoutingUtilization(
 	ctx context.Context,
 	c *client.Client,
@@ -340,7 +363,8 @@ type DeleteRoutingUtilizationLabelOptions struct {
 	ForceDelete *bool
 }
 
-// DeleteRoutingUtilizationLabel: Delete a utilization label
+// DeleteRoutingUtilizationLabel calls the DELETE /api/v2/routing/utilization/labels/{labelId} endpoint.
+// Delete a utilization label
 func DeleteRoutingUtilizationLabel(
 	ctx context.Context,
 	c *client.Client,
@@ -359,7 +383,8 @@ func DeleteRoutingUtilizationLabel(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingWrapupcode: Delete wrap-up code
+// DeleteRoutingWrapupcode calls the DELETE /api/v2/routing/wrapupcodes/{codeId} endpoint.
+// Delete wrap-up code
 func DeleteRoutingWrapupcode(
 	ctx context.Context,
 	c *client.Client,
@@ -372,7 +397,8 @@ func DeleteRoutingWrapupcode(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetRoutingAssessment: Retrieve a single benefit assessment.
+// GetRoutingAssessment calls the GET /api/v2/routing/assessments/{assessmentId} endpoint.
+// Retrieve a single benefit assessment.
 func GetRoutingAssessment(
 	ctx context.Context,
 	c *client.Client,
@@ -397,7 +423,8 @@ type GetRoutingAssessmentsOptions struct {
 	QueueId  []string
 }
 
-// GetRoutingAssessments: Retrieve all benefit assessments.
+// GetRoutingAssessments calls the GET /api/v2/routing/assessments endpoint.
+// Retrieve all benefit assessments.
 func GetRoutingAssessments(
 	ctx context.Context,
 	c *client.Client,
@@ -432,7 +459,8 @@ func GetRoutingAssessments(
 	return out, nil
 }
 
-// GetRoutingAssessmentsJob: Retrieve a single benefit assessments job.
+// GetRoutingAssessmentsJob calls the GET /api/v2/routing/assessments/jobs/{jobId} endpoint.
+// Retrieve a single benefit assessments job.
 func GetRoutingAssessmentsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -453,7 +481,8 @@ type GetRoutingAssessmentsJobsOptions struct {
 	DivisionId []string
 }
 
-// GetRoutingAssessmentsJobs: Retrieve all benefit assessment jobs.
+// GetRoutingAssessmentsJobs calls the GET /api/v2/routing/assessments/jobs endpoint.
+// Retrieve all benefit assessment jobs.
 func GetRoutingAssessmentsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -476,7 +505,8 @@ func GetRoutingAssessmentsJobs(
 	return out, nil
 }
 
-// GetRoutingAvailablemediatypes: Get available media types
+// GetRoutingAvailablemediatypes calls the GET /api/v2/routing/availablemediatypes endpoint.
+// Get available media types
 func GetRoutingAvailablemediatypes(
 	ctx context.Context,
 	c *client.Client,
@@ -491,7 +521,8 @@ func GetRoutingAvailablemediatypes(
 	return out, nil
 }
 
-// GetRoutingDirectroutingbackupSettingsMe: Get the user's Direct Routing Backup settings.
+// GetRoutingDirectroutingbackupSettingsMe calls the GET /api/v2/routing/directroutingbackup/settings/me endpoint.
+// Get the user's Direct Routing Backup settings.
 func GetRoutingDirectroutingbackupSettingsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -510,7 +541,8 @@ type GetRoutingEmailDomainOptions struct {
 	Expand *string
 }
 
-// GetRoutingEmailDomain: Get domain
+// GetRoutingEmailDomain calls the GET /api/v2/routing/email/domains/{domainId} endpoint.
+// Get domain
 func GetRoutingEmailDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -533,7 +565,8 @@ func GetRoutingEmailDomain(
 	return out, nil
 }
 
-// GetRoutingEmailDomainDkim: Get domain dkim settings
+// GetRoutingEmailDomainDkim calls the GET /api/v2/routing/email/domains/{domainId}/dkim endpoint.
+// Get domain dkim settings
 func GetRoutingEmailDomainDkim(
 	ctx context.Context,
 	c *client.Client,
@@ -550,7 +583,8 @@ func GetRoutingEmailDomainDkim(
 	return out, nil
 }
 
-// GetRoutingEmailDomainMailfrom: Get domain mail from settings
+// GetRoutingEmailDomainMailfrom calls the GET /api/v2/routing/email/domains/{domainId}/mailfrom endpoint.
+// Get domain mail from settings
 func GetRoutingEmailDomainMailfrom(
 	ctx context.Context,
 	c *client.Client,
@@ -571,7 +605,8 @@ type GetRoutingEmailDomainRouteOptions struct {
 	Expand []string
 }
 
-// GetRoutingEmailDomainRoute: Get a route
+// GetRoutingEmailDomainRoute calls the GET /api/v2/routing/email/domains/{domainName}/routes/{routeId} endpoint.
+// Get a route
 func GetRoutingEmailDomainRoute(
 	ctx context.Context,
 	c *client.Client,
@@ -598,7 +633,8 @@ func GetRoutingEmailDomainRoute(
 	return out, nil
 }
 
-// GetRoutingEmailDomainRouteIdentityresolution: Get a route identity resolution setting.
+// GetRoutingEmailDomainRouteIdentityresolution calls the GET /api/v2/routing/email/domains/{domainName}/routes/{routeId}/identityresolution endpoint.
+// Get a route identity resolution setting.
 func GetRoutingEmailDomainRouteIdentityresolution(
 	ctx context.Context,
 	c *client.Client,
@@ -624,7 +660,8 @@ type GetRoutingEmailDomainRoutesOptions struct {
 	Expand     []string
 }
 
-// GetRoutingEmailDomainRoutes: Get routes
+// GetRoutingEmailDomainRoutes calls the GET /api/v2/routing/email/domains/{domainName}/routes endpoint.
+// Get routes
 func GetRoutingEmailDomainRoutes(
 	ctx context.Context,
 	c *client.Client,
@@ -658,7 +695,8 @@ func GetRoutingEmailDomainRoutes(
 	return out, nil
 }
 
-// GetRoutingEmailDomainVerification: Get domain verification settings
+// GetRoutingEmailDomainVerification calls the GET /api/v2/routing/email/domains/{domainId}/verification endpoint.
+// Get domain verification settings
 func GetRoutingEmailDomainVerification(
 	ctx context.Context,
 	c *client.Client,
@@ -683,7 +721,8 @@ type GetRoutingEmailDomainsOptions struct {
 	Expand        *string
 }
 
-// GetRoutingEmailDomains: Get domains
+// GetRoutingEmailDomains calls the GET /api/v2/routing/email/domains endpoint.
+// Get domains
 func GetRoutingEmailDomains(
 	ctx context.Context,
 	c *client.Client,
@@ -720,7 +759,8 @@ type GetRoutingEmailOutboundDomainOptions struct {
 	Expand *string
 }
 
-// GetRoutingEmailOutboundDomain: Get domain
+// GetRoutingEmailOutboundDomain calls the GET /api/v2/routing/email/outbound/domains/{domainId} endpoint.
+// Get domain
 func GetRoutingEmailOutboundDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -743,7 +783,8 @@ func GetRoutingEmailOutboundDomain(
 	return out, nil
 }
 
-// GetRoutingEmailOutboundDomainActivation: Get activation status (cname + dkim) of an outbound domain
+// GetRoutingEmailOutboundDomainActivation calls the GET /api/v2/routing/email/outbound/domains/{domainId}/activation endpoint.
+// Get activation status (cname + dkim) of an outbound domain
 func GetRoutingEmailOutboundDomainActivation(
 	ctx context.Context,
 	c *client.Client,
@@ -767,7 +808,8 @@ type GetRoutingEmailOutboundDomainsOptions struct {
 	Expand     *string
 }
 
-// GetRoutingEmailOutboundDomains: Get outbound domains
+// GetRoutingEmailOutboundDomains calls the GET /api/v2/routing/email/outbound/domains endpoint.
+// Get outbound domains
 func GetRoutingEmailOutboundDomains(
 	ctx context.Context,
 	c *client.Client,
@@ -802,7 +844,8 @@ type GetRoutingEmailSettingOptions struct {
 	PageNumber *int
 }
 
-// GetRoutingEmailSetting: Get a paged list of email routing settings.
+// GetRoutingEmailSetting calls the GET /api/v2/routing/email/setting endpoint.
+// Get a paged list of email routing settings.
 func GetRoutingEmailSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -826,7 +869,8 @@ func GetRoutingEmailSetting(
 	return out, nil
 }
 
-// GetRoutingEmailSettingEmailSettingId: Get email setting. Returns the specified email setting that defines settings for email
+// GetRoutingEmailSettingEmailSettingId calls the GET /api/v2/routing/email/setting/{emailSettingId} endpoint.
+// Get email setting. Returns the specified email setting that defines settings for email
 func GetRoutingEmailSettingEmailSettingId(
 	ctx context.Context,
 	c *client.Client,
@@ -843,7 +887,8 @@ func GetRoutingEmailSettingEmailSettingId(
 	return out, nil
 }
 
-// GetRoutingEmailSetup: Get email setup
+// GetRoutingEmailSetup calls the GET /api/v2/routing/email/setup endpoint.
+// Get email setup
 func GetRoutingEmailSetup(
 	ctx context.Context,
 	c *client.Client,
@@ -858,7 +903,8 @@ func GetRoutingEmailSetup(
 	return out, nil
 }
 
-// GetRoutingLanguage: Get a routing language
+// GetRoutingLanguage calls the GET /api/v2/routing/languages/{languageId} endpoint.
+// Get a routing language
 func GetRoutingLanguage(
 	ctx context.Context,
 	c *client.Client,
@@ -883,7 +929,8 @@ type GetRoutingLanguagesOptions struct {
 	Id         []string
 }
 
-// GetRoutingLanguages: Get the list of supported languages.
+// GetRoutingLanguages calls the GET /api/v2/routing/languages endpoint.
+// Get the list of supported languages.
 func GetRoutingLanguages(
 	ctx context.Context,
 	c *client.Client,
@@ -918,7 +965,8 @@ func GetRoutingLanguages(
 	return out, nil
 }
 
-// GetRoutingMessageRecipient: Get a recipient
+// GetRoutingMessageRecipient calls the GET /api/v2/routing/message/recipients/{recipientId} endpoint.
+// Get a recipient
 func GetRoutingMessageRecipient(
 	ctx context.Context,
 	c *client.Client,
@@ -942,7 +990,8 @@ type GetRoutingMessageRecipientsOptions struct {
 	PageNumber    *int
 }
 
-// GetRoutingMessageRecipients: Get recipients
+// GetRoutingMessageRecipients calls the GET /api/v2/routing/message/recipients endpoint.
+// Get recipients
 func GetRoutingMessageRecipients(
 	ctx context.Context,
 	c *client.Client,
@@ -972,7 +1021,8 @@ func GetRoutingMessageRecipients(
 	return out, nil
 }
 
-// GetRoutingPredictor: Retrieve a single predictor.
+// GetRoutingPredictor calls the GET /api/v2/routing/predictors/{predictorId} endpoint.
+// Retrieve a single predictor.
 func GetRoutingPredictor(
 	ctx context.Context,
 	c *client.Client,
@@ -989,7 +1039,8 @@ func GetRoutingPredictor(
 	return out, nil
 }
 
-// GetRoutingPredictorModelFeatures: Retrieve Predictor Model Features.
+// GetRoutingPredictorModelFeatures calls the GET /api/v2/routing/predictors/{predictorId}/models/{modelId}/features endpoint.
+// Retrieve Predictor Model Features.
 func GetRoutingPredictorModelFeatures(
 	ctx context.Context,
 	c *client.Client,
@@ -1008,7 +1059,8 @@ func GetRoutingPredictorModelFeatures(
 	return out, nil
 }
 
-// GetRoutingPredictorModels: Retrieve Predictor Models and Top Features.
+// GetRoutingPredictorModels calls the GET /api/v2/routing/predictors/{predictorId}/models endpoint.
+// Retrieve Predictor Models and Top Features.
 func GetRoutingPredictorModels(
 	ctx context.Context,
 	c *client.Client,
@@ -1035,7 +1087,8 @@ type GetRoutingPredictorsOptions struct {
 	State    *string
 }
 
-// GetRoutingPredictors: Retrieve all predictors.
+// GetRoutingPredictors calls the GET /api/v2/routing/predictors endpoint.
+// Retrieve all predictors.
 func GetRoutingPredictors(
 	ctx context.Context,
 	c *client.Client,
@@ -1080,7 +1133,8 @@ type GetRoutingPredictorsKeyperformanceindicatorOptions struct {
 	Expand []string
 }
 
-// GetRoutingPredictorsKeyperformanceindicator: Retrieve a single Key Performance Indicator.
+// GetRoutingPredictorsKeyperformanceindicator calls the GET /api/v2/routing/predictors/keyperformanceindicators/{kpiId} endpoint.
+// Retrieve a single Key Performance Indicator.
 func GetRoutingPredictorsKeyperformanceindicator(
 	ctx context.Context,
 	c *client.Client,
@@ -1110,7 +1164,8 @@ type GetRoutingPredictorsKeyperformanceindicatorsOptions struct {
 	Expand   []string
 }
 
-// GetRoutingPredictorsKeyperformanceindicators: Get a list of Key Performance Indicators
+// GetRoutingPredictorsKeyperformanceindicators calls the GET /api/v2/routing/predictors/keyperformanceindicators endpoint.
+// Get a list of Key Performance Indicators
 func GetRoutingPredictorsKeyperformanceindicators(
 	ctx context.Context,
 	c *client.Client,
@@ -1136,7 +1191,8 @@ func GetRoutingPredictorsKeyperformanceindicators(
 	return out, nil
 }
 
-// GetRoutingPredictorsKeyperformanceindicatortypes: Get a list of Key Performance Indicators Types available.
+// GetRoutingPredictorsKeyperformanceindicatortypes calls the GET /api/v2/routing/predictors/keyperformanceindicatortypes endpoint.
+// Get a list of Key Performance Indicators Types available.
 func GetRoutingPredictorsKeyperformanceindicatortypes(
 	ctx context.Context,
 	c *client.Client,
@@ -1156,7 +1212,8 @@ type GetRoutingQueueOptions struct {
 	ForceMemberRecount *bool
 }
 
-// GetRoutingQueue: Get details about this queue.
+// GetRoutingQueue calls the GET /api/v2/routing/queues/{queueId} endpoint.
+// Get details about this queue.
 func GetRoutingQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -1190,7 +1247,8 @@ type GetRoutingQueueAssistantOptions struct {
 	FallbackToPrimaryAssistant *bool
 }
 
-// GetRoutingQueueAssistant: Get an assistant associated with a queue.
+// GetRoutingQueueAssistant calls the GET /api/v2/routing/queues/{queueId}/assistant endpoint.
+// Get an assistant associated with a queue.
 func GetRoutingQueueAssistant(
 	ctx context.Context,
 	c *client.Client,
@@ -1221,7 +1279,8 @@ func GetRoutingQueueAssistant(
 	return out, nil
 }
 
-// GetRoutingQueueComparisonperiod: Get a Comparison Period.
+// GetRoutingQueueComparisonperiod calls the GET /api/v2/routing/queues/{queueId}/comparisonperiods/{comparisonPeriodId} endpoint.
+// Get a Comparison Period.
 func GetRoutingQueueComparisonperiod(
 	ctx context.Context,
 	c *client.Client,
@@ -1240,7 +1299,8 @@ func GetRoutingQueueComparisonperiod(
 	return out, nil
 }
 
-// GetRoutingQueueComparisonperiods: Get list of comparison periods
+// GetRoutingQueueComparisonperiods calls the GET /api/v2/routing/queues/{queueId}/comparisonperiods endpoint.
+// Get list of comparison periods
 func GetRoutingQueueComparisonperiods(
 	ctx context.Context,
 	c *client.Client,
@@ -1261,7 +1321,8 @@ type GetRoutingQueueEstimatedwaittimeOptions struct {
 	ConversationId *string
 }
 
-// GetRoutingQueueEstimatedwaittime: Get Estimated Wait Time
+// GetRoutingQueueEstimatedwaittime calls the GET /api/v2/routing/queues/{queueId}/estimatedwaittime endpoint.
+// Get Estimated Wait Time
 func GetRoutingQueueEstimatedwaittime(
 	ctx context.Context,
 	c *client.Client,
@@ -1284,7 +1345,8 @@ func GetRoutingQueueEstimatedwaittime(
 	return out, nil
 }
 
-// GetRoutingQueueIdentityresolution: Get Queue IdentityResolution Settings.
+// GetRoutingQueueIdentityresolution calls the GET /api/v2/routing/queues/{queueId}/identityresolution endpoint.
+// Get Queue IdentityResolution Settings.
 func GetRoutingQueueIdentityresolution(
 	ctx context.Context,
 	c *client.Client,
@@ -1305,7 +1367,8 @@ type GetRoutingQueueMediatypeEstimatedwaittimeOptions struct {
 	LabelId *string
 }
 
-// GetRoutingQueueMediatypeEstimatedwaittime: Get Estimated Wait Time
+// GetRoutingQueueMediatypeEstimatedwaittime calls the GET /api/v2/routing/queues/{queueId}/mediatypes/{mediaType}/estimatedwaittime endpoint.
+// Get Estimated Wait Time
 func GetRoutingQueueMediatypeEstimatedwaittime(
 	ctx context.Context,
 	c *client.Client,
@@ -1345,7 +1408,8 @@ type GetRoutingQueueMembersOptions struct {
 	Joined        *bool
 }
 
-// GetRoutingQueueMembers: Get the members of this queue.
+// GetRoutingQueueMembers calls the GET /api/v2/routing/queues/{queueId}/members endpoint.
+// Get the members of this queue.
 func GetRoutingQueueMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -1427,7 +1491,8 @@ type GetRoutingQueueUsersOptions struct {
 	Presence      []string
 }
 
-// GetRoutingQueueUsers: DEPRECATED: use GET /routing/queues/{queueId}/members.  Get the members of this queue.
+// GetRoutingQueueUsers calls the GET /api/v2/routing/queues/{queueId}/users endpoint.
+// DEPRECATED: use GET /routing/queues/{queueId}/members.  Get the members of this queue.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetRoutingQueueUsers(
@@ -1500,7 +1565,8 @@ type GetRoutingQueueWrapupcodesOptions struct {
 	Name       *string
 }
 
-// GetRoutingQueueWrapupcodes: Get the wrap-up codes for a queue
+// GetRoutingQueueWrapupcodes calls the GET /api/v2/routing/queues/{queueId}/wrapupcodes endpoint.
+// Get the wrap-up codes for a queue
 func GetRoutingQueueWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -1542,7 +1608,8 @@ type GetRoutingQueuesOptions struct {
 	Expand                  []string
 }
 
-// GetRoutingQueues: Get list of queues.
+// GetRoutingQueues calls the GET /api/v2/routing/queues endpoint.
+// Get list of queues.
 func GetRoutingQueues(
 	ctx context.Context,
 	c *client.Client,
@@ -1608,7 +1675,8 @@ type GetRoutingQueuesDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetRoutingQueuesDivisionviews: Get a paged listing of simplified queue objects, filterable by name, queue ID(s), or division ID(s).
+// GetRoutingQueuesDivisionviews calls the GET /api/v2/routing/queues/divisionviews endpoint.
+// Get a paged listing of simplified queue objects, filterable by name, queue ID(s), or division ID(s).
 func GetRoutingQueuesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1657,7 +1725,8 @@ type GetRoutingQueuesDivisionviewsAllOptions struct {
 	SortOrder  *string
 }
 
-// GetRoutingQueuesDivisionviewsAll: Get a paged listing of simplified queue objects, sorted by name.  Can be used to get a digest of all queues in an organization.
+// GetRoutingQueuesDivisionviewsAll calls the GET /api/v2/routing/queues/divisionviews/all endpoint.
+// Get a paged listing of simplified queue objects, sorted by name.  Can be used to get a digest of all queues in an organization.
 func GetRoutingQueuesDivisionviewsAll(
 	ctx context.Context,
 	c *client.Client,
@@ -1691,7 +1760,8 @@ type GetRoutingQueuesMeOptions struct {
 	SortOrder  *string
 }
 
-// GetRoutingQueuesMe: Get a paged listing of queues the user is a member of.
+// GetRoutingQueuesMe calls the GET /api/v2/routing/queues/me endpoint.
+// Get a paged listing of queues the user is a member of.
 func GetRoutingQueuesMe(
 	ctx context.Context,
 	c *client.Client,
@@ -1721,7 +1791,8 @@ func GetRoutingQueuesMe(
 	return out, nil
 }
 
-// GetRoutingSettings: Get an organization's routing settings
+// GetRoutingSettings calls the GET /api/v2/routing/settings endpoint.
+// Get an organization's routing settings
 func GetRoutingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1736,7 +1807,8 @@ func GetRoutingSettings(
 	return out, nil
 }
 
-// GetRoutingSettingsContactcenter: Get Contact Center Settings
+// GetRoutingSettingsContactcenter calls the GET /api/v2/routing/settings/contactcenter endpoint.
+// Get Contact Center Settings
 func GetRoutingSettingsContactcenter(
 	ctx context.Context,
 	c *client.Client,
@@ -1751,7 +1823,8 @@ func GetRoutingSettingsContactcenter(
 	return out, nil
 }
 
-// GetRoutingSettingsTranscription: Get Transcription Settings
+// GetRoutingSettingsTranscription calls the GET /api/v2/routing/settings/transcription endpoint.
+// Get Transcription Settings
 func GetRoutingSettingsTranscription(
 	ctx context.Context,
 	c *client.Client,
@@ -1766,7 +1839,8 @@ func GetRoutingSettingsTranscription(
 	return out, nil
 }
 
-// GetRoutingSkill: Get Routing Skill
+// GetRoutingSkill calls the GET /api/v2/routing/skills/{skillId} endpoint.
+// Get Routing Skill
 func GetRoutingSkill(
 	ctx context.Context,
 	c *client.Client,
@@ -1788,7 +1862,8 @@ type GetRoutingSkillexpressionOptions struct {
 	Format          *string
 }
 
-// GetRoutingSkillexpression: Get a skill expression by ID
+// GetRoutingSkillexpression calls the GET /api/v2/routing/skillexpressions/{expressionId} endpoint.
+// Get a skill expression by ID
 func GetRoutingSkillexpression(
 	ctx context.Context,
 	c *client.Client,
@@ -1820,7 +1895,8 @@ type GetRoutingSkillexpressionsOptions struct {
 	Id              []string
 }
 
-// GetRoutingSkillexpressions: Get skill expressions
+// GetRoutingSkillexpressions calls the GET /api/v2/routing/skillexpressions endpoint.
+// Get skill expressions
 func GetRoutingSkillexpressions(
 	ctx context.Context,
 	c *client.Client,
@@ -1854,7 +1930,8 @@ type GetRoutingSkillexpressionsQueueQueueIdOptions struct {
 	IncludeArchived *bool
 }
 
-// GetRoutingSkillexpressionsQueueQueueId: Get skill expressions associated with a queue
+// GetRoutingSkillexpressionsQueueQueueId calls the GET /api/v2/routing/skillexpressions/queue/{queueId} endpoint.
+// Get skill expressions associated with a queue
 func GetRoutingSkillexpressionsQueueQueueId(
 	ctx context.Context,
 	c *client.Client,
@@ -1880,7 +1957,8 @@ func GetRoutingSkillexpressionsQueueQueueId(
 	return out, nil
 }
 
-// GetRoutingSkillgroup: Get skill group
+// GetRoutingSkillgroup calls the GET /api/v2/routing/skillgroups/{skillGroupId} endpoint.
+// Get skill group
 func GetRoutingSkillgroup(
 	ctx context.Context,
 	c *client.Client,
@@ -1904,7 +1982,8 @@ type GetRoutingSkillgroupMembersOptions struct {
 	Expand   *string
 }
 
-// GetRoutingSkillgroupMembers: Get skill group members
+// GetRoutingSkillgroupMembers calls the GET /api/v2/routing/skillgroups/{skillGroupId}/members endpoint.
+// Get skill group members
 func GetRoutingSkillgroupMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -1940,7 +2019,8 @@ type GetRoutingSkillgroupMembersDivisionsOptions struct {
 	Expand *string
 }
 
-// GetRoutingSkillgroupMembersDivisions: Get list of member divisions for this skill group.
+// GetRoutingSkillgroupMembersDivisions calls the GET /api/v2/routing/skillgroups/{skillGroupId}/members/divisions endpoint.
+// Get list of member divisions for this skill group.
 func GetRoutingSkillgroupMembersDivisions(
 	ctx context.Context,
 	c *client.Client,
@@ -1970,7 +2050,8 @@ type GetRoutingSkillgroupsOptions struct {
 	Before   *string
 }
 
-// GetRoutingSkillgroups: Get skill group listing
+// GetRoutingSkillgroups calls the GET /api/v2/routing/skillgroups endpoint.
+// Get skill group listing
 func GetRoutingSkillgroups(
 	ctx context.Context,
 	c *client.Client,
@@ -2007,7 +2088,8 @@ type GetRoutingSkillsOptions struct {
 	Id         []string
 }
 
-// GetRoutingSkills: Get the list of routing skills. View permission enforcement only applies to skills assigned to a division.
+// GetRoutingSkills calls the GET /api/v2/routing/skills endpoint.
+// Get the list of routing skills. View permission enforcement only applies to skills assigned to a division.
 func GetRoutingSkills(
 	ctx context.Context,
 	c *client.Client,
@@ -2039,7 +2121,8 @@ func GetRoutingSkills(
 	return out, nil
 }
 
-// GetRoutingSmsAddress: Get an Address by Id for SMS
+// GetRoutingSmsAddress calls the GET /api/v2/routing/sms/addresses/{addressId} endpoint.
+// Get an Address by Id for SMS
 func GetRoutingSmsAddress(
 	ctx context.Context,
 	c *client.Client,
@@ -2061,7 +2144,8 @@ type GetRoutingSmsAddressesOptions struct {
 	PageNumber *int
 }
 
-// GetRoutingSmsAddresses: Get a list of Addresses for SMS
+// GetRoutingSmsAddresses calls the GET /api/v2/routing/sms/addresses endpoint.
+// Get a list of Addresses for SMS
 func GetRoutingSmsAddresses(
 	ctx context.Context,
 	c *client.Client,
@@ -2093,7 +2177,8 @@ type GetRoutingSmsAvailablephonenumbersOptions struct {
 	AddressRequirement *string
 }
 
-// GetRoutingSmsAvailablephonenumbers: Get a list of available phone numbers for SMS provisioning.
+// GetRoutingSmsAvailablephonenumbers calls the GET /api/v2/routing/sms/availablephonenumbers endpoint.
+// Get a list of available phone numbers for SMS provisioning.
 //
 // This request will return up to 30 random phone numbers matching the criteria specified.  To get additional phone numbers repeat the request.
 func GetRoutingSmsAvailablephonenumbers(
@@ -2136,7 +2221,8 @@ func GetRoutingSmsAvailablephonenumbers(
 	return out, nil
 }
 
-// GetRoutingSmsIdentityresolutionPhonenumber: Get a SMS identity resolution settings.
+// GetRoutingSmsIdentityresolutionPhonenumber calls the GET /api/v2/routing/sms/identityresolution/phonenumbers/{addressId} endpoint.
+// Get a SMS identity resolution settings.
 func GetRoutingSmsIdentityresolutionPhonenumber(
 	ctx context.Context,
 	c *client.Client,
@@ -2157,7 +2243,8 @@ type GetRoutingSmsPhonenumberOptions struct {
 	Expand *string
 }
 
-// GetRoutingSmsPhonenumber: Get a phone number provisioned for SMS.
+// GetRoutingSmsPhonenumber calls the GET /api/v2/routing/sms/phonenumbers/{phoneNumberId} endpoint.
+// Get a phone number provisioned for SMS.
 //
 // When no supported content profile is explicitly set on an MMS-capable phone number, the system uses the "SMS Default" profile. This default profile allows all media types (*/*) for inbound messages and specific image types (image/gif, image/jpeg, image/png) for outbound messages. The "SMS Default" profile does not have an ID and cannot be modified. To customize media filtering, create and assign a custom supported content profile using the PATCH endpoint.
 func GetRoutingSmsPhonenumber(
@@ -2197,7 +2284,8 @@ type GetRoutingSmsPhonenumbersOptions struct {
 	Expand             []string
 }
 
-// GetRoutingSmsPhonenumbers: Get a list of provisioned phone numbers.
+// GetRoutingSmsPhonenumbers calls the GET /api/v2/routing/sms/phonenumbers endpoint.
+// Get a list of provisioned phone numbers.
 //
 // When no supported content profile is explicitly set, the system uses the "SMS Default" profile. This default profile allows all media types (*/*) for inbound messages and specific image types (image/gif, image/jpeg, image/png) for outbound messages. The "SMS Default" profile does not have an ID and cannot be modified. To customize media filtering, create and assign a custom supported content profile.
 func GetRoutingSmsPhonenumbers(
@@ -2261,7 +2349,8 @@ func GetRoutingSmsPhonenumbers(
 	return out, nil
 }
 
-// GetRoutingUserDirectroutingbackupSettings: Get the user's Direct Routing Backup settings.
+// GetRoutingUserDirectroutingbackupSettings calls the GET /api/v2/routing/users/{userId}/directroutingbackup/settings endpoint.
+// Get the user's Direct Routing Backup settings.
 func GetRoutingUserDirectroutingbackupSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2278,7 +2367,8 @@ func GetRoutingUserDirectroutingbackupSettings(
 	return out, nil
 }
 
-// GetRoutingUserUtilization: Get the user's max utilization settings.  If not configured, the organization-wide default is returned.
+// GetRoutingUserUtilization calls the GET /api/v2/routing/users/{userId}/utilization endpoint.
+// Get the user's max utilization settings.  If not configured, the organization-wide default is returned.
 func GetRoutingUserUtilization(
 	ctx context.Context,
 	c *client.Client,
@@ -2295,7 +2385,8 @@ func GetRoutingUserUtilization(
 	return out, nil
 }
 
-// GetRoutingUtilization: Get the organization-wide max utilization settings.
+// GetRoutingUtilization calls the GET /api/v2/routing/utilization endpoint.
+// Get the organization-wide max utilization settings.
 func GetRoutingUtilization(
 	ctx context.Context,
 	c *client.Client,
@@ -2310,7 +2401,8 @@ func GetRoutingUtilization(
 	return out, nil
 }
 
-// GetRoutingUtilizationLabel: Get details about this utilization label
+// GetRoutingUtilizationLabel calls the GET /api/v2/routing/utilization/labels/{labelId} endpoint.
+// Get details about this utilization label
 func GetRoutingUtilizationLabel(
 	ctx context.Context,
 	c *client.Client,
@@ -2327,7 +2419,8 @@ func GetRoutingUtilizationLabel(
 	return out, nil
 }
 
-// GetRoutingUtilizationLabelAgents: Get list of agent ids associated with a utilization label
+// GetRoutingUtilizationLabelAgents calls the GET /api/v2/routing/utilization/labels/{labelId}/agents endpoint.
+// Get list of agent ids associated with a utilization label
 func GetRoutingUtilizationLabelAgents(
 	ctx context.Context,
 	c *client.Client,
@@ -2351,7 +2444,8 @@ type GetRoutingUtilizationLabelsOptions struct {
 	Name       *string
 }
 
-// GetRoutingUtilizationLabels: Get list of utilization labels
+// GetRoutingUtilizationLabels calls the GET /api/v2/routing/utilization/labels endpoint.
+// Get list of utilization labels
 func GetRoutingUtilizationLabels(
 	ctx context.Context,
 	c *client.Client,
@@ -2381,7 +2475,8 @@ func GetRoutingUtilizationLabels(
 	return out, nil
 }
 
-// GetRoutingWrapupcode: Get details about this wrap-up code.
+// GetRoutingWrapupcode calls the GET /api/v2/routing/wrapupcodes/{codeId} endpoint.
+// Get details about this wrap-up code.
 func GetRoutingWrapupcode(
 	ctx context.Context,
 	c *client.Client,
@@ -2408,7 +2503,8 @@ type GetRoutingWrapupcodesOptions struct {
 	DivisionId []string
 }
 
-// GetRoutingWrapupcodes: Get list of wrapup codes.
+// GetRoutingWrapupcodes calls the GET /api/v2/routing/wrapupcodes endpoint.
+// Get list of wrapup codes.
 func GetRoutingWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -2451,7 +2547,8 @@ func GetRoutingWrapupcodes(
 	return out, nil
 }
 
-// GetRoutingWrapupcodesDivisionview: Get a simplified wrap-up code.
+// GetRoutingWrapupcodesDivisionview calls the GET /api/v2/routing/wrapupcodes/divisionviews/{codeId} endpoint.
+// Get a simplified wrap-up code.
 func GetRoutingWrapupcodesDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -2477,7 +2574,8 @@ type GetRoutingWrapupcodesDivisionviewsOptions struct {
 	IncludeState *string
 }
 
-// GetRoutingWrapupcodesDivisionviews: Get a paged listing of simplified wrapup code objects, filterable by name, wrapup code ID(s), or division ID(s).
+// GetRoutingWrapupcodesDivisionviews calls the GET /api/v2/routing/wrapupcodes/divisionviews endpoint.
+// Get a paged listing of simplified wrapup code objects, filterable by name, wrapup code ID(s), or division ID(s).
 //
 // Specifying both name and ID parameters is not supported.
 func GetRoutingWrapupcodesDivisionviews(
@@ -2526,7 +2624,8 @@ type GetUserQueuesOptions struct {
 	DivisionId []string
 }
 
-// GetUserQueues: Get queues for user
+// GetUserQueues calls the GET /api/v2/users/{userId}/queues endpoint.
+// Get queues for user
 func GetUserQueues(
 	ctx context.Context,
 	c *client.Client,
@@ -2566,7 +2665,8 @@ type GetUserSkillgroupsOptions struct {
 	Before   *string
 }
 
-// GetUserSkillgroups: Get skill groups for a user
+// GetUserSkillgroups calls the GET /api/v2/users/{userId}/skillgroups endpoint.
+// Get skill groups for a user
 func GetUserSkillgroups(
 	ctx context.Context,
 	c *client.Client,
@@ -2595,7 +2695,8 @@ func GetUserSkillgroups(
 	return out, nil
 }
 
-// PatchRoutingConversation: Update attributes of an in-queue conversation
+// PatchRoutingConversation calls the PATCH /api/v2/routing/conversations/{conversationId} endpoint.
+// Update attributes of an in-queue conversation
 //
 // Returns an object indicating the updated values of all settable attributes. Supported attributes: skillIds, skillExpression, languageId, and priority.
 func PatchRoutingConversation(
@@ -2615,7 +2716,8 @@ func PatchRoutingConversation(
 	return out, nil
 }
 
-// PatchRoutingEmailDomain: Update domain settings
+// PatchRoutingEmailDomain calls the PATCH /api/v2/routing/email/domains/{domainId} endpoint.
+// Update domain settings
 func PatchRoutingEmailDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -2633,7 +2735,8 @@ func PatchRoutingEmailDomain(
 	return out, nil
 }
 
-// PatchRoutingEmailDomainValidate: Validate domain settings
+// PatchRoutingEmailDomainValidate calls the PATCH /api/v2/routing/email/domains/{domainId}/validate endpoint.
+// Validate domain settings
 func PatchRoutingEmailDomainValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -2651,7 +2754,8 @@ func PatchRoutingEmailDomainValidate(
 	return out, nil
 }
 
-// PatchRoutingEmailOutboundDomain: Update configurable settings for an email domain, such as changing the sending method (e.g., to or from SMTP).
+// PatchRoutingEmailOutboundDomain calls the PATCH /api/v2/routing/email/outbound/domains/{domainId} endpoint.
+// Update configurable settings for an email domain, such as changing the sending method (e.g., to or from SMTP).
 func PatchRoutingEmailOutboundDomain(
 	ctx context.Context,
 	c *client.Client,
@@ -2669,7 +2773,8 @@ func PatchRoutingEmailOutboundDomain(
 	return out, nil
 }
 
-// PatchRoutingEmailSettingEmailSettingId: Update an email setting. Modifies the settings for email setting
+// PatchRoutingEmailSettingEmailSettingId calls the PATCH /api/v2/routing/email/setting/{emailSettingId} endpoint.
+// Update an email setting. Modifies the settings for email setting
 func PatchRoutingEmailSettingEmailSettingId(
 	ctx context.Context,
 	c *client.Client,
@@ -2687,7 +2792,8 @@ func PatchRoutingEmailSettingEmailSettingId(
 	return out, nil
 }
 
-// PatchRoutingPredictor: Update single predictor.
+// PatchRoutingPredictor calls the PATCH /api/v2/routing/predictors/{predictorId} endpoint.
+// Update single predictor.
 func PatchRoutingPredictor(
 	ctx context.Context,
 	c *client.Client,
@@ -2705,7 +2811,8 @@ func PatchRoutingPredictor(
 	return out, nil
 }
 
-// PatchRoutingPredictorsKeyperformanceindicator: Update a custom Key Performance Indicator.
+// PatchRoutingPredictorsKeyperformanceindicator calls the PATCH /api/v2/routing/predictors/keyperformanceindicators/{kpiId} endpoint.
+// Update a custom Key Performance Indicator.
 func PatchRoutingPredictorsKeyperformanceindicator(
 	ctx context.Context,
 	c *client.Client,
@@ -2723,7 +2830,8 @@ func PatchRoutingPredictorsKeyperformanceindicator(
 	return out, nil
 }
 
-// PatchRoutingQueueMember: Update the ring number OR joined status for a queue member.
+// PatchRoutingQueueMember calls the PATCH /api/v2/routing/queues/{queueId}/members/{memberId} endpoint.
+// Update the ring number OR joined status for a queue member.
 func PatchRoutingQueueMember(
 	ctx context.Context,
 	c *client.Client,
@@ -2739,7 +2847,8 @@ func PatchRoutingQueueMember(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchRoutingQueueMembers: Join or unjoin a set of up to 100 users for a queue
+// PatchRoutingQueueMembers calls the PATCH /api/v2/routing/queues/{queueId}/members endpoint.
+// Join or unjoin a set of up to 100 users for a queue
 //
 // Users can only be joined to queues where they have membership. Non-member user-queue pairs in the request will be disregarded. Note: This operation is processed asynchronously and the response data may not reflect the final state. Changes may take time to propagate. Query the GET endpoint after a delay to retrieve the current membership status.
 func PatchRoutingQueueMembers(
@@ -2759,7 +2868,8 @@ func PatchRoutingQueueMembers(
 	return out, nil
 }
 
-// PatchRoutingQueueUser: DEPRECATED: use PATCH /routing/queues/{queueId}/members/{memberId}.  Update the ring number OR joined status for a User in a Queue.
+// PatchRoutingQueueUser calls the PATCH /api/v2/routing/queues/{queueId}/users/{memberId} endpoint.
+// DEPRECATED: use PATCH /routing/queues/{queueId}/members/{memberId}.  Update the ring number OR joined status for a User in a Queue.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchRoutingQueueUser(
@@ -2777,7 +2887,8 @@ func PatchRoutingQueueUser(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchRoutingQueueUsers: DEPRECATED: use PATCH /routing/queues/{queueId}/members.  Join or unjoin a set of users for a queue.
+// PatchRoutingQueueUsers calls the PATCH /api/v2/routing/queues/{queueId}/users endpoint.
+// DEPRECATED: use PATCH /routing/queues/{queueId}/members.  Join or unjoin a set of users for a queue.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchRoutingQueueUsers(
@@ -2797,7 +2908,8 @@ func PatchRoutingQueueUsers(
 	return out, nil
 }
 
-// PatchRoutingSettingsContactcenter: Update Contact Center Settings
+// PatchRoutingSettingsContactcenter calls the PATCH /api/v2/routing/settings/contactcenter endpoint.
+// Update Contact Center Settings
 func PatchRoutingSettingsContactcenter(
 	ctx context.Context,
 	c *client.Client,
@@ -2809,7 +2921,8 @@ func PatchRoutingSettingsContactcenter(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchRoutingSettingsTranscription: Patch Transcription Settings
+// PatchRoutingSettingsTranscription calls the PATCH /api/v2/routing/settings/transcription endpoint.
+// Patch Transcription Settings
 func PatchRoutingSettingsTranscription(
 	ctx context.Context,
 	c *client.Client,
@@ -2825,7 +2938,8 @@ func PatchRoutingSettingsTranscription(
 	return out, nil
 }
 
-// PatchRoutingSkill: Update Routing Skill Division
+// PatchRoutingSkill calls the PATCH /api/v2/routing/skills/{skillId} endpoint.
+// Update Routing Skill Division
 func PatchRoutingSkill(
 	ctx context.Context,
 	c *client.Client,
@@ -2843,7 +2957,8 @@ func PatchRoutingSkill(
 	return out, nil
 }
 
-// PatchRoutingSkillgroup: Update skill group definition
+// PatchRoutingSkillgroup calls the PATCH /api/v2/routing/skillgroups/{skillGroupId} endpoint.
+// Update skill group definition
 func PatchRoutingSkillgroup(
 	ctx context.Context,
 	c *client.Client,
@@ -2861,7 +2976,8 @@ func PatchRoutingSkillgroup(
 	return out, nil
 }
 
-// PatchRoutingSmsPhonenumber: Update a phone number provisioned for SMS.
+// PatchRoutingSmsPhonenumber calls the PATCH /api/v2/routing/sms/phonenumbers/{phoneNumberId} endpoint.
+// Update a phone number provisioned for SMS.
 //
 // Use this endpoint to assign a custom supported content profile to an MMS-capable phone number. If no supported content profile is set, the phone number uses the "SMS Default" profile, which allows all media types (*/*) for inbound messages and specific image types (image/gif, image/jpeg, image/png) for outbound messages. To customize media filtering, provide a supported content profile ID in the request body.
 func PatchRoutingSmsPhonenumber(
@@ -2881,7 +2997,8 @@ func PatchRoutingSmsPhonenumber(
 	return out, nil
 }
 
-// PatchUserQueue: Join or unjoin a queue for a user
+// PatchUserQueue calls the PATCH /api/v2/users/{userId}/queues/{queueId} endpoint.
+// Join or unjoin a queue for a user
 func PatchUserQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -2905,7 +3022,8 @@ type PatchUserQueuesOptions struct {
 	DivisionId []string
 }
 
-// PatchUserQueues: Join or unjoin a set of queues for a user
+// PatchUserQueues calls the PATCH /api/v2/users/{userId}/queues endpoint.
+// Join or unjoin a set of queues for a user
 //
 // Users can only be joined to queues where they have membership. Non-member user-queue pairs in the request will be disregarded. Note: This operation is processed asynchronously and the response data may not reflect the final state. Changes may take time to propagate. Query the GET endpoint after a delay to retrieve the current membership status.
 func PatchUserQueues(
@@ -2933,7 +3051,8 @@ func PatchUserQueues(
 	return out, nil
 }
 
-// PostRoutingAssessments: Create a benefit assessment.
+// PostRoutingAssessments calls the POST /api/v2/routing/assessments endpoint.
+// Create a benefit assessment.
 func PostRoutingAssessments(
 	ctx context.Context,
 	c *client.Client,
@@ -2949,7 +3068,8 @@ func PostRoutingAssessments(
 	return out, nil
 }
 
-// PostRoutingAssessmentsJobs: Create a benefit assessment job.
+// PostRoutingAssessmentsJobs calls the POST /api/v2/routing/assessments/jobs endpoint.
+// Create a benefit assessment job.
 //
 // Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
 func PostRoutingAssessmentsJobs(
@@ -2967,7 +3087,8 @@ func PostRoutingAssessmentsJobs(
 	return out, nil
 }
 
-// PostRoutingEmailDomainDkim: Restart domain dkim
+// PostRoutingEmailDomainDkim calls the POST /api/v2/routing/email/domains/{domainId}/dkim endpoint.
+// Restart domain dkim
 func PostRoutingEmailDomainDkim(
 	ctx context.Context,
 	c *client.Client,
@@ -2984,7 +3105,8 @@ func PostRoutingEmailDomainDkim(
 	return out, nil
 }
 
-// PostRoutingEmailDomainMailfrom: Set domain mail from settings
+// PostRoutingEmailDomainMailfrom calls the POST /api/v2/routing/email/domains/{domainId}/mailfrom endpoint.
+// Set domain mail from settings
 func PostRoutingEmailDomainMailfrom(
 	ctx context.Context,
 	c *client.Client,
@@ -3002,7 +3124,8 @@ func PostRoutingEmailDomainMailfrom(
 	return out, nil
 }
 
-// PostRoutingEmailDomainRoutes: Create a route
+// PostRoutingEmailDomainRoutes calls the POST /api/v2/routing/email/domains/{domainName}/routes endpoint.
+// Create a route
 func PostRoutingEmailDomainRoutes(
 	ctx context.Context,
 	c *client.Client,
@@ -3020,7 +3143,8 @@ func PostRoutingEmailDomainRoutes(
 	return out, nil
 }
 
-// PostRoutingEmailDomainTestconnection: Tests the custom SMTP server integration connection set on this ACD domain
+// PostRoutingEmailDomainTestconnection calls the POST /api/v2/routing/email/domains/{domainId}/testconnection endpoint.
+// Tests the custom SMTP server integration connection set on this ACD domain
 //
 // The request body is optional. If omitted, this endpoint will just test the connection of the Custom SMTP Server used by the ACD domain. If the body is specified, there will be an attempt to send an email message to the server.
 func PostRoutingEmailDomainTestconnection(
@@ -3040,7 +3164,8 @@ func PostRoutingEmailDomainTestconnection(
 	return out, nil
 }
 
-// PostRoutingEmailDomainVerification: Restart domain verification
+// PostRoutingEmailDomainVerification calls the POST /api/v2/routing/email/domains/{domainId}/verification endpoint.
+// Restart domain verification
 func PostRoutingEmailDomainVerification(
 	ctx context.Context,
 	c *client.Client,
@@ -3057,7 +3182,8 @@ func PostRoutingEmailDomainVerification(
 	return out, nil
 }
 
-// PostRoutingEmailDomains: Create a domain
+// PostRoutingEmailDomains calls the POST /api/v2/routing/email/domains endpoint.
+// Create a domain
 func PostRoutingEmailDomains(
 	ctx context.Context,
 	c *client.Client,
@@ -3073,7 +3199,8 @@ func PostRoutingEmailDomains(
 	return out, nil
 }
 
-// PostRoutingEmailOutboundDomainTestconnection: Tests the custom SMTP server integration connection set on this outbound domain
+// PostRoutingEmailOutboundDomainTestconnection calls the POST /api/v2/routing/email/outbound/domains/{domainId}/testconnection endpoint.
+// Tests the custom SMTP server integration connection set on this outbound domain
 //
 // The request body is optional. If omitted, this endpoint will just test the connection of the Custom SMTP Server for the outbound domain. If the body is specified, there will be an attempt to send an email message to the server.
 func PostRoutingEmailOutboundDomainTestconnection(
@@ -3093,7 +3220,8 @@ func PostRoutingEmailOutboundDomainTestconnection(
 	return out, nil
 }
 
-// PostRoutingEmailOutboundDomains: Create a domain
+// PostRoutingEmailOutboundDomains calls the POST /api/v2/routing/email/outbound/domains endpoint.
+// Create a domain
 func PostRoutingEmailOutboundDomains(
 	ctx context.Context,
 	c *client.Client,
@@ -3109,7 +3237,8 @@ func PostRoutingEmailOutboundDomains(
 	return out, nil
 }
 
-// PostRoutingEmailOutboundDomainsSimulated: Create a simulated domain
+// PostRoutingEmailOutboundDomainsSimulated calls the POST /api/v2/routing/email/outbound/domains/simulated endpoint.
+// Create a simulated domain
 func PostRoutingEmailOutboundDomainsSimulated(
 	ctx context.Context,
 	c *client.Client,
@@ -3125,7 +3254,8 @@ func PostRoutingEmailOutboundDomainsSimulated(
 	return out, nil
 }
 
-// PostRoutingEmailSetting: Create a new email setting. Used to define various settings, that can then be associated with email domains
+// PostRoutingEmailSetting calls the POST /api/v2/routing/email/setting endpoint.
+// Create a new email setting. Used to define various settings, that can then be associated with email domains
 func PostRoutingEmailSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -3141,7 +3271,8 @@ func PostRoutingEmailSetting(
 	return out, nil
 }
 
-// PostRoutingLanguages: Create Language
+// PostRoutingLanguages calls the POST /api/v2/routing/languages endpoint.
+// Create Language
 func PostRoutingLanguages(
 	ctx context.Context,
 	c *client.Client,
@@ -3157,7 +3288,8 @@ func PostRoutingLanguages(
 	return out, nil
 }
 
-// PostRoutingPredictors: Create a predictor.
+// PostRoutingPredictors calls the POST /api/v2/routing/predictors endpoint.
+// Create a predictor.
 func PostRoutingPredictors(
 	ctx context.Context,
 	c *client.Client,
@@ -3173,7 +3305,8 @@ func PostRoutingPredictors(
 	return out, nil
 }
 
-// PostRoutingPredictorsKeyperformanceindicators: Create a custom Key Performance Indicator.
+// PostRoutingPredictorsKeyperformanceindicators calls the POST /api/v2/routing/predictors/keyperformanceindicators endpoint.
+// Create a custom Key Performance Indicator.
 func PostRoutingPredictorsKeyperformanceindicators(
 	ctx context.Context,
 	c *client.Client,
@@ -3193,7 +3326,8 @@ type PostRoutingQueueMembersOptions struct {
 	Delete *bool
 }
 
-// PostRoutingQueueMembers: Bulk add or delete up to 100 queue members
+// PostRoutingQueueMembers calls the POST /api/v2/routing/queues/{queueId}/members endpoint.
+// Bulk add or delete up to 100 queue members
 func PostRoutingQueueMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -3217,7 +3351,8 @@ type PostRoutingQueueUsersOptions struct {
 	Delete *bool
 }
 
-// PostRoutingQueueUsers: DEPRECATED: use POST /routing/queues/{queueId}/members.  Bulk add or delete up to 100 queue members.
+// PostRoutingQueueUsers calls the POST /api/v2/routing/queues/{queueId}/users endpoint.
+// DEPRECATED: use POST /routing/queues/{queueId}/members.  Bulk add or delete up to 100 queue members.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostRoutingQueueUsers(
@@ -3239,7 +3374,8 @@ func PostRoutingQueueUsers(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostRoutingQueueWrapupcodes: Add up to 100 wrap-up codes to a queue
+// PostRoutingQueueWrapupcodes calls the POST /api/v2/routing/queues/{queueId}/wrapupcodes endpoint.
+// Add up to 100 wrap-up codes to a queue
 func PostRoutingQueueWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -3257,7 +3393,8 @@ func PostRoutingQueueWrapupcodes(
 	return out, nil
 }
 
-// PostRoutingQueues: Create a queue
+// PostRoutingQueues calls the POST /api/v2/routing/queues endpoint.
+// Create a queue
 func PostRoutingQueues(
 	ctx context.Context,
 	c *client.Client,
@@ -3273,7 +3410,8 @@ func PostRoutingQueues(
 	return out, nil
 }
 
-// PostRoutingSkillexpressionsValidate: Validate and normalize a skill expression
+// PostRoutingSkillexpressionsValidate calls the POST /api/v2/routing/skillexpressions/validate endpoint.
+// Validate and normalize a skill expression
 func PostRoutingSkillexpressionsValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -3289,7 +3427,8 @@ func PostRoutingSkillexpressionsValidate(
 	return out, nil
 }
 
-// PostRoutingSkillgroupMembersDivisions: Add or remove member divisions for this skill group.
+// PostRoutingSkillgroupMembersDivisions calls the POST /api/v2/routing/skillgroups/{skillGroupId}/members/divisions endpoint.
+// Add or remove member divisions for this skill group.
 func PostRoutingSkillgroupMembersDivisions(
 	ctx context.Context,
 	c *client.Client,
@@ -3303,7 +3442,8 @@ func PostRoutingSkillgroupMembersDivisions(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostRoutingSkillgroups: Create a skill group
+// PostRoutingSkillgroups calls the POST /api/v2/routing/skillgroups endpoint.
+// Create a skill group
 func PostRoutingSkillgroups(
 	ctx context.Context,
 	c *client.Client,
@@ -3319,7 +3459,8 @@ func PostRoutingSkillgroups(
 	return out, nil
 }
 
-// PostRoutingSkills: Create Skill
+// PostRoutingSkills calls the POST /api/v2/routing/skills endpoint.
+// Create Skill
 func PostRoutingSkills(
 	ctx context.Context,
 	c *client.Client,
@@ -3335,7 +3476,8 @@ func PostRoutingSkills(
 	return out, nil
 }
 
-// PostRoutingSmsAddresses: Provision an Address for SMS
+// PostRoutingSmsAddresses calls the POST /api/v2/routing/sms/addresses endpoint.
+// Provision an Address for SMS
 func PostRoutingSmsAddresses(
 	ctx context.Context,
 	c *client.Client,
@@ -3351,7 +3493,8 @@ func PostRoutingSmsAddresses(
 	return out, nil
 }
 
-// PostRoutingSmsPhonenumbers: Provision a phone number for SMS
+// PostRoutingSmsPhonenumbers calls the POST /api/v2/routing/sms/phonenumbers endpoint.
+// Provision a phone number for SMS
 //
 // When provisioning an MMS-capable phone number, if no supported content profile is specified in the request, the system automatically assigns the "SMS Default" profile. This default profile allows all media types (*/*) for inbound messages and specific image types (image/gif, image/jpeg, image/png) for outbound messages. To use custom media filtering, specify a supported content profile ID in the request body.
 func PostRoutingSmsPhonenumbers(
@@ -3369,7 +3512,8 @@ func PostRoutingSmsPhonenumbers(
 	return out, nil
 }
 
-// PostRoutingSmsPhonenumbersImport: Imports a phone number for SMS
+// PostRoutingSmsPhonenumbersImport calls the POST /api/v2/routing/sms/phonenumbers/import endpoint.
+// Imports a phone number for SMS
 func PostRoutingSmsPhonenumbersImport(
 	ctx context.Context,
 	c *client.Client,
@@ -3385,7 +3529,8 @@ func PostRoutingSmsPhonenumbersImport(
 	return out, nil
 }
 
-// PostRoutingUtilizationLabels: Create a utilization label
+// PostRoutingUtilizationLabels calls the POST /api/v2/routing/utilization/labels endpoint.
+// Create a utilization label
 func PostRoutingUtilizationLabels(
 	ctx context.Context,
 	c *client.Client,
@@ -3401,7 +3546,8 @@ func PostRoutingUtilizationLabels(
 	return out, nil
 }
 
-// PostRoutingWrapupcodes: Create a wrap-up code
+// PostRoutingWrapupcodes calls the POST /api/v2/routing/wrapupcodes endpoint.
+// Create a wrap-up code
 func PostRoutingWrapupcodes(
 	ctx context.Context,
 	c *client.Client,
@@ -3417,7 +3563,8 @@ func PostRoutingWrapupcodes(
 	return out, nil
 }
 
-// PutRoutingDirectroutingbackupSettingsMe: Update the user's Direct Routing Backup settings.
+// PutRoutingDirectroutingbackupSettingsMe calls the PUT /api/v2/routing/directroutingbackup/settings/me endpoint.
+// Update the user's Direct Routing Backup settings.
 func PutRoutingDirectroutingbackupSettingsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -3433,7 +3580,8 @@ func PutRoutingDirectroutingbackupSettingsMe(
 	return out, nil
 }
 
-// PutRoutingEmailDomainRoute: Update a route
+// PutRoutingEmailDomainRoute calls the PUT /api/v2/routing/email/domains/{domainName}/routes/{routeId} endpoint.
+// Update a route
 func PutRoutingEmailDomainRoute(
 	ctx context.Context,
 	c *client.Client,
@@ -3453,7 +3601,8 @@ func PutRoutingEmailDomainRoute(
 	return out, nil
 }
 
-// PutRoutingEmailDomainRouteIdentityresolution: Update identity resolution settings for a route.
+// PutRoutingEmailDomainRouteIdentityresolution calls the PUT /api/v2/routing/email/domains/{domainName}/routes/{routeId}/identityresolution endpoint.
+// Update identity resolution settings for a route.
 func PutRoutingEmailDomainRouteIdentityresolution(
 	ctx context.Context,
 	c *client.Client,
@@ -3473,7 +3622,8 @@ func PutRoutingEmailDomainRouteIdentityresolution(
 	return out, nil
 }
 
-// PutRoutingEmailOutboundDomainActivation: Request an activation status (cname + dkim) update of an outbound domain
+// PutRoutingEmailOutboundDomainActivation calls the PUT /api/v2/routing/email/outbound/domains/{domainId}/activation endpoint.
+// Request an activation status (cname + dkim) update of an outbound domain
 func PutRoutingEmailOutboundDomainActivation(
 	ctx context.Context,
 	c *client.Client,
@@ -3490,7 +3640,8 @@ func PutRoutingEmailOutboundDomainActivation(
 	return out, nil
 }
 
-// PutRoutingMessageRecipient: Update a recipient
+// PutRoutingMessageRecipient calls the PUT /api/v2/routing/message/recipients/{recipientId} endpoint.
+// Update a recipient
 func PutRoutingMessageRecipient(
 	ctx context.Context,
 	c *client.Client,
@@ -3508,7 +3659,8 @@ func PutRoutingMessageRecipient(
 	return out, nil
 }
 
-// PutRoutingQueue: Update a queue
+// PutRoutingQueue calls the PUT /api/v2/routing/queues/{queueId} endpoint.
+// Update a queue
 func PutRoutingQueue(
 	ctx context.Context,
 	c *client.Client,
@@ -3526,7 +3678,8 @@ func PutRoutingQueue(
 	return out, nil
 }
 
-// PutRoutingQueueIdentityresolution: Update Queue IdentityResolution Settings.
+// PutRoutingQueueIdentityresolution calls the PUT /api/v2/routing/queues/{queueId}/identityresolution endpoint.
+// Update Queue IdentityResolution Settings.
 func PutRoutingQueueIdentityresolution(
 	ctx context.Context,
 	c *client.Client,
@@ -3544,7 +3697,8 @@ func PutRoutingQueueIdentityresolution(
 	return out, nil
 }
 
-// PutRoutingSettings: Update an organization's routing settings
+// PutRoutingSettings calls the PUT /api/v2/routing/settings endpoint.
+// Update an organization's routing settings
 func PutRoutingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -3560,7 +3714,8 @@ func PutRoutingSettings(
 	return out, nil
 }
 
-// PutRoutingSettingsTranscription: Update Transcription Settings
+// PutRoutingSettingsTranscription calls the PUT /api/v2/routing/settings/transcription endpoint.
+// Update Transcription Settings
 func PutRoutingSettingsTranscription(
 	ctx context.Context,
 	c *client.Client,
@@ -3576,7 +3731,8 @@ func PutRoutingSettingsTranscription(
 	return out, nil
 }
 
-// PutRoutingSmsIdentityresolutionPhonenumber: Update an SMS identity resolution settings.
+// PutRoutingSmsIdentityresolutionPhonenumber calls the PUT /api/v2/routing/sms/identityresolution/phonenumbers/{addressId} endpoint.
+// Update an SMS identity resolution settings.
 func PutRoutingSmsIdentityresolutionPhonenumber(
 	ctx context.Context,
 	c *client.Client,
@@ -3594,7 +3750,8 @@ func PutRoutingSmsIdentityresolutionPhonenumber(
 	return out, nil
 }
 
-// PutRoutingUserDirectroutingbackupSettings: Update the user's Direct Routing Backup settings.
+// PutRoutingUserDirectroutingbackupSettings calls the PUT /api/v2/routing/users/{userId}/directroutingbackup/settings endpoint.
+// Update the user's Direct Routing Backup settings.
 func PutRoutingUserDirectroutingbackupSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -3612,7 +3769,8 @@ func PutRoutingUserDirectroutingbackupSettings(
 	return out, nil
 }
 
-// PutRoutingUserUtilization: Update the user's max utilization settings.  Include only those media types requiring custom configuration. Any omitted media types will be set to the organization's default values.
+// PutRoutingUserUtilization calls the PUT /api/v2/routing/users/{userId}/utilization endpoint.
+// Update the user's max utilization settings.  Include only those media types requiring custom configuration. Any omitted media types will be set to the organization's default values.
 func PutRoutingUserUtilization(
 	ctx context.Context,
 	c *client.Client,
@@ -3630,7 +3788,8 @@ func PutRoutingUserUtilization(
 	return out, nil
 }
 
-// PutRoutingUtilization: Update the organization-wide max utilization settings.  Include only those media types requiring custom configuration. Any omitted media types will be set to the system default values.
+// PutRoutingUtilization calls the PUT /api/v2/routing/utilization endpoint.
+// Update the organization-wide max utilization settings.  Include only those media types requiring custom configuration. Any omitted media types will be set to the system default values.
 func PutRoutingUtilization(
 	ctx context.Context,
 	c *client.Client,
@@ -3646,7 +3805,8 @@ func PutRoutingUtilization(
 	return out, nil
 }
 
-// PutRoutingUtilizationLabel: Update a utilization label
+// PutRoutingUtilizationLabel calls the PUT /api/v2/routing/utilization/labels/{labelId} endpoint.
+// Update a utilization label
 func PutRoutingUtilizationLabel(
 	ctx context.Context,
 	c *client.Client,
@@ -3664,7 +3824,8 @@ func PutRoutingUtilizationLabel(
 	return out, nil
 }
 
-// PutRoutingWrapupcode: Update wrap-up code
+// PutRoutingWrapupcode calls the PUT /api/v2/routing/wrapupcodes/{codeId} endpoint.
+// Update wrap-up code
 func PutRoutingWrapupcode(
 	ctx context.Context,
 	c *client.Client,

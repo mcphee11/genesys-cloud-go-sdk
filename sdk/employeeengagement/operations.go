@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteEmployeeengagementCelebration: Deletes a celebration
+// DeleteEmployeeengagementCelebration calls the DELETE /api/v2/employeeengagement/celebrations/{celebrationId} endpoint.
+// Deletes a celebration
 func DeleteEmployeeengagementCelebration(
 	ctx context.Context,
 	c *client.Client,
@@ -27,7 +28,8 @@ type GetEmployeeengagementCelebrationsOptions struct {
 	PageSize   *int
 }
 
-// GetEmployeeengagementCelebrations: Get all celebrations
+// GetEmployeeengagementCelebrations calls the GET /api/v2/employeeengagement/celebrations endpoint.
+// Get all celebrations
 func GetEmployeeengagementCelebrations(
 	ctx context.Context,
 	c *client.Client,
@@ -51,7 +53,8 @@ func GetEmployeeengagementCelebrations(
 	return out, nil
 }
 
-// GetEmployeeengagementRecognition: Gets a single recognition
+// GetEmployeeengagementRecognition calls the GET /api/v2/employeeengagement/recognitions/{recognitionId} endpoint.
+// Gets a single recognition
 func GetEmployeeengagementRecognition(
 	ctx context.Context,
 	c *client.Client,
@@ -77,7 +80,8 @@ type GetEmployeeengagementRecognitionsOptions struct {
 	PageNumber *int
 }
 
-// GetEmployeeengagementRecognitions: Gets sent recognitions
+// GetEmployeeengagementRecognitions calls the GET /api/v2/employeeengagement/recognitions endpoint.
+// Gets sent recognitions
 func GetEmployeeengagementRecognitions(
 	ctx context.Context,
 	c *client.Client,
@@ -113,7 +117,8 @@ func GetEmployeeengagementRecognitions(
 	return out, nil
 }
 
-// PatchEmployeeengagementCelebration: Set a state for a celebration
+// PatchEmployeeengagementCelebration calls the PATCH /api/v2/employeeengagement/celebrations/{celebrationId} endpoint.
+// Set a state for a celebration
 func PatchEmployeeengagementCelebration(
 	ctx context.Context,
 	c *client.Client,
@@ -127,7 +132,8 @@ func PatchEmployeeengagementCelebration(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PostEmployeeengagementRecognitions: Creates a recognition
+// PostEmployeeengagementRecognitions calls the POST /api/v2/employeeengagement/recognitions endpoint.
+// Creates a recognition
 func PostEmployeeengagementRecognitions(
 	ctx context.Context,
 	c *client.Client,

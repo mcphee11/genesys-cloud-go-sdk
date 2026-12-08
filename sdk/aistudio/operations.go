@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteAgenticVirtualagentJobs: Start the deletion of a virtualAgent.
+// DeleteAgenticVirtualagentJobs calls the DELETE /api/v2/agentic/virtualagents/{virtualAgentId}/jobs endpoint.
+// Start the deletion of a virtualAgent.
 func DeleteAgenticVirtualagentJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -26,7 +27,8 @@ func DeleteAgenticVirtualagentJobs(
 	return out, nil
 }
 
-// DeleteConversationsEmailsSummariesSetting: Delete an email summary setting.
+// DeleteConversationsEmailsSummariesSetting calls the DELETE /api/v2/conversations/emails/summaries/settings/{summarySettingId} endpoint.
+// Delete an email summary setting.
 func DeleteConversationsEmailsSummariesSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func DeleteConversationsEmailsSummariesSetting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteConversationsSummariesSetting: Delete a summary setting.
+// DeleteConversationsSummariesSetting calls the DELETE /api/v2/conversations/summaries/settings/{summarySettingId} endpoint.
+// Delete a summary setting.
 func DeleteConversationsSummariesSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -52,7 +55,8 @@ func DeleteConversationsSummariesSetting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteGuideJobs: Start the deletion of a guide.
+// DeleteGuideJobs calls the DELETE /api/v2/guides/{guideId}/jobs endpoint.
+// Start the deletion of a guide.
 func DeleteGuideJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -69,7 +73,8 @@ func DeleteGuideJobs(
 	return out, nil
 }
 
-// GetAgenticVirtualagent: Get virtual agent.
+// GetAgenticVirtualagent calls the GET /api/v2/agentic/virtualagents/{virtualAgentId} endpoint.
+// Get virtual agent.
 func GetAgenticVirtualagent(
 	ctx context.Context,
 	c *client.Client,
@@ -86,7 +91,8 @@ func GetAgenticVirtualagent(
 	return out, nil
 }
 
-// GetAgenticVirtualagentJob: Get a virtualAgent job.
+// GetAgenticVirtualagentJob calls the GET /api/v2/agentic/virtualagents/{virtualAgentId}/jobs/{jobId} endpoint.
+// Get a virtualAgent job.
 func GetAgenticVirtualagentJob(
 	ctx context.Context,
 	c *client.Client,
@@ -105,7 +111,8 @@ func GetAgenticVirtualagentJob(
 	return out, nil
 }
 
-// GetAgenticVirtualagentVersion: Get a virtual agent version.
+// GetAgenticVirtualagentVersion calls the GET /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId} endpoint.
+// Get a virtual agent version.
 func GetAgenticVirtualagentVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -124,7 +131,8 @@ func GetAgenticVirtualagentVersion(
 	return out, nil
 }
 
-// GetAgenticVirtualagentVersionJob: Get the status of the publishing job for this virtual agent version.
+// GetAgenticVirtualagentVersionJob calls the GET /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId} endpoint.
+// Get the status of the publishing job for this virtual agent version.
 func GetAgenticVirtualagentVersionJob(
 	ctx context.Context,
 	c *client.Client,
@@ -155,7 +163,8 @@ type GetAgenticVirtualagentsOptions struct {
 	PageSize     *int
 }
 
-// GetAgenticVirtualagents: Get all virtual agents.
+// GetAgenticVirtualagents calls the GET /api/v2/agentic/virtualagents endpoint.
+// Get all virtual agents.
 func GetAgenticVirtualagents(
 	ctx context.Context,
 	c *client.Client,
@@ -202,7 +211,8 @@ type GetConversationsAllSummariesSettingsOptions struct {
 	SortBy     *string
 }
 
-// GetConversationsAllSummariesSettings: Get all email and live summary settings.
+// GetConversationsAllSummariesSettings calls the GET /api/v2/conversations/all/summaries/settings endpoint.
+// Get all email and live summary settings.
 func GetConversationsAllSummariesSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -235,7 +245,8 @@ func GetConversationsAllSummariesSettings(
 	return out, nil
 }
 
-// GetConversationsEmailsSummariesSetting: Retrieve an email summary setting.
+// GetConversationsEmailsSummariesSetting calls the GET /api/v2/conversations/emails/summaries/settings/{summarySettingId} endpoint.
+// Retrieve an email summary setting.
 func GetConversationsEmailsSummariesSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -261,7 +272,8 @@ type GetConversationsEmailsSummariesSettingsOptions struct {
 	SortBy     *string
 }
 
-// GetConversationsEmailsSummariesSettings: Get all email summary settings.
+// GetConversationsEmailsSummariesSettings calls the GET /api/v2/conversations/emails/summaries/settings endpoint.
+// Get all email summary settings.
 func GetConversationsEmailsSummariesSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -297,7 +309,8 @@ func GetConversationsEmailsSummariesSettings(
 	return out, nil
 }
 
-// GetConversationsSummariesSetting: Receive a summary setting.
+// GetConversationsSummariesSetting calls the GET /api/v2/conversations/summaries/settings/{summarySettingId} endpoint.
+// Receive a summary setting.
 func GetConversationsSummariesSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -323,7 +336,8 @@ type GetConversationsSummariesSettingsOptions struct {
 	SortBy     *string
 }
 
-// GetConversationsSummariesSettings: Get all summary settings.
+// GetConversationsSummariesSettings calls the GET /api/v2/conversations/summaries/settings endpoint.
+// Get all summary settings.
 func GetConversationsSummariesSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -359,7 +373,8 @@ func GetConversationsSummariesSettings(
 	return out, nil
 }
 
-// GetGuide: Get guide.
+// GetGuide calls the GET /api/v2/guides/{guideId} endpoint.
+// Get guide.
 func GetGuide(
 	ctx context.Context,
 	c *client.Client,
@@ -376,7 +391,8 @@ func GetGuide(
 	return out, nil
 }
 
-// GetGuideJob: Get the specified guide deletion job.
+// GetGuideJob calls the GET /api/v2/guides/{guideId}/jobs/{jobId} endpoint.
+// Get the specified guide deletion job.
 func GetGuideJob(
 	ctx context.Context,
 	c *client.Client,
@@ -395,7 +411,8 @@ func GetGuideJob(
 	return out, nil
 }
 
-// GetGuideVersion: Get a guide version.
+// GetGuideVersion calls the GET /api/v2/guides/{guideId}/versions/{versionId} endpoint.
+// Get a guide version.
 func GetGuideVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -414,7 +431,8 @@ func GetGuideVersion(
 	return out, nil
 }
 
-// GetGuideVersionJob: Get the status of the publishing job for this guide version.
+// GetGuideVersionJob calls the GET /api/v2/guides/{guideId}/versions/{versionId}/jobs/{jobId} endpoint.
+// Get the status of the publishing job for this guide version.
 func GetGuideVersionJob(
 	ctx context.Context,
 	c *client.Client,
@@ -445,7 +463,8 @@ type GetGuidesOptions struct {
 	PageSize     *int
 }
 
-// GetGuides: Get all guides.
+// GetGuides calls the GET /api/v2/guides endpoint.
+// Get all guides.
 func GetGuides(
 	ctx context.Context,
 	c *client.Client,
@@ -484,7 +503,8 @@ func GetGuides(
 	return out, nil
 }
 
-// GetGuidesJob: Get the status of the guide content generation job.
+// GetGuidesJob calls the GET /api/v2/guides/jobs/{jobId} endpoint.
+// Get the status of the guide content generation job.
 func GetGuidesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -501,7 +521,8 @@ func GetGuidesJob(
 	return out, nil
 }
 
-// GetGuidesTranscriptsDiscoverySnapshotId: Get the status of a discovery snapshot.
+// GetGuidesTranscriptsDiscoverySnapshotId calls the GET /api/v2/guides/transcripts/discovery/{snapshotId} endpoint.
+// Get the status of a discovery snapshot.
 func GetGuidesTranscriptsDiscoverySnapshotId(
 	ctx context.Context,
 	c *client.Client,
@@ -518,7 +539,8 @@ func GetGuidesTranscriptsDiscoverySnapshotId(
 	return out, nil
 }
 
-// GetGuidesTranscriptsSnapshotGenerate: Get the status of a guide generation job.
+// GetGuidesTranscriptsSnapshotGenerate calls the GET /api/v2/guides/transcripts/snapshots/{snapshotId}/generate endpoint.
+// Get the status of a guide generation job.
 func GetGuidesTranscriptsSnapshotGenerate(
 	ctx context.Context,
 	c *client.Client,
@@ -539,7 +561,8 @@ func GetGuidesTranscriptsSnapshotGenerate(
 	return out, nil
 }
 
-// PatchAgenticVirtualagent: Update a virtual agent.
+// PatchAgenticVirtualagent calls the PATCH /api/v2/agentic/virtualagents/{virtualAgentId} endpoint.
+// Update a virtual agent.
 func PatchAgenticVirtualagent(
 	ctx context.Context,
 	c *client.Client,
@@ -561,7 +584,8 @@ type PatchAgenticVirtualagentVersionOptions struct {
 	ValidateOnly *bool
 }
 
-// PatchAgenticVirtualagentVersion: Update a virtual agent version.
+// PatchAgenticVirtualagentVersion calls the PATCH /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId} endpoint.
+// Update a virtual agent version.
 //
 // When validateOnly is true, the update is validated without saving the version.
 func PatchAgenticVirtualagentVersion(
@@ -589,7 +613,8 @@ func PatchAgenticVirtualagentVersion(
 	return out, nil
 }
 
-// PatchGuide: Update a guide.
+// PatchGuide calls the PATCH /api/v2/guides/{guideId} endpoint.
+// Update a guide.
 func PatchGuide(
 	ctx context.Context,
 	c *client.Client,
@@ -607,7 +632,8 @@ func PatchGuide(
 	return out, nil
 }
 
-// PatchGuideVersion: Update a guide version.
+// PatchGuideVersion calls the PATCH /api/v2/guides/{guideId}/versions/{versionId} endpoint.
+// Update a guide version.
 func PatchGuideVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -627,7 +653,8 @@ func PatchGuideVersion(
 	return out, nil
 }
 
-// PostAgenticVirtualagentVersionJobs: Start the publishing of a virtual agent version.
+// PostAgenticVirtualagentVersionJobs calls the POST /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs endpoint.
+// Start the publishing of a virtual agent version.
 func PostAgenticVirtualagentVersionJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -651,7 +678,8 @@ type PostAgenticVirtualagentVersionsOptions struct {
 	ValidateOnly *bool
 }
 
-// PostAgenticVirtualagentVersions: Create a virtual agent version.
+// PostAgenticVirtualagentVersions calls the POST /api/v2/agentic/virtualagents/{virtualAgentId}/versions endpoint.
+// Create a virtual agent version.
 //
 // When validateOnly is true, the request is validated without creating a version.
 func PostAgenticVirtualagentVersions(
@@ -677,7 +705,8 @@ func PostAgenticVirtualagentVersions(
 	return out, nil
 }
 
-// PostAgenticVirtualagents: Create a virtual agent.
+// PostAgenticVirtualagents calls the POST /api/v2/agentic/virtualagents endpoint.
+// Create a virtual agent.
 func PostAgenticVirtualagents(
 	ctx context.Context,
 	c *client.Client,
@@ -693,7 +722,8 @@ func PostAgenticVirtualagents(
 	return out, nil
 }
 
-// PostConversationsEmailsSummariesPreview: Trigger summary preview event generation.
+// PostConversationsEmailsSummariesPreview calls the POST /api/v2/conversations/emails/summaries/preview endpoint.
+// Trigger summary preview event generation.
 func PostConversationsEmailsSummariesPreview(
 	ctx context.Context,
 	c *client.Client,
@@ -705,7 +735,8 @@ func PostConversationsEmailsSummariesPreview(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsEmailsSummariesSettings: Create an email summary setting.
+// PostConversationsEmailsSummariesSettings calls the POST /api/v2/conversations/emails/summaries/settings endpoint.
+// Create an email summary setting.
 func PostConversationsEmailsSummariesSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -721,7 +752,8 @@ func PostConversationsEmailsSummariesSettings(
 	return out, nil
 }
 
-// PostConversationsSummariesPreview: Trigger summary preview event generation.
+// PostConversationsSummariesPreview calls the POST /api/v2/conversations/summaries/preview endpoint.
+// Trigger summary preview event generation.
 func PostConversationsSummariesPreview(
 	ctx context.Context,
 	c *client.Client,
@@ -733,7 +765,8 @@ func PostConversationsSummariesPreview(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostConversationsSummariesSettings: Create a summary setting.
+// PostConversationsSummariesSettings calls the POST /api/v2/conversations/summaries/settings endpoint.
+// Create a summary setting.
 func PostConversationsSummariesSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -749,7 +782,8 @@ func PostConversationsSummariesSettings(
 	return out, nil
 }
 
-// PostGuideSessionTurns: Add a turn to a guide session.
+// PostGuideSessionTurns calls the POST /api/v2/guides/{guideId}/sessions/{guideSessionId}/turns endpoint.
+// Add a turn to a guide session.
 //
 // Creates a new turn in the specified guide session with the provided request data. If the session ID doesn't exist, a new session will be created automatically.
 func PostGuideSessionTurns(
@@ -771,7 +805,8 @@ func PostGuideSessionTurns(
 	return out, nil
 }
 
-// PostGuideVersionJobs: Start the publishing of a guide version.
+// PostGuideVersionJobs calls the POST /api/v2/guides/{guideId}/versions/{versionId}/jobs endpoint.
+// Start the publishing of a guide version.
 func PostGuideVersionJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -791,7 +826,8 @@ func PostGuideVersionJobs(
 	return out, nil
 }
 
-// PostGuideVersions: Create a guide version.
+// PostGuideVersions calls the POST /api/v2/guides/{guideId}/versions endpoint.
+// Create a guide version.
 func PostGuideVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -809,7 +845,8 @@ func PostGuideVersions(
 	return out, nil
 }
 
-// PostGuides: Create a guide.
+// PostGuides calls the POST /api/v2/guides endpoint.
+// Create a guide.
 func PostGuides(
 	ctx context.Context,
 	c *client.Client,
@@ -825,7 +862,8 @@ func PostGuides(
 	return out, nil
 }
 
-// PostGuidesJobs: Start a guide content generation job.
+// PostGuidesJobs calls the POST /api/v2/guides/jobs endpoint.
+// Start a guide content generation job.
 func PostGuidesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -841,7 +879,8 @@ func PostGuidesJobs(
 	return out, nil
 }
 
-// PostGuidesTranscriptsDiscovery: Create a discovery job.
+// PostGuidesTranscriptsDiscovery calls the POST /api/v2/guides/transcripts/discovery endpoint.
+// Create a discovery job.
 func PostGuidesTranscriptsDiscovery(
 	ctx context.Context,
 	c *client.Client,
@@ -857,7 +896,8 @@ func PostGuidesTranscriptsDiscovery(
 	return out, nil
 }
 
-// PostGuidesTranscriptsSnapshotGenerate: Create a guide generation job.
+// PostGuidesTranscriptsSnapshotGenerate calls the POST /api/v2/guides/transcripts/snapshots/{snapshotId}/generate endpoint.
+// Create a guide generation job.
 func PostGuidesTranscriptsSnapshotGenerate(
 	ctx context.Context,
 	c *client.Client,
@@ -875,7 +915,8 @@ func PostGuidesTranscriptsSnapshotGenerate(
 	return out, nil
 }
 
-// PostGuidesUploads: Generate presigned URL for uploading a file content to generate guide
+// PostGuidesUploads calls the POST /api/v2/guides/uploads endpoint.
+// Generate presigned URL for uploading a file content to generate guide
 func PostGuidesUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -891,7 +932,8 @@ func PostGuidesUploads(
 	return out, nil
 }
 
-// PutConversationsEmailsSummariesSetting: Update an email summary setting.
+// PutConversationsEmailsSummariesSetting calls the PUT /api/v2/conversations/emails/summaries/settings/{summarySettingId} endpoint.
+// Update an email summary setting.
 func PutConversationsEmailsSummariesSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -909,7 +951,8 @@ func PutConversationsEmailsSummariesSetting(
 	return out, nil
 }
 
-// PutConversationsSummariesSetting: Update a summary setting.
+// PutConversationsSummariesSetting calls the PUT /api/v2/conversations/summaries/settings/{summarySettingId} endpoint.
+// Update a summary setting.
 func PutConversationsSummariesSetting(
 	ctx context.Context,
 	c *client.Client,

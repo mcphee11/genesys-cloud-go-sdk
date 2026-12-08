@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteGreeting: Deletes a Greeting with the given GreetingId
+// DeleteGreeting calls the DELETE /api/v2/greetings/{greetingId} endpoint.
+// Deletes a Greeting with the given GreetingId
 func DeleteGreeting(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteGreeting(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetGreeting: Get a Greeting with the given GreetingId
+// GetGreeting calls the GET /api/v2/greetings/{greetingId} endpoint.
+// Get a Greeting with the given GreetingId
 func GetGreeting(
 	ctx context.Context,
 	c *client.Client,
@@ -43,7 +45,8 @@ type GetGreetingDownloadsOptions struct {
 	FormatId *string
 }
 
-// GetGreetingDownloads: Download a organization greeting recording
+// GetGreetingDownloads calls the GET /api/v2/greetings/{greetingId}/downloads endpoint.
+// Download a organization greeting recording
 func GetGreetingDownloads(
 	ctx context.Context,
 	c *client.Client,
@@ -70,7 +73,8 @@ type GetGreetingGroupsDownloadsOptions struct {
 	FormatId *string
 }
 
-// GetGreetingGroupsDownloads: Download a group greeting recording
+// GetGreetingGroupsDownloads calls the GET /api/v2/greetings/{greetingId}/groups/downloads endpoint.
+// Download a group greeting recording
 func GetGreetingGroupsDownloads(
 	ctx context.Context,
 	c *client.Client,
@@ -97,7 +101,8 @@ type GetGreetingMediaOptions struct {
 	FormatId *string
 }
 
-// GetGreetingMedia: Get media playback URI for this greeting
+// GetGreetingMedia calls the GET /api/v2/greetings/{greetingId}/media endpoint.
+// Get media playback URI for this greeting
 //
 // API should migrate to use GET api/v2/greetings/{greetingId}/downloads
 func GetGreetingMedia(
@@ -126,7 +131,8 @@ type GetGreetingUsersDownloadsOptions struct {
 	FormatId *string
 }
 
-// GetGreetingUsersDownloads: Download a user greeting recording
+// GetGreetingUsersDownloads calls the GET /api/v2/greetings/{greetingId}/users/downloads endpoint.
+// Download a user greeting recording
 func GetGreetingUsersDownloads(
 	ctx context.Context,
 	c *client.Client,
@@ -154,7 +160,8 @@ type GetGreetingsOptions struct {
 	PageNumber *int
 }
 
-// GetGreetings: Gets an Organization's Greetings
+// GetGreetings calls the GET /api/v2/greetings endpoint.
+// Gets an Organization's Greetings
 func GetGreetings(
 	ctx context.Context,
 	c *client.Client,
@@ -178,7 +185,8 @@ func GetGreetings(
 	return out, nil
 }
 
-// GetGreetingsDefaults: Get an Organization's DefaultGreetingList
+// GetGreetingsDefaults calls the GET /api/v2/greetings/defaults endpoint.
+// Get an Organization's DefaultGreetingList
 func GetGreetingsDefaults(
 	ctx context.Context,
 	c *client.Client,
@@ -198,7 +206,8 @@ type GetGroupGreetingsOptions struct {
 	PageNumber *int
 }
 
-// GetGroupGreetings: Get a list of the Group's Greetings
+// GetGroupGreetings calls the GET /api/v2/groups/{groupId}/greetings endpoint.
+// Get a list of the Group's Greetings
 func GetGroupGreetings(
 	ctx context.Context,
 	c *client.Client,
@@ -224,7 +233,8 @@ func GetGroupGreetings(
 	return out, nil
 }
 
-// GetGroupGreetingsDefaults: Grabs the list of Default Greetings given a Group's ID
+// GetGroupGreetingsDefaults calls the GET /api/v2/groups/{groupId}/greetings/defaults endpoint.
+// Grabs the list of Default Greetings given a Group's ID
 func GetGroupGreetingsDefaults(
 	ctx context.Context,
 	c *client.Client,
@@ -246,7 +256,8 @@ type GetUserGreetingsOptions struct {
 	PageNumber *int
 }
 
-// GetUserGreetings: Get a list of the User's Greetings
+// GetUserGreetings calls the GET /api/v2/users/{userId}/greetings endpoint.
+// Get a list of the User's Greetings
 func GetUserGreetings(
 	ctx context.Context,
 	c *client.Client,
@@ -272,7 +283,8 @@ func GetUserGreetings(
 	return out, nil
 }
 
-// GetUserGreetingsDefaults: Grabs the list of Default Greetings given a User's ID
+// GetUserGreetingsDefaults calls the GET /api/v2/users/{userId}/greetings/defaults endpoint.
+// Grabs the list of Default Greetings given a User's ID
 func GetUserGreetingsDefaults(
 	ctx context.Context,
 	c *client.Client,
@@ -289,7 +301,8 @@ func GetUserGreetingsDefaults(
 	return out, nil
 }
 
-// PostGreetings: Create a Greeting for an Organization
+// PostGreetings calls the POST /api/v2/greetings endpoint.
+// Create a Greeting for an Organization
 func PostGreetings(
 	ctx context.Context,
 	c *client.Client,
@@ -305,7 +318,8 @@ func PostGreetings(
 	return out, nil
 }
 
-// PostGroupGreetings: Creates a Greeting for a Group
+// PostGroupGreetings calls the POST /api/v2/groups/{groupId}/greetings endpoint.
+// Creates a Greeting for a Group
 func PostGroupGreetings(
 	ctx context.Context,
 	c *client.Client,
@@ -323,7 +337,8 @@ func PostGroupGreetings(
 	return out, nil
 }
 
-// PostUserGreetings: Creates a Greeting for a User
+// PostUserGreetings calls the POST /api/v2/users/{userId}/greetings endpoint.
+// Creates a Greeting for a User
 func PostUserGreetings(
 	ctx context.Context,
 	c *client.Client,
@@ -341,7 +356,8 @@ func PostUserGreetings(
 	return out, nil
 }
 
-// PutGreeting: Updates the Greeting with the given GreetingId
+// PutGreeting calls the PUT /api/v2/greetings/{greetingId} endpoint.
+// Updates the Greeting with the given GreetingId
 func PutGreeting(
 	ctx context.Context,
 	c *client.Client,
@@ -359,7 +375,8 @@ func PutGreeting(
 	return out, nil
 }
 
-// PutGreetingsDefaults: Update an Organization's DefaultGreetingList
+// PutGreetingsDefaults calls the PUT /api/v2/greetings/defaults endpoint.
+// Update an Organization's DefaultGreetingList
 func PutGreetingsDefaults(
 	ctx context.Context,
 	c *client.Client,
@@ -375,7 +392,8 @@ func PutGreetingsDefaults(
 	return out, nil
 }
 
-// PutGroupGreetingsDefaults: Updates the DefaultGreetingList of the specified Group
+// PutGroupGreetingsDefaults calls the PUT /api/v2/groups/{groupId}/greetings/defaults endpoint.
+// Updates the DefaultGreetingList of the specified Group
 func PutGroupGreetingsDefaults(
 	ctx context.Context,
 	c *client.Client,
@@ -393,7 +411,8 @@ func PutGroupGreetingsDefaults(
 	return out, nil
 }
 
-// PutUserGreetingsDefaults: Updates the DefaultGreetingList of the specified User
+// PutUserGreetingsDefaults calls the PUT /api/v2/users/{userId}/greetings/defaults endpoint.
+// Updates the DefaultGreetingList of the specified User
 func PutUserGreetingsDefaults(
 	ctx context.Context,
 	c *client.Client,

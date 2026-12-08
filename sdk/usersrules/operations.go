@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteUsersRule: Delete an existing users rule
+// DeleteUsersRule calls the DELETE /api/v2/users/rules/{ruleId} endpoint.
+// Delete an existing users rule
 func DeleteUsersRule(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteUsersRule(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetUsersRule: Get a users rule
+// GetUsersRule calls the GET /api/v2/users/rules/{ruleId} endpoint.
+// Get a users rule
 func GetUsersRule(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func GetUsersRule(
 	return out, nil
 }
 
-// GetUsersRuleDependentTypeId: Get dependent of a users rule
+// GetUsersRuleDependentTypeId calls the GET /api/v2/users/rules/{ruleId}/dependents/{ruleType}/{typeId} endpoint.
+// Get dependent of a users rule
 func GetUsersRuleDependentTypeId(
 	ctx context.Context,
 	c *client.Client,
@@ -66,7 +69,8 @@ type GetUsersRuleDependentsOptions struct {
 	SortOrder  *string
 }
 
-// GetUsersRuleDependents: Get dependents for a users rule
+// GetUsersRuleDependents calls the GET /api/v2/users/rules/{ruleId}/dependents endpoint.
+// Get dependents for a users rule
 func GetUsersRuleDependents(
 	ctx context.Context,
 	c *client.Client,
@@ -104,7 +108,8 @@ type GetUsersRulesOptions struct {
 	SortOrder  *string
 }
 
-// GetUsersRules: Get the list of users rules
+// GetUsersRules calls the GET /api/v2/users/rules endpoint.
+// Get the list of users rules
 func GetUsersRules(
 	ctx context.Context,
 	c *client.Client,
@@ -148,7 +153,8 @@ func GetUsersRules(
 	return out, nil
 }
 
-// GetUsersRulesSetting: Get the settings for a specific users rule type
+// GetUsersRulesSetting calls the GET /api/v2/users/rules/settings/{ruleType} endpoint.
+// Get the settings for a specific users rule type
 func GetUsersRulesSetting(
 	ctx context.Context,
 	c *client.Client,
@@ -165,7 +171,8 @@ func GetUsersRulesSetting(
 	return out, nil
 }
 
-// PatchUsersRule: Update an existing users rule
+// PatchUsersRule calls the PATCH /api/v2/users/rules/{ruleId} endpoint.
+// Update an existing users rule
 //
 // This will update an existing users rule with the specified fields.
 func PatchUsersRule(
@@ -185,7 +192,8 @@ func PatchUsersRule(
 	return out, nil
 }
 
-// PostUsersRules: Create a new rule
+// PostUsersRules calls the POST /api/v2/users/rules endpoint.
+// Create a new rule
 //
 // This will create a new rule with the specified fields.
 func PostUsersRules(
@@ -208,7 +216,8 @@ type PostUsersRulesQueryOptions struct {
 	PageSize   *int
 }
 
-// PostUsersRulesQuery: Query the result of a users rule
+// PostUsersRulesQuery calls the POST /api/v2/users/rules/query endpoint.
+// Query the result of a users rule
 //
 // This will query the result of a rule.
 func PostUsersRulesQuery(

@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteCoachingAppointment: Delete an existing appointment
+// DeleteCoachingAppointment calls the DELETE /api/v2/coaching/appointments/{appointmentId} endpoint.
+// Delete an existing appointment
 //
 // Permission not required if you are the creator of the appointment
 func DeleteCoachingAppointment(
@@ -28,7 +29,8 @@ func DeleteCoachingAppointment(
 	return out, nil
 }
 
-// DeleteCoachingAppointmentAnnotation: Delete an existing annotation
+// DeleteCoachingAppointmentAnnotation calls the DELETE /api/v2/coaching/appointments/{appointmentId}/annotations/{annotationId} endpoint.
+// Delete an existing annotation
 //
 // You must have the appropriate permission for the type of annotation you are updating. Permission not required if you are the creator or facilitator of the appointment
 func DeleteCoachingAppointmentAnnotation(
@@ -45,7 +47,8 @@ func DeleteCoachingAppointmentAnnotation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetCoachingAppointment: Retrieve an appointment
+// GetCoachingAppointment calls the GET /api/v2/coaching/appointments/{appointmentId} endpoint.
+// Retrieve an appointment
 //
 // Permission not required if you are the attendee, creator or facilitator of the appointment
 func GetCoachingAppointment(
@@ -64,7 +67,8 @@ func GetCoachingAppointment(
 	return out, nil
 }
 
-// GetCoachingAppointmentAnnotation: Retrieve an annotation.
+// GetCoachingAppointmentAnnotation calls the GET /api/v2/coaching/appointments/{appointmentId}/annotations/{annotationId} endpoint.
+// Retrieve an annotation.
 //
 // You must have the appropriate permission for the type of annotation you are creating. Permission not required if you are related to the appointment (only the creator or facilitator can view private annotations).
 func GetCoachingAppointmentAnnotation(
@@ -90,7 +94,8 @@ type GetCoachingAppointmentAnnotationsOptions struct {
 	PageSize   *int
 }
 
-// GetCoachingAppointmentAnnotations: Get a list of annotations.
+// GetCoachingAppointmentAnnotations calls the GET /api/v2/coaching/appointments/{appointmentId}/annotations endpoint.
+// Get a list of annotations.
 //
 // You must have the appropriate permission for the type of annotation you are creating. Permission not required if you are related to the appointment (only the creator or facilitator can view private annotations).
 func GetCoachingAppointmentAnnotations(
@@ -123,7 +128,8 @@ type GetCoachingAppointmentStatusesOptions struct {
 	PageSize   *int
 }
 
-// GetCoachingAppointmentStatuses: Get the list of status changes for a coaching appointment.
+// GetCoachingAppointmentStatuses calls the GET /api/v2/coaching/appointments/{appointmentId}/statuses endpoint.
+// Get the list of status changes for a coaching appointment.
 //
 // Permission not required if you are an attendee, creator or facilitator of the appointment
 func GetCoachingAppointmentStatuses(
@@ -164,7 +170,8 @@ type GetCoachingAppointmentsOptions struct {
 	IntervalCondition  *string
 }
 
-// GetCoachingAppointments: Get appointments for users and optional date range
+// GetCoachingAppointments calls the GET /api/v2/coaching/appointments endpoint.
+// Get appointments for users and optional date range
 func GetCoachingAppointments(
 	ctx context.Context,
 	c *client.Client,
@@ -237,7 +244,8 @@ type GetCoachingAppointmentsMeOptions struct {
 	IntervalCondition  *string
 }
 
-// GetCoachingAppointmentsMe: Get my appointments for a given date range
+// GetCoachingAppointmentsMe calls the GET /api/v2/coaching/appointments/me endpoint.
+// Get my appointments for a given date range
 func GetCoachingAppointmentsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -295,7 +303,8 @@ type GetCoachingNotificationOptions struct {
 	Expand []string
 }
 
-// GetCoachingNotification: Get an existing notification
+// GetCoachingNotification calls the GET /api/v2/coaching/notifications/{notificationId} endpoint.
+// Get an existing notification
 //
 // Permission not required if you are the owner of the notification.
 func GetCoachingNotification(
@@ -328,7 +337,8 @@ type GetCoachingNotificationsOptions struct {
 	Expand     []string
 }
 
-// GetCoachingNotifications: Retrieve the list of your notifications.
+// GetCoachingNotifications calls the GET /api/v2/coaching/notifications endpoint.
+// Retrieve the list of your notifications.
 func GetCoachingNotifications(
 	ctx context.Context,
 	c *client.Client,
@@ -357,7 +367,8 @@ func GetCoachingNotifications(
 	return out, nil
 }
 
-// GetCoachingScheduleslotsJob: Retrieve the status of the job for the slots where a coaching appointment can be scheduled.
+// GetCoachingScheduleslotsJob calls the GET /api/v2/coaching/scheduleslots/jobs/{jobId} endpoint.
+// Retrieve the status of the job for the slots where a coaching appointment can be scheduled.
 func GetCoachingScheduleslotsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -374,7 +385,8 @@ func GetCoachingScheduleslotsJob(
 	return out, nil
 }
 
-// PatchCoachingAppointment: Update an existing appointment
+// PatchCoachingAppointment calls the PATCH /api/v2/coaching/appointments/{appointmentId} endpoint.
+// Update an existing appointment
 //
 // Permission not required if you are the creator or facilitator of the appointment
 func PatchCoachingAppointment(
@@ -394,7 +406,8 @@ func PatchCoachingAppointment(
 	return out, nil
 }
 
-// PatchCoachingAppointmentAnnotation: Update an existing annotation.
+// PatchCoachingAppointmentAnnotation calls the PATCH /api/v2/coaching/appointments/{appointmentId}/annotations/{annotationId} endpoint.
+// Update an existing annotation.
 //
 // You must have the appropriate permission for the type of annotation you are updating. Permission not required if you are the creator or facilitator of the appointment
 func PatchCoachingAppointmentAnnotation(
@@ -416,7 +429,8 @@ func PatchCoachingAppointmentAnnotation(
 	return out, nil
 }
 
-// PatchCoachingAppointmentStatus: Update the status of a coaching appointment
+// PatchCoachingAppointmentStatus calls the PATCH /api/v2/coaching/appointments/{appointmentId}/status endpoint.
+// Update the status of a coaching appointment
 //
 // Permission not required if you are an attendee, creator or facilitator of the appointment
 func PatchCoachingAppointmentStatus(
@@ -436,7 +450,8 @@ func PatchCoachingAppointmentStatus(
 	return out, nil
 }
 
-// PatchCoachingNotification: Update an existing notification.
+// PatchCoachingNotification calls the PATCH /api/v2/coaching/notifications/{notificationId} endpoint.
+// Update an existing notification.
 //
 // Can only update your own notifications.
 func PatchCoachingNotification(
@@ -456,7 +471,8 @@ func PatchCoachingNotification(
 	return out, nil
 }
 
-// PostCoachingAppointmentAnnotations: Create a new annotation.
+// PostCoachingAppointmentAnnotations calls the POST /api/v2/coaching/appointments/{appointmentId}/annotations endpoint.
+// Create a new annotation.
 //
 // You must have the appropriate permission for the type of annotation you are creating. Permission not required if you are related to the appointment (only the creator or facilitator can create private annotations).
 func PostCoachingAppointmentAnnotations(
@@ -476,7 +492,8 @@ func PostCoachingAppointmentAnnotations(
 	return out, nil
 }
 
-// PostCoachingAppointmentConversations: Add a conversation to an appointment
+// PostCoachingAppointmentConversations calls the POST /api/v2/coaching/appointments/{appointmentId}/conversations endpoint.
+// Add a conversation to an appointment
 //
 // Permission not required if you are the creator or facilitator of the appointment
 func PostCoachingAppointmentConversations(
@@ -496,7 +513,8 @@ func PostCoachingAppointmentConversations(
 	return out, nil
 }
 
-// PostCoachingAppointments: Create a new appointment
+// PostCoachingAppointments calls the POST /api/v2/coaching/appointments endpoint.
+// Create a new appointment
 func PostCoachingAppointments(
 	ctx context.Context,
 	c *client.Client,
@@ -512,7 +530,8 @@ func PostCoachingAppointments(
 	return out, nil
 }
 
-// PostCoachingAppointmentsAggregatesQuery: Retrieve aggregated appointment data
+// PostCoachingAppointmentsAggregatesQuery calls the POST /api/v2/coaching/appointments/aggregates/query endpoint.
+// Retrieve aggregated appointment data
 func PostCoachingAppointmentsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -528,7 +547,8 @@ func PostCoachingAppointmentsAggregatesQuery(
 	return out, nil
 }
 
-// PostCoachingScheduleslotsJobs: Start job to retrieve the slots where a coaching appointment can be scheduled.
+// PostCoachingScheduleslotsJobs calls the POST /api/v2/coaching/scheduleslots/jobs endpoint.
+// Start job to retrieve the slots where a coaching appointment can be scheduled.
 func PostCoachingScheduleslotsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -544,7 +564,8 @@ func PostCoachingScheduleslotsJobs(
 	return out, nil
 }
 
-// PostCoachingScheduleslotsQuery: Get list of possible slots where a coaching appointment can be scheduled.
+// PostCoachingScheduleslotsQuery calls the POST /api/v2/coaching/scheduleslots/query endpoint.
+// Get list of possible slots where a coaching appointment can be scheduled.
 func PostCoachingScheduleslotsQuery(
 	ctx context.Context,
 	c *client.Client,

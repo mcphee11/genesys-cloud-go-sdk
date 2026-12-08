@@ -7,7 +7,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteEmailsSettingsThreading: Reset email threading settings to default
+// DeleteEmailsSettingsThreading calls the DELETE /api/v2/emails/settings/threading endpoint.
+// Reset email threading settings to default
 func DeleteEmailsSettingsThreading(
 	ctx context.Context,
 	c *client.Client,
@@ -18,7 +19,8 @@ func DeleteEmailsSettingsThreading(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetEmailsSettings: Get email Contact Center settings
+// GetEmailsSettings calls the GET /api/v2/emails/settings endpoint.
+// Get email Contact Center settings
 func GetEmailsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -33,7 +35,8 @@ func GetEmailsSettings(
 	return out, nil
 }
 
-// GetEmailsSettingsThreading: Get email threading settings
+// GetEmailsSettingsThreading calls the GET /api/v2/emails/settings/threading endpoint.
+// Get email threading settings
 func GetEmailsSettingsThreading(
 	ctx context.Context,
 	c *client.Client,
@@ -48,7 +51,8 @@ func GetEmailsSettingsThreading(
 	return out, nil
 }
 
-// PatchEmailsSettings: Patch email Contact Center settings
+// PatchEmailsSettings calls the PATCH /api/v2/emails/settings endpoint.
+// Patch email Contact Center settings
 func PatchEmailsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -64,7 +68,8 @@ func PatchEmailsSettings(
 	return out, nil
 }
 
-// PatchEmailsSettingsThreading: Patch email threading settings
+// PatchEmailsSettingsThreading calls the PATCH /api/v2/emails/settings/threading endpoint.
+// Patch email threading settings
 func PatchEmailsSettingsThreading(
 	ctx context.Context,
 	c *client.Client,

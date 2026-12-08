@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteTelephonyOrganizationLinkTargetOrganizationId: Delete a link
+// DeleteTelephonyOrganizationLinkTargetOrganizationId calls the DELETE /api/v2/telephony/organization/link/{targetOrganizationId} endpoint.
+// Delete a link
 func DeleteTelephonyOrganizationLinkTargetOrganizationId(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteTelephonyOrganizationLinkTargetOrganizationId(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetTelephonyAgentGreetings: Get an agent's greetings.
+// GetTelephonyAgentGreetings calls the GET /api/v2/telephony/agents/{agentId}/greetings endpoint.
+// Get an agent's greetings.
 func GetTelephonyAgentGreetings(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func GetTelephonyAgentGreetings(
 	return out, nil
 }
 
-// GetTelephonyAgentsGreetingsMe: Get the agent's own greetings.
+// GetTelephonyAgentsGreetingsMe calls the GET /api/v2/telephony/agents/greetings/me endpoint.
+// Get the agent's own greetings.
 func GetTelephonyAgentsGreetingsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -58,7 +61,8 @@ type GetTelephonyCallsMetricsOptions struct {
 	MetricType *string
 }
 
-// GetTelephonyCallsMetrics: Get the concurrent call metrics for a given organization.
+// GetTelephonyCallsMetrics calls the GET /api/v2/telephony/calls/metrics endpoint.
+// Get the concurrent call metrics for a given organization.
 func GetTelephonyCallsMetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -79,7 +83,8 @@ func GetTelephonyCallsMetrics(
 	return out, nil
 }
 
-// GetTelephonyMediaregions: Retrieve the list of AWS regions media can stream through.
+// GetTelephonyMediaregions calls the GET /api/v2/telephony/mediaregions endpoint.
+// Retrieve the list of AWS regions media can stream through.
 func GetTelephonyMediaregions(
 	ctx context.Context,
 	c *client.Client,
@@ -104,7 +109,8 @@ type GetTelephonyNumbersRoutingOptions struct {
 	Status                      *string
 }
 
-// GetTelephonyNumbersRouting: Get Number Routings by organizationId
+// GetTelephonyNumbersRouting calls the GET /api/v2/telephony/numbers/routing endpoint.
+// Get Number Routings by organizationId
 func GetTelephonyNumbersRouting(
 	ctx context.Context,
 	c *client.Client,
@@ -143,7 +149,8 @@ func GetTelephonyNumbersRouting(
 	return out, nil
 }
 
-// GetTelephonyOrganizationLink: Get organization links
+// GetTelephonyOrganizationLink calls the GET /api/v2/telephony/organization/link endpoint.
+// Get organization links
 func GetTelephonyOrganizationLink(
 	ctx context.Context,
 	c *client.Client,
@@ -158,7 +165,8 @@ func GetTelephonyOrganizationLink(
 	return out, nil
 }
 
-// GetTelephonyOrganizationLinkRegions: Get all the replica regions by primary region
+// GetTelephonyOrganizationLinkRegions calls the GET /api/v2/telephony/organization/link/regions endpoint.
+// Get all the replica regions by primary region
 func GetTelephonyOrganizationLinkRegions(
 	ctx context.Context,
 	c *client.Client,
@@ -180,7 +188,8 @@ type GetTelephonyPrefixesOptions struct {
 	Prefix   *string
 }
 
-// GetTelephonyPrefixes: Get prefixes
+// GetTelephonyPrefixes calls the GET /api/v2/telephony/prefixes endpoint.
+// Get prefixes
 func GetTelephonyPrefixes(
 	ctx context.Context,
 	c *client.Client,
@@ -214,7 +223,8 @@ func GetTelephonyPrefixes(
 	return out, nil
 }
 
-// GetTelephonyPrefixesSimulateCall: Simulate call to test fraud prefix functionality
+// GetTelephonyPrefixesSimulateCall calls the GET /api/v2/telephony/prefixes/simulate/call endpoint.
+// Simulate call to test fraud prefix functionality
 func GetTelephonyPrefixesSimulateCall(
 	ctx context.Context,
 	c *client.Client,
@@ -233,7 +243,8 @@ func GetTelephonyPrefixesSimulateCall(
 	return out, nil
 }
 
-// GetTelephonySettings: Get the global telephony configuration.
+// GetTelephonySettings calls the GET /api/v2/telephony/settings endpoint.
+// Get the global telephony configuration.
 func GetTelephonySettings(
 	ctx context.Context,
 	c *client.Client,
@@ -248,7 +259,8 @@ func GetTelephonySettings(
 	return out, nil
 }
 
-// GetTelephonySipmessagesConversation: Get a SIP message.
+// GetTelephonySipmessagesConversation calls the GET /api/v2/telephony/sipmessages/conversations/{conversationId} endpoint.
+// Get a SIP message.
 //
 // Get the raw form of the SIP message
 func GetTelephonySipmessagesConversation(
@@ -271,7 +283,8 @@ type GetTelephonySipmessagesConversationHeadersOptions struct {
 	Keys []string
 }
 
-// GetTelephonySipmessagesConversationHeaders: Get SIP headers.
+// GetTelephonySipmessagesConversationHeaders calls the GET /api/v2/telephony/sipmessages/conversations/{conversationId}/headers endpoint.
+// Get SIP headers.
 //
 // Get parsed SIP headers. Returns specific headers if key query parameters are added.
 func GetTelephonySipmessagesConversationHeaders(
@@ -305,7 +318,8 @@ type GetTelephonySiptracesOptions struct {
 	ConversationId *string
 }
 
-// GetTelephonySiptraces: Fetch SIP metadata that matches a given parameter. If exactMatch is passed as a parameter only sip records that have exactly that value will be returned. For example, some records contain conversationId but not all relevant records for that call may contain the conversationId so only a partial view of the call will be reflected
+// GetTelephonySiptraces calls the GET /api/v2/telephony/siptraces endpoint.
+// Fetch SIP metadata that matches a given parameter. If exactMatch is passed as a parameter only sip records that have exactly that value will be returned. For example, some records contain conversationId but not all relevant records for that call may contain the conversationId so only a partial view of the call will be reflected
 func GetTelephonySiptraces(
 	ctx context.Context,
 	c *client.Client,
@@ -343,7 +357,8 @@ func GetTelephonySiptraces(
 	return out, nil
 }
 
-// GetTelephonySiptracesDownloadDownloadId: Get signed S3 URL for a pcap download
+// GetTelephonySiptracesDownloadDownloadId calls the GET /api/v2/telephony/siptraces/download/{downloadId} endpoint.
+// Get signed S3 URL for a pcap download
 func GetTelephonySiptracesDownloadDownloadId(
 	ctx context.Context,
 	c *client.Client,
@@ -360,7 +375,8 @@ func GetTelephonySiptracesDownloadDownloadId(
 	return out, nil
 }
 
-// PatchTelephonyOrganizationLinkApproveRequestingOrganizationId: Approving a requested link
+// PatchTelephonyOrganizationLinkApproveRequestingOrganizationId calls the PATCH /api/v2/telephony/organization/link/approve/{requestingOrganizationId} endpoint.
+// Approving a requested link
 func PatchTelephonyOrganizationLinkApproveRequestingOrganizationId(
 	ctx context.Context,
 	c *client.Client,
@@ -374,7 +390,8 @@ func PatchTelephonyOrganizationLinkApproveRequestingOrganizationId(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PostTelephonyNumbersRouting: Update the routing of numbers for one or multiple organizations
+// PostTelephonyNumbersRouting calls the POST /api/v2/telephony/numbers/routing endpoint.
+// Update the routing of numbers for one or multiple organizations
 func PostTelephonyNumbersRouting(
 	ctx context.Context,
 	c *client.Client,
@@ -386,7 +403,8 @@ func PostTelephonyNumbersRouting(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostTelephonyNumbersRoutingAll: Re-route all numbers on an organization
+// PostTelephonyNumbersRoutingAll calls the POST /api/v2/telephony/numbers/routing/all endpoint.
+// Re-route all numbers on an organization
 func PostTelephonyNumbersRoutingAll(
 	ctx context.Context,
 	c *client.Client,
@@ -398,7 +416,8 @@ func PostTelephonyNumbersRoutingAll(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostTelephonyNumbersRoutingReset: Reset routing for organization
+// PostTelephonyNumbersRoutingReset calls the POST /api/v2/telephony/numbers/routing/reset endpoint.
+// Reset routing for organization
 func PostTelephonyNumbersRoutingReset(
 	ctx context.Context,
 	c *client.Client,
@@ -410,7 +429,8 @@ func PostTelephonyNumbersRoutingReset(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostTelephonyOrganizationLink: Create a link with an organization
+// PostTelephonyOrganizationLink calls the POST /api/v2/telephony/organization/link endpoint.
+// Create a link with an organization
 func PostTelephonyOrganizationLink(
 	ctx context.Context,
 	c *client.Client,
@@ -426,7 +446,8 @@ func PostTelephonyOrganizationLink(
 	return out, nil
 }
 
-// PostTelephonyPrefixesBulk: Bulk save prefixes
+// PostTelephonyPrefixesBulk calls the POST /api/v2/telephony/prefixes/bulk endpoint.
+// Bulk save prefixes
 func PostTelephonyPrefixesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -442,7 +463,8 @@ func PostTelephonyPrefixesBulk(
 	return out, nil
 }
 
-// PostTelephonySiptracesDownload: Request a download of a pcap file to S3
+// PostTelephonySiptracesDownload calls the POST /api/v2/telephony/siptraces/download endpoint.
+// Request a download of a pcap file to S3
 func PostTelephonySiptracesDownload(
 	ctx context.Context,
 	c *client.Client,
@@ -458,7 +480,8 @@ func PostTelephonySiptracesDownload(
 	return out, nil
 }
 
-// PutTelephonyAgentGreetings: Updates an agent's greetings.
+// PutTelephonyAgentGreetings calls the PUT /api/v2/telephony/agents/{agentId}/greetings endpoint.
+// Updates an agent's greetings.
 func PutTelephonyAgentGreetings(
 	ctx context.Context,
 	c *client.Client,
@@ -476,7 +499,8 @@ func PutTelephonyAgentGreetings(
 	return out, nil
 }
 
-// PutTelephonyAgentsGreetingsMe: Updates the agent's own greetings.
+// PutTelephonyAgentsGreetingsMe calls the PUT /api/v2/telephony/agents/greetings/me endpoint.
+// Updates the agent's own greetings.
 func PutTelephonyAgentsGreetingsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -492,7 +516,8 @@ func PutTelephonyAgentsGreetingsMe(
 	return out, nil
 }
 
-// PutTelephonySettings: Update the global telephony configuration.
+// PutTelephonySettings calls the PUT /api/v2/telephony/settings endpoint.
+// Update the global telephony configuration.
 func PutTelephonySettings(
 	ctx context.Context,
 	c *client.Client,

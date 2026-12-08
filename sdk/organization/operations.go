@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// GetOrganizationsAuthenticationSettings: Gets the organization's settings
+// GetOrganizationsAuthenticationSettings calls the GET /api/v2/organizations/authentication/settings endpoint.
+// Gets the organization's settings
 func GetOrganizationsAuthenticationSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -24,7 +25,8 @@ func GetOrganizationsAuthenticationSettings(
 	return out, nil
 }
 
-// GetOrganizationsEmbeddedintegration: Get the list of domains that will be allowed to embed PureCloud applications
+// GetOrganizationsEmbeddedintegration calls the GET /api/v2/organizations/embeddedintegration endpoint.
+// Get the list of domains that will be allowed to embed PureCloud applications
 //
 // This route is deprecated, please use /api/v2/organizations/authentication/settings instead
 //
@@ -43,7 +45,8 @@ func GetOrganizationsEmbeddedintegration(
 	return out, nil
 }
 
-// GetOrganizationsIpaddressauthentication: Get organization IP address whitelist settings
+// GetOrganizationsIpaddressauthentication calls the GET /api/v2/organizations/ipaddressauthentication endpoint.
+// Get organization IP address whitelist settings
 //
 // This route is deprecated, please use /api/v2/organizations/authentication/settings instead
 //
@@ -62,7 +65,8 @@ func GetOrganizationsIpaddressauthentication(
 	return out, nil
 }
 
-// GetOrganizationsLimitsChangerequest: Get a limit change request
+// GetOrganizationsLimitsChangerequest calls the GET /api/v2/organizations/limits/changerequests/{requestId} endpoint.
+// Get a limit change request
 func GetOrganizationsLimitsChangerequest(
 	ctx context.Context,
 	c *client.Client,
@@ -87,7 +91,8 @@ type GetOrganizationsLimitsChangerequestsOptions struct {
 	Expand   []string
 }
 
-// GetOrganizationsLimitsChangerequests: Get the available limit change requests
+// GetOrganizationsLimitsChangerequests calls the GET /api/v2/organizations/limits/changerequests endpoint.
+// Get the available limit change requests
 //
 // Timestamp interval defaults to the last 365 days if both query parameters are omitted. If only one parameter is omitted, the interval will default to a 180 day range in the specified direction.
 func GetOrganizationsLimitsChangerequests(
@@ -124,7 +129,8 @@ func GetOrganizationsLimitsChangerequests(
 	return out, nil
 }
 
-// GetOrganizationsLimitsDocs: Get limit documentation
+// GetOrganizationsLimitsDocs calls the GET /api/v2/organizations/limits/docs endpoint.
+// Get limit documentation
 func GetOrganizationsLimitsDocs(
 	ctx context.Context,
 	c *client.Client,
@@ -139,7 +145,8 @@ func GetOrganizationsLimitsDocs(
 	return out, nil
 }
 
-// GetOrganizationsLimitsDocsFreetrial: Get free trial limit documentation
+// GetOrganizationsLimitsDocsFreetrial calls the GET /api/v2/organizations/limits/docs/freetrial endpoint.
+// Get free trial limit documentation
 func GetOrganizationsLimitsDocsFreetrial(
 	ctx context.Context,
 	c *client.Client,
@@ -154,7 +161,8 @@ func GetOrganizationsLimitsDocsFreetrial(
 	return out, nil
 }
 
-// GetOrganizationsLimitsNamespace: Get the effective limits in a namespace for an organization
+// GetOrganizationsLimitsNamespace calls the GET /api/v2/organizations/limits/namespaces/{namespaceName} endpoint.
+// Get the effective limits in a namespace for an organization
 func GetOrganizationsLimitsNamespace(
 	ctx context.Context,
 	c *client.Client,
@@ -171,7 +179,8 @@ func GetOrganizationsLimitsNamespace(
 	return out, nil
 }
 
-// GetOrganizationsLimitsNamespaceDefaults: Get the default limits in a namespace for an organization
+// GetOrganizationsLimitsNamespaceDefaults calls the GET /api/v2/organizations/limits/namespaces/{namespaceName}/defaults endpoint.
+// Get the default limits in a namespace for an organization
 func GetOrganizationsLimitsNamespaceDefaults(
 	ctx context.Context,
 	c *client.Client,
@@ -193,7 +202,8 @@ type GetOrganizationsLimitsNamespacesOptions struct {
 	PageNumber *int
 }
 
-// GetOrganizationsLimitsNamespaces: Get the available limit namespaces
+// GetOrganizationsLimitsNamespaces calls the GET /api/v2/organizations/limits/namespaces endpoint.
+// Get the available limit namespaces
 func GetOrganizationsLimitsNamespaces(
 	ctx context.Context,
 	c *client.Client,
@@ -217,7 +227,8 @@ func GetOrganizationsLimitsNamespaces(
 	return out, nil
 }
 
-// GetOrganizationsMe: Get organization.
+// GetOrganizationsMe calls the GET /api/v2/organizations/me endpoint.
+// Get organization.
 func GetOrganizationsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -232,7 +243,8 @@ func GetOrganizationsMe(
 	return out, nil
 }
 
-// GetOrganizationsWhitelist: This route is deprecated, please use /api/v2/organizations/authentication/settings instead
+// GetOrganizationsWhitelist calls the GET /api/v2/organizations/whitelist endpoint.
+// This route is deprecated, please use /api/v2/organizations/authentication/settings instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetOrganizationsWhitelist(
@@ -249,7 +261,8 @@ func GetOrganizationsWhitelist(
 	return out, nil
 }
 
-// PatchOrganizationsAuthenticationSettings: Update the organization's settings
+// PatchOrganizationsAuthenticationSettings calls the PATCH /api/v2/organizations/authentication/settings endpoint.
+// Update the organization's settings
 func PatchOrganizationsAuthenticationSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -265,7 +278,8 @@ func PatchOrganizationsAuthenticationSettings(
 	return out, nil
 }
 
-// PatchOrganizationsFeature: Update organization
+// PatchOrganizationsFeature calls the PATCH /api/v2/organizations/features/{featureName} endpoint.
+// Update organization
 func PatchOrganizationsFeature(
 	ctx context.Context,
 	c *client.Client,
@@ -283,7 +297,8 @@ func PatchOrganizationsFeature(
 	return out, nil
 }
 
-// PutOrganizationsEmbeddedintegration: Update the list of domains that will be allowed to embed PureCloud applications
+// PutOrganizationsEmbeddedintegration calls the PUT /api/v2/organizations/embeddedintegration endpoint.
+// Update the list of domains that will be allowed to embed PureCloud applications
 //
 // This route is deprecated, please use /api/v2/organizations/authentication/settings instead
 //
@@ -303,7 +318,8 @@ func PutOrganizationsEmbeddedintegration(
 	return out, nil
 }
 
-// PutOrganizationsIpaddressauthentication: Update organization IP address whitelist settings
+// PutOrganizationsIpaddressauthentication calls the PUT /api/v2/organizations/ipaddressauthentication endpoint.
+// Update organization IP address whitelist settings
 //
 // This route is deprecated, please use /api/v2/organizations/authentication/settings instead
 //
@@ -323,7 +339,8 @@ func PutOrganizationsIpaddressauthentication(
 	return out, nil
 }
 
-// PutOrganizationsMe: Update organization.
+// PutOrganizationsMe calls the PUT /api/v2/organizations/me endpoint.
+// Update organization.
 func PutOrganizationsMe(
 	ctx context.Context,
 	c *client.Client,
@@ -339,7 +356,8 @@ func PutOrganizationsMe(
 	return out, nil
 }
 
-// PutOrganizationsWhitelist: This route is deprecated, please use /api/v2/organizations/authentication/settings instead
+// PutOrganizationsWhitelist calls the PUT /api/v2/organizations/whitelist endpoint.
+// This route is deprecated, please use /api/v2/organizations/authentication/settings instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutOrganizationsWhitelist(

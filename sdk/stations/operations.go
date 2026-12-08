@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteStationAssociateduser: Unassigns the user assigned to this station
+// DeleteStationAssociateduser calls the DELETE /api/v2/stations/{stationId}/associateduser endpoint.
+// Unassigns the user assigned to this station
 func DeleteStationAssociateduser(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteStationAssociateduser(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetStation: Get station.
+// GetStation calls the GET /api/v2/stations/{stationId} endpoint.
+// Get station.
 func GetStation(
 	ctx context.Context,
 	c *client.Client,
@@ -50,7 +52,8 @@ type GetStationsOptions struct {
 	LineAppearanceId *string
 }
 
-// GetStations: Get the list of available stations.
+// GetStations calls the GET /api/v2/stations endpoint.
+// Get the list of available stations.
 func GetStations(
 	ctx context.Context,
 	c *client.Client,

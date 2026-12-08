@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteWorkforcemanagementAdherenceAdjustment: Delete an adherence adjustment for the current user
+// DeleteWorkforcemanagementAdherenceAdjustment calls the DELETE /api/v2/workforcemanagement/adherence/adjustments/{adjustmentId} endpoint.
+// Delete an adherence adjustment for the current user
 func DeleteWorkforcemanagementAdherenceAdjustment(
 	ctx context.Context,
 	c *client.Client,
@@ -22,7 +23,8 @@ func DeleteWorkforcemanagementAdherenceAdjustment(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunit: Delete business unit
+// DeleteWorkforcemanagementBusinessunit calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId} endpoint.
+// Delete business unit
 //
 // A business unit cannot be deleted if it contains one or more management units
 func DeleteWorkforcemanagementBusinessunit(
@@ -37,7 +39,8 @@ func DeleteWorkforcemanagementBusinessunit(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitActivitycode: Deletes an activity code
+// DeleteWorkforcemanagementBusinessunitActivitycode calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId} endpoint.
+// Deletes an activity code
 func DeleteWorkforcemanagementBusinessunitActivitycode(
 	ctx context.Context,
 	c *client.Client,
@@ -52,7 +55,8 @@ func DeleteWorkforcemanagementBusinessunitActivitycode(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: Delete an adherence adjustment reason code for a business unit
+// DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId} endpoint.
+// Delete an adherence adjustment reason code for a business unit
 func DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
 	ctx context.Context,
 	c *client.Client,
@@ -67,7 +71,8 @@ func DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: Delete adherence adjustment reason codes in bulk for a business unit
+// DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk endpoint.
+// Delete adherence adjustment reason codes in bulk for a business unit
 func DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -90,7 +95,8 @@ type DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshi
 	BeforeDateId *string
 }
 
-// DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory: Delete staffing group allocations history created for a capacity plan before the given date
+// DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocationshistory endpoint.
+// Delete staffing group allocations history created for a capacity plan before the given date
 func DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory(
 	ctx context.Context,
 	c *client.Client,
@@ -111,7 +117,8 @@ func DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshi
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitPlanninggroup: Deletes the planning group
+// DeleteWorkforcemanagementBusinessunitPlanninggroup calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups/{planningGroupId} endpoint.
+// Deletes the planning group
 func DeleteWorkforcemanagementBusinessunitPlanninggroup(
 	ctx context.Context,
 	c *client.Client,
@@ -126,7 +133,8 @@ func DeleteWorkforcemanagementBusinessunitPlanninggroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitSchedulebid: Delete a schedule bid
+// DeleteWorkforcemanagementBusinessunitSchedulebid calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId} endpoint.
+// Delete a schedule bid
 func DeleteWorkforcemanagementBusinessunitSchedulebid(
 	ctx context.Context,
 	c *client.Client,
@@ -141,7 +149,8 @@ func DeleteWorkforcemanagementBusinessunitSchedulebid(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitSchedulebidGroup: Delete a schedule bid group by bid group Id
+// DeleteWorkforcemanagementBusinessunitSchedulebidGroup calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId} endpoint.
+// Delete a schedule bid group by bid group Id
 func DeleteWorkforcemanagementBusinessunitSchedulebidGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -158,7 +167,8 @@ func DeleteWorkforcemanagementBusinessunitSchedulebidGroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitSchedulingRun: Cancel a scheduling run
+// DeleteWorkforcemanagementBusinessunitSchedulingRun calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId} endpoint.
+// Cancel a scheduling run
 func DeleteWorkforcemanagementBusinessunitSchedulingRun(
 	ctx context.Context,
 	c *client.Client,
@@ -173,7 +183,8 @@ func DeleteWorkforcemanagementBusinessunitSchedulingRun(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitServicegoaltemplate: Delete a service goal template
+// DeleteWorkforcemanagementBusinessunitServicegoaltemplate calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates/{serviceGoalTemplateId} endpoint.
+// Delete a service goal template
 func DeleteWorkforcemanagementBusinessunitServicegoaltemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -188,7 +199,8 @@ func DeleteWorkforcemanagementBusinessunitServicegoaltemplate(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitStaffinggroup: Deletes a staffing group
+// DeleteWorkforcemanagementBusinessunitStaffinggroup calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId} endpoint.
+// Deletes a staffing group
 func DeleteWorkforcemanagementBusinessunitStaffinggroup(
 	ctx context.Context,
 	c *client.Client,
@@ -203,7 +215,8 @@ func DeleteWorkforcemanagementBusinessunitStaffinggroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitTimeofflimit: Deletes a time-off limit object
+// DeleteWorkforcemanagementBusinessunitTimeofflimit calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} endpoint.
+// Deletes a time-off limit object
 func DeleteWorkforcemanagementBusinessunitTimeofflimit(
 	ctx context.Context,
 	c *client.Client,
@@ -218,7 +231,8 @@ func DeleteWorkforcemanagementBusinessunitTimeofflimit(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitTimeoffplan: Deletes a time-off plan
+// DeleteWorkforcemanagementBusinessunitTimeoffplan calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} endpoint.
+// Deletes a time-off plan
 func DeleteWorkforcemanagementBusinessunitTimeoffplan(
 	ctx context.Context,
 	c *client.Client,
@@ -233,7 +247,8 @@ func DeleteWorkforcemanagementBusinessunitTimeoffplan(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitWeekSchedule: Delete a schedule
+// DeleteWorkforcemanagementBusinessunitWeekSchedule calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId} endpoint.
+// Delete a schedule
 func DeleteWorkforcemanagementBusinessunitWeekSchedule(
 	ctx context.Context,
 	c *client.Client,
@@ -254,7 +269,8 @@ func DeleteWorkforcemanagementBusinessunitWeekSchedule(
 	return out, nil
 }
 
-// DeleteWorkforcemanagementBusinessunitWeekShorttermforecast: Delete a short term forecast
+// DeleteWorkforcemanagementBusinessunitWeekShorttermforecast calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId} endpoint.
+// Delete a short term forecast
 //
 // Must not be tied to any schedules
 func DeleteWorkforcemanagementBusinessunitWeekShorttermforecast(
@@ -273,7 +289,8 @@ func DeleteWorkforcemanagementBusinessunitWeekShorttermforecast(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitWorkplanbid: Delete a work plan bid
+// DeleteWorkforcemanagementBusinessunitWorkplanbid calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId} endpoint.
+// Delete a work plan bid
 func DeleteWorkforcemanagementBusinessunitWorkplanbid(
 	ctx context.Context,
 	c *client.Client,
@@ -288,7 +305,8 @@ func DeleteWorkforcemanagementBusinessunitWorkplanbid(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementBusinessunitWorkplanbidGroup: Delete a bid group by bid group Id
+// DeleteWorkforcemanagementBusinessunitWorkplanbidGroup calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId} endpoint.
+// Delete a bid group by bid group Id
 func DeleteWorkforcemanagementBusinessunitWorkplanbidGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -305,7 +323,8 @@ func DeleteWorkforcemanagementBusinessunitWorkplanbidGroup(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementCalendarUrlIcs: Disable generated calendar link for the current user
+// DeleteWorkforcemanagementCalendarUrlIcs calls the DELETE /api/v2/workforcemanagement/calendar/url/ics endpoint.
+// Disable generated calendar link for the current user
 func DeleteWorkforcemanagementCalendarUrlIcs(
 	ctx context.Context,
 	c *client.Client,
@@ -316,7 +335,8 @@ func DeleteWorkforcemanagementCalendarUrlIcs(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementManagementunit: Delete management unit
+// DeleteWorkforcemanagementManagementunit calls the DELETE /api/v2/workforcemanagement/managementunits/{managementUnitId} endpoint.
+// Delete management unit
 func DeleteWorkforcemanagementManagementunit(
 	ctx context.Context,
 	c *client.Client,
@@ -329,7 +349,8 @@ func DeleteWorkforcemanagementManagementunit(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementManagementunitTimeofflimit: Deletes a time off limit object. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
+// DeleteWorkforcemanagementManagementunitTimeofflimit calls the DELETE /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId} endpoint.
+// Deletes a time off limit object. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteWorkforcemanagementManagementunitTimeofflimit(
@@ -346,7 +367,8 @@ func DeleteWorkforcemanagementManagementunitTimeofflimit(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementManagementunitTimeoffplan: Deletes a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+// DeleteWorkforcemanagementManagementunitTimeoffplan calls the DELETE /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} endpoint.
+// Deletes a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteWorkforcemanagementManagementunitTimeoffplan(
@@ -363,7 +385,8 @@ func DeleteWorkforcemanagementManagementunitTimeoffplan(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementManagementunitWorkplan: Delete a work plan
+// DeleteWorkforcemanagementManagementunitWorkplan calls the DELETE /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId} endpoint.
+// Delete a work plan
 func DeleteWorkforcemanagementManagementunitWorkplan(
 	ctx context.Context,
 	c *client.Client,
@@ -378,7 +401,8 @@ func DeleteWorkforcemanagementManagementunitWorkplan(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteWorkforcemanagementManagementunitWorkplanrotation: Delete a work plan rotation
+// DeleteWorkforcemanagementManagementunitWorkplanrotation calls the DELETE /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId} endpoint.
+// Delete a work plan rotation
 func DeleteWorkforcemanagementManagementunitWorkplanrotation(
 	ctx context.Context,
 	c *client.Client,
@@ -393,7 +417,8 @@ func DeleteWorkforcemanagementManagementunitWorkplanrotation(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetWorkforcemanagementAdherence: Get a list of UserScheduleAdherence records for the requested users
+// GetWorkforcemanagementAdherence calls the GET /api/v2/workforcemanagement/adherence endpoint.
+// Get a list of UserScheduleAdherence records for the requested users
 func GetWorkforcemanagementAdherence(
 	ctx context.Context,
 	c *client.Client,
@@ -414,7 +439,8 @@ func GetWorkforcemanagementAdherence(
 	return out, nil
 }
 
-// GetWorkforcemanagementAdherenceAdjustment: Get an adherence adjustment for the current user
+// GetWorkforcemanagementAdherenceAdjustment calls the GET /api/v2/workforcemanagement/adherence/adjustments/{adjustmentId} endpoint.
+// Get an adherence adjustment for the current user
 func GetWorkforcemanagementAdherenceAdjustment(
 	ctx context.Context,
 	c *client.Client,
@@ -431,7 +457,8 @@ func GetWorkforcemanagementAdherenceAdjustment(
 	return out, nil
 }
 
-// GetWorkforcemanagementAdherenceExplanation: Get an adherence explanation for the current user
+// GetWorkforcemanagementAdherenceExplanation calls the GET /api/v2/workforcemanagement/adherence/explanations/{explanationId} endpoint.
+// Get an adherence explanation for the current user
 func GetWorkforcemanagementAdherenceExplanation(
 	ctx context.Context,
 	c *client.Client,
@@ -448,7 +475,8 @@ func GetWorkforcemanagementAdherenceExplanation(
 	return out, nil
 }
 
-// GetWorkforcemanagementAdherenceExplanationsJob: Query the status of an adherence explanation operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementAdherenceExplanationsJob calls the GET /api/v2/workforcemanagement/adherence/explanations/jobs/{jobId} endpoint.
+// Query the status of an adherence explanation operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAdherenceExplanationsJob(
@@ -467,7 +495,8 @@ func GetWorkforcemanagementAdherenceExplanationsJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementAdherenceHistoricalBulkJob: Request to fetch the status of the historical adherence bulk job. Only the user who started the operation can query the status
+// GetWorkforcemanagementAdherenceHistoricalBulkJob calls the GET /api/v2/workforcemanagement/adherence/historical/bulk/jobs/{jobId} endpoint.
+// Request to fetch the status of the historical adherence bulk job. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAdherenceHistoricalBulkJob(
@@ -486,7 +515,8 @@ func GetWorkforcemanagementAdherenceHistoricalBulkJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementAdherenceHistoricalJob: Query the status of a historical adherence request operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementAdherenceHistoricalJob calls the GET /api/v2/workforcemanagement/adherence/historical/jobs/{jobId} endpoint.
+// Query the status of a historical adherence request operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAdherenceHistoricalJob(
@@ -505,7 +535,8 @@ func GetWorkforcemanagementAdherenceHistoricalJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementAgentAdherenceAdjustment: Get an adherence adjustment for the requested agent
+// GetWorkforcemanagementAgentAdherenceAdjustment calls the GET /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId} endpoint.
+// Get an adherence adjustment for the requested agent
 func GetWorkforcemanagementAgentAdherenceAdjustment(
 	ctx context.Context,
 	c *client.Client,
@@ -524,7 +555,8 @@ func GetWorkforcemanagementAgentAdherenceAdjustment(
 	return out, nil
 }
 
-// GetWorkforcemanagementAgentAdherenceExplanation: Get an adherence explanation
+// GetWorkforcemanagementAgentAdherenceExplanation calls the GET /api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId} endpoint.
+// Get an adherence explanation
 func GetWorkforcemanagementAgentAdherenceExplanation(
 	ctx context.Context,
 	c *client.Client,
@@ -543,7 +575,8 @@ func GetWorkforcemanagementAgentAdherenceExplanation(
 	return out, nil
 }
 
-// GetWorkforcemanagementAgentManagementunit: Get the management unit to which the agent belongs
+// GetWorkforcemanagementAgentManagementunit calls the GET /api/v2/workforcemanagement/agents/{agentId}/managementunit endpoint.
+// Get the management unit to which the agent belongs
 func GetWorkforcemanagementAgentManagementunit(
 	ctx context.Context,
 	c *client.Client,
@@ -560,7 +593,8 @@ func GetWorkforcemanagementAgentManagementunit(
 	return out, nil
 }
 
-// GetWorkforcemanagementAgentsMeAdherenceHistoricalJob: Request to fetch the status of the agent adherence job. Only the user who started the operation can query the status
+// GetWorkforcemanagementAgentsMeAdherenceHistoricalJob calls the GET /api/v2/workforcemanagement/agents/me/adherence/historical/jobs/{jobId} endpoint.
+// Request to fetch the status of the agent adherence job. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAgentsMeAdherenceHistoricalJob(
@@ -579,7 +613,8 @@ func GetWorkforcemanagementAgentsMeAdherenceHistoricalJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementAgentsMeManagementunit: Get the management unit to which the currently logged in agent belongs
+// GetWorkforcemanagementAgentsMeManagementunit calls the GET /api/v2/workforcemanagement/agents/me/managementunit endpoint.
+// Get the management unit to which the currently logged in agent belongs
 func GetWorkforcemanagementAgentsMeManagementunit(
 	ctx context.Context,
 	c *client.Client,
@@ -594,7 +629,8 @@ func GetWorkforcemanagementAgentsMeManagementunit(
 	return out, nil
 }
 
-// GetWorkforcemanagementAlternativeshiftsOffersJob: Query the status of an alternative shift offers operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementAlternativeshiftsOffersJob calls the GET /api/v2/workforcemanagement/alternativeshifts/offers/jobs/{jobId} endpoint.
+// Query the status of an alternative shift offers operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAlternativeshiftsOffersJob(
@@ -613,7 +649,8 @@ func GetWorkforcemanagementAlternativeshiftsOffersJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementAlternativeshiftsOffersSearchJob: Query the status of an alternative shift search offers operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementAlternativeshiftsOffersSearchJob calls the GET /api/v2/workforcemanagement/alternativeshifts/offers/search/jobs/{jobId} endpoint.
+// Query the status of an alternative shift search offers operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAlternativeshiftsOffersSearchJob(
@@ -632,7 +669,8 @@ func GetWorkforcemanagementAlternativeshiftsOffersSearchJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementAlternativeshiftsSettings: Get alternative shifts settings from the current logged in agent’s business unit
+// GetWorkforcemanagementAlternativeshiftsSettings calls the GET /api/v2/workforcemanagement/alternativeshifts/settings endpoint.
+// Get alternative shifts settings from the current logged in agent’s business unit
 func GetWorkforcemanagementAlternativeshiftsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -647,7 +685,8 @@ func GetWorkforcemanagementAlternativeshiftsSettings(
 	return out, nil
 }
 
-// GetWorkforcemanagementAlternativeshiftsTrade: Get my alternative shift trade by trade ID
+// GetWorkforcemanagementAlternativeshiftsTrade calls the GET /api/v2/workforcemanagement/alternativeshifts/trades/{tradeId} endpoint.
+// Get my alternative shift trade by trade ID
 func GetWorkforcemanagementAlternativeshiftsTrade(
 	ctx context.Context,
 	c *client.Client,
@@ -668,7 +707,8 @@ type GetWorkforcemanagementAlternativeshiftsTradesOptions struct {
 	ForceAsync *bool
 }
 
-// GetWorkforcemanagementAlternativeshiftsTrades: Get a list of my alternative shifts trades
+// GetWorkforcemanagementAlternativeshiftsTrades calls the GET /api/v2/workforcemanagement/alternativeshifts/trades endpoint.
+// Get a list of my alternative shifts trades
 func GetWorkforcemanagementAlternativeshiftsTrades(
 	ctx context.Context,
 	c *client.Client,
@@ -689,7 +729,8 @@ func GetWorkforcemanagementAlternativeshiftsTrades(
 	return out, nil
 }
 
-// GetWorkforcemanagementAlternativeshiftsTradesJob: Query the status of an alternative shift trades operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementAlternativeshiftsTradesJob calls the GET /api/v2/workforcemanagement/alternativeshifts/trades/jobs/{jobId} endpoint.
+// Query the status of an alternative shift trades operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAlternativeshiftsTradesJob(
@@ -708,7 +749,8 @@ func GetWorkforcemanagementAlternativeshiftsTradesJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementAlternativeshiftsTradesStateJob: Query the status of an alternative shift trade state operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementAlternativeshiftsTradesStateJob calls the GET /api/v2/workforcemanagement/alternativeshifts/trades/state/jobs/{jobId} endpoint.
+// Query the status of an alternative shift trade state operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAlternativeshiftsTradesStateJob(
@@ -732,7 +774,8 @@ type GetWorkforcemanagementBusinessunitOptions struct {
 	IncludeSchedulingDefaultMessageSeverities *bool
 }
 
-// GetWorkforcemanagementBusinessunit: Get business unit
+// GetWorkforcemanagementBusinessunit calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId} endpoint.
+// Get business unit
 //
 // Expanding "settings" will retrieve all settings.  All other expands will retrieve only the requested settings field(s).
 func GetWorkforcemanagementBusinessunit(
@@ -762,7 +805,8 @@ func GetWorkforcemanagementBusinessunit(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivitycode: Get an activity code
+// GetWorkforcemanagementBusinessunitActivitycode calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId} endpoint.
+// Get an activity code
 func GetWorkforcemanagementBusinessunitActivitycode(
 	ctx context.Context,
 	c *client.Client,
@@ -785,7 +829,8 @@ type GetWorkforcemanagementBusinessunitActivitycodesOptions struct {
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementBusinessunitActivitycodes: Get activity codes
+// GetWorkforcemanagementBusinessunitActivitycodes calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes endpoint.
+// Get activity codes
 func GetWorkforcemanagementBusinessunitActivitycodes(
 	ctx context.Context,
 	c *client.Client,
@@ -808,7 +853,8 @@ func GetWorkforcemanagementBusinessunitActivitycodes(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplan: Get an activity plan
+// GetWorkforcemanagementBusinessunitActivityplan calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId} endpoint.
+// Get an activity plan
 func GetWorkforcemanagementBusinessunitActivityplan(
 	ctx context.Context,
 	c *client.Client,
@@ -827,7 +873,8 @@ func GetWorkforcemanagementBusinessunitActivityplan(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanDeletionsJob: Gets an activity plan deletion job
+// GetWorkforcemanagementBusinessunitActivityplanDeletionsJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/deletions/jobs/{jobId} endpoint.
+// Gets an activity plan deletion job
 func GetWorkforcemanagementBusinessunitActivityplanDeletionsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -848,7 +895,8 @@ func GetWorkforcemanagementBusinessunitActivityplanDeletionsJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanJobs: Gets the latest job for an activity plan in the business unit
+// GetWorkforcemanagementBusinessunitActivityplanJobs calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/jobs endpoint.
+// Gets the latest job for an activity plan in the business unit
 func GetWorkforcemanagementBusinessunitActivityplanJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -867,7 +915,8 @@ func GetWorkforcemanagementBusinessunitActivityplanJobs(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanOccurrence: Get a specific occurrence for the activity plan
+// GetWorkforcemanagementBusinessunitActivityplanOccurrence calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId} endpoint.
+// Get a specific occurrence for the activity plan
 func GetWorkforcemanagementBusinessunitActivityplanOccurrence(
 	ctx context.Context,
 	c *client.Client,
@@ -888,7 +937,8 @@ func GetWorkforcemanagementBusinessunitActivityplanOccurrence(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob: Gets an occurrence deletion job
+// GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs/{jobId} endpoint.
+// Gets an occurrence deletion job
 func GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -911,7 +961,8 @@ func GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob: Gets a session users deletion job
+// GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/{sessionId}/users/deletions/jobs/{jobId} endpoint.
+// Gets a session users deletion job
 func GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -936,7 +987,8 @@ func GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletio
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob: Gets an activity plan sessions deletion job
+// GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs/{jobId} endpoint.
+// Gets an activity plan sessions deletion job
 func GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -959,7 +1011,8 @@ func GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJo
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanOccurrences: Get all occurrences for an activity plan
+// GetWorkforcemanagementBusinessunitActivityplanOccurrences calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences endpoint.
+// Get all occurrences for an activity plan
 func GetWorkforcemanagementBusinessunitActivityplanOccurrences(
 	ctx context.Context,
 	c *client.Client,
@@ -978,7 +1031,8 @@ func GetWorkforcemanagementBusinessunitActivityplanOccurrences(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob: Gets an occurrences deletion job
+// GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/deletions/jobs/{jobId} endpoint.
+// Gets an occurrences deletion job
 func GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -999,7 +1053,8 @@ func GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplanRunsJob: Gets an activity plan run job
+// GetWorkforcemanagementBusinessunitActivityplanRunsJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/runs/jobs/{jobId} endpoint.
+// Gets an activity plan run job
 func GetWorkforcemanagementBusinessunitActivityplanRunsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1024,7 +1079,8 @@ type GetWorkforcemanagementBusinessunitActivityplansOptions struct {
 	State *string
 }
 
-// GetWorkforcemanagementBusinessunitActivityplans: Get activity plans
+// GetWorkforcemanagementBusinessunitActivityplans calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans endpoint.
+// Get activity plans
 func GetWorkforcemanagementBusinessunitActivityplans(
 	ctx context.Context,
 	c *client.Client,
@@ -1047,7 +1103,8 @@ func GetWorkforcemanagementBusinessunitActivityplans(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitActivityplansJobs: Gets the latest job for all activity plans in the business unit
+// GetWorkforcemanagementBusinessunitActivityplansJobs calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/jobs endpoint.
+// Gets the latest job for all activity plans in the business unit
 func GetWorkforcemanagementBusinessunitActivityplansJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1064,7 +1121,8 @@ func GetWorkforcemanagementBusinessunitActivityplansJobs(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: Get adherence adjustments in bulk by ID for a business unit
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk endpoint.
+// Get adherence adjustments in bulk by ID for a business unit
 func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -1087,7 +1145,8 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob: Query the status of an async adherence adjustments query job. Only the user who started the operation can query the status
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs/{jobId} endpoint.
+// Query the status of an async adherence adjustments query job. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob(
@@ -1108,7 +1167,8 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs: Get query job history for the logged in user.
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs endpoint.
+// Get query job history for the logged in user.
 func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1125,7 +1185,8 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: Get an adherence adjustment reason code for a business unit
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId} endpoint.
+// Get an adherence adjustment reason code for a business unit
 func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
 	ctx context.Context,
 	c *client.Client,
@@ -1144,7 +1205,8 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes: Get adherence adjustment reason codes for a business unit
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes endpoint.
+// Get adherence adjustment reason codes for a business unit
 func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes(
 	ctx context.Context,
 	c *client.Client,
@@ -1161,7 +1223,8 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: Get adherence adjustment reason codes in bulk by ID for a business unit. This API can return deleted reason codes.
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk endpoint.
+// Get adherence adjustment reason codes in bulk by ID for a business unit. This API can return deleted reason codes.
 func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -1184,7 +1247,8 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings: Get adherence adjustments settings for a business unit
+// GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/settings endpoint.
+// Get adherence adjustments settings for a business unit
 func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1201,7 +1265,8 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAlternativeshiftsSettings: Get alternative shifts settings for a business unit
+// GetWorkforcemanagementBusinessunitAlternativeshiftsSettings calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/settings endpoint.
+// Get alternative shifts settings for a business unit
 func GetWorkforcemanagementBusinessunitAlternativeshiftsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1218,7 +1283,8 @@ func GetWorkforcemanagementBusinessunitAlternativeshiftsSettings(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAlternativeshiftsTrade: Get an alternative shifts trade in a business unit for a given trade ID
+// GetWorkforcemanagementBusinessunitAlternativeshiftsTrade calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/{tradeId} endpoint.
+// Get an alternative shifts trade in a business unit for a given trade ID
 func GetWorkforcemanagementBusinessunitAlternativeshiftsTrade(
 	ctx context.Context,
 	c *client.Client,
@@ -1237,7 +1303,8 @@ func GetWorkforcemanagementBusinessunitAlternativeshiftsTrade(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob: Query the status of an alternative shift search trade operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search/jobs/{jobId} endpoint.
+// Query the status of an alternative shift search trade operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob(
@@ -1258,7 +1325,8 @@ func GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitCapacityplan: Get a capacity plan
+// GetWorkforcemanagementBusinessunitCapacityplan calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId} endpoint.
+// Get a capacity plan
 func GetWorkforcemanagementBusinessunitCapacityplan(
 	ctx context.Context,
 	c *client.Client,
@@ -1281,7 +1349,8 @@ type GetWorkforcemanagementBusinessunitCapacityplanForecastOptions struct {
 	Granularity *string
 }
 
-// GetWorkforcemanagementBusinessunitCapacityplanForecast: Get a capacity plan's forecast inputs
+// GetWorkforcemanagementBusinessunitCapacityplanForecast calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/forecast endpoint.
+// Get a capacity plan's forecast inputs
 func GetWorkforcemanagementBusinessunitCapacityplanForecast(
 	ctx context.Context,
 	c *client.Client,
@@ -1310,7 +1379,8 @@ type GetWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationsOptio
 	Granularity *string
 }
 
-// GetWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations: Get a capacity plan's staffing group allocations
+// GetWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocations endpoint.
+// Get a capacity plan's staffing group allocations
 func GetWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations(
 	ctx context.Context,
 	c *client.Client,
@@ -1335,7 +1405,8 @@ func GetWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitCapacityplanStaffingrequirements: Get a capacity plan's staffing requirements
+// GetWorkforcemanagementBusinessunitCapacityplanStaffingrequirements calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffingrequirements endpoint.
+// Get a capacity plan's staffing requirements
 func GetWorkforcemanagementBusinessunitCapacityplanStaffingrequirements(
 	ctx context.Context,
 	c *client.Client,
@@ -1358,7 +1429,8 @@ type GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutom
 	Granularity *string
 }
 
-// GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecast: Get the latest long term staffing requirements for a business unit
+// GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecast calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplanning/longtermrequirements/automaticbestmethod/weeks/{weekDateId}/forecasts/{forecastId} endpoint.
+// Get the latest long term staffing requirements for a business unit
 func GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecast(
 	ctx context.Context,
 	c *client.Client,
@@ -1385,7 +1457,8 @@ func GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutom
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitCapacityplans: Get list of capacity plans for a business unit
+// GetWorkforcemanagementBusinessunitCapacityplans calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans endpoint.
+// Get list of capacity plans for a business unit
 func GetWorkforcemanagementBusinessunitCapacityplans(
 	ctx context.Context,
 	c *client.Client,
@@ -1402,7 +1475,8 @@ func GetWorkforcemanagementBusinessunitCapacityplans(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitDecisionmetricsJob: Gets the status of the given job
+// GetWorkforcemanagementBusinessunitDecisionmetricsJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/jobs/{jobId} endpoint.
+// Gets the status of the given job
 func GetWorkforcemanagementBusinessunitDecisionmetricsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1421,7 +1495,8 @@ func GetWorkforcemanagementBusinessunitDecisionmetricsJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitIntradayPlanninggroups: Get intraday planning groups for the given date
+// GetWorkforcemanagementBusinessunitIntradayPlanninggroups calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/intraday/planninggroups endpoint.
+// Get intraday planning groups for the given date
 func GetWorkforcemanagementBusinessunitIntradayPlanninggroups(
 	ctx context.Context,
 	c *client.Client,
@@ -1442,7 +1517,8 @@ func GetWorkforcemanagementBusinessunitIntradayPlanninggroups(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob: Get status of the session export job
+// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/forecast/jobs/{jobId} endpoint.
+// Get status of the session export job
 func GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1461,7 +1537,8 @@ func GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExpo
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob: Get status of the historical export job
+// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/historical/jobs/{jobId} endpoint.
+// Get status of the historical export job
 func GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1480,7 +1557,8 @@ func GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExpo
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob: Get status of the snapshot export job
+// GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/snapshot/jobs/{jobId} endpoint.
+// Get status of the snapshot export job
 func GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1504,7 +1582,8 @@ type GetWorkforcemanagementBusinessunitManagementunitsOptions struct {
 	DivisionId *string
 }
 
-// GetWorkforcemanagementBusinessunitManagementunits: Get all authorized management units in the business unit
+// GetWorkforcemanagementBusinessunitManagementunits calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/managementunits endpoint.
+// Get all authorized management units in the business unit
 func GetWorkforcemanagementBusinessunitManagementunits(
 	ctx context.Context,
 	c *client.Client,
@@ -1530,7 +1609,8 @@ func GetWorkforcemanagementBusinessunitManagementunits(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitMinimumstaffingSettings: Get minimum staffing settings for a business unit
+// GetWorkforcemanagementBusinessunitMinimumstaffingSettings calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/minimumstaffing/settings endpoint.
+// Get minimum staffing settings for a business unit
 func GetWorkforcemanagementBusinessunitMinimumstaffingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1551,7 +1631,8 @@ type GetWorkforcemanagementBusinessunitOpportunityOptions struct {
 	Expand *string
 }
 
-// GetWorkforcemanagementBusinessunitOpportunity: Get opportunity details
+// GetWorkforcemanagementBusinessunitOpportunity calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/{opportunityId} endpoint.
+// Get opportunity details
 func GetWorkforcemanagementBusinessunitOpportunity(
 	ctx context.Context,
 	c *client.Client,
@@ -1576,7 +1657,8 @@ func GetWorkforcemanagementBusinessunitOpportunity(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitPlanninggroup: Get a planning group
+// GetWorkforcemanagementBusinessunitPlanninggroup calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups/{planningGroupId} endpoint.
+// Get a planning group
 func GetWorkforcemanagementBusinessunitPlanninggroup(
 	ctx context.Context,
 	c *client.Client,
@@ -1595,7 +1677,8 @@ func GetWorkforcemanagementBusinessunitPlanninggroup(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitPlanninggroups: Gets list of planning groups
+// GetWorkforcemanagementBusinessunitPlanninggroups calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups endpoint.
+// Gets list of planning groups
 func GetWorkforcemanagementBusinessunitPlanninggroups(
 	ctx context.Context,
 	c *client.Client,
@@ -1612,7 +1695,8 @@ func GetWorkforcemanagementBusinessunitPlanninggroups(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitSchedulebid: Get a schedule bid
+// GetWorkforcemanagementBusinessunitSchedulebid calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId} endpoint.
+// Get a schedule bid
 func GetWorkforcemanagementBusinessunitSchedulebid(
 	ctx context.Context,
 	c *client.Client,
@@ -1631,7 +1715,8 @@ func GetWorkforcemanagementBusinessunitSchedulebid(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitSchedulebidGroup: Get a schedule bid group
+// GetWorkforcemanagementBusinessunitSchedulebidGroup calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId} endpoint.
+// Get a schedule bid group
 func GetWorkforcemanagementBusinessunitSchedulebidGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -1657,7 +1742,8 @@ type GetWorkforcemanagementBusinessunitSchedulebidGroupPreferencesOptions struct
 	Expand               []string
 }
 
-// GetWorkforcemanagementBusinessunitSchedulebidGroupPreferences: Get agents schedule bid preferences for a bid group
+// GetWorkforcemanagementBusinessunitSchedulebidGroupPreferences calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences endpoint.
+// Get agents schedule bid preferences for a bid group
 func GetWorkforcemanagementBusinessunitSchedulebidGroupPreferences(
 	ctx context.Context,
 	c *client.Client,
@@ -1689,7 +1775,8 @@ func GetWorkforcemanagementBusinessunitSchedulebidGroupPreferences(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitSchedulebidGroupsSummary: Get summary of bid groups that belong to a schedule bid
+// GetWorkforcemanagementBusinessunitSchedulebidGroupsSummary calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/summary endpoint.
+// Get summary of bid groups that belong to a schedule bid
 func GetWorkforcemanagementBusinessunitSchedulebidGroupsSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -1708,7 +1795,8 @@ func GetWorkforcemanagementBusinessunitSchedulebidGroupsSummary(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitSchedulebids: Get list of schedule bids
+// GetWorkforcemanagementBusinessunitSchedulebids calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids endpoint.
+// Get list of schedule bids
 func GetWorkforcemanagementBusinessunitSchedulebids(
 	ctx context.Context,
 	c *client.Client,
@@ -1725,7 +1813,8 @@ func GetWorkforcemanagementBusinessunitSchedulebids(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitSchedulerSettings: Get scheduler settings for a business unit
+// GetWorkforcemanagementBusinessunitSchedulerSettings calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduler/settings endpoint.
+// Get scheduler settings for a business unit
 func GetWorkforcemanagementBusinessunitSchedulerSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -1742,7 +1831,8 @@ func GetWorkforcemanagementBusinessunitSchedulerSettings(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitSchedulingRun: Get a scheduling run
+// GetWorkforcemanagementBusinessunitSchedulingRun calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId} endpoint.
+// Get a scheduling run
 func GetWorkforcemanagementBusinessunitSchedulingRun(
 	ctx context.Context,
 	c *client.Client,
@@ -1761,7 +1851,8 @@ func GetWorkforcemanagementBusinessunitSchedulingRun(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitSchedulingRunResult: Get the result of a rescheduling operation
+// GetWorkforcemanagementBusinessunitSchedulingRunResult calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId}/result endpoint.
+// Get the result of a rescheduling operation
 func GetWorkforcemanagementBusinessunitSchedulingRunResult(
 	ctx context.Context,
 	c *client.Client,
@@ -1792,7 +1883,8 @@ func GetWorkforcemanagementBusinessunitSchedulingRunResult(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitSchedulingRuns: Get the list of scheduling runs
+// GetWorkforcemanagementBusinessunitSchedulingRuns calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs endpoint.
+// Get the list of scheduling runs
 func GetWorkforcemanagementBusinessunitSchedulingRuns(
 	ctx context.Context,
 	c *client.Client,
@@ -1813,7 +1905,8 @@ type GetWorkforcemanagementBusinessunitServicegoaltemplateOptions struct {
 	Expand []string
 }
 
-// GetWorkforcemanagementBusinessunitServicegoaltemplate: Get a service goal template
+// GetWorkforcemanagementBusinessunitServicegoaltemplate calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates/{serviceGoalTemplateId} endpoint.
+// Get a service goal template
 func GetWorkforcemanagementBusinessunitServicegoaltemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -1844,7 +1937,8 @@ type GetWorkforcemanagementBusinessunitServicegoaltemplatesOptions struct {
 	Expand []string
 }
 
-// GetWorkforcemanagementBusinessunitServicegoaltemplates: Gets list of service goal templates
+// GetWorkforcemanagementBusinessunitServicegoaltemplates calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates endpoint.
+// Gets list of service goal templates
 func GetWorkforcemanagementBusinessunitServicegoaltemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -1869,7 +1963,8 @@ func GetWorkforcemanagementBusinessunitServicegoaltemplates(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob: View results of the evaluate shift trades in a management unit per week operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/evaluate/jobs/{jobId} endpoint.
+// View results of the evaluate shift trades in a management unit per week operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob(
@@ -1890,7 +1985,8 @@ func GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob: View results of the query shift trades in a management unit per user operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/query/jobs/{jobId} endpoint.
+// View results of the query shift trades in a management unit per user operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob(
@@ -1911,7 +2007,8 @@ func GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob: View results of bulk update trades states operation. Only the user who started the operation can query the status.
+// GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/state/bulk/jobs/{jobId} endpoint.
+// View results of bulk update trades states operation. Only the user who started the operation can query the status.
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob(
@@ -1932,7 +2029,8 @@ func GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob: View result of potential shift trade matches for the current user. Only the user who started the operation can query the status
+// GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/unmatched/search/jobs/{jobId} endpoint.
+// View result of potential shift trade matches for the current user. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob(
@@ -1953,7 +2051,8 @@ func GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitShifttradingWeeksSummaryJob: View results of the retrieve the summary of shift trades in a matched state per week operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementBusinessunitShifttradingWeeksSummaryJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/weeks/summary/jobs/{jobId} endpoint.
+// View results of the retrieve the summary of shift trades in a matched state per week operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingWeeksSummaryJob(
@@ -1974,7 +2073,8 @@ func GetWorkforcemanagementBusinessunitShifttradingWeeksSummaryJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitStaffinggroup: Gets a staffing group
+// GetWorkforcemanagementBusinessunitStaffinggroup calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId} endpoint.
+// Gets a staffing group
 func GetWorkforcemanagementBusinessunitStaffinggroup(
 	ctx context.Context,
 	c *client.Client,
@@ -1998,7 +2098,8 @@ type GetWorkforcemanagementBusinessunitStaffinggroupsOptions struct {
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementBusinessunitStaffinggroups: Gets a list of staffing groups
+// GetWorkforcemanagementBusinessunitStaffinggroups calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups endpoint.
+// Gets a list of staffing groups
 func GetWorkforcemanagementBusinessunitStaffinggroups(
 	ctx context.Context,
 	c *client.Client,
@@ -2024,7 +2125,8 @@ func GetWorkforcemanagementBusinessunitStaffinggroups(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitTimeofflimit: Gets a time-off limit object
+// GetWorkforcemanagementBusinessunitTimeofflimit calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} endpoint.
+// Gets a time-off limit object
 //
 // Returns properties of time-off limit object, but not daily values
 func GetWorkforcemanagementBusinessunitTimeofflimit(
@@ -2045,7 +2147,8 @@ func GetWorkforcemanagementBusinessunitTimeofflimit(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob: Query the convert time-off limit granularity job operation. Only the user who started the operation can query the status.
+// GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion/jobs/{jobId} endpoint.
+// Query the convert time-off limit granularity job operation. Only the user who started the operation can query the status.
 func GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2070,7 +2173,8 @@ type GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobsOpti
 	Statuses *string
 }
 
-// GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs: Query the list of convert time-off limit granularity job operation.
+// GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion/jobs endpoint.
+// Query the list of convert time-off limit granularity job operation.
 func GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2099,7 +2203,8 @@ type GetWorkforcemanagementBusinessunitTimeofflimitsOptions struct {
 	ManagementUnitId *string
 }
 
-// GetWorkforcemanagementBusinessunitTimeofflimits: Gets a list of time-off limit objects
+// GetWorkforcemanagementBusinessunitTimeofflimits calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits endpoint.
+// Gets a list of time-off limit objects
 func GetWorkforcemanagementBusinessunitTimeofflimits(
 	ctx context.Context,
 	c *client.Client,
@@ -2122,7 +2227,8 @@ func GetWorkforcemanagementBusinessunitTimeofflimits(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitTimeoffplan: Gets a time-off plan
+// GetWorkforcemanagementBusinessunitTimeoffplan calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} endpoint.
+// Gets a time-off plan
 func GetWorkforcemanagementBusinessunitTimeoffplan(
 	ctx context.Context,
 	c *client.Client,
@@ -2147,7 +2253,8 @@ type GetWorkforcemanagementBusinessunitTimeoffplansOptions struct {
 	Expand               []string
 }
 
-// GetWorkforcemanagementBusinessunitTimeoffplans: Gets a list of time-off plans
+// GetWorkforcemanagementBusinessunitTimeoffplans calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans endpoint.
+// Gets a list of time-off plans
 func GetWorkforcemanagementBusinessunitTimeoffplans(
 	ctx context.Context,
 	c *client.Client,
@@ -2182,7 +2289,8 @@ type GetWorkforcemanagementBusinessunitUsersOptions struct {
 	ManagementUnitIds []string
 }
 
-// GetWorkforcemanagementBusinessunitUsers: Get users in the business unit
+// GetWorkforcemanagementBusinessunitUsers calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/users endpoint.
+// Get users in the business unit
 func GetWorkforcemanagementBusinessunitUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -2211,7 +2319,8 @@ type GetWorkforcemanagementBusinessunitWeekScheduleOptions struct {
 	Expand *string
 }
 
-// GetWorkforcemanagementBusinessunitWeekSchedule: Get the metadata for the schedule, describing which management units and agents are in the scheduleSchedule data can then be loaded with the query route
+// GetWorkforcemanagementBusinessunitWeekSchedule calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId} endpoint.
+// Get the metadata for the schedule, describing which management units and agents are in the scheduleSchedule data can then be loaded with the query route
 func GetWorkforcemanagementBusinessunitWeekSchedule(
 	ctx context.Context,
 	c *client.Client,
@@ -2238,7 +2347,8 @@ func GetWorkforcemanagementBusinessunitWeekSchedule(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWeekScheduleGenerationresults: Get the generation results for a generated schedule
+// GetWorkforcemanagementBusinessunitWeekScheduleGenerationresults calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/generationresults endpoint.
+// Get the generation results for a generated schedule
 func GetWorkforcemanagementBusinessunitWeekScheduleGenerationresults(
 	ctx context.Context,
 	c *client.Client,
@@ -2263,7 +2373,8 @@ type GetWorkforcemanagementBusinessunitWeekScheduleHeadcountforecastOptions stru
 	ForceDownload *bool
 }
 
-// GetWorkforcemanagementBusinessunitWeekScheduleHeadcountforecast: Get the headcount forecast by planning group for the schedule
+// GetWorkforcemanagementBusinessunitWeekScheduleHeadcountforecast calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/headcountforecast endpoint.
+// Get the headcount forecast by planning group for the schedule
 func GetWorkforcemanagementBusinessunitWeekScheduleHeadcountforecast(
 	ctx context.Context,
 	c *client.Client,
@@ -2290,7 +2401,8 @@ func GetWorkforcemanagementBusinessunitWeekScheduleHeadcountforecast(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWeekScheduleHistoryAgent: Loads agent's schedule history.
+// GetWorkforcemanagementBusinessunitWeekScheduleHistoryAgent calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/history/agents/{agentId} endpoint.
+// Loads agent's schedule history.
 func GetWorkforcemanagementBusinessunitWeekScheduleHistoryAgent(
 	ctx context.Context,
 	c *client.Client,
@@ -2313,7 +2425,8 @@ func GetWorkforcemanagementBusinessunitWeekScheduleHistoryAgent(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictions: Get the performance prediction for the associated schedule
+// GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictions calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/performancepredictions endpoint.
+// Get the performance prediction for the associated schedule
 func GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictions(
 	ctx context.Context,
 	c *client.Client,
@@ -2334,7 +2447,8 @@ func GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictions(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculation: Get recalculated performance prediction result
+// GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculation calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/performancepredictions/recalculations/{recalculationId} endpoint.
+// Get recalculated performance prediction result
 func GetWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculation(
 	ctx context.Context,
 	c *client.Client,
@@ -2364,7 +2478,8 @@ type GetWorkforcemanagementBusinessunitWeekSchedulesOptions struct {
 	Expand               *string
 }
 
-// GetWorkforcemanagementBusinessunitWeekSchedules: Get the list of week schedules for the specified week
+// GetWorkforcemanagementBusinessunitWeekSchedules calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules endpoint.
+// Get the list of week schedules for the specified week
 //
 // Use "recent" (without quotes) for the `weekId` path parameter to fetch all schedules for up to +/- 26 weeks from the current date. Response will include any schedule which spans the specified week
 func GetWorkforcemanagementBusinessunitWeekSchedules(
@@ -2404,7 +2519,8 @@ type GetWorkforcemanagementBusinessunitWeekShorttermforecastOptions struct {
 	Expand []string
 }
 
-// GetWorkforcemanagementBusinessunitWeekShorttermforecast: Get a short term forecast
+// GetWorkforcemanagementBusinessunitWeekShorttermforecast calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId} endpoint.
+// Get a short term forecast
 func GetWorkforcemanagementBusinessunitWeekShorttermforecast(
 	ctx context.Context,
 	c *client.Client,
@@ -2438,7 +2554,8 @@ type GetWorkforcemanagementBusinessunitWeekShorttermforecastDataOptions struct {
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementBusinessunitWeekShorttermforecastData: Get the result of a short term forecast calculation
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastData calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/data endpoint.
+// Get the result of a short term forecast calculation
 //
 // Includes modifications unless you pass the doNotApplyModifications query parameter
 func GetWorkforcemanagementBusinessunitWeekShorttermforecastData(
@@ -2470,7 +2587,8 @@ func GetWorkforcemanagementBusinessunitWeekShorttermforecastData(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWeekShorttermforecastGenerationresults: Gets the forecast generation results
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastGenerationresults calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/generationresults endpoint.
+// Gets the forecast generation results
 func GetWorkforcemanagementBusinessunitWeekShorttermforecastGenerationresults(
 	ctx context.Context,
 	c *client.Client,
@@ -2495,7 +2613,8 @@ type GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata: Get the result of a long term forecast calculation
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/longtermforecastdata endpoint.
+// Get the result of a long term forecast calculation
 //
 // Includes modifications unless you pass the doNotApplyModifications query parameter
 func GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata(
@@ -2524,7 +2643,8 @@ func GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWeekShorttermforecastPlanninggroups: Gets the forecast planning group snapshot
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastPlanninggroups calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/planninggroups endpoint.
+// Gets the forecast planning group snapshot
 func GetWorkforcemanagementBusinessunitWeekShorttermforecastPlanninggroups(
 	ctx context.Context,
 	c *client.Client,
@@ -2550,7 +2670,8 @@ type GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirementO
 	Expand      []string
 }
 
-// GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirement: Get the staffing requirement by planning group for a forecast
+// GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirement calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/staffingrequirement endpoint.
+// Get the staffing requirement by planning group for a forecast
 func GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirement(
 	ctx context.Context,
 	c *client.Client,
@@ -2584,7 +2705,8 @@ func GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirement(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWeekShorttermforecasts: Get short term forecasts
+// GetWorkforcemanagementBusinessunitWeekShorttermforecasts calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts endpoint.
+// Get short term forecasts
 //
 // Use "recent" (without quotes) for the `weekDateId` path parameter to fetch all forecasts for up to +/- 26 weeks from the current date. Response will include any forecast which spans the specified week
 func GetWorkforcemanagementBusinessunitWeekShorttermforecasts(
@@ -2605,7 +2727,8 @@ func GetWorkforcemanagementBusinessunitWeekShorttermforecasts(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWorkplanbid: Get a work plan bid
+// GetWorkforcemanagementBusinessunitWorkplanbid calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId} endpoint.
+// Get a work plan bid
 func GetWorkforcemanagementBusinessunitWorkplanbid(
 	ctx context.Context,
 	c *client.Client,
@@ -2624,7 +2747,8 @@ func GetWorkforcemanagementBusinessunitWorkplanbid(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWorkplanbidGroup: Get a bid group by bid group Id
+// GetWorkforcemanagementBusinessunitWorkplanbidGroup calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId} endpoint.
+// Get a bid group by bid group Id
 func GetWorkforcemanagementBusinessunitWorkplanbidGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -2645,7 +2769,8 @@ func GetWorkforcemanagementBusinessunitWorkplanbidGroup(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWorkplanbidGroupPreferences: Gets the work plan preferences of all the agents in the work plan bid group
+// GetWorkforcemanagementBusinessunitWorkplanbidGroupPreferences calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId}/preferences endpoint.
+// Gets the work plan preferences of all the agents in the work plan bid group
 func GetWorkforcemanagementBusinessunitWorkplanbidGroupPreferences(
 	ctx context.Context,
 	c *client.Client,
@@ -2666,7 +2791,8 @@ func GetWorkforcemanagementBusinessunitWorkplanbidGroupPreferences(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWorkplanbidGroupsSummary: Get summary of bid groups that belong to a work plan bid
+// GetWorkforcemanagementBusinessunitWorkplanbidGroupsSummary calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/summary endpoint.
+// Get summary of bid groups that belong to a work plan bid
 func GetWorkforcemanagementBusinessunitWorkplanbidGroupsSummary(
 	ctx context.Context,
 	c *client.Client,
@@ -2685,7 +2811,8 @@ func GetWorkforcemanagementBusinessunitWorkplanbidGroupsSummary(
 	return out, nil
 }
 
-// GetWorkforcemanagementBusinessunitWorkplanbids: Get list of work plan bids
+// GetWorkforcemanagementBusinessunitWorkplanbids calls the GET /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids endpoint.
+// Get list of work plan bids
 func GetWorkforcemanagementBusinessunitWorkplanbids(
 	ctx context.Context,
 	c *client.Client,
@@ -2707,7 +2834,8 @@ type GetWorkforcemanagementBusinessunitsOptions struct {
 	DivisionId *string
 }
 
-// GetWorkforcemanagementBusinessunits: Get business units
+// GetWorkforcemanagementBusinessunits calls the GET /api/v2/workforcemanagement/businessunits endpoint.
+// Get business units
 func GetWorkforcemanagementBusinessunits(
 	ctx context.Context,
 	c *client.Client,
@@ -2735,7 +2863,8 @@ type GetWorkforcemanagementBusinessunitsDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetWorkforcemanagementBusinessunitsDivisionviews: Get business units across divisions
+// GetWorkforcemanagementBusinessunitsDivisionviews calls the GET /api/v2/workforcemanagement/businessunits/divisionviews endpoint.
+// Get business units across divisions
 func GetWorkforcemanagementBusinessunitsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2758,7 +2887,8 @@ func GetWorkforcemanagementBusinessunitsDivisionviews(
 	return out, nil
 }
 
-// GetWorkforcemanagementCalendarDataIcs: Get ics formatted calendar based on shareable link
+// GetWorkforcemanagementCalendarDataIcs calls the GET /api/v2/workforcemanagement/calendar/data/ics endpoint.
+// Get ics formatted calendar based on shareable link
 func GetWorkforcemanagementCalendarDataIcs(
 	ctx context.Context,
 	c *client.Client,
@@ -2777,7 +2907,8 @@ func GetWorkforcemanagementCalendarDataIcs(
 	return out, nil
 }
 
-// GetWorkforcemanagementCalendarUrlIcs: Get existing calendar link for the current user
+// GetWorkforcemanagementCalendarUrlIcs calls the GET /api/v2/workforcemanagement/calendar/url/ics endpoint.
+// Get existing calendar link for the current user
 func GetWorkforcemanagementCalendarUrlIcs(
 	ctx context.Context,
 	c *client.Client,
@@ -2792,7 +2923,8 @@ func GetWorkforcemanagementCalendarUrlIcs(
 	return out, nil
 }
 
-// GetWorkforcemanagementHistoricaldataBulkRemoveJob: Retrieves delete job status for historical data imports associated with the job id
+// GetWorkforcemanagementHistoricaldataBulkRemoveJob calls the GET /api/v2/workforcemanagement/historicaldata/bulk/remove/jobs/{jobId} endpoint.
+// Retrieves delete job status for historical data imports associated with the job id
 func GetWorkforcemanagementHistoricaldataBulkRemoveJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2809,7 +2941,8 @@ func GetWorkforcemanagementHistoricaldataBulkRemoveJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementHistoricaldataBulkRemoveJobs: Retrieves all delete job status for historical data
+// GetWorkforcemanagementHistoricaldataBulkRemoveJobs calls the GET /api/v2/workforcemanagement/historicaldata/bulk/remove/jobs endpoint.
+// Retrieves all delete job status for historical data
 func GetWorkforcemanagementHistoricaldataBulkRemoveJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -2824,7 +2957,8 @@ func GetWorkforcemanagementHistoricaldataBulkRemoveJobs(
 	return out, nil
 }
 
-// GetWorkforcemanagementHistoricaldataImportstatus: Retrieves status of the historical data imports of the organization
+// GetWorkforcemanagementHistoricaldataImportstatus calls the GET /api/v2/workforcemanagement/historicaldata/importstatus endpoint.
+// Retrieves status of the historical data imports of the organization
 func GetWorkforcemanagementHistoricaldataImportstatus(
 	ctx context.Context,
 	c *client.Client,
@@ -2839,7 +2973,8 @@ func GetWorkforcemanagementHistoricaldataImportstatus(
 	return out, nil
 }
 
-// GetWorkforcemanagementHistoricaldataImportstatusJobId: Retrieves status of the historical data imports associated with job id
+// GetWorkforcemanagementHistoricaldataImportstatusJobId calls the GET /api/v2/workforcemanagement/historicaldata/importstatus/{jobId} endpoint.
+// Retrieves status of the historical data imports associated with job id
 func GetWorkforcemanagementHistoricaldataImportstatusJobId(
 	ctx context.Context,
 	c *client.Client,
@@ -2856,7 +2991,8 @@ func GetWorkforcemanagementHistoricaldataImportstatusJobId(
 	return out, nil
 }
 
-// GetWorkforcemanagementIntegrationsHris: Get integrations
+// GetWorkforcemanagementIntegrationsHris calls the GET /api/v2/workforcemanagement/integrations/hris endpoint.
+// Get integrations
 func GetWorkforcemanagementIntegrationsHris(
 	ctx context.Context,
 	c *client.Client,
@@ -2871,7 +3007,8 @@ func GetWorkforcemanagementIntegrationsHris(
 	return out, nil
 }
 
-// GetWorkforcemanagementIntegrationsHrisTimeofftypesJob: Query the results of time off types job
+// GetWorkforcemanagementIntegrationsHrisTimeofftypesJob calls the GET /api/v2/workforcemanagement/integrations/hris/timeofftypes/jobs/{jobId} endpoint.
+// Query the results of time off types job
 func GetWorkforcemanagementIntegrationsHrisTimeofftypesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2892,7 +3029,8 @@ type GetWorkforcemanagementManagementunitOptions struct {
 	Expand []string
 }
 
-// GetWorkforcemanagementManagementunit: Get management unit
+// GetWorkforcemanagementManagementunit calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId} endpoint.
+// Get management unit
 //
 // settings.shortTermForecasting is deprecated and now lives on the business unit
 func GetWorkforcemanagementManagementunit(
@@ -2919,7 +3057,8 @@ func GetWorkforcemanagementManagementunit(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitActivitycodes: Deprecated: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes
+// GetWorkforcemanagementManagementunitActivitycodes calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/activitycodes endpoint.
+// Deprecated: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitActivitycodes(
@@ -2942,7 +3081,8 @@ type GetWorkforcemanagementManagementunitAdherenceOptions struct {
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementManagementunitAdherence: Get a list of user schedule adherence records for the requested management unit
+// GetWorkforcemanagementManagementunitAdherence calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/adherence endpoint.
+// Get a list of user schedule adherence records for the requested management unit
 func GetWorkforcemanagementManagementunitAdherence(
 	ctx context.Context,
 	c *client.Client,
@@ -2970,7 +3110,8 @@ type GetWorkforcemanagementManagementunitAgentOptions struct {
 	Expand              []string
 }
 
-// GetWorkforcemanagementManagementunitAgent: Get data for agent in the management unit
+// GetWorkforcemanagementManagementunitAgent calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/{agentId} endpoint.
+// Get data for agent in the management unit
 func GetWorkforcemanagementManagementunitAgent(
 	ctx context.Context,
 	c *client.Client,
@@ -3000,7 +3141,8 @@ func GetWorkforcemanagementManagementunitAgent(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitAgentShifttrades: Gets all the shift trades for a given agent
+// GetWorkforcemanagementManagementunitAgentShifttrades calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/{agentId}/shifttrades endpoint.
+// Gets all the shift trades for a given agent
 //
 // Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/trades/query/jobs)
 //
@@ -3023,7 +3165,8 @@ func GetWorkforcemanagementManagementunitAgentShifttrades(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitDecisionmetrics: Gets the decision metrics of all user in given management unit
+// GetWorkforcemanagementManagementunitDecisionmetrics calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/decisionmetrics endpoint.
+// Gets the decision metrics of all user in given management unit
 func GetWorkforcemanagementManagementunitDecisionmetrics(
 	ctx context.Context,
 	c *client.Client,
@@ -3040,7 +3183,8 @@ func GetWorkforcemanagementManagementunitDecisionmetrics(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitSelfscheduleSettings: Get admin self-scheduling settings for a management unit
+// GetWorkforcemanagementManagementunitSelfscheduleSettings calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/selfschedule/settings endpoint.
+// Get admin self-scheduling settings for a management unit
 func GetWorkforcemanagementManagementunitSelfscheduleSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -3057,7 +3201,8 @@ func GetWorkforcemanagementManagementunitSelfscheduleSettings(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitShifttradesMatched: Gets a summary of all shift trades in the matched state
+// GetWorkforcemanagementManagementunitShifttradesMatched calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/shifttrades/matched endpoint.
+// Gets a summary of all shift trades in the matched state
 //
 // Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/weeks/summary/jobs)
 //
@@ -3078,7 +3223,8 @@ func GetWorkforcemanagementManagementunitShifttradesMatched(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitShifttradesUsers: Gets list of users available for whom you can send direct shift trade requests
+// GetWorkforcemanagementManagementunitShifttradesUsers calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/shifttrades/users endpoint.
+// Gets list of users available for whom you can send direct shift trade requests
 func GetWorkforcemanagementManagementunitShifttradesUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -3095,7 +3241,8 @@ func GetWorkforcemanagementManagementunitShifttradesUsers(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitTimeofflimit: Gets a time off limit object
+// GetWorkforcemanagementManagementunitTimeofflimit calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId} endpoint.
+// Gets a time off limit object
 //
 // Returns properties of time off limit object, but not daily values. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
 //
@@ -3118,7 +3265,8 @@ func GetWorkforcemanagementManagementunitTimeofflimit(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitTimeofflimits: Gets a list of time off limit objects under management unit.
+// GetWorkforcemanagementManagementunitTimeofflimits calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits endpoint.
+// Gets a list of time off limit objects under management unit.
 //
 // Currently only one time off limit object is allowed under management unit, so the list contains either 0 or 1 element. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits instead
 //
@@ -3139,7 +3287,8 @@ func GetWorkforcemanagementManagementunitTimeofflimits(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitTimeoffplan: Gets a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+// GetWorkforcemanagementManagementunitTimeoffplan calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} endpoint.
+// Gets a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitTimeoffplan(
@@ -3160,7 +3309,8 @@ func GetWorkforcemanagementManagementunitTimeoffplan(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitTimeoffplans: Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
+// GetWorkforcemanagementManagementunitTimeoffplans calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans endpoint.
+// Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitTimeoffplans(
@@ -3179,7 +3329,8 @@ func GetWorkforcemanagementManagementunitTimeoffplans(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitUserTimeoffrequest: Get a time off request
+// GetWorkforcemanagementManagementunitUserTimeoffrequest calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId} endpoint.
+// Get a time off request
 func GetWorkforcemanagementManagementunitUserTimeoffrequest(
 	ctx context.Context,
 	c *client.Client,
@@ -3200,7 +3351,8 @@ func GetWorkforcemanagementManagementunitUserTimeoffrequest(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitUserTimeoffrequestTimeofflimits: Retrieves time off limit, allocated and waitlisted values according to specific time off request
+// GetWorkforcemanagementManagementunitUserTimeoffrequestTimeofflimits calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}/timeofflimits endpoint.
+// Retrieves time off limit, allocated and waitlisted values according to specific time off request
 func GetWorkforcemanagementManagementunitUserTimeoffrequestTimeofflimits(
 	ctx context.Context,
 	c *client.Client,
@@ -3221,7 +3373,8 @@ func GetWorkforcemanagementManagementunitUserTimeoffrequestTimeofflimits(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitUserTimeoffrequests: Get a list of time off requests for a given user
+// GetWorkforcemanagementManagementunitUserTimeoffrequests calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests endpoint.
+// Get a list of time off requests for a given user
 func GetWorkforcemanagementManagementunitUserTimeoffrequests(
 	ctx context.Context,
 	c *client.Client,
@@ -3240,7 +3393,8 @@ func GetWorkforcemanagementManagementunitUserTimeoffrequests(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitUsers: Get users in the management unit
+// GetWorkforcemanagementManagementunitUsers calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/users endpoint.
+// Get users in the management unit
 func GetWorkforcemanagementManagementunitUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -3262,7 +3416,8 @@ type GetWorkforcemanagementManagementunitWeekScheduleOptions struct {
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementManagementunitWeekSchedule: Deprecated.  Use the equivalent business unit resource instead. Get a week schedule
+// GetWorkforcemanagementManagementunitWeekSchedule calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekId}/schedules/{scheduleId} endpoint.
+// Deprecated.  Use the equivalent business unit resource instead. Get a week schedule
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitWeekSchedule(
@@ -3300,7 +3455,8 @@ type GetWorkforcemanagementManagementunitWeekSchedulesOptions struct {
 	LatestWeekDate       *string
 }
 
-// GetWorkforcemanagementManagementunitWeekSchedules: Deprecated.  Use the equivalent business unit resource instead. Get the list of schedules in a week in management unit
+// GetWorkforcemanagementManagementunitWeekSchedules calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekId}/schedules endpoint.
+// Deprecated.  Use the equivalent business unit resource instead. Get the list of schedules in a week in management unit
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitWeekSchedules(
@@ -3339,7 +3495,8 @@ type GetWorkforcemanagementManagementunitWeekShifttradesOptions struct {
 	ForceDownloadService   *bool
 }
 
-// GetWorkforcemanagementManagementunitWeekShifttrades: Gets all the shift trades for a given week
+// GetWorkforcemanagementManagementunitWeekShifttrades calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades endpoint.
+// Gets all the shift trades for a given week
 //
 // Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/trades/evaluate/jobs)
 //
@@ -3378,7 +3535,8 @@ type GetWorkforcemanagementManagementunitWorkplanOptions struct {
 	IncludeOnly []string
 }
 
-// GetWorkforcemanagementManagementunitWorkplan: Get a work plan
+// GetWorkforcemanagementManagementunitWorkplan calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId} endpoint.
+// Get a work plan
 func GetWorkforcemanagementManagementunitWorkplan(
 	ctx context.Context,
 	c *client.Client,
@@ -3405,7 +3563,8 @@ func GetWorkforcemanagementManagementunitWorkplan(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitWorkplanrotation: Get a work plan rotation
+// GetWorkforcemanagementManagementunitWorkplanrotation calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId} endpoint.
+// Get a work plan rotation
 func GetWorkforcemanagementManagementunitWorkplanrotation(
 	ctx context.Context,
 	c *client.Client,
@@ -3428,7 +3587,8 @@ type GetWorkforcemanagementManagementunitWorkplanrotationsOptions struct {
 	Expand []string
 }
 
-// GetWorkforcemanagementManagementunitWorkplanrotations: Get work plan rotations
+// GetWorkforcemanagementManagementunitWorkplanrotations calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations endpoint.
+// Get work plan rotations
 func GetWorkforcemanagementManagementunitWorkplanrotations(
 	ctx context.Context,
 	c *client.Client,
@@ -3459,7 +3619,8 @@ type GetWorkforcemanagementManagementunitWorkplansOptions struct {
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementManagementunitWorkplans: Get work plans
+// GetWorkforcemanagementManagementunitWorkplans calls the GET /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans endpoint.
+// Get work plans
 //
 // "expand=details" is deprecated
 func GetWorkforcemanagementManagementunitWorkplans(
@@ -3502,7 +3663,8 @@ type GetWorkforcemanagementManagementunitsOptions struct {
 	DivisionId *string
 }
 
-// GetWorkforcemanagementManagementunits: Get management units
+// GetWorkforcemanagementManagementunits calls the GET /api/v2/workforcemanagement/managementunits endpoint.
+// Get management units
 func GetWorkforcemanagementManagementunits(
 	ctx context.Context,
 	c *client.Client,
@@ -3539,7 +3701,8 @@ type GetWorkforcemanagementManagementunitsDivisionviewsOptions struct {
 	DivisionId []string
 }
 
-// GetWorkforcemanagementManagementunitsDivisionviews: Get management units across divisions
+// GetWorkforcemanagementManagementunitsDivisionviews calls the GET /api/v2/workforcemanagement/managementunits/divisionviews endpoint.
+// Get management units across divisions
 func GetWorkforcemanagementManagementunitsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -3562,7 +3725,8 @@ func GetWorkforcemanagementManagementunitsDivisionviews(
 	return out, nil
 }
 
-// GetWorkforcemanagementNotifications: Get a list of notifications for the current user
+// GetWorkforcemanagementNotifications calls the GET /api/v2/workforcemanagement/notifications endpoint.
+// Get a list of notifications for the current user
 //
 // Notifications are only initially sent if you have the relevant Notify and Edit permissions
 func GetWorkforcemanagementNotifications(
@@ -3579,7 +3743,8 @@ func GetWorkforcemanagementNotifications(
 	return out, nil
 }
 
-// GetWorkforcemanagementSchedulebidPreference: Gets an agent's schedule bidding preference
+// GetWorkforcemanagementSchedulebidPreference calls the GET /api/v2/workforcemanagement/schedulebids/{bidId}/preference endpoint.
+// Gets an agent's schedule bidding preference
 func GetWorkforcemanagementSchedulebidPreference(
 	ctx context.Context,
 	c *client.Client,
@@ -3596,7 +3761,8 @@ func GetWorkforcemanagementSchedulebidPreference(
 	return out, nil
 }
 
-// GetWorkforcemanagementSchedulebidSchedulesets: Gets an agent's schedule sets for a bid
+// GetWorkforcemanagementSchedulebidSchedulesets calls the GET /api/v2/workforcemanagement/schedulebids/{bidId}/schedulesets endpoint.
+// Gets an agent's schedule sets for a bid
 func GetWorkforcemanagementSchedulebidSchedulesets(
 	ctx context.Context,
 	c *client.Client,
@@ -3613,7 +3779,8 @@ func GetWorkforcemanagementSchedulebidSchedulesets(
 	return out, nil
 }
 
-// GetWorkforcemanagementSchedulebids: Gets the list of schedule bids that belong to an agent. It will fetch an open bid or upcoming bid or a bid that is closed recently
+// GetWorkforcemanagementSchedulebids calls the GET /api/v2/workforcemanagement/schedulebids endpoint.
+// Gets the list of schedule bids that belong to an agent. It will fetch an open bid or upcoming bid or a bid that is closed recently
 func GetWorkforcemanagementSchedulebids(
 	ctx context.Context,
 	c *client.Client,
@@ -3628,7 +3795,8 @@ func GetWorkforcemanagementSchedulebids(
 	return out, nil
 }
 
-// GetWorkforcemanagementSchedulingjob: Get status of the scheduling job
+// GetWorkforcemanagementSchedulingjob calls the GET /api/v2/workforcemanagement/schedulingjobs/{jobId} endpoint.
+// Get status of the scheduling job
 func GetWorkforcemanagementSchedulingjob(
 	ctx context.Context,
 	c *client.Client,
@@ -3645,7 +3813,8 @@ func GetWorkforcemanagementSchedulingjob(
 	return out, nil
 }
 
-// GetWorkforcemanagementSelfscheduleActivitymove: Lookup a single agent activity move based on its identifier
+// GetWorkforcemanagementSelfscheduleActivitymove calls the GET /api/v2/workforcemanagement/selfschedule/activitymoves/{activityMoveId} endpoint.
+// Lookup a single agent activity move based on its identifier
 func GetWorkforcemanagementSelfscheduleActivitymove(
 	ctx context.Context,
 	c *client.Client,
@@ -3662,7 +3831,8 @@ func GetWorkforcemanagementSelfscheduleActivitymove(
 	return out, nil
 }
 
-// GetWorkforcemanagementSelfscheduleJob: View result of create self-schedule activity move operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementSelfscheduleJob calls the GET /api/v2/workforcemanagement/selfschedule/jobs/{jobId} endpoint.
+// View result of create self-schedule activity move operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementSelfscheduleJob(
@@ -3681,7 +3851,8 @@ func GetWorkforcemanagementSelfscheduleJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementSelfscheduleOffersJob: View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementSelfscheduleOffersJob calls the GET /api/v2/workforcemanagement/selfschedule/offers/jobs/{jobId} endpoint.
+// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementSelfscheduleOffersJob(
@@ -3700,7 +3871,8 @@ func GetWorkforcemanagementSelfscheduleOffersJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementSelfscheduleQuery: Query self-schedule activity moves for agent
+// GetWorkforcemanagementSelfscheduleQuery calls the GET /api/v2/workforcemanagement/selfschedule/query endpoint.
+// Query self-schedule activity moves for agent
 func GetWorkforcemanagementSelfscheduleQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -3715,7 +3887,8 @@ func GetWorkforcemanagementSelfscheduleQuery(
 	return out, nil
 }
 
-// GetWorkforcemanagementSelfscheduleSettings: Agent gets the self-schedule management unit settings.
+// GetWorkforcemanagementSelfscheduleSettings calls the GET /api/v2/workforcemanagement/selfschedule/settings endpoint.
+// Agent gets the self-schedule management unit settings.
 func GetWorkforcemanagementSelfscheduleSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -3730,7 +3903,8 @@ func GetWorkforcemanagementSelfscheduleSettings(
 	return out, nil
 }
 
-// GetWorkforcemanagementShifttrades: Gets all of my shift trades
+// GetWorkforcemanagementShifttrades calls the GET /api/v2/workforcemanagement/shifttrades endpoint.
+// Gets all of my shift trades
 //
 // Deprecated. Use new route instead (/shifttrading/trades/mine/query/jobs)
 //
@@ -3749,7 +3923,8 @@ func GetWorkforcemanagementShifttrades(
 	return out, nil
 }
 
-// GetWorkforcemanagementShifttradingTradeJob: View result of update trade operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementShifttradingTradeJob calls the GET /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/jobs/{jobId} endpoint.
+// View result of update trade operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradeJob(
@@ -3770,7 +3945,8 @@ func GetWorkforcemanagementShifttradingTradeJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementShifttradingTradeMatchJob: View result of match shift trade operation. Only the receiving user who started the operation can query the status.
+// GetWorkforcemanagementShifttradingTradeMatchJob calls the GET /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/match/jobs/{jobId} endpoint.
+// View result of match shift trade operation. Only the receiving user who started the operation can query the status.
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradeMatchJob(
@@ -3791,7 +3967,8 @@ func GetWorkforcemanagementShifttradingTradeMatchJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementShifttradingTradeStateJob: View result of update trade state operation. Only the user who started the operation can query the status.
+// GetWorkforcemanagementShifttradingTradeStateJob calls the GET /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/state/jobs/{jobId} endpoint.
+// View result of update trade state operation. Only the user who started the operation can query the status.
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradeStateJob(
@@ -3812,7 +3989,8 @@ func GetWorkforcemanagementShifttradingTradeStateJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementShifttradingTradesJob: View result of create trade operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementShifttradingTradesJob calls the GET /api/v2/workforcemanagement/shifttrading/trades/jobs/{jobId} endpoint.
+// View result of create trade operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradesJob(
@@ -3831,7 +4009,8 @@ func GetWorkforcemanagementShifttradingTradesJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementShifttradingTradesMineQueryJob: View results of retrieve all my shift trade operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementShifttradingTradesMineQueryJob calls the GET /api/v2/workforcemanagement/shifttrading/trades/mine/query/jobs/{jobId} endpoint.
+// View results of retrieve all my shift trade operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradesMineQueryJob(
@@ -3850,7 +4029,8 @@ func GetWorkforcemanagementShifttradingTradesMineQueryJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementShrinkageJob: Request to fetch the status of the historical shrinkage query
+// GetWorkforcemanagementShrinkageJob calls the GET /api/v2/workforcemanagement/shrinkage/jobs/{jobId} endpoint.
+// Request to fetch the status of the historical shrinkage query
 func GetWorkforcemanagementShrinkageJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3867,7 +4047,8 @@ func GetWorkforcemanagementShrinkageJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementTeamAdherence: Get a list of user schedule adherence records for the requested team
+// GetWorkforcemanagementTeamAdherence calls the GET /api/v2/workforcemanagement/teams/{teamId}/adherence endpoint.
+// Get a list of user schedule adherence records for the requested team
 func GetWorkforcemanagementTeamAdherence(
 	ctx context.Context,
 	c *client.Client,
@@ -3884,7 +4065,8 @@ func GetWorkforcemanagementTeamAdherence(
 	return out, nil
 }
 
-// GetWorkforcemanagementTimeoffbalanceJob: Query the results of time off types job
+// GetWorkforcemanagementTimeoffbalanceJob calls the GET /api/v2/workforcemanagement/timeoffbalance/jobs/{jobId} endpoint.
+// Query the results of time off types job
 func GetWorkforcemanagementTimeoffbalanceJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3901,7 +4083,8 @@ func GetWorkforcemanagementTimeoffbalanceJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementTimeoffrequest: Get a time off request for the current user
+// GetWorkforcemanagementTimeoffrequest calls the GET /api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId} endpoint.
+// Get a time off request for the current user
 func GetWorkforcemanagementTimeoffrequest(
 	ctx context.Context,
 	c *client.Client,
@@ -3918,7 +4101,8 @@ func GetWorkforcemanagementTimeoffrequest(
 	return out, nil
 }
 
-// GetWorkforcemanagementTimeoffrequestWaitlistpositions: Get the daily waitlist positions of a time off request for the current user
+// GetWorkforcemanagementTimeoffrequestWaitlistpositions calls the GET /api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId}/waitlistpositions endpoint.
+// Get the daily waitlist positions of a time off request for the current user
 func GetWorkforcemanagementTimeoffrequestWaitlistpositions(
 	ctx context.Context,
 	c *client.Client,
@@ -3935,7 +4119,8 @@ func GetWorkforcemanagementTimeoffrequestWaitlistpositions(
 	return out, nil
 }
 
-// GetWorkforcemanagementTimeoffrequests: Get a list of time off requests for the current user
+// GetWorkforcemanagementTimeoffrequests calls the GET /api/v2/workforcemanagement/timeoffrequests endpoint.
+// Get a list of time off requests for the current user
 func GetWorkforcemanagementTimeoffrequests(
 	ctx context.Context,
 	c *client.Client,
@@ -3950,7 +4135,8 @@ func GetWorkforcemanagementTimeoffrequests(
 	return out, nil
 }
 
-// GetWorkforcemanagementTimeoffrequestsEvaluateJob: Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+// GetWorkforcemanagementTimeoffrequestsEvaluateJob calls the GET /api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId} endpoint.
+// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
 //
 // Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementTimeoffrequestsEvaluateJob(
@@ -3969,7 +4155,8 @@ func GetWorkforcemanagementTimeoffrequestsEvaluateJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementUnavailabletimesSettings: Get availability management unit's settings for agent
+// GetWorkforcemanagementUnavailabletimesSettings calls the GET /api/v2/workforcemanagement/unavailabletimes/settings endpoint.
+// Get availability management unit's settings for agent
 func GetWorkforcemanagementUnavailabletimesSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -3984,7 +4171,8 @@ func GetWorkforcemanagementUnavailabletimesSettings(
 	return out, nil
 }
 
-// GetWorkforcemanagementUnavailabletimesValidationJob: Query agent unavailable times validation job
+// GetWorkforcemanagementUnavailabletimesValidationJob calls the GET /api/v2/workforcemanagement/unavailabletimes/validation/jobs/{jobId} endpoint.
+// Query agent unavailable times validation job
 func GetWorkforcemanagementUnavailabletimesValidationJob(
 	ctx context.Context,
 	c *client.Client,
@@ -4001,7 +4189,8 @@ func GetWorkforcemanagementUnavailabletimesValidationJob(
 	return out, nil
 }
 
-// GetWorkforcemanagementUserWorkplanbidranks: Get work plan bid ranks for a user
+// GetWorkforcemanagementUserWorkplanbidranks calls the GET /api/v2/workforcemanagement/users/{userId}/workplanbidranks endpoint.
+// Get work plan bid ranks for a user
 func GetWorkforcemanagementUserWorkplanbidranks(
 	ctx context.Context,
 	c *client.Client,
@@ -4018,7 +4207,8 @@ func GetWorkforcemanagementUserWorkplanbidranks(
 	return out, nil
 }
 
-// GetWorkforcemanagementWorkplanbidPreferences: Gets an agent's work plan bidding preference
+// GetWorkforcemanagementWorkplanbidPreferences calls the GET /api/v2/workforcemanagement/workplanbids/{bidId}/preferences endpoint.
+// Gets an agent's work plan bidding preference
 func GetWorkforcemanagementWorkplanbidPreferences(
 	ctx context.Context,
 	c *client.Client,
@@ -4035,7 +4225,8 @@ func GetWorkforcemanagementWorkplanbidPreferences(
 	return out, nil
 }
 
-// GetWorkforcemanagementWorkplanbidWorkplans: Gets an agent's work plans for a bid
+// GetWorkforcemanagementWorkplanbidWorkplans calls the GET /api/v2/workforcemanagement/workplanbids/{bidId}/workplans endpoint.
+// Gets an agent's work plans for a bid
 func GetWorkforcemanagementWorkplanbidWorkplans(
 	ctx context.Context,
 	c *client.Client,
@@ -4052,7 +4243,8 @@ func GetWorkforcemanagementWorkplanbidWorkplans(
 	return out, nil
 }
 
-// GetWorkforcemanagementWorkplanbids: Gets the list of work plan bids that belong to an agent
+// GetWorkforcemanagementWorkplanbids calls the GET /api/v2/workforcemanagement/workplanbids endpoint.
+// Gets the list of work plan bids that belong to an agent
 func GetWorkforcemanagementWorkplanbids(
 	ctx context.Context,
 	c *client.Client,
@@ -4067,7 +4259,8 @@ func GetWorkforcemanagementWorkplanbids(
 	return out, nil
 }
 
-// PatchWorkforcemanagementAdherenceAdjustment: Update an adherence adjustment for the current user
+// PatchWorkforcemanagementAdherenceAdjustment calls the PATCH /api/v2/workforcemanagement/adherence/adjustments/{adjustmentId} endpoint.
+// Update an adherence adjustment for the current user
 func PatchWorkforcemanagementAdherenceAdjustment(
 	ctx context.Context,
 	c *client.Client,
@@ -4085,7 +4278,8 @@ func PatchWorkforcemanagementAdherenceAdjustment(
 	return out, nil
 }
 
-// PatchWorkforcemanagementAgentAdherenceAdjustment: Update an adherence adjustment for the requested agent
+// PatchWorkforcemanagementAgentAdherenceAdjustment calls the PATCH /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId} endpoint.
+// Update an adherence adjustment for the requested agent
 func PatchWorkforcemanagementAgentAdherenceAdjustment(
 	ctx context.Context,
 	c *client.Client,
@@ -4105,7 +4299,8 @@ func PatchWorkforcemanagementAgentAdherenceAdjustment(
 	return out, nil
 }
 
-// PatchWorkforcemanagementAgentAdherenceExplanation: Update an adherence explanation
+// PatchWorkforcemanagementAgentAdherenceExplanation calls the PATCH /api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId} endpoint.
+// Update an adherence explanation
 func PatchWorkforcemanagementAgentAdherenceExplanation(
 	ctx context.Context,
 	c *client.Client,
@@ -4125,7 +4320,8 @@ func PatchWorkforcemanagementAgentAdherenceExplanation(
 	return out, nil
 }
 
-// PatchWorkforcemanagementAgentUnavailabletimes: Update unavailable times for the requested agent
+// PatchWorkforcemanagementAgentUnavailabletimes calls the PATCH /api/v2/workforcemanagement/agents/{agentId}/unavailabletimes endpoint.
+// Update unavailable times for the requested agent
 //
 // Large requests will be partitioned into multiple internal processing batches. Validation will occur against each internal batch independently rather than against the final combined state represented by the entire request
 func PatchWorkforcemanagementAgentUnavailabletimes(
@@ -4145,7 +4341,8 @@ func PatchWorkforcemanagementAgentUnavailabletimes(
 	return out, nil
 }
 
-// PatchWorkforcemanagementAlternativeshiftsTrade: Update my alternative shifts trade by trade ID
+// PatchWorkforcemanagementAlternativeshiftsTrade calls the PATCH /api/v2/workforcemanagement/alternativeshifts/trades/{tradeId} endpoint.
+// Update my alternative shifts trade by trade ID
 func PatchWorkforcemanagementAlternativeshiftsTrade(
 	ctx context.Context,
 	c *client.Client,
@@ -4163,7 +4360,8 @@ func PatchWorkforcemanagementAlternativeshiftsTrade(
 	return out, nil
 }
 
-// PatchWorkforcemanagementAlternativeshiftsTradesStateJobs: Bulk update alternative shift trade states
+// PatchWorkforcemanagementAlternativeshiftsTradesStateJobs calls the PATCH /api/v2/workforcemanagement/alternativeshifts/trades/state/jobs endpoint.
+// Bulk update alternative shift trade states
 func PatchWorkforcemanagementAlternativeshiftsTradesStateJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -4183,7 +4381,8 @@ type PatchWorkforcemanagementBusinessunitOptions struct {
 	IncludeSchedulingDefaultMessageSeverities *bool
 }
 
-// PatchWorkforcemanagementBusinessunit: Update business unit
+// PatchWorkforcemanagementBusinessunit calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId} endpoint.
+// Update business unit
 func PatchWorkforcemanagementBusinessunit(
 	ctx context.Context,
 	c *client.Client,
@@ -4207,7 +4406,8 @@ func PatchWorkforcemanagementBusinessunit(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitActivitycode: Update an activity code
+// PatchWorkforcemanagementBusinessunitActivitycode calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId} endpoint.
+// Update an activity code
 func PatchWorkforcemanagementBusinessunitActivitycode(
 	ctx context.Context,
 	c *client.Client,
@@ -4227,7 +4427,8 @@ func PatchWorkforcemanagementBusinessunitActivitycode(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitActivitycodesBulk: Update multiple activity codes
+// PatchWorkforcemanagementBusinessunitActivitycodesBulk calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/bulk endpoint.
+// Update multiple activity codes
 func PatchWorkforcemanagementBusinessunitActivitycodesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -4245,7 +4446,8 @@ func PatchWorkforcemanagementBusinessunitActivitycodesBulk(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitActivityplan: Update an activity plan
+// PatchWorkforcemanagementBusinessunitActivityplan calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId} endpoint.
+// Update an activity plan
 //
 // If a job associated with the activity plan is in 'Processing' state the activity plan cannot be updated
 func PatchWorkforcemanagementBusinessunitActivityplan(
@@ -4267,7 +4469,8 @@ func PatchWorkforcemanagementBusinessunitActivityplan(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: Update adherence adjustments in bulk for a business unit
+// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk endpoint.
+// Update adherence adjustments in bulk for a business unit
 func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -4285,7 +4488,8 @@ func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: Update an adherence adjustment reason code for a business unit
+// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId} endpoint.
+// Update an adherence adjustment reason code for a business unit
 func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
 	ctx context.Context,
 	c *client.Client,
@@ -4305,7 +4509,8 @@ func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: Update adherence adjustment reason codes in bulk for a business unit
+// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk endpoint.
+// Update adherence adjustment reason codes in bulk for a business unit
 func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -4323,7 +4528,8 @@ func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings: Update adherence adjustments settings for a business unit
+// PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/settings endpoint.
+// Update adherence adjustments settings for a business unit
 func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -4341,7 +4547,8 @@ func PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings: Update alternative shifts settings for a business unit
+// PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/settings endpoint.
+// Update alternative shifts settings for a business unit
 func PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -4359,7 +4566,8 @@ func PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitCapacityplan: Update a capacity plan configuration
+// PatchWorkforcemanagementBusinessunitCapacityplan calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId} endpoint.
+// Update a capacity plan configuration
 func PatchWorkforcemanagementBusinessunitCapacityplan(
 	ctx context.Context,
 	c *client.Client,
@@ -4379,7 +4587,8 @@ func PatchWorkforcemanagementBusinessunitCapacityplan(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitMinimumstaffingSettings: Update minimum staffing settings for a business unit
+// PatchWorkforcemanagementBusinessunitMinimumstaffingSettings calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/minimumstaffing/settings endpoint.
+// Update minimum staffing settings for a business unit
 func PatchWorkforcemanagementBusinessunitMinimumstaffingSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -4397,7 +4606,8 @@ func PatchWorkforcemanagementBusinessunitMinimumstaffingSettings(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitOpportunity: Update the opportunity
+// PatchWorkforcemanagementBusinessunitOpportunity calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/{opportunityId} endpoint.
+// Update the opportunity
 //
 // Only opportunities with Draft status can be updated.
 func PatchWorkforcemanagementBusinessunitOpportunity(
@@ -4419,7 +4629,8 @@ func PatchWorkforcemanagementBusinessunitOpportunity(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitPlanninggroup: Updates the planning group
+// PatchWorkforcemanagementBusinessunitPlanninggroup calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups/{planningGroupId} endpoint.
+// Updates the planning group
 //
 // If the request body contains queue references in route paths, routing:queue:view is required in each referenced queue's division.
 func PatchWorkforcemanagementBusinessunitPlanninggroup(
@@ -4441,7 +4652,8 @@ func PatchWorkforcemanagementBusinessunitPlanninggroup(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitSchedulebid: Update a schedule bid
+// PatchWorkforcemanagementBusinessunitSchedulebid calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId} endpoint.
+// Update a schedule bid
 func PatchWorkforcemanagementBusinessunitSchedulebid(
 	ctx context.Context,
 	c *client.Client,
@@ -4461,7 +4673,8 @@ func PatchWorkforcemanagementBusinessunitSchedulebid(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitSchedulebidGroup: Update a schedule bid group by bid group Id
+// PatchWorkforcemanagementBusinessunitSchedulebidGroup calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId} endpoint.
+// Update a schedule bid group by bid group Id
 func PatchWorkforcemanagementBusinessunitSchedulebidGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -4483,7 +4696,8 @@ func PatchWorkforcemanagementBusinessunitSchedulebidGroup(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitSchedulebidGroupPreferences: Overrides the assigned schedule bid for the specified agents
+// PatchWorkforcemanagementBusinessunitSchedulebidGroupPreferences calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences endpoint.
+// Overrides the assigned schedule bid for the specified agents
 func PatchWorkforcemanagementBusinessunitSchedulebidGroupPreferences(
 	ctx context.Context,
 	c *client.Client,
@@ -4505,7 +4719,8 @@ func PatchWorkforcemanagementBusinessunitSchedulebidGroupPreferences(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitSchedulerSettings: Update scheduler settings for a business unit
+// PatchWorkforcemanagementBusinessunitSchedulerSettings calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduler/settings endpoint.
+// Update scheduler settings for a business unit
 func PatchWorkforcemanagementBusinessunitSchedulerSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -4523,7 +4738,8 @@ func PatchWorkforcemanagementBusinessunitSchedulerSettings(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitSchedulingRun: Mark a schedule run as applied
+// PatchWorkforcemanagementBusinessunitSchedulingRun calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId} endpoint.
+// Mark a schedule run as applied
 func PatchWorkforcemanagementBusinessunitSchedulingRun(
 	ctx context.Context,
 	c *client.Client,
@@ -4539,7 +4755,8 @@ func PatchWorkforcemanagementBusinessunitSchedulingRun(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchWorkforcemanagementBusinessunitServicegoaltemplate: Updates a service goal template
+// PatchWorkforcemanagementBusinessunitServicegoaltemplate calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates/{serviceGoalTemplateId} endpoint.
+// Updates a service goal template
 func PatchWorkforcemanagementBusinessunitServicegoaltemplate(
 	ctx context.Context,
 	c *client.Client,
@@ -4559,7 +4776,8 @@ func PatchWorkforcemanagementBusinessunitServicegoaltemplate(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitStaffinggroup: Updates a staffing group
+// PatchWorkforcemanagementBusinessunitStaffinggroup calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId} endpoint.
+// Updates a staffing group
 func PatchWorkforcemanagementBusinessunitStaffinggroup(
 	ctx context.Context,
 	c *client.Client,
@@ -4579,7 +4797,8 @@ func PatchWorkforcemanagementBusinessunitStaffinggroup(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitTimeoffplan: Updates a time-off plan
+// PatchWorkforcemanagementBusinessunitTimeoffplan calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} endpoint.
+// Updates a time-off plan
 func PatchWorkforcemanagementBusinessunitTimeoffplan(
 	ctx context.Context,
 	c *client.Client,
@@ -4599,7 +4818,8 @@ func PatchWorkforcemanagementBusinessunitTimeoffplan(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitWorkplanbid: Update work plan bid
+// PatchWorkforcemanagementBusinessunitWorkplanbid calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId} endpoint.
+// Update work plan bid
 func PatchWorkforcemanagementBusinessunitWorkplanbid(
 	ctx context.Context,
 	c *client.Client,
@@ -4619,7 +4839,8 @@ func PatchWorkforcemanagementBusinessunitWorkplanbid(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitWorkplanbidGroup: Update a bid group by bid group Id
+// PatchWorkforcemanagementBusinessunitWorkplanbidGroup calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId} endpoint.
+// Update a bid group by bid group Id
 func PatchWorkforcemanagementBusinessunitWorkplanbidGroup(
 	ctx context.Context,
 	c *client.Client,
@@ -4641,7 +4862,8 @@ func PatchWorkforcemanagementBusinessunitWorkplanbidGroup(
 	return out, nil
 }
 
-// PatchWorkforcemanagementBusinessunitWorkplanbidGroupPreferences: Overrides the assigned work plan for the specified agents
+// PatchWorkforcemanagementBusinessunitWorkplanbidGroupPreferences calls the PATCH /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId}/preferences endpoint.
+// Overrides the assigned work plan for the specified agents
 func PatchWorkforcemanagementBusinessunitWorkplanbidGroupPreferences(
 	ctx context.Context,
 	c *client.Client,
@@ -4663,7 +4885,8 @@ func PatchWorkforcemanagementBusinessunitWorkplanbidGroupPreferences(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunit: Update the requested management unit
+// PatchWorkforcemanagementManagementunit calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId} endpoint.
+// Update the requested management unit
 func PatchWorkforcemanagementManagementunit(
 	ctx context.Context,
 	c *client.Client,
@@ -4681,7 +4904,8 @@ func PatchWorkforcemanagementManagementunit(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitAgents: Update agent configurations
+// PatchWorkforcemanagementManagementunitAgents calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents endpoint.
+// Update agent configurations
 func PatchWorkforcemanagementManagementunitAgents(
 	ctx context.Context,
 	c *client.Client,
@@ -4695,7 +4919,8 @@ func PatchWorkforcemanagementManagementunitAgents(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchWorkforcemanagementManagementunitAgentsWorkplansBulk: Updates agent work plan configuration
+// PatchWorkforcemanagementManagementunitAgentsWorkplansBulk calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/workplans/bulk endpoint.
+// Updates agent work plan configuration
 func PatchWorkforcemanagementManagementunitAgentsWorkplansBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -4713,7 +4938,8 @@ func PatchWorkforcemanagementManagementunitAgentsWorkplansBulk(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitSelfscheduleSettings: Update admin self-scheduling settings for a management unit
+// PatchWorkforcemanagementManagementunitSelfscheduleSettings calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/selfschedule/settings endpoint.
+// Update admin self-scheduling settings for a management unit
 func PatchWorkforcemanagementManagementunitSelfscheduleSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -4731,7 +4957,8 @@ func PatchWorkforcemanagementManagementunitSelfscheduleSettings(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitTimeofflimit: Updates a time off limit object.
+// PatchWorkforcemanagementManagementunitTimeofflimit calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId} endpoint.
+// Updates a time off limit object.
 //
 // Updates time off limit object properties, but not daily values. Deprecated: Updating defaultLimitMinutes is no longer supported
 //
@@ -4755,7 +4982,8 @@ func PatchWorkforcemanagementManagementunitTimeofflimit(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitTimeoffplan: Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
+// PatchWorkforcemanagementManagementunitTimeoffplan calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} endpoint.
+// Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchWorkforcemanagementManagementunitTimeoffplan(
@@ -4777,7 +5005,8 @@ func PatchWorkforcemanagementManagementunitTimeoffplan(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitTimeoffrequestUserIntegrationstatus: Set integration status for a time off request.
+// PatchWorkforcemanagementManagementunitTimeoffrequestUserIntegrationstatus calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/{timeOffRequestId}/users/{userId}/integrationstatus endpoint.
+// Set integration status for a time off request.
 func PatchWorkforcemanagementManagementunitTimeoffrequestUserIntegrationstatus(
 	ctx context.Context,
 	c *client.Client,
@@ -4799,7 +5028,8 @@ func PatchWorkforcemanagementManagementunitTimeoffrequestUserIntegrationstatus(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitUnavailabletimesSettings: Update management unit availability settings
+// PatchWorkforcemanagementManagementunitUnavailabletimesSettings calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/unavailabletimes/settings endpoint.
+// Update management unit availability settings
 func PatchWorkforcemanagementManagementunitUnavailabletimesSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -4817,7 +5047,8 @@ func PatchWorkforcemanagementManagementunitUnavailabletimesSettings(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitUserTimeoffrequest: Update a time off request
+// PatchWorkforcemanagementManagementunitUserTimeoffrequest calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId} endpoint.
+// Update a time off request
 func PatchWorkforcemanagementManagementunitUserTimeoffrequest(
 	ctx context.Context,
 	c *client.Client,
@@ -4839,7 +5070,8 @@ func PatchWorkforcemanagementManagementunitUserTimeoffrequest(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitWeekShifttrade: Updates a shift trade. This route can only be called by the initiating agent
+// PatchWorkforcemanagementManagementunitWeekShifttrade calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/{tradeId} endpoint.
+// Updates a shift trade. This route can only be called by the initiating agent
 //
 // Deprecated. Use new route instead (/shifttrading/trades/{tradeId}/jobs)
 //
@@ -4869,7 +5101,8 @@ type PatchWorkforcemanagementManagementunitWorkplanOptions struct {
 	ValidationMode *string
 }
 
-// PatchWorkforcemanagementManagementunitWorkplan: Update a work plan
+// PatchWorkforcemanagementManagementunitWorkplan calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId} endpoint.
+// Update a work plan
 func PatchWorkforcemanagementManagementunitWorkplan(
 	ctx context.Context,
 	c *client.Client,
@@ -4895,7 +5128,8 @@ func PatchWorkforcemanagementManagementunitWorkplan(
 	return out, nil
 }
 
-// PatchWorkforcemanagementManagementunitWorkplanrotation: Update a work plan rotation
+// PatchWorkforcemanagementManagementunitWorkplanrotation calls the PATCH /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId} endpoint.
+// Update a work plan rotation
 func PatchWorkforcemanagementManagementunitWorkplanrotation(
 	ctx context.Context,
 	c *client.Client,
@@ -4915,7 +5149,8 @@ func PatchWorkforcemanagementManagementunitWorkplanrotation(
 	return out, nil
 }
 
-// PatchWorkforcemanagementTimeoffrequest: Update a time off request for the current user
+// PatchWorkforcemanagementTimeoffrequest calls the PATCH /api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId} endpoint.
+// Update a time off request for the current user
 func PatchWorkforcemanagementTimeoffrequest(
 	ctx context.Context,
 	c *client.Client,
@@ -4933,7 +5168,8 @@ func PatchWorkforcemanagementTimeoffrequest(
 	return out, nil
 }
 
-// PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: Update status of time-off request evaluation job operation
+// PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus calls the PATCH /api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status endpoint.
+// Update status of time-off request evaluation job operation
 //
 // This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
 func PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus(
@@ -4953,7 +5189,8 @@ func PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus(
 	return out, nil
 }
 
-// PatchWorkforcemanagementUnavailabletimes: Update agent unavailable times
+// PatchWorkforcemanagementUnavailabletimes calls the PATCH /api/v2/workforcemanagement/unavailabletimes endpoint.
+// Update agent unavailable times
 func PatchWorkforcemanagementUnavailabletimes(
 	ctx context.Context,
 	c *client.Client,
@@ -4969,7 +5206,8 @@ func PatchWorkforcemanagementUnavailabletimes(
 	return out, nil
 }
 
-// PatchWorkforcemanagementUserWorkplanbidranks: Update work plan bid ranks for a user
+// PatchWorkforcemanagementUserWorkplanbidranks calls the PATCH /api/v2/workforcemanagement/users/{userId}/workplanbidranks endpoint.
+// Update work plan bid ranks for a user
 func PatchWorkforcemanagementUserWorkplanbidranks(
 	ctx context.Context,
 	c *client.Client,
@@ -4987,7 +5225,8 @@ func PatchWorkforcemanagementUserWorkplanbidranks(
 	return out, nil
 }
 
-// PatchWorkforcemanagementUsersWorkplanbidranksBulk: Update bulk work plan bid ranks on users. Max 50 users can be updated at a time.
+// PatchWorkforcemanagementUsersWorkplanbidranksBulk calls the PATCH /api/v2/workforcemanagement/users/workplanbidranks/bulk endpoint.
+// Update bulk work plan bid ranks on users. Max 50 users can be updated at a time.
 func PatchWorkforcemanagementUsersWorkplanbidranksBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -5003,7 +5242,8 @@ func PatchWorkforcemanagementUsersWorkplanbidranksBulk(
 	return out, nil
 }
 
-// PatchWorkforcemanagementWorkplanbidPreferences: Update an agent's work plan bidding preference
+// PatchWorkforcemanagementWorkplanbidPreferences calls the PATCH /api/v2/workforcemanagement/workplanbids/{bidId}/preferences endpoint.
+// Update an agent's work plan bidding preference
 func PatchWorkforcemanagementWorkplanbidPreferences(
 	ctx context.Context,
 	c *client.Client,
@@ -5021,7 +5261,8 @@ func PatchWorkforcemanagementWorkplanbidPreferences(
 	return out, nil
 }
 
-// PostWorkforcemanagementAdherenceAdjustments: Submit an adherence adjustment for the current user
+// PostWorkforcemanagementAdherenceAdjustments calls the POST /api/v2/workforcemanagement/adherence/adjustments endpoint.
+// Submit an adherence adjustment for the current user
 func PostWorkforcemanagementAdherenceAdjustments(
 	ctx context.Context,
 	c *client.Client,
@@ -5043,7 +5284,8 @@ type PostWorkforcemanagementAdherenceAdjustmentsQueryOptions struct {
 	PageSize *string
 }
 
-// PostWorkforcemanagementAdherenceAdjustmentsQuery: Query adherence adjustments for the current user
+// PostWorkforcemanagementAdherenceAdjustmentsQuery calls the POST /api/v2/workforcemanagement/adherence/adjustments/query endpoint.
+// Query adherence adjustments for the current user
 func PostWorkforcemanagementAdherenceAdjustmentsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5071,7 +5313,8 @@ func PostWorkforcemanagementAdherenceAdjustmentsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementAdherenceExplanations: Submit an adherence explanation for the current user
+// PostWorkforcemanagementAdherenceExplanations calls the POST /api/v2/workforcemanagement/adherence/explanations endpoint.
+// Submit an adherence explanation for the current user
 func PostWorkforcemanagementAdherenceExplanations(
 	ctx context.Context,
 	c *client.Client,
@@ -5092,7 +5335,8 @@ type PostWorkforcemanagementAdherenceExplanationsQueryOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementAdherenceExplanationsQuery: Query adherence explanations for the current user
+// PostWorkforcemanagementAdherenceExplanationsQuery calls the POST /api/v2/workforcemanagement/adherence/explanations/query endpoint.
+// Query adherence explanations for the current user
 func PostWorkforcemanagementAdherenceExplanationsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5117,7 +5361,8 @@ func PostWorkforcemanagementAdherenceExplanationsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementAdherenceHistoricalBulk: Request a historical adherence report in bulk
+// PostWorkforcemanagementAdherenceHistoricalBulk calls the POST /api/v2/workforcemanagement/adherence/historical/bulk endpoint.
+// Request a historical adherence report in bulk
 func PostWorkforcemanagementAdherenceHistoricalBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -5139,7 +5384,8 @@ type PostWorkforcemanagementAgentAdherenceAdjustmentsQueryOptions struct {
 	PageSize *string
 }
 
-// PostWorkforcemanagementAgentAdherenceAdjustmentsQuery: Query adherence adjustments for the requested agent
+// PostWorkforcemanagementAgentAdherenceAdjustmentsQuery calls the POST /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/query endpoint.
+// Query adherence adjustments for the requested agent
 func PostWorkforcemanagementAgentAdherenceAdjustmentsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5169,7 +5415,8 @@ func PostWorkforcemanagementAgentAdherenceAdjustmentsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementAgentAdherenceExplanations: Add an adherence explanation for the requested user
+// PostWorkforcemanagementAgentAdherenceExplanations calls the POST /api/v2/workforcemanagement/agents/{agentId}/adherence/explanations endpoint.
+// Add an adherence explanation for the requested user
 func PostWorkforcemanagementAgentAdherenceExplanations(
 	ctx context.Context,
 	c *client.Client,
@@ -5192,7 +5439,8 @@ type PostWorkforcemanagementAgentAdherenceExplanationsQueryOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementAgentAdherenceExplanationsQuery: Query adherence explanations for the given agent across a specified range
+// PostWorkforcemanagementAgentAdherenceExplanationsQuery calls the POST /api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/query endpoint.
+// Query adherence explanations for the given agent across a specified range
 func PostWorkforcemanagementAgentAdherenceExplanationsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5219,7 +5467,8 @@ func PostWorkforcemanagementAgentAdherenceExplanationsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementAgentUnavailabletimesQuery: Get agent unavailable times
+// PostWorkforcemanagementAgentUnavailabletimesQuery calls the POST /api/v2/workforcemanagement/agents/{agentId}/unavailabletimes/query endpoint.
+// Get agent unavailable times
 func PostWorkforcemanagementAgentUnavailabletimesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5237,7 +5486,8 @@ func PostWorkforcemanagementAgentUnavailabletimesQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementAgents: Move agents in and out of management unit
+// PostWorkforcemanagementAgents calls the POST /api/v2/workforcemanagement/agents endpoint.
+// Move agents in and out of management unit
 func PostWorkforcemanagementAgents(
 	ctx context.Context,
 	c *client.Client,
@@ -5253,7 +5503,8 @@ func PostWorkforcemanagementAgents(
 	return out, nil
 }
 
-// PostWorkforcemanagementAgentsIntegrationsHrisQuery: Query integrations for agents
+// PostWorkforcemanagementAgentsIntegrationsHrisQuery calls the POST /api/v2/workforcemanagement/agents/integrations/hris/query endpoint.
+// Query integrations for agents
 func PostWorkforcemanagementAgentsIntegrationsHrisQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5273,7 +5524,8 @@ type PostWorkforcemanagementAgentsMeAdherenceHistoricalJobsOptions struct {
 	Expand []string
 }
 
-// PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs: Request an agent historical adherence report
+// PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs calls the POST /api/v2/workforcemanagement/agents/me/adherence/historical/jobs endpoint.
+// Request an agent historical adherence report
 //
 // The maximum supported range for historical adherence queries is 31 days, or 7 days when the expand query parameter includes any of the following: exceptionInfo, actuals, scheduledActivities
 func PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs(
@@ -5299,7 +5551,8 @@ func PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementAgentsMePossibleworkshifts: Get agent possible work shifts for requested time frame
+// PostWorkforcemanagementAgentsMePossibleworkshifts calls the POST /api/v2/workforcemanagement/agents/me/possibleworkshifts endpoint.
+// Get agent possible work shifts for requested time frame
 func PostWorkforcemanagementAgentsMePossibleworkshifts(
 	ctx context.Context,
 	c *client.Client,
@@ -5315,7 +5568,8 @@ func PostWorkforcemanagementAgentsMePossibleworkshifts(
 	return out, nil
 }
 
-// PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd: Bulk add enrollments to opportunities for the authenticated agent
+// PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd calls the POST /api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/add endpoint.
+// Bulk add enrollments to opportunities for the authenticated agent
 //
 // Allows an agent to enroll in opportunities. This endpoint can return partial success.
 func PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd(
@@ -5333,7 +5587,8 @@ func PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd(
 	return out, nil
 }
 
-// PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkStatusesUpdate: Bulk update enrollment status for the authenticated agent
+// PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkStatusesUpdate calls the POST /api/v2/workforcemanagement/agents/opportunities/enrollments/bulk/statuses/update endpoint.
+// Bulk update enrollment status for the authenticated agent
 //
 // Allows an agent to update the status of their enrollments (e.g. withdraw). Returns partial success if some enrollments cannot be updated.
 func PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkStatusesUpdate(
@@ -5356,7 +5611,8 @@ type PostWorkforcemanagementAgentsOpportunitiesQueryOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementAgentsOpportunitiesQuery: Query opportunities for the authenticated agent
+// PostWorkforcemanagementAgentsOpportunitiesQuery calls the POST /api/v2/workforcemanagement/agents/opportunities/query endpoint.
+// Query opportunities for the authenticated agent
 //
 // Queries within the specified date range. Each opportunity includes the agent's enrollment details if they have enrolled.
 func PostWorkforcemanagementAgentsOpportunitiesQuery(
@@ -5388,7 +5644,8 @@ type PostWorkforcemanagementAgentschedulesManagementunitsMineOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementAgentschedulesManagementunitsMine: Fetch agent schedules for the logged in user's management unit
+// PostWorkforcemanagementAgentschedulesManagementunitsMine calls the POST /api/v2/workforcemanagement/agentschedules/managementunits/mine endpoint.
+// Fetch agent schedules for the logged in user's management unit
 func PostWorkforcemanagementAgentschedulesManagementunitsMine(
 	ctx context.Context,
 	c *client.Client,
@@ -5417,7 +5674,8 @@ type PostWorkforcemanagementAgentschedulesMineOptions struct {
 	Expand []string
 }
 
-// PostWorkforcemanagementAgentschedulesMine: Get published schedule for the current user
+// PostWorkforcemanagementAgentschedulesMine calls the POST /api/v2/workforcemanagement/agentschedules/mine endpoint.
+// Get published schedule for the current user
 func PostWorkforcemanagementAgentschedulesMine(
 	ctx context.Context,
 	c *client.Client,
@@ -5441,7 +5699,8 @@ func PostWorkforcemanagementAgentschedulesMine(
 	return out, nil
 }
 
-// PostWorkforcemanagementAlternativeshiftsOffersJobs: Request a list of alternative shift offers for a given schedule
+// PostWorkforcemanagementAlternativeshiftsOffersJobs calls the POST /api/v2/workforcemanagement/alternativeshifts/offers/jobs endpoint.
+// Request a list of alternative shift offers for a given schedule
 func PostWorkforcemanagementAlternativeshiftsOffersJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5457,7 +5716,8 @@ func PostWorkforcemanagementAlternativeshiftsOffersJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementAlternativeshiftsOffersSearchJobs: Request a search of alternative shift offers for a given shift
+// PostWorkforcemanagementAlternativeshiftsOffersSearchJobs calls the POST /api/v2/workforcemanagement/alternativeshifts/offers/search/jobs endpoint.
+// Request a search of alternative shift offers for a given shift
 func PostWorkforcemanagementAlternativeshiftsOffersSearchJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5473,7 +5733,8 @@ func PostWorkforcemanagementAlternativeshiftsOffersSearchJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementAlternativeshiftsTrades: Create my alternative shift trade using an existing offer's jobId
+// PostWorkforcemanagementAlternativeshiftsTrades calls the POST /api/v2/workforcemanagement/alternativeshifts/trades endpoint.
+// Create my alternative shift trade using an existing offer's jobId
 func PostWorkforcemanagementAlternativeshiftsTrades(
 	ctx context.Context,
 	c *client.Client,
@@ -5489,7 +5750,8 @@ func PostWorkforcemanagementAlternativeshiftsTrades(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitActivitycodes: Create a new activity code
+// PostWorkforcemanagementBusinessunitActivitycodes calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes endpoint.
+// Create a new activity code
 func PostWorkforcemanagementBusinessunitActivitycodes(
 	ctx context.Context,
 	c *client.Client,
@@ -5507,7 +5769,8 @@ func PostWorkforcemanagementBusinessunitActivitycodes(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs: Delete an activity plan
+// PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/deletions/jobs endpoint.
+// Delete an activity plan
 //
 // Triggers a job to delete the activity plan. No further changes to the activity plan can be made
 func PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs(
@@ -5528,7 +5791,8 @@ func PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: Delete an occurrence for the activity plan
+// PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs endpoint.
+// Delete an occurrence for the activity plan
 //
 // Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
 func PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs(
@@ -5551,7 +5815,8 @@ func PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs: Triggers a job to delete users from a session in the activity plan occurrence
+// PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/{sessionId}/users/deletions/jobs endpoint.
+// Triggers a job to delete users from a session in the activity plan occurrence
 func PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5575,7 +5840,8 @@ func PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeleti
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs: Triggers a job to delete sessions for the activity plan occurrence
+// PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs endpoint.
+// Triggers a job to delete sessions for the activity plan occurrence
 func PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5597,7 +5863,8 @@ func PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJ
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs: Delete occurrences for the activity plan
+// PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/deletions/jobs endpoint.
+// Delete occurrences for the activity plan
 //
 // Triggers a job to delete occurrences of the activity plan. The activity plan cannot be updated until the job completes
 func PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs(
@@ -5619,7 +5886,8 @@ func PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitActivityplanRunsJobs: Run an activity plan manually
+// PostWorkforcemanagementBusinessunitActivityplanRunsJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/runs/jobs endpoint.
+// Run an activity plan manually
 //
 // Triggers a job running the activity plan. The activity plan cannot be updated until the job completes
 func PostWorkforcemanagementBusinessunitActivityplanRunsJobs(
@@ -5640,7 +5908,8 @@ func PostWorkforcemanagementBusinessunitActivityplanRunsJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitActivityplans: Create an activity plan
+// PostWorkforcemanagementBusinessunitActivityplans calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans endpoint.
+// Create an activity plan
 func PostWorkforcemanagementBusinessunitActivityplans(
 	ctx context.Context,
 	c *client.Client,
@@ -5664,7 +5933,8 @@ type PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryOptions struct 
 	PageSize *string
 }
 
-// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery: Query adherence adjustments for a business unit. Results will be returned using cursor pagination
+// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query endpoint.
+// Query adherence adjustments for a business unit. Results will be returned using cursor pagination
 func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5694,7 +5964,8 @@ func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs: Creates an async query job for adherence adjustments in a business unit.
+// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs endpoint.
+// Creates an async query job for adherence adjustments in a business unit.
 func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5712,7 +5983,8 @@ func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes: Create an adherence adjustment reason code for a business unit
+// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes endpoint.
+// Create an adherence adjustment reason code for a business unit
 func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes(
 	ctx context.Context,
 	c *client.Client,
@@ -5730,7 +6002,8 @@ func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: Create adherence adjustment reason codes in bulk for a business unit
+// PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk endpoint.
+// Create adherence adjustment reason codes in bulk for a business unit
 func PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -5753,7 +6026,8 @@ type PostWorkforcemanagementBusinessunitAdherenceExplanationsQueryOptions struct
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitAdherenceExplanationsQuery: Query adherence explanations across an entire business unit for the requested period
+// PostWorkforcemanagementBusinessunitAdherenceExplanationsQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/explanations/query endpoint.
+// Query adherence explanations across an entire business unit for the requested period
 func PostWorkforcemanagementBusinessunitAdherenceExplanationsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5785,7 +6059,8 @@ type PostWorkforcemanagementBusinessunitAgentschedulesSearchOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitAgentschedulesSearch: Search published schedules
+// PostWorkforcemanagementBusinessunitAgentschedulesSearch calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/agentschedules/search endpoint.
+// Search published schedules
 func PostWorkforcemanagementBusinessunitAgentschedulesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -5816,7 +6091,8 @@ type PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchOptions str
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearch: List alternative shifts trades for a given management unit or agent
+// PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearch calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search endpoint.
+// List alternative shifts trades for a given management unit or agent
 func PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -5840,7 +6116,8 @@ func PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearch(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitCapacityplanCopy: Copy a capacity plan
+// PostWorkforcemanagementBusinessunitCapacityplanCopy calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/copy endpoint.
+// Copy a capacity plan
 func PostWorkforcemanagementBusinessunitCapacityplanCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -5860,7 +6137,8 @@ func PostWorkforcemanagementBusinessunitCapacityplanCopy(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitCapacityplanRequirementGenerate: Regenerate requirements for capacity plan
+// PostWorkforcemanagementBusinessunitCapacityplanRequirementGenerate calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/requirement/generate endpoint.
+// Regenerate requirements for capacity plan
 func PostWorkforcemanagementBusinessunitCapacityplanRequirementGenerate(
 	ctx context.Context,
 	c *client.Client,
@@ -5879,7 +6157,8 @@ func PostWorkforcemanagementBusinessunitCapacityplanRequirementGenerate(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations: Create staffing group allocations for a capacity plan
+// PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocations endpoint.
+// Create staffing group allocations for a capacity plan
 func PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations(
 	ctx context.Context,
 	c *client.Client,
@@ -5899,7 +6178,8 @@ func PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocations(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistoryQuery: Query staffing groups allocations history for a capacity plan
+// PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistoryQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocationshistory/query endpoint.
+// Query staffing groups allocations history for a capacity plan
 func PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistoryQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5919,7 +6199,8 @@ func PostWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshist
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecastForceregenerate: Force regenerate the latest long term staffing requirements for a business unit
+// PostWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecastForceregenerate calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplanning/longtermrequirements/automaticbestmethod/weeks/{weekDateId}/forecasts/{forecastId}/forceregenerate endpoint.
+// Force regenerate the latest long term staffing requirements for a business unit
 func PostWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecastForceregenerate(
 	ctx context.Context,
 	c *client.Client,
@@ -5940,7 +6221,8 @@ func PostWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAuto
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitCapacityplans: Create a new capacity plan
+// PostWorkforcemanagementBusinessunitCapacityplans calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans endpoint.
+// Create a new capacity plan
 func PostWorkforcemanagementBusinessunitCapacityplans(
 	ctx context.Context,
 	c *client.Client,
@@ -5958,7 +6240,8 @@ func PostWorkforcemanagementBusinessunitCapacityplans(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitCapacityplansBulkRemove: Delete capacity plans in a business unit
+// PostWorkforcemanagementBusinessunitCapacityplansBulkRemove calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/bulk/remove endpoint.
+// Delete capacity plans in a business unit
 func PostWorkforcemanagementBusinessunitCapacityplansBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -5972,7 +6255,8 @@ func PostWorkforcemanagementBusinessunitCapacityplansBulkRemove(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan
+// PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/forecast/uploadurls endpoint.
+// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan
 //
 // Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
 func PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls(
@@ -5992,7 +6276,8 @@ func PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitDecisionmetricsUpdate: Initiates the decision metrics update process
+// PostWorkforcemanagementBusinessunitDecisionmetricsUpdate calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/update endpoint.
+// Initiates the decision metrics update process
 func PostWorkforcemanagementBusinessunitDecisionmetricsUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -6010,7 +6295,8 @@ func PostWorkforcemanagementBusinessunitDecisionmetricsUpdate(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl: Creates a signed upload URL for updating decision metrics
+// PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/update/uploadurl endpoint.
+// Creates a signed upload URL for updating decision metrics
 func PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl(
 	ctx context.Context,
 	c *client.Client,
@@ -6032,7 +6318,8 @@ type PostWorkforcemanagementBusinessunitIntradayOptions struct {
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementBusinessunitIntraday: Get intraday data for the given date for the requested planningGroupIds
+// PostWorkforcemanagementBusinessunitIntraday calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/intraday endpoint.
+// Get intraday data for the given date for the requested planningGroupIds
 func PostWorkforcemanagementBusinessunitIntraday(
 	ctx context.Context,
 	c *client.Client,
@@ -6056,7 +6343,8 @@ func PostWorkforcemanagementBusinessunitIntraday(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs: Create a session export job
+// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/forecast/jobs endpoint.
+// Create a session export job
 func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -6074,7 +6362,8 @@ func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExp
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs: Create a historical export job
+// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/historical/jobs endpoint.
+// Create a historical export job
 func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -6092,7 +6381,8 @@ func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExp
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs: Create a snapshot export job
+// PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/snapshot/jobs endpoint.
+// Create a snapshot export job
 func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -6110,7 +6400,8 @@ func PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExp
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd: Bulk add opportunities
+// PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/add endpoint.
+// Bulk add opportunities
 func PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -6128,7 +6419,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish: Bulk publish opportunities
+// PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/publish endpoint.
+// Bulk publish opportunities
 //
 // Published opportunities become available for agent enrollment when they open. Returns partial success if some opportunities cannot be published.
 func PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish(
@@ -6148,7 +6440,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove: Bulk remove opportunities
+// PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/remove endpoint.
+// Bulk remove opportunities
 //
 // This operation is permanent and cannot be undone. Returns partial success if some opportunities cannot be removed.
 func PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove(
@@ -6168,7 +6461,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate: Bulk update opportunities status
+// PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/statuses/update endpoint.
+// Bulk update opportunities status
 //
 // If status is Closed, pending enrollments are automatically denied; approved enrollments remain in schedules. Returns partial success if some opportunities cannot be updated.
 func PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate(
@@ -6188,7 +6482,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsBulkStatusesUpdate: Bulk update enrollment status
+// PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsBulkStatusesUpdate calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/enrollments/bulk/statuses/update endpoint.
+// Bulk update enrollment status
 //
 // Updates the status of enrollments (approve/deny). Returns partial success if some enrollments cannot be updated.
 func PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsBulkStatusesUpdate(
@@ -6213,7 +6508,8 @@ type PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQueryOptions str
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery: Query enrollments
+// PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/enrollments/query endpoint.
+// Query enrollments
 //
 // For more information about opportunities, use the expand parameter.
 func PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery(
@@ -6242,7 +6538,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitOpportunitiesExternalactivitiesQuery: Query opportunities by external activity IDs
+// PostWorkforcemanagementBusinessunitOpportunitiesExternalactivitiesQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/externalactivities/query endpoint.
+// Query opportunities by external activity IDs
 func PostWorkforcemanagementBusinessunitOpportunitiesExternalactivitiesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6264,7 +6561,8 @@ type PostWorkforcemanagementBusinessunitOpportunitiesQueryOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitOpportunitiesQuery: Query opportunities within the specified date range
+// PostWorkforcemanagementBusinessunitOpportunitiesQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/query endpoint.
+// Query opportunities within the specified date range
 func PostWorkforcemanagementBusinessunitOpportunitiesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6288,7 +6586,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitPlanninggroups: Adds a new planning group
+// PostWorkforcemanagementBusinessunitPlanninggroups calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups endpoint.
+// Adds a new planning group
 //
 // If the request body contains queue references in route paths, routing:queue:view is required in each referenced queue's division.
 func PostWorkforcemanagementBusinessunitPlanninggroups(
@@ -6308,7 +6607,8 @@ func PostWorkforcemanagementBusinessunitPlanninggroups(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitSchedulebidCopy: Copy a schedule bid
+// PostWorkforcemanagementBusinessunitSchedulebidCopy calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/copy endpoint.
+// Copy a schedule bid
 func PostWorkforcemanagementBusinessunitSchedulebidCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -6328,7 +6628,8 @@ func PostWorkforcemanagementBusinessunitSchedulebidCopy(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitSchedulebidGroups: Add a bid group in a given schedule bid
+// PostWorkforcemanagementBusinessunitSchedulebidGroups calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups endpoint.
+// Add a bid group in a given schedule bid
 func PostWorkforcemanagementBusinessunitSchedulebidGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -6348,7 +6649,8 @@ func PostWorkforcemanagementBusinessunitSchedulebidGroups(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitSchedulebids: Create a new schedule bid
+// PostWorkforcemanagementBusinessunitSchedulebids calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids endpoint.
+// Create a new schedule bid
 func PostWorkforcemanagementBusinessunitSchedulebids(
 	ctx context.Context,
 	c *client.Client,
@@ -6366,7 +6668,8 @@ func PostWorkforcemanagementBusinessunitSchedulebids(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitSchedulebidsEffectiveschedulesets: Fetch all the agents with effective schedule set for the given BU
+// PostWorkforcemanagementBusinessunitSchedulebidsEffectiveschedulesets calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/effectiveschedulesets endpoint.
+// Fetch all the agents with effective schedule set for the given BU
 func PostWorkforcemanagementBusinessunitSchedulebidsEffectiveschedulesets(
 	ctx context.Context,
 	c *client.Client,
@@ -6384,7 +6687,8 @@ func PostWorkforcemanagementBusinessunitSchedulebidsEffectiveschedulesets(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitServicegoaltemplates: Adds a new service goal template
+// PostWorkforcemanagementBusinessunitServicegoaltemplates calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates endpoint.
+// Adds a new service goal template
 func PostWorkforcemanagementBusinessunitServicegoaltemplates(
 	ctx context.Context,
 	c *client.Client,
@@ -6407,7 +6711,8 @@ type PostWorkforcemanagementBusinessunitShifttradingTradesEvaluateJobsOptions st
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitShifttradingTradesEvaluateJobs: Queries and evaluates against shift trade configuration shift trades in a management unit per week
+// PostWorkforcemanagementBusinessunitShifttradingTradesEvaluateJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/evaluate/jobs endpoint.
+// Queries and evaluates against shift trade configuration shift trades in a management unit per week
 func PostWorkforcemanagementBusinessunitShifttradingTradesEvaluateJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -6439,7 +6744,8 @@ type PostWorkforcemanagementBusinessunitShifttradingTradesQueryJobsOptions struc
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitShifttradingTradesQueryJobs: Queries shift trades in a management unit per user
+// PostWorkforcemanagementBusinessunitShifttradingTradesQueryJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/query/jobs endpoint.
+// Queries shift trades in a management unit per user
 func PostWorkforcemanagementBusinessunitShifttradingTradesQueryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -6471,7 +6777,8 @@ type PostWorkforcemanagementBusinessunitShifttradingTradesStateBulkJobsOptions s
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitShifttradingTradesStateBulkJobs: Bulk update multiple trade states. Permits a supervisor to approve or deny multiple trades.
+// PostWorkforcemanagementBusinessunitShifttradingTradesStateBulkJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/state/bulk/jobs endpoint.
+// Bulk update multiple trade states. Permits a supervisor to approve or deny multiple trades.
 func PostWorkforcemanagementBusinessunitShifttradingTradesStateBulkJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -6503,7 +6810,8 @@ type PostWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJobsOptions s
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJobs: Start an async job to find potential shift trade matches for the current receiving user
+// PostWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/unmatched/search/jobs endpoint.
+// Start an async job to find potential shift trade matches for the current receiving user
 func PostWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -6534,7 +6842,8 @@ type PostWorkforcemanagementBusinessunitShifttradingWeeksSummaryJobsOptions stru
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementBusinessunitShifttradingWeeksSummaryJobs: Retrieves the summary of shift trades in a matched state per week
+// PostWorkforcemanagementBusinessunitShifttradingWeeksSummaryJobs calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/weeks/summary/jobs endpoint.
+// Retrieves the summary of shift trades in a matched state per week
 func PostWorkforcemanagementBusinessunitShifttradingWeeksSummaryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -6558,7 +6867,8 @@ func PostWorkforcemanagementBusinessunitShifttradingWeeksSummaryJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitStaffinggroups: Creates a new staffing group
+// PostWorkforcemanagementBusinessunitStaffinggroups calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups endpoint.
+// Creates a new staffing group
 func PostWorkforcemanagementBusinessunitStaffinggroups(
 	ctx context.Context,
 	c *client.Client,
@@ -6576,7 +6886,8 @@ func PostWorkforcemanagementBusinessunitStaffinggroups(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitStaffinggroupsPlanninggroupsQuery: Gets a list of planning group to staffing groups list association
+// PostWorkforcemanagementBusinessunitStaffinggroupsPlanninggroupsQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/planninggroups/query endpoint.
+// Gets a list of planning group to staffing groups list association
 func PostWorkforcemanagementBusinessunitStaffinggroupsPlanninggroupsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6598,7 +6909,8 @@ type PostWorkforcemanagementBusinessunitStaffinggroupsQueryOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitStaffinggroupsQuery: Gets staffing group associations for a list of user IDs
+// PostWorkforcemanagementBusinessunitStaffinggroupsQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/query endpoint.
+// Gets staffing group associations for a list of user IDs
 func PostWorkforcemanagementBusinessunitStaffinggroupsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6622,7 +6934,8 @@ func PostWorkforcemanagementBusinessunitStaffinggroupsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion: Converts existing time-off limit to another granularity.
+// PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion endpoint.
+// Converts existing time-off limit to another granularity.
 func PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion(
 	ctx context.Context,
 	c *client.Client,
@@ -6642,7 +6955,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitTimeofflimitValuesImport: Starts importing the uploaded time-off limit values
+// PostWorkforcemanagementBusinessunitTimeofflimitValuesImport calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/import endpoint.
+// Starts importing the uploaded time-off limit values
 //
 // Call after uploading the time-off limit values data to the url supplied by the /import/uploadurl route
 func PostWorkforcemanagementBusinessunitTimeofflimitValuesImport(
@@ -6664,7 +6978,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimitValuesImport(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl: Creates a signed upload URL for importing values into time-off limit
+// PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/import/uploadurl endpoint.
+// Creates a signed upload URL for importing values into time-off limit
 //
 // Once the upload is complete, call the /import route to start the import process
 func PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl(
@@ -6686,7 +7001,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery: Retrieves time-off limit related values based on a given set of filters.
+// PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query endpoint.
+// Retrieves time-off limit related values based on a given set of filters.
 func PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6706,7 +7022,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitTimeofflimits: Creates a new time-off limit object
+// PostWorkforcemanagementBusinessunitTimeofflimits calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits endpoint.
+// Creates a new time-off limit object
 func PostWorkforcemanagementBusinessunitTimeofflimits(
 	ctx context.Context,
 	c *client.Client,
@@ -6724,7 +7041,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimits(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery: Retrieves time-off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
+// PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/values/query endpoint.
+// Retrieves time-off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery(
@@ -6744,7 +7062,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitTimeoffplans: Creates a new time-off plan
+// PostWorkforcemanagementBusinessunitTimeoffplans calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans endpoint.
+// Creates a new time-off plan
 func PostWorkforcemanagementBusinessunitTimeoffplans(
 	ctx context.Context,
 	c *client.Client,
@@ -6762,7 +7081,8 @@ func PostWorkforcemanagementBusinessunitTimeoffplans(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitUnavailabletimesSchedulesQuery: Get agent schedule generation unavailable times
+// PostWorkforcemanagementBusinessunitUnavailabletimesSchedulesQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/schedules/query endpoint.
+// Get agent schedule generation unavailable times
 func PostWorkforcemanagementBusinessunitUnavailabletimesSchedulesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6780,7 +7100,8 @@ func PostWorkforcemanagementBusinessunitUnavailabletimesSchedulesQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitUnavailabletimesSettingsQuery: Query availability management units settings
+// PostWorkforcemanagementBusinessunitUnavailabletimesSettingsQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/settings/query endpoint.
+// Query availability management units settings
 func PostWorkforcemanagementBusinessunitUnavailabletimesSettingsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6803,7 +7124,8 @@ type PostWorkforcemanagementBusinessunitWeekScheduleAgentschedulesQueryOptions s
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementBusinessunitWeekScheduleAgentschedulesQuery: Loads agent schedule data from the schedule. Used in combination with the metadata route
+// PostWorkforcemanagementBusinessunitWeekScheduleAgentschedulesQuery calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/agentschedules/query endpoint.
+// Loads agent schedule data from the schedule. Used in combination with the metadata route
 func PostWorkforcemanagementBusinessunitWeekScheduleAgentschedulesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6834,7 +7156,8 @@ func PostWorkforcemanagementBusinessunitWeekScheduleAgentschedulesQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekScheduleCopy: Copy a schedule
+// PostWorkforcemanagementBusinessunitWeekScheduleCopy calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/copy endpoint.
+// Copy a schedule
 func PostWorkforcemanagementBusinessunitWeekScheduleCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -6856,7 +7179,8 @@ func PostWorkforcemanagementBusinessunitWeekScheduleCopy(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculations: Request a daily recalculation of the performance prediction for the associated schedule
+// PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculations calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/performancepredictions/recalculations endpoint.
+// Request a daily recalculation of the performance prediction for the associated schedule
 func PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculations(
 	ctx context.Context,
 	c *client.Client,
@@ -6878,7 +7202,8 @@ func PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalc
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculationsUploadurl: Upload daily activity changes to be able to request a performance prediction recalculation
+// PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculationsUploadurl calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/performancepredictions/recalculations/uploadurl endpoint.
+// Upload daily activity changes to be able to request a performance prediction recalculation
 func PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalculationsUploadurl(
 	ctx context.Context,
 	c *client.Client,
@@ -6900,7 +7225,8 @@ func PostWorkforcemanagementBusinessunitWeekSchedulePerformancepredictionsRecalc
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekScheduleReschedule: Start a rescheduling run
+// PostWorkforcemanagementBusinessunitWeekScheduleReschedule calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/reschedule endpoint.
+// Start a rescheduling run
 func PostWorkforcemanagementBusinessunitWeekScheduleReschedule(
 	ctx context.Context,
 	c *client.Client,
@@ -6922,7 +7248,8 @@ func PostWorkforcemanagementBusinessunitWeekScheduleReschedule(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekScheduleUpdate: Starts processing a schedule update
+// PostWorkforcemanagementBusinessunitWeekScheduleUpdate calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/update endpoint.
+// Starts processing a schedule update
 //
 // Call after uploading the schedule data to the url supplied by the /update/uploadurl route
 func PostWorkforcemanagementBusinessunitWeekScheduleUpdate(
@@ -6946,7 +7273,8 @@ func PostWorkforcemanagementBusinessunitWeekScheduleUpdate(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekScheduleUpdateUploadurl: Creates a signed upload URL for updating a schedule
+// PostWorkforcemanagementBusinessunitWeekScheduleUpdateUploadurl calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/{scheduleId}/update/uploadurl endpoint.
+// Creates a signed upload URL for updating a schedule
 //
 // Once the upload is complete, call the /{scheduleId}/update route to start the schedule update process
 func PostWorkforcemanagementBusinessunitWeekScheduleUpdateUploadurl(
@@ -6970,7 +7298,8 @@ func PostWorkforcemanagementBusinessunitWeekScheduleUpdateUploadurl(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekSchedules: Create a blank schedule
+// PostWorkforcemanagementBusinessunitWeekSchedules calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules endpoint.
+// Create a blank schedule
 func PostWorkforcemanagementBusinessunitWeekSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -6990,7 +7319,8 @@ func PostWorkforcemanagementBusinessunitWeekSchedules(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekSchedulesGenerate: Generate a schedule
+// PostWorkforcemanagementBusinessunitWeekSchedulesGenerate calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/generate endpoint.
+// Generate a schedule
 func PostWorkforcemanagementBusinessunitWeekSchedulesGenerate(
 	ctx context.Context,
 	c *client.Client,
@@ -7010,7 +7340,8 @@ func PostWorkforcemanagementBusinessunitWeekSchedulesGenerate(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekSchedulesImport: Starts processing a schedule import
+// PostWorkforcemanagementBusinessunitWeekSchedulesImport calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/import endpoint.
+// Starts processing a schedule import
 //
 // Call after uploading the schedule data to the url supplied by the /import/uploadurl route
 func PostWorkforcemanagementBusinessunitWeekSchedulesImport(
@@ -7032,7 +7363,8 @@ func PostWorkforcemanagementBusinessunitWeekSchedulesImport(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekSchedulesImportUploadurl: Creates a signed upload URL for importing a schedule
+// PostWorkforcemanagementBusinessunitWeekSchedulesImportUploadurl calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekId}/schedules/import/uploadurl endpoint.
+// Creates a signed upload URL for importing a schedule
 //
 // Once the upload is complete, call the /import route to start the schedule import process
 func PostWorkforcemanagementBusinessunitWeekSchedulesImportUploadurl(
@@ -7058,7 +7390,8 @@ type PostWorkforcemanagementBusinessunitWeekShorttermforecastCopyOptions struct 
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementBusinessunitWeekShorttermforecastCopy: Copy a short term forecast
+// PostWorkforcemanagementBusinessunitWeekShorttermforecastCopy calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/{forecastId}/copy endpoint.
+// Copy a short term forecast
 func PostWorkforcemanagementBusinessunitWeekShorttermforecastCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -7090,7 +7423,8 @@ type PostWorkforcemanagementBusinessunitWeekShorttermforecastsGenerateOptions st
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementBusinessunitWeekShorttermforecastsGenerate: Generate a short term forecast
+// PostWorkforcemanagementBusinessunitWeekShorttermforecastsGenerate calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/generate endpoint.
+// Generate a short term forecast
 func PostWorkforcemanagementBusinessunitWeekShorttermforecastsGenerate(
 	ctx context.Context,
 	c *client.Client,
@@ -7116,7 +7450,8 @@ func PostWorkforcemanagementBusinessunitWeekShorttermforecastsGenerate(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport: Starts importing the uploaded short term forecast
+// PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/import endpoint.
+// Starts importing the uploaded short term forecast
 //
 // Call after uploading the forecast data to the url supplied by the /import/uploadurl route
 func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport(
@@ -7138,7 +7473,8 @@ func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWeekShorttermforecastsImportUploadurl: Creates a signed upload URL for importing a short term forecast
+// PostWorkforcemanagementBusinessunitWeekShorttermforecastsImportUploadurl calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/weeks/{weekDateId}/shorttermforecasts/import/uploadurl endpoint.
+// Creates a signed upload URL for importing a short term forecast
 //
 // Once the upload is complete, call the /import route to start the short term forecast import process
 func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImportUploadurl(
@@ -7160,7 +7496,8 @@ func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImportUploadurl(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWorkplanbidCopy: Copy a work plan bid
+// PostWorkforcemanagementBusinessunitWorkplanbidCopy calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/copy endpoint.
+// Copy a work plan bid
 func PostWorkforcemanagementBusinessunitWorkplanbidCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -7180,7 +7517,8 @@ func PostWorkforcemanagementBusinessunitWorkplanbidCopy(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWorkplanbidGroups: Add a bid group in a given work plan bid
+// PostWorkforcemanagementBusinessunitWorkplanbidGroups calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups endpoint.
+// Add a bid group in a given work plan bid
 func PostWorkforcemanagementBusinessunitWorkplanbidGroups(
 	ctx context.Context,
 	c *client.Client,
@@ -7200,7 +7538,8 @@ func PostWorkforcemanagementBusinessunitWorkplanbidGroups(
 	return out, nil
 }
 
-// PostWorkforcemanagementBusinessunitWorkplanbids: Create a new work plan bid
+// PostWorkforcemanagementBusinessunitWorkplanbids calls the POST /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids endpoint.
+// Create a new work plan bid
 func PostWorkforcemanagementBusinessunitWorkplanbids(
 	ctx context.Context,
 	c *client.Client,
@@ -7222,7 +7561,8 @@ type PostWorkforcemanagementBusinessunitsOptions struct {
 	IncludeSchedulingDefaultMessageSeverities *bool
 }
 
-// PostWorkforcemanagementBusinessunits: Add a new business unit
+// PostWorkforcemanagementBusinessunits calls the POST /api/v2/workforcemanagement/businessunits endpoint.
+// Add a new business unit
 //
 // It may take a minute or two for a new business unit to be available for api operations
 func PostWorkforcemanagementBusinessunits(
@@ -7250,7 +7590,8 @@ type PostWorkforcemanagementCalendarUrlIcsOptions struct {
 	Language *string
 }
 
-// PostWorkforcemanagementCalendarUrlIcs: Create a newly generated calendar link for the current user; if the current user has previously generated one, the generated link will be returned
+// PostWorkforcemanagementCalendarUrlIcs calls the POST /api/v2/workforcemanagement/calendar/url/ics endpoint.
+// Create a newly generated calendar link for the current user; if the current user has previously generated one, the generated link will be returned
 func PostWorkforcemanagementCalendarUrlIcs(
 	ctx context.Context,
 	c *client.Client,
@@ -7271,7 +7612,8 @@ func PostWorkforcemanagementCalendarUrlIcs(
 	return out, nil
 }
 
-// PostWorkforcemanagementHistoricaldataBulkRemoveJobs: Delete the list of the historical data import entries
+// PostWorkforcemanagementHistoricaldataBulkRemoveJobs calls the POST /api/v2/workforcemanagement/historicaldata/bulk/remove/jobs endpoint.
+// Delete the list of the historical data import entries
 func PostWorkforcemanagementHistoricaldataBulkRemoveJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -7287,7 +7629,8 @@ func PostWorkforcemanagementHistoricaldataBulkRemoveJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementHistoricaldataValidate: Trigger validation process for historical import
+// PostWorkforcemanagementHistoricaldataValidate calls the POST /api/v2/workforcemanagement/historicaldata/validate endpoint.
+// Trigger validation process for historical import
 func PostWorkforcemanagementHistoricaldataValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -7303,7 +7646,8 @@ func PostWorkforcemanagementHistoricaldataValidate(
 	return out, nil
 }
 
-// PostWorkforcemanagementIntegrationsHriTimeofftypesJobs: Get list of time off types configured in integration
+// PostWorkforcemanagementIntegrationsHriTimeofftypesJobs calls the POST /api/v2/workforcemanagement/integrations/hris/{hrisIntegrationId}/timeofftypes/jobs endpoint.
+// Get list of time off types configured in integration
 func PostWorkforcemanagementIntegrationsHriTimeofftypesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -7324,7 +7668,8 @@ type PostWorkforcemanagementManagementunitAgentsWorkplansQueryOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementManagementunitAgentsWorkplansQuery: Get agents work plans configuration
+// PostWorkforcemanagementManagementunitAgentsWorkplansQuery calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/workplans/query endpoint.
+// Get agents work plans configuration
 func PostWorkforcemanagementManagementunitAgentsWorkplansQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -7353,7 +7698,8 @@ type PostWorkforcemanagementManagementunitAgentschedulesSearchOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementManagementunitAgentschedulesSearch: Query published schedules for given given time range for set of users
+// PostWorkforcemanagementManagementunitAgentschedulesSearch calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/agentschedules/search endpoint.
+// Query published schedules for given given time range for set of users
 func PostWorkforcemanagementManagementunitAgentschedulesSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -7380,7 +7726,8 @@ func PostWorkforcemanagementManagementunitAgentschedulesSearch(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitHistoricaladherencequery: Request a historical adherence report
+// PostWorkforcemanagementManagementunitHistoricaladherencequery calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/historicaladherencequery endpoint.
+// Request a historical adherence report
 //
 // The maximum supported range for historical adherence queries is 31 days, or 7 days with includeExceptions = true
 func PostWorkforcemanagementManagementunitHistoricaladherencequery(
@@ -7400,7 +7747,8 @@ func PostWorkforcemanagementManagementunitHistoricaladherencequery(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitMove: Move the requested management unit to a new business unit
+// PostWorkforcemanagementManagementunitMove calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/move endpoint.
+// Move the requested management unit to a new business unit
 //
 // Returns status 200 if the management unit is already in the requested business unit
 func PostWorkforcemanagementManagementunitMove(
@@ -7420,7 +7768,8 @@ func PostWorkforcemanagementManagementunitMove(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitSchedulesSearch: Query published schedules for given given time range for set of users
+// PostWorkforcemanagementManagementunitSchedulesSearch calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/schedules/search endpoint.
+// Query published schedules for given given time range for set of users
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitSchedulesSearch(
@@ -7440,7 +7789,8 @@ func PostWorkforcemanagementManagementunitSchedulesSearch(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitShrinkageJobs: Request a historical shrinkage report
+// PostWorkforcemanagementManagementunitShrinkageJobs calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/shrinkage/jobs endpoint.
+// Request a historical shrinkage report
 //
 // The maximum supported range for historical shrinkage queries is up to 32 days. Historical Shrinkage for a given date range can be queried in two modes - granular and aggregated. To see granular shrinkage information, provide granularity in the request body.
 func PostWorkforcemanagementManagementunitShrinkageJobs(
@@ -7460,7 +7810,8 @@ func PostWorkforcemanagementManagementunitShrinkageJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitTimeofflimits: Creates a new time off limit object under management unit.
+// PostWorkforcemanagementManagementunitTimeofflimits calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits endpoint.
+// Creates a new time off limit object under management unit.
 //
 // Only one limit object is allowed under management unit, so an attempt to create second object will fail. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits instead
 //
@@ -7482,7 +7833,8 @@ func PostWorkforcemanagementManagementunitTimeofflimits(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery: Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
+// PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/values/query endpoint.
+// Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery(
@@ -7502,7 +7854,8 @@ func PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitTimeoffplans: Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
+// PostWorkforcemanagementManagementunitTimeoffplans calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans endpoint.
+// Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitTimeoffplans(
@@ -7522,7 +7875,8 @@ func PostWorkforcemanagementManagementunitTimeoffplans(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitTimeoffrequests: Create a new time off request
+// PostWorkforcemanagementManagementunitTimeoffrequests calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests endpoint.
+// Create a new time off request
 func PostWorkforcemanagementManagementunitTimeoffrequests(
 	ctx context.Context,
 	c *client.Client,
@@ -7540,7 +7894,8 @@ func PostWorkforcemanagementManagementunitTimeoffrequests(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: Evaluate a list of time-off requests for auto-approval
+// PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/evaluate/jobs endpoint.
+// Evaluate a list of time-off requests for auto-approval
 func PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -7558,7 +7913,8 @@ func PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery: Retrieves integration statuses for a list of time off requests
+// PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/integrationstatus/query endpoint.
+// Retrieves integration statuses for a list of time off requests
 func PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -7580,7 +7936,8 @@ type PostWorkforcemanagementManagementunitTimeoffrequestsQueryOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementManagementunitTimeoffrequestsQuery: Fetches time off requests matching the conditions specified in the request body
+// PostWorkforcemanagementManagementunitTimeoffrequestsQuery calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/query endpoint.
+// Fetches time off requests matching the conditions specified in the request body
 //
 // Request body requires one of the following: statuses == [Pending] or date range to be specified and less than or equal to 33 days. All other fields are filters
 func PostWorkforcemanagementManagementunitTimeoffrequestsQuery(
@@ -7606,7 +7963,8 @@ func PostWorkforcemanagementManagementunitTimeoffrequestsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitTimeoffrequestsWaitlistpositionsQuery: Retrieves daily waitlist position for a list of time off requests
+// PostWorkforcemanagementManagementunitTimeoffrequestsWaitlistpositionsQuery calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/waitlistpositions/query endpoint.
+// Retrieves daily waitlist position for a list of time off requests
 func PostWorkforcemanagementManagementunitTimeoffrequestsWaitlistpositionsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -7624,7 +7982,8 @@ func PostWorkforcemanagementManagementunitTimeoffrequestsWaitlistpositionsQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitUserTimeoffbalanceJobs: Query time off balances for a given user for specified activity code and dates
+// PostWorkforcemanagementManagementunitUserTimeoffbalanceJobs calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffbalance/jobs endpoint.
+// Query time off balances for a given user for specified activity code and dates
 func PostWorkforcemanagementManagementunitUserTimeoffbalanceJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -7644,7 +8003,8 @@ func PostWorkforcemanagementManagementunitUserTimeoffbalanceJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitUserTimeoffrequestTimeoffbalanceJobs: Query time off balances for dates spanned by a given time off request
+// PostWorkforcemanagementManagementunitUserTimeoffrequestTimeoffbalanceJobs calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}/timeoffbalance/jobs endpoint.
+// Query time off balances for dates spanned by a given time off request
 func PostWorkforcemanagementManagementunitUserTimeoffrequestTimeoffbalanceJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -7669,7 +8029,8 @@ type PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimateOptions str
 	IncludeOnly *string
 }
 
-// PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate: Estimates available time off for an agent
+// PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/estimate endpoint.
+// Estimates available time off for an agent
 func PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate(
 	ctx context.Context,
 	c *client.Client,
@@ -7695,7 +8056,8 @@ func PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitWeekShifttradeMatch: Matches a shift trade. This route can only be called by the receiving agent
+// PostWorkforcemanagementManagementunitWeekShifttradeMatch calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/{tradeId}/match endpoint.
+// Matches a shift trade. This route can only be called by the receiving agent
 //
 // Deprecated. Use new route instead (/shifttrading/trades/{tradeId}/match/jobs)
 //
@@ -7721,7 +8083,8 @@ func PostWorkforcemanagementManagementunitWeekShifttradeMatch(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitWeekShifttrades: Adds a shift trade
+// PostWorkforcemanagementManagementunitWeekShifttrades calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades endpoint.
+// Adds a shift trade
 //
 // Deprecated. Use new route instead (/shifttrading/trades/jobs)
 //
@@ -7749,7 +8112,8 @@ type PostWorkforcemanagementManagementunitWeekShifttradesSearchOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementManagementunitWeekShifttradesSearch: Searches for potential shift trade matches for the current agent
+// PostWorkforcemanagementManagementunitWeekShifttradesSearch calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/search endpoint.
+// Searches for potential shift trade matches for the current agent
 //
 // Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/unmatched/search/jobs)
 //
@@ -7783,7 +8147,8 @@ type PostWorkforcemanagementManagementunitWeekShifttradesStateBulkOptions struct
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementManagementunitWeekShifttradesStateBulk: Updates the state of a batch of shift trades
+// PostWorkforcemanagementManagementunitWeekShifttradesStateBulk calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/state/bulk endpoint.
+// Updates the state of a batch of shift trades
 //
 // Admin functionality is not supported with "mine". Deprecated. Use new route instead (/businessunits/{buId}/shifttrading/trades/state/bulk/jobs)
 //
@@ -7813,7 +8178,8 @@ func PostWorkforcemanagementManagementunitWeekShifttradesStateBulk(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitWorkplanCopy: Create a copy of work plan
+// PostWorkforcemanagementManagementunitWorkplanCopy calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId}/copy endpoint.
+// Create a copy of work plan
 func PostWorkforcemanagementManagementunitWorkplanCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -7837,7 +8203,8 @@ type PostWorkforcemanagementManagementunitWorkplanValidateOptions struct {
 	Expand []string
 }
 
-// PostWorkforcemanagementManagementunitWorkplanValidate: Validate Work Plan
+// PostWorkforcemanagementManagementunitWorkplanValidate calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId}/validate endpoint.
+// Validate Work Plan
 func PostWorkforcemanagementManagementunitWorkplanValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -7865,7 +8232,8 @@ func PostWorkforcemanagementManagementunitWorkplanValidate(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitWorkplanrotationCopy: Create a copy of work plan rotation
+// PostWorkforcemanagementManagementunitWorkplanrotationCopy calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId}/copy endpoint.
+// Create a copy of work plan rotation
 func PostWorkforcemanagementManagementunitWorkplanrotationCopy(
 	ctx context.Context,
 	c *client.Client,
@@ -7885,7 +8253,8 @@ func PostWorkforcemanagementManagementunitWorkplanrotationCopy(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunitWorkplanrotations: Create a new work plan rotation
+// PostWorkforcemanagementManagementunitWorkplanrotations calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations endpoint.
+// Create a new work plan rotation
 func PostWorkforcemanagementManagementunitWorkplanrotations(
 	ctx context.Context,
 	c *client.Client,
@@ -7907,7 +8276,8 @@ type PostWorkforcemanagementManagementunitWorkplansOptions struct {
 	ValidationMode *string
 }
 
-// PostWorkforcemanagementManagementunitWorkplans: Create a new work plan
+// PostWorkforcemanagementManagementunitWorkplans calls the POST /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans endpoint.
+// Create a new work plan
 func PostWorkforcemanagementManagementunitWorkplans(
 	ctx context.Context,
 	c *client.Client,
@@ -7931,7 +8301,8 @@ func PostWorkforcemanagementManagementunitWorkplans(
 	return out, nil
 }
 
-// PostWorkforcemanagementManagementunits: Add a management unit
+// PostWorkforcemanagementManagementunits calls the POST /api/v2/workforcemanagement/managementunits endpoint.
+// Add a management unit
 //
 // It may take a minute or two for a new management unit to be available for api operations
 func PostWorkforcemanagementManagementunits(
@@ -7949,7 +8320,8 @@ func PostWorkforcemanagementManagementunits(
 	return out, nil
 }
 
-// PostWorkforcemanagementNotificationsUpdate: Mark a list of notifications as read or unread
+// PostWorkforcemanagementNotificationsUpdate calls the POST /api/v2/workforcemanagement/notifications/update endpoint.
+// Mark a list of notifications as read or unread
 func PostWorkforcemanagementNotificationsUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -7965,7 +8337,8 @@ func PostWorkforcemanagementNotificationsUpdate(
 	return out, nil
 }
 
-// PostWorkforcemanagementSchedules: Get published schedule for the current user
+// PostWorkforcemanagementSchedules calls the POST /api/v2/workforcemanagement/schedules endpoint.
+// Get published schedule for the current user
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementSchedules(
@@ -7983,7 +8356,8 @@ func PostWorkforcemanagementSchedules(
 	return out, nil
 }
 
-// PostWorkforcemanagementSelfscheduleJobs: Agent starts an async job to edit a shift request by updating the start time of one or more activities.
+// PostWorkforcemanagementSelfscheduleJobs calls the POST /api/v2/workforcemanagement/selfschedule/jobs endpoint.
+// Agent starts an async job to edit a shift request by updating the start time of one or more activities.
 func PostWorkforcemanagementSelfscheduleJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -7999,7 +8373,8 @@ func PostWorkforcemanagementSelfscheduleJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementSelfscheduleOffersJobs: Agent starts async job to search for best time for offers
+// PostWorkforcemanagementSelfscheduleOffersJobs calls the POST /api/v2/workforcemanagement/selfschedule/offers/jobs endpoint.
+// Agent starts async job to search for best time for offers
 func PostWorkforcemanagementSelfscheduleOffersJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8019,7 +8394,8 @@ type PostWorkforcemanagementShifttradingTradeJobsOptions struct {
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementShifttradingTradeJobs: Updates a shift trade. This route can only be called by the initiating user
+// PostWorkforcemanagementShifttradingTradeJobs calls the POST /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/jobs endpoint.
+// Updates a shift trade. This route can only be called by the initiating user
 func PostWorkforcemanagementShifttradingTradeJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8047,7 +8423,8 @@ type PostWorkforcemanagementShifttradingTradeMatchJobsOptions struct {
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementShifttradingTradeMatchJobs: Matches a shift trade. This route can only be called by the receiving user
+// PostWorkforcemanagementShifttradingTradeMatchJobs calls the POST /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/match/jobs endpoint.
+// Matches a shift trade. This route can only be called by the receiving user
 func PostWorkforcemanagementShifttradingTradeMatchJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8075,7 +8452,8 @@ type PostWorkforcemanagementShifttradingTradeStateJobsOptions struct {
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementShifttradingTradeStateJobs: Update trade state by a user
+// PostWorkforcemanagementShifttradingTradeStateJobs calls the POST /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/state/jobs endpoint.
+// Update trade state by a user
 func PostWorkforcemanagementShifttradingTradeStateJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8103,7 +8481,8 @@ type PostWorkforcemanagementShifttradingTradesJobsOptions struct {
 	ForceAsync *bool
 }
 
-// PostWorkforcemanagementShifttradingTradesJobs: Add a shift trade job
+// PostWorkforcemanagementShifttradingTradesJobs calls the POST /api/v2/workforcemanagement/shifttrading/trades/jobs endpoint.
+// Add a shift trade job
 func PostWorkforcemanagementShifttradingTradesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8130,7 +8509,8 @@ type PostWorkforcemanagementShifttradingTradesMineQueryJobsOptions struct {
 	ForceDownloadService *bool
 }
 
-// PostWorkforcemanagementShifttradingTradesMineQueryJobs: Retrieve all my shift trades where I am either the initiating or receiving user
+// PostWorkforcemanagementShifttradingTradesMineQueryJobs calls the POST /api/v2/workforcemanagement/shifttrading/trades/mine/query/jobs endpoint.
+// Retrieve all my shift trades where I am either the initiating or receiving user
 func PostWorkforcemanagementShifttradingTradesMineQueryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8155,7 +8535,8 @@ func PostWorkforcemanagementShifttradingTradesMineQueryJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementTeamAdherenceHistorical: Request a teams historical adherence report
+// PostWorkforcemanagementTeamAdherenceHistorical calls the POST /api/v2/workforcemanagement/teams/{teamId}/adherence/historical endpoint.
+// Request a teams historical adherence report
 //
 // The maximum supported range for historical adherence queries is 31 days, or 7 days with includeExceptions = true
 func PostWorkforcemanagementTeamAdherenceHistorical(
@@ -8175,7 +8556,8 @@ func PostWorkforcemanagementTeamAdherenceHistorical(
 	return out, nil
 }
 
-// PostWorkforcemanagementTeamShrinkageJobs: Request a historical shrinkage report
+// PostWorkforcemanagementTeamShrinkageJobs calls the POST /api/v2/workforcemanagement/teams/{teamId}/shrinkage/jobs endpoint.
+// Request a historical shrinkage report
 //
 // The maximum supported range for historical shrinkage queries is up to 32 days
 func PostWorkforcemanagementTeamShrinkageJobs(
@@ -8195,7 +8577,8 @@ func PostWorkforcemanagementTeamShrinkageJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementTimeoffbalanceJobs: Query time off balances for the current user for specified activity code and dates
+// PostWorkforcemanagementTimeoffbalanceJobs calls the POST /api/v2/workforcemanagement/timeoffbalance/jobs endpoint.
+// Query time off balances for the current user for specified activity code and dates
 func PostWorkforcemanagementTimeoffbalanceJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8211,7 +8594,8 @@ func PostWorkforcemanagementTimeoffbalanceJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementTimeofflimitsAvailableQuery: Queries available time off for the current user
+// PostWorkforcemanagementTimeofflimitsAvailableQuery calls the POST /api/v2/workforcemanagement/timeofflimits/available/query endpoint.
+// Queries available time off for the current user
 func PostWorkforcemanagementTimeofflimitsAvailableQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -8227,7 +8611,8 @@ func PostWorkforcemanagementTimeofflimitsAvailableQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementTimeoffrequests: Create a time off request for the current user
+// PostWorkforcemanagementTimeoffrequests calls the POST /api/v2/workforcemanagement/timeoffrequests endpoint.
+// Create a time off request for the current user
 func PostWorkforcemanagementTimeoffrequests(
 	ctx context.Context,
 	c *client.Client,
@@ -8247,7 +8632,8 @@ type PostWorkforcemanagementTimeoffrequestsEstimateOptions struct {
 	IncludeOnly *string
 }
 
-// PostWorkforcemanagementTimeoffrequestsEstimate: Estimates available time off for current user
+// PostWorkforcemanagementTimeoffrequestsEstimate calls the POST /api/v2/workforcemanagement/timeoffrequests/estimate endpoint.
+// Estimates available time off for current user
 func PostWorkforcemanagementTimeoffrequestsEstimate(
 	ctx context.Context,
 	c *client.Client,
@@ -8269,7 +8655,8 @@ func PostWorkforcemanagementTimeoffrequestsEstimate(
 	return out, nil
 }
 
-// PostWorkforcemanagementTimeoffrequestsIntegrationstatusQuery: Retrieves integration statuses for a list of current user time off requests
+// PostWorkforcemanagementTimeoffrequestsIntegrationstatusQuery calls the POST /api/v2/workforcemanagement/timeoffrequests/integrationstatus/query endpoint.
+// Retrieves integration statuses for a list of current user time off requests
 func PostWorkforcemanagementTimeoffrequestsIntegrationstatusQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -8285,7 +8672,8 @@ func PostWorkforcemanagementTimeoffrequestsIntegrationstatusQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementUnavailabletimesQuery: Get agent unavailable times
+// PostWorkforcemanagementUnavailabletimesQuery calls the POST /api/v2/workforcemanagement/unavailabletimes/query endpoint.
+// Get agent unavailable times
 func PostWorkforcemanagementUnavailabletimesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -8301,7 +8689,8 @@ func PostWorkforcemanagementUnavailabletimesQuery(
 	return out, nil
 }
 
-// PostWorkforcemanagementUnavailabletimesValidationJobs: Validates proposed changes to an agent's unavailable time spans against scheduling rules and constraints for a specific week
+// PostWorkforcemanagementUnavailabletimesValidationJobs calls the POST /api/v2/workforcemanagement/unavailabletimes/validation/jobs endpoint.
+// Validates proposed changes to an agent's unavailable time spans against scheduling rules and constraints for a specific week
 func PostWorkforcemanagementUnavailabletimesValidationJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8317,7 +8706,8 @@ func PostWorkforcemanagementUnavailabletimesValidationJobs(
 	return out, nil
 }
 
-// PostWorkforcemanagementUsersActivity: Get a list of UserScheduleAdherence records for the requested users
+// PostWorkforcemanagementUsersActivity calls the POST /api/v2/workforcemanagement/users/activity endpoint.
+// Get a list of UserScheduleAdherence records for the requested users
 func PostWorkforcemanagementUsersActivity(
 	ctx context.Context,
 	c *client.Client,
@@ -8333,7 +8723,8 @@ func PostWorkforcemanagementUsersActivity(
 	return out, nil
 }
 
-// PutWorkforcemanagementAgentIntegrationsHris: Update integrations for agent
+// PutWorkforcemanagementAgentIntegrationsHris calls the PUT /api/v2/workforcemanagement/agents/{agentId}/integrations/hris endpoint.
+// Update integrations for agent
 func PutWorkforcemanagementAgentIntegrationsHris(
 	ctx context.Context,
 	c *client.Client,
@@ -8351,7 +8742,8 @@ func PutWorkforcemanagementAgentIntegrationsHris(
 	return out, nil
 }
 
-// PutWorkforcemanagementBusinessunitTimeofflimitValues: Sets daily values for a date range of time-off limit object
+// PutWorkforcemanagementBusinessunitTimeofflimitValues calls the PUT /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values endpoint.
+// Sets daily values for a date range of time-off limit object
 //
 // Note that only limit daily values can be set through API, allocated and waitlisted values are read-only for time-off limit API
 func PutWorkforcemanagementBusinessunitTimeofflimitValues(
@@ -8373,7 +8765,8 @@ func PutWorkforcemanagementBusinessunitTimeofflimitValues(
 	return out, nil
 }
 
-// PutWorkforcemanagementManagementunitTimeofflimitValues: Sets daily values for a date range of time off limit object
+// PutWorkforcemanagementManagementunitTimeofflimitValues calls the PUT /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}/values endpoint.
+// Sets daily values for a date range of time off limit object
 //
 // Note that only limit daily values can be set through API, allocated and waitlisted values are read-only for time off limit API. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values instead
 //
@@ -8397,7 +8790,8 @@ func PutWorkforcemanagementManagementunitTimeofflimitValues(
 	return out, nil
 }
 
-// PutWorkforcemanagementSchedulebidPreference: Update an agent's schedule set preference
+// PutWorkforcemanagementSchedulebidPreference calls the PUT /api/v2/workforcemanagement/schedulebids/{bidId}/preference endpoint.
+// Update an agent's schedule set preference
 func PutWorkforcemanagementSchedulebidPreference(
 	ctx context.Context,
 	c *client.Client,

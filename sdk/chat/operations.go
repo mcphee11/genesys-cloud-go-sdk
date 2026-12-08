@@ -9,7 +9,8 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
-// DeleteChatsRoomMessage: Delete a message in a room
+// DeleteChatsRoomMessage calls the DELETE /api/v2/chats/rooms/{roomJid}/messages/{messageId} endpoint.
+// Delete a message in a room
 func DeleteChatsRoomMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -24,7 +25,8 @@ func DeleteChatsRoomMessage(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteChatsRoomMessagesPin: Remove a pinned message from a room
+// DeleteChatsRoomMessagesPin calls the DELETE /api/v2/chats/rooms/{roomJid}/messages/pins/{pinnedMessageId} endpoint.
+// Remove a pinned message from a room
 func DeleteChatsRoomMessagesPin(
 	ctx context.Context,
 	c *client.Client,
@@ -39,7 +41,8 @@ func DeleteChatsRoomMessagesPin(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteChatsRoomParticipant: Remove a user from a room.
+// DeleteChatsRoomParticipant calls the DELETE /api/v2/chats/rooms/{roomJid}/participants/{userId} endpoint.
+// Remove a user from a room.
 func DeleteChatsRoomParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -54,7 +57,8 @@ func DeleteChatsRoomParticipant(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteChatsUserMessage: Delete a message to a user
+// DeleteChatsUserMessage calls the DELETE /api/v2/chats/users/{userId}/messages/{messageId} endpoint.
+// Delete a message to a user
 func DeleteChatsUserMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -69,7 +73,8 @@ func DeleteChatsUserMessage(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteChatsUserMessagesPin: Remove a pinned message from a 1on1
+// DeleteChatsUserMessagesPin calls the DELETE /api/v2/chats/users/{userId}/messages/pins/{pinnedMessageId} endpoint.
+// Remove a pinned message from a 1on1
 func DeleteChatsUserMessagesPin(
 	ctx context.Context,
 	c *client.Client,
@@ -84,7 +89,8 @@ func DeleteChatsUserMessagesPin(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteChatsUsersMeSettings: Delete a user's chat settings
+// DeleteChatsUsersMeSettings calls the DELETE /api/v2/chats/users/me/settings endpoint.
+// Delete a user's chat settings
 func DeleteChatsUsersMeSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -95,7 +101,8 @@ func DeleteChatsUsersMeSettings(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// GetChatsMessage: Get a message
+// GetChatsMessage calls the GET /api/v2/chats/messages/{messageId} endpoint.
+// Get a message
 func GetChatsMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -112,7 +119,8 @@ func GetChatsMessage(
 	return out, nil
 }
 
-// GetChatsRoom: Get a room
+// GetChatsRoom calls the GET /api/v2/chats/rooms/{roomJid} endpoint.
+// Get a room
 func GetChatsRoom(
 	ctx context.Context,
 	c *client.Client,
@@ -129,7 +137,8 @@ func GetChatsRoom(
 	return out, nil
 }
 
-// GetChatsRoomMessage: Get messages by id(s) from a room
+// GetChatsRoomMessage calls the GET /api/v2/chats/rooms/{roomJid}/messages/{messageIds} endpoint.
+// Get messages by id(s) from a room
 func GetChatsRoomMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -155,7 +164,8 @@ type GetChatsRoomMessagesOptions struct {
 	ExcludeMetadata *bool
 }
 
-// GetChatsRoomMessages: Get a room's message history
+// GetChatsRoomMessages calls the GET /api/v2/chats/rooms/{roomJid}/messages endpoint.
+// Get a room's message history
 func GetChatsRoomMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -187,7 +197,8 @@ func GetChatsRoomMessages(
 	return out, nil
 }
 
-// GetChatsRoomParticipant: Get a room participant
+// GetChatsRoomParticipant calls the GET /api/v2/chats/rooms/{roomJid}/participants/{participantJid} endpoint.
+// Get a room participant
 func GetChatsRoomParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -210,7 +221,8 @@ type GetChatsRoomParticipantsOptions struct {
 	Notify *bool
 }
 
-// GetChatsRoomParticipants: Get room participants in a room
+// GetChatsRoomParticipants calls the GET /api/v2/chats/rooms/{roomJid}/participants endpoint.
+// Get room participants in a room
 func GetChatsRoomParticipants(
 	ctx context.Context,
 	c *client.Client,
@@ -233,7 +245,8 @@ func GetChatsRoomParticipants(
 	return out, nil
 }
 
-// GetChatsSettings: Get Chat Settings.
+// GetChatsSettings calls the GET /api/v2/chats/settings endpoint.
+// Get Chat Settings.
 func GetChatsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -255,7 +268,8 @@ type GetChatsThreadMessagesOptions struct {
 	ExcludeMetadata *bool
 }
 
-// GetChatsThreadMessages: Get history by thread
+// GetChatsThreadMessages calls the GET /api/v2/chats/threads/{threadId}/messages endpoint.
+// Get history by thread
 func GetChatsThreadMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -287,7 +301,8 @@ func GetChatsThreadMessages(
 	return out, nil
 }
 
-// GetChatsUser: Get information for a 1on1
+// GetChatsUser calls the GET /api/v2/chats/users/{userId} endpoint.
+// Get information for a 1on1
 func GetChatsUser(
 	ctx context.Context,
 	c *client.Client,
@@ -304,7 +319,8 @@ func GetChatsUser(
 	return out, nil
 }
 
-// GetChatsUserMessage: Get messages by id(s) from a 1on1
+// GetChatsUserMessage calls the GET /api/v2/chats/users/{userId}/messages/{messageIds} endpoint.
+// Get messages by id(s) from a 1on1
 func GetChatsUserMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -330,7 +346,8 @@ type GetChatsUserMessagesOptions struct {
 	ExcludeMetadata *bool
 }
 
-// GetChatsUserMessages: Get 1on1 History between a user
+// GetChatsUserMessages calls the GET /api/v2/chats/users/{userId}/messages endpoint.
+// Get 1on1 History between a user
 func GetChatsUserMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -362,7 +379,8 @@ func GetChatsUserMessages(
 	return out, nil
 }
 
-// GetChatsUserSettings: Get a user's chat settings
+// GetChatsUserSettings calls the GET /api/v2/chats/users/{userId}/settings endpoint.
+// Get a user's chat settings
 func GetChatsUserSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -379,7 +397,8 @@ func GetChatsUserSettings(
 	return out, nil
 }
 
-// GetChatsUsersMeSettings: Get a user's chat settings
+// GetChatsUsersMeSettings calls the GET /api/v2/chats/users/me/settings endpoint.
+// Get a user's chat settings
 func GetChatsUsersMeSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -394,7 +413,8 @@ func GetChatsUsersMeSettings(
 	return out, nil
 }
 
-// PatchChatsRoom: Set properties for a room
+// PatchChatsRoom calls the PATCH /api/v2/chats/rooms/{roomJid} endpoint.
+// Set properties for a room
 func PatchChatsRoom(
 	ctx context.Context,
 	c *client.Client,
@@ -408,7 +428,8 @@ func PatchChatsRoom(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchChatsRoomMessage: Edit a message in a room
+// PatchChatsRoomMessage calls the PATCH /api/v2/chats/rooms/{roomJid}/messages/{messageId} endpoint.
+// Edit a message in a room
 func PatchChatsRoomMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -428,7 +449,8 @@ func PatchChatsRoomMessage(
 	return out, nil
 }
 
-// PatchChatsSettings: Patch Chat Settings.
+// PatchChatsSettings calls the PATCH /api/v2/chats/settings endpoint.
+// Patch Chat Settings.
 func PatchChatsSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -444,7 +466,8 @@ func PatchChatsSettings(
 	return out, nil
 }
 
-// PatchChatsUserMessage: Edit a message to a user
+// PatchChatsUserMessage calls the PATCH /api/v2/chats/users/{userId}/messages/{messageId} endpoint.
+// Edit a message to a user
 func PatchChatsUserMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -464,7 +487,8 @@ func PatchChatsUserMessage(
 	return out, nil
 }
 
-// PatchChatsUserSettings: Update a user's chat settings
+// PatchChatsUserSettings calls the PATCH /api/v2/chats/users/{userId}/settings endpoint.
+// Update a user's chat settings
 func PatchChatsUserSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -482,7 +506,8 @@ func PatchChatsUserSettings(
 	return out, nil
 }
 
-// PatchChatsUsersMeSettings: Update a user's chat settings
+// PatchChatsUsersMeSettings calls the PATCH /api/v2/chats/users/me/settings endpoint.
+// Update a user's chat settings
 func PatchChatsUsersMeSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -498,7 +523,8 @@ func PatchChatsUsersMeSettings(
 	return out, nil
 }
 
-// PostChatsRoomMessages: Send a message to a room
+// PostChatsRoomMessages calls the POST /api/v2/chats/rooms/{roomJid}/messages endpoint.
+// Send a message to a room
 func PostChatsRoomMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -516,7 +542,8 @@ func PostChatsRoomMessages(
 	return out, nil
 }
 
-// PostChatsRoomMessagesPins: Add pinned messages for a room, up to a maximum of 5 pinned messages
+// PostChatsRoomMessagesPins calls the POST /api/v2/chats/rooms/{roomJid}/messages/pins endpoint.
+// Add pinned messages for a room, up to a maximum of 5 pinned messages
 func PostChatsRoomMessagesPins(
 	ctx context.Context,
 	c *client.Client,
@@ -530,7 +557,8 @@ func PostChatsRoomMessagesPins(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostChatsRoomParticipant: Join a room
+// PostChatsRoomParticipant calls the POST /api/v2/chats/rooms/{roomJid}/participants/{userId} endpoint.
+// Join a room
 func PostChatsRoomParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -545,7 +573,8 @@ func PostChatsRoomParticipant(
 	return c.DoJSON(ctx, "POST", path, query, nil, nil)
 }
 
-// PostChatsRooms: Create an adhoc room
+// PostChatsRooms calls the POST /api/v2/chats/rooms endpoint.
+// Create an adhoc room
 func PostChatsRooms(
 	ctx context.Context,
 	c *client.Client,
@@ -561,7 +590,8 @@ func PostChatsRooms(
 	return out, nil
 }
 
-// PostChatsUserMessages: Send a message to a user
+// PostChatsUserMessages calls the POST /api/v2/chats/users/{userId}/messages endpoint.
+// Send a message to a user
 func PostChatsUserMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -579,7 +609,8 @@ func PostChatsUserMessages(
 	return out, nil
 }
 
-// PostChatsUserMessagesPins: Add pinned messages for a 1on1, up to a maximum of 5 pinned messages
+// PostChatsUserMessagesPins calls the POST /api/v2/chats/users/{userId}/messages/pins endpoint.
+// Add pinned messages for a 1on1, up to a maximum of 5 pinned messages
 func PostChatsUserMessagesPins(
 	ctx context.Context,
 	c *client.Client,
@@ -593,7 +624,8 @@ func PostChatsUserMessagesPins(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PostChatsUsersMeSettings: Create a user's chat settings
+// PostChatsUsersMeSettings calls the POST /api/v2/chats/users/me/settings endpoint.
+// Create a user's chat settings
 func PostChatsUsersMeSettings(
 	ctx context.Context,
 	c *client.Client,
@@ -605,7 +637,8 @@ func PostChatsUsersMeSettings(
 	return c.DoJSON(ctx, "POST", path, query, body, nil)
 }
 
-// PutChatsMessageReactions: Update reactions to a message
+// PutChatsMessageReactions calls the PUT /api/v2/chats/messages/{messageId}/reactions endpoint.
+// Update reactions to a message
 func PutChatsMessageReactions(
 	ctx context.Context,
 	c *client.Client,
@@ -619,7 +652,8 @@ func PutChatsMessageReactions(
 	return c.DoJSON(ctx, "PUT", path, query, body, nil)
 }
 
-// PutChatsSettings: Update Chat Settings.
+// PutChatsSettings calls the PUT /api/v2/chats/settings endpoint.
+// Update Chat Settings.
 func PutChatsSettings(
 	ctx context.Context,
 	c *client.Client,
