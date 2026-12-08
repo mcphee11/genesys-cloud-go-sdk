@@ -562,6 +562,8 @@ type PatchAgenticVirtualagentVersionOptions struct {
 }
 
 // PatchAgenticVirtualagentVersion: Update a virtual agent version.
+//
+// When validateOnly is true, the update is validated without saving the version.
 func PatchAgenticVirtualagentVersion(
 	ctx context.Context,
 	c *client.Client,
@@ -650,6 +652,8 @@ type PostAgenticVirtualagentVersionsOptions struct {
 }
 
 // PostAgenticVirtualagentVersions: Create a virtual agent version.
+//
+// When validateOnly is true, the request is validated without creating a version.
 func PostAgenticVirtualagentVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -746,6 +750,8 @@ func PostConversationsSummariesSettings(
 }
 
 // PostGuideSessionTurns: Add a turn to a guide session.
+//
+// Creates a new turn in the specified guide session with the provided request data. If the session ID doesn't exist, a new session will be created automatically.
 func PostGuideSessionTurns(
 	ctx context.Context,
 	c *client.Client,

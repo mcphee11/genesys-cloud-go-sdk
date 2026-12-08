@@ -213,6 +213,8 @@ type GetProfilesUsersOptions struct {
 
 // GetProfilesUsers: Get a user profile listing
 //
+// This api is deprecated. User /api/v2/users
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetProfilesUsers(
 	ctx context.Context,
@@ -436,6 +438,8 @@ func GetUserExternalid(
 }
 
 // GetUserExternalidAuthorityName: Get the external identifier of user for an authority.
+//
+// Authority name and external key are case sensitive.
 func GetUserExternalidAuthorityName(
 	ctx context.Context,
 	c *client.Client,
@@ -520,6 +524,8 @@ type GetUserProfileOptions struct {
 }
 
 // GetUserProfile: Get user profile
+//
+// This api has been deprecated. Use api/v2/users instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetUserProfile(
@@ -1016,6 +1022,8 @@ type GetUsersDevelopmentActivitiesOptions struct {
 }
 
 // GetUsersDevelopmentActivities: Get list of Development Activities
+//
+// Either moduleId or userId is required. Results are filtered based on the applicable permissions.
 func GetUsersDevelopmentActivities(
 	ctx context.Context,
 	c *client.Client,
@@ -1092,6 +1100,8 @@ type GetUsersDevelopmentActivitiesMeOptions struct {
 }
 
 // GetUsersDevelopmentActivitiesMe: Get list of Development Activities for current user
+//
+// Results are filtered based on the applicable permissions.
 func GetUsersDevelopmentActivitiesMe(
 	ctx context.Context,
 	c *client.Client,
@@ -1149,6 +1159,8 @@ func GetUsersDevelopmentActivitiesMe(
 }
 
 // GetUsersDevelopmentActivity: Get a Development Activity
+//
+// Permission not required if you are the attendee, creator or facilitator of the coaching appointment or you are the assigned user of the learning assignment.
 func GetUsersDevelopmentActivity(
 	ctx context.Context,
 	c *client.Client,
@@ -1174,6 +1186,8 @@ type GetUsersExternalidAuthorityNameExternalKeyOptions struct {
 }
 
 // GetUsersExternalidAuthorityNameExternalKey: Get the user associated with external identifier.
+//
+// Authority name and external key are case sensitive.
 func GetUsersExternalidAuthorityNameExternalKey(
 	ctx context.Context,
 	c *client.Client,
@@ -1207,6 +1221,8 @@ type GetUsersMeOptions struct {
 }
 
 // GetUsersMe: Get current user details.
+//
+// This request is not valid when using the Client Credentials OAuth grant.
 func GetUsersMe(
 	ctx context.Context,
 	c *client.Client,
@@ -1410,6 +1426,8 @@ func PatchUserCustomattributesBulk(
 }
 
 // PatchUserOp: Update user
+//
+// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
 func PatchUserOp(
 	ctx context.Context,
 	c *client.Client,
@@ -1500,6 +1518,8 @@ func PatchUsersBulk(
 }
 
 // PostUserExternalid: Create mapping between external identifier and user. Limit 100 per entity.
+//
+// Authority Name and External key are case sensitive.
 func PostUserExternalid(
 	ctx context.Context,
 	c *client.Client,
@@ -1591,6 +1611,8 @@ func PostUserRoutingskills(
 }
 
 // PostUsers: Create user
+//
+// If user creation is successful but the provided password is invalid or configuration fails, POST api/v2/users/{userId}/password can be used to re-attempt password configuration.
 func PostUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -1623,6 +1645,8 @@ func PostUsersCustomattributesSchemas(
 }
 
 // PostUsersDevelopmentActivitiesAggregatesQuery: Retrieve aggregated development activity data
+//
+// Results are filtered based on the applicable permissions.
 func PostUsersDevelopmentActivitiesAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1681,6 +1705,8 @@ func PostUsersMeVerifiersTotpVerifierId(
 }
 
 // PostUsersMeVerifiersWebauthnRegister: Finish WebAuthn verifier registration
+//
+// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
 func PostUsersMeVerifiersWebauthnRegister(
 	ctx context.Context,
 	c *client.Client,
@@ -1697,6 +1723,8 @@ func PostUsersMeVerifiersWebauthnRegister(
 }
 
 // PostUsersMeVerifiersWebauthnRegisterOptions: Begin WebAuthn verifier registration
+//
+// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
 func PostUsersMeVerifiersWebauthnRegisterOptions(
 	ctx context.Context,
 	c *client.Client,

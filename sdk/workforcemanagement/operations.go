@@ -23,6 +23,8 @@ func DeleteWorkforcemanagementAdherenceAdjustment(
 }
 
 // DeleteWorkforcemanagementBusinessunit: Delete business unit
+//
+// A business unit cannot be deleted if it contains one or more management units
 func DeleteWorkforcemanagementBusinessunit(
 	ctx context.Context,
 	c *client.Client,
@@ -253,6 +255,8 @@ func DeleteWorkforcemanagementBusinessunitWeekSchedule(
 }
 
 // DeleteWorkforcemanagementBusinessunitWeekShorttermforecast: Delete a short term forecast
+//
+// Must not be tied to any schedules
 func DeleteWorkforcemanagementBusinessunitWeekShorttermforecast(
 	ctx context.Context,
 	c *client.Client,
@@ -445,6 +449,8 @@ func GetWorkforcemanagementAdherenceExplanation(
 }
 
 // GetWorkforcemanagementAdherenceExplanationsJob: Query the status of an adherence explanation operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAdherenceExplanationsJob(
 	ctx context.Context,
 	c *client.Client,
@@ -462,6 +468,8 @@ func GetWorkforcemanagementAdherenceExplanationsJob(
 }
 
 // GetWorkforcemanagementAdherenceHistoricalBulkJob: Request to fetch the status of the historical adherence bulk job. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAdherenceHistoricalBulkJob(
 	ctx context.Context,
 	c *client.Client,
@@ -479,6 +487,8 @@ func GetWorkforcemanagementAdherenceHistoricalBulkJob(
 }
 
 // GetWorkforcemanagementAdherenceHistoricalJob: Query the status of a historical adherence request operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAdherenceHistoricalJob(
 	ctx context.Context,
 	c *client.Client,
@@ -551,6 +561,8 @@ func GetWorkforcemanagementAgentManagementunit(
 }
 
 // GetWorkforcemanagementAgentsMeAdherenceHistoricalJob: Request to fetch the status of the agent adherence job. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAgentsMeAdherenceHistoricalJob(
 	ctx context.Context,
 	c *client.Client,
@@ -583,6 +595,8 @@ func GetWorkforcemanagementAgentsMeManagementunit(
 }
 
 // GetWorkforcemanagementAlternativeshiftsOffersJob: Query the status of an alternative shift offers operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAlternativeshiftsOffersJob(
 	ctx context.Context,
 	c *client.Client,
@@ -600,6 +614,8 @@ func GetWorkforcemanagementAlternativeshiftsOffersJob(
 }
 
 // GetWorkforcemanagementAlternativeshiftsOffersSearchJob: Query the status of an alternative shift search offers operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAlternativeshiftsOffersSearchJob(
 	ctx context.Context,
 	c *client.Client,
@@ -674,6 +690,8 @@ func GetWorkforcemanagementAlternativeshiftsTrades(
 }
 
 // GetWorkforcemanagementAlternativeshiftsTradesJob: Query the status of an alternative shift trades operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAlternativeshiftsTradesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -691,6 +709,8 @@ func GetWorkforcemanagementAlternativeshiftsTradesJob(
 }
 
 // GetWorkforcemanagementAlternativeshiftsTradesStateJob: Query the status of an alternative shift trade state operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementAlternativeshiftsTradesStateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -713,6 +733,8 @@ type GetWorkforcemanagementBusinessunitOptions struct {
 }
 
 // GetWorkforcemanagementBusinessunit: Get business unit
+//
+// Expanding "settings" will retrieve all settings.  All other expands will retrieve only the requested settings field(s).
 func GetWorkforcemanagementBusinessunit(
 	ctx context.Context,
 	c *client.Client,
@@ -1066,6 +1088,8 @@ func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
 }
 
 // GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob: Query the status of an async adherence adjustments query job. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1214,6 +1238,8 @@ func GetWorkforcemanagementBusinessunitAlternativeshiftsTrade(
 }
 
 // GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob: Query the status of an alternative shift search trade operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1844,6 +1870,8 @@ func GetWorkforcemanagementBusinessunitServicegoaltemplates(
 }
 
 // GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob: View results of the evaluate shift trades in a management unit per week operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1863,6 +1891,8 @@ func GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob(
 }
 
 // GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob: View results of the query shift trades in a management unit per user operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1882,6 +1912,8 @@ func GetWorkforcemanagementBusinessunitShifttradingTradesQueryJob(
 }
 
 // GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob: View results of bulk update trades states operation. Only the user who started the operation can query the status.
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1901,6 +1933,8 @@ func GetWorkforcemanagementBusinessunitShifttradingTradesStateBulkJob(
 }
 
 // GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob: View result of potential shift trade matches for the current user. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1920,6 +1954,8 @@ func GetWorkforcemanagementBusinessunitShifttradingUnmatchedSearchJob(
 }
 
 // GetWorkforcemanagementBusinessunitShifttradingWeeksSummaryJob: View results of the retrieve the summary of shift trades in a matched state per week operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementBusinessunitShifttradingWeeksSummaryJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1989,6 +2025,8 @@ func GetWorkforcemanagementBusinessunitStaffinggroups(
 }
 
 // GetWorkforcemanagementBusinessunitTimeofflimit: Gets a time-off limit object
+//
+// Returns properties of time-off limit object, but not daily values
 func GetWorkforcemanagementBusinessunitTimeofflimit(
 	ctx context.Context,
 	c *client.Client,
@@ -2327,6 +2365,8 @@ type GetWorkforcemanagementBusinessunitWeekSchedulesOptions struct {
 }
 
 // GetWorkforcemanagementBusinessunitWeekSchedules: Get the list of week schedules for the specified week
+//
+// Use "recent" (without quotes) for the `weekId` path parameter to fetch all schedules for up to +/- 26 weeks from the current date. Response will include any schedule which spans the specified week
 func GetWorkforcemanagementBusinessunitWeekSchedules(
 	ctx context.Context,
 	c *client.Client,
@@ -2399,6 +2439,8 @@ type GetWorkforcemanagementBusinessunitWeekShorttermforecastDataOptions struct {
 }
 
 // GetWorkforcemanagementBusinessunitWeekShorttermforecastData: Get the result of a short term forecast calculation
+//
+// Includes modifications unless you pass the doNotApplyModifications query parameter
 func GetWorkforcemanagementBusinessunitWeekShorttermforecastData(
 	ctx context.Context,
 	c *client.Client,
@@ -2454,6 +2496,8 @@ type GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata
 }
 
 // GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata: Get the result of a long term forecast calculation
+//
+// Includes modifications unless you pass the doNotApplyModifications query parameter
 func GetWorkforcemanagementBusinessunitWeekShorttermforecastLongtermforecastdata(
 	ctx context.Context,
 	c *client.Client,
@@ -2541,6 +2585,8 @@ func GetWorkforcemanagementBusinessunitWeekShorttermforecastStaffingrequirement(
 }
 
 // GetWorkforcemanagementBusinessunitWeekShorttermforecasts: Get short term forecasts
+//
+// Use "recent" (without quotes) for the `weekDateId` path parameter to fetch all forecasts for up to +/- 26 weeks from the current date. Response will include any forecast which spans the specified week
 func GetWorkforcemanagementBusinessunitWeekShorttermforecasts(
 	ctx context.Context,
 	c *client.Client,
@@ -2847,6 +2893,8 @@ type GetWorkforcemanagementManagementunitOptions struct {
 }
 
 // GetWorkforcemanagementManagementunit: Get management unit
+//
+// settings.shortTermForecasting is deprecated and now lives on the business unit
 func GetWorkforcemanagementManagementunit(
 	ctx context.Context,
 	c *client.Client,
@@ -2871,7 +2919,7 @@ func GetWorkforcemanagementManagementunit(
 	return out, nil
 }
 
-// GetWorkforcemanagementManagementunitActivitycodes: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes
+// GetWorkforcemanagementManagementunitActivitycodes: Deprecated: Instead use /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes. Get the list of activity codes
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitActivitycodes(
@@ -2954,6 +3002,8 @@ func GetWorkforcemanagementManagementunitAgent(
 
 // GetWorkforcemanagementManagementunitAgentShifttrades: Gets all the shift trades for a given agent
 //
+// Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/trades/query/jobs)
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitAgentShifttrades(
 	ctx context.Context,
@@ -3009,6 +3059,8 @@ func GetWorkforcemanagementManagementunitSelfscheduleSettings(
 
 // GetWorkforcemanagementManagementunitShifttradesMatched: Gets a summary of all shift trades in the matched state
 //
+// Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/weeks/summary/jobs)
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitShifttradesMatched(
 	ctx context.Context,
@@ -3045,6 +3097,8 @@ func GetWorkforcemanagementManagementunitShifttradesUsers(
 
 // GetWorkforcemanagementManagementunitTimeofflimit: Gets a time off limit object
 //
+// Returns properties of time off limit object, but not daily values. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitTimeofflimit(
 	ctx context.Context,
@@ -3065,6 +3119,8 @@ func GetWorkforcemanagementManagementunitTimeofflimit(
 }
 
 // GetWorkforcemanagementManagementunitTimeofflimits: Gets a list of time off limit objects under management unit.
+//
+// Currently only one time off limit object is allowed under management unit, so the list contains either 0 or 1 element. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitTimeofflimits(
@@ -3206,7 +3262,7 @@ type GetWorkforcemanagementManagementunitWeekScheduleOptions struct {
 	ForceDownloadService *bool
 }
 
-// GetWorkforcemanagementManagementunitWeekSchedule: Use the equivalent business unit resource instead. Get a week schedule
+// GetWorkforcemanagementManagementunitWeekSchedule: Deprecated.  Use the equivalent business unit resource instead. Get a week schedule
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitWeekSchedule(
@@ -3244,7 +3300,7 @@ type GetWorkforcemanagementManagementunitWeekSchedulesOptions struct {
 	LatestWeekDate       *string
 }
 
-// GetWorkforcemanagementManagementunitWeekSchedules: Use the equivalent business unit resource instead. Get the list of schedules in a week in management unit
+// GetWorkforcemanagementManagementunitWeekSchedules: Deprecated.  Use the equivalent business unit resource instead. Get the list of schedules in a week in management unit
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitWeekSchedules(
@@ -3284,6 +3340,8 @@ type GetWorkforcemanagementManagementunitWeekShifttradesOptions struct {
 }
 
 // GetWorkforcemanagementManagementunitWeekShifttrades: Gets all the shift trades for a given week
+//
+// Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/trades/evaluate/jobs)
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementManagementunitWeekShifttrades(
@@ -3402,6 +3460,8 @@ type GetWorkforcemanagementManagementunitWorkplansOptions struct {
 }
 
 // GetWorkforcemanagementManagementunitWorkplans: Get work plans
+//
+// "expand=details" is deprecated
 func GetWorkforcemanagementManagementunitWorkplans(
 	ctx context.Context,
 	c *client.Client,
@@ -3503,6 +3563,8 @@ func GetWorkforcemanagementManagementunitsDivisionviews(
 }
 
 // GetWorkforcemanagementNotifications: Get a list of notifications for the current user
+//
+// Notifications are only initially sent if you have the relevant Notify and Edit permissions
 func GetWorkforcemanagementNotifications(
 	ctx context.Context,
 	c *client.Client,
@@ -3601,6 +3663,8 @@ func GetWorkforcemanagementSelfscheduleActivitymove(
 }
 
 // GetWorkforcemanagementSelfscheduleJob: View result of create self-schedule activity move operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementSelfscheduleJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3618,6 +3682,8 @@ func GetWorkforcemanagementSelfscheduleJob(
 }
 
 // GetWorkforcemanagementSelfscheduleOffersJob: View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementSelfscheduleOffersJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3666,6 +3732,8 @@ func GetWorkforcemanagementSelfscheduleSettings(
 
 // GetWorkforcemanagementShifttrades: Gets all of my shift trades
 //
+// Deprecated. Use new route instead (/shifttrading/trades/mine/query/jobs)
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetWorkforcemanagementShifttrades(
 	ctx context.Context,
@@ -3682,6 +3750,8 @@ func GetWorkforcemanagementShifttrades(
 }
 
 // GetWorkforcemanagementShifttradingTradeJob: View result of update trade operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradeJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3701,6 +3771,8 @@ func GetWorkforcemanagementShifttradingTradeJob(
 }
 
 // GetWorkforcemanagementShifttradingTradeMatchJob: View result of match shift trade operation. Only the receiving user who started the operation can query the status.
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradeMatchJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3720,6 +3792,8 @@ func GetWorkforcemanagementShifttradingTradeMatchJob(
 }
 
 // GetWorkforcemanagementShifttradingTradeStateJob: View result of update trade state operation. Only the user who started the operation can query the status.
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradeStateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3739,6 +3813,8 @@ func GetWorkforcemanagementShifttradingTradeStateJob(
 }
 
 // GetWorkforcemanagementShifttradingTradesJob: View result of create trade operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradesJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3756,6 +3832,8 @@ func GetWorkforcemanagementShifttradingTradesJob(
 }
 
 // GetWorkforcemanagementShifttradingTradesMineQueryJob: View results of retrieve all my shift trade operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementShifttradingTradesMineQueryJob(
 	ctx context.Context,
 	c *client.Client,
@@ -3873,6 +3951,8 @@ func GetWorkforcemanagementTimeoffrequests(
 }
 
 // GetWorkforcemanagementTimeoffrequestsEvaluateJob: Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+//
+// Job details are only retained if the initial request returned a 202 ACCEPTED response
 func GetWorkforcemanagementTimeoffrequestsEvaluateJob(
 	ctx context.Context,
 	c *client.Client,
@@ -4046,6 +4126,8 @@ func PatchWorkforcemanagementAgentAdherenceExplanation(
 }
 
 // PatchWorkforcemanagementAgentUnavailabletimes: Update unavailable times for the requested agent
+//
+// Large requests will be partitioned into multiple internal processing batches. Validation will occur against each internal batch independently rather than against the final combined state represented by the entire request
 func PatchWorkforcemanagementAgentUnavailabletimes(
 	ctx context.Context,
 	c *client.Client,
@@ -4164,6 +4246,8 @@ func PatchWorkforcemanagementBusinessunitActivitycodesBulk(
 }
 
 // PatchWorkforcemanagementBusinessunitActivityplan: Update an activity plan
+//
+// If a job associated with the activity plan is in 'Processing' state the activity plan cannot be updated
 func PatchWorkforcemanagementBusinessunitActivityplan(
 	ctx context.Context,
 	c *client.Client,
@@ -4314,6 +4398,8 @@ func PatchWorkforcemanagementBusinessunitMinimumstaffingSettings(
 }
 
 // PatchWorkforcemanagementBusinessunitOpportunity: Update the opportunity
+//
+// Only opportunities with Draft status can be updated.
 func PatchWorkforcemanagementBusinessunitOpportunity(
 	ctx context.Context,
 	c *client.Client,
@@ -4334,6 +4420,8 @@ func PatchWorkforcemanagementBusinessunitOpportunity(
 }
 
 // PatchWorkforcemanagementBusinessunitPlanninggroup: Updates the planning group
+//
+// If the request body contains queue references in route paths, routing:queue:view is required in each referenced queue's division.
 func PatchWorkforcemanagementBusinessunitPlanninggroup(
 	ctx context.Context,
 	c *client.Client,
@@ -4645,6 +4733,8 @@ func PatchWorkforcemanagementManagementunitSelfscheduleSettings(
 
 // PatchWorkforcemanagementManagementunitTimeofflimit: Updates a time off limit object.
 //
+// Updates time off limit object properties, but not daily values. Deprecated: Updating defaultLimitMinutes is no longer supported
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchWorkforcemanagementManagementunitTimeofflimit(
 	ctx context.Context,
@@ -4751,6 +4841,8 @@ func PatchWorkforcemanagementManagementunitUserTimeoffrequest(
 
 // PatchWorkforcemanagementManagementunitWeekShifttrade: Updates a shift trade. This route can only be called by the initiating agent
 //
+// Deprecated. Use new route instead (/shifttrading/trades/{tradeId}/jobs)
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchWorkforcemanagementManagementunitWeekShifttrade(
 	ctx context.Context,
@@ -4842,6 +4934,8 @@ func PatchWorkforcemanagementTimeoffrequest(
 }
 
 // PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: Update status of time-off request evaluation job operation
+//
+// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
 func PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -5180,6 +5274,8 @@ type PostWorkforcemanagementAgentsMeAdherenceHistoricalJobsOptions struct {
 }
 
 // PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs: Request an agent historical adherence report
+//
+// The maximum supported range for historical adherence queries is 31 days, or 7 days when the expand query parameter includes any of the following: exceptionInfo, actuals, scheduledActivities
 func PostWorkforcemanagementAgentsMeAdherenceHistoricalJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5220,6 +5316,8 @@ func PostWorkforcemanagementAgentsMePossibleworkshifts(
 }
 
 // PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd: Bulk add enrollments to opportunities for the authenticated agent
+//
+// Allows an agent to enroll in opportunities. This endpoint can return partial success.
 func PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -5236,6 +5334,8 @@ func PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkAdd(
 }
 
 // PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkStatusesUpdate: Bulk update enrollment status for the authenticated agent
+//
+// Allows an agent to update the status of their enrollments (e.g. withdraw). Returns partial success if some enrollments cannot be updated.
 func PostWorkforcemanagementAgentsOpportunitiesEnrollmentsBulkStatusesUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -5257,6 +5357,8 @@ type PostWorkforcemanagementAgentsOpportunitiesQueryOptions struct {
 }
 
 // PostWorkforcemanagementAgentsOpportunitiesQuery: Query opportunities for the authenticated agent
+//
+// Queries within the specified date range. Each opportunity includes the agent's enrollment details if they have enrolled.
 func PostWorkforcemanagementAgentsOpportunitiesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -5406,6 +5508,8 @@ func PostWorkforcemanagementBusinessunitActivitycodes(
 }
 
 // PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs: Delete an activity plan
+//
+// Triggers a job to delete the activity plan. No further changes to the activity plan can be made
 func PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5425,6 +5529,8 @@ func PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs(
 }
 
 // PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: Delete an occurrence for the activity plan
+//
+// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
 func PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5492,6 +5598,8 @@ func PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJ
 }
 
 // PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs: Delete occurrences for the activity plan
+//
+// Triggers a job to delete occurrences of the activity plan. The activity plan cannot be updated until the job completes
 func PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5512,6 +5620,8 @@ func PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs(
 }
 
 // PostWorkforcemanagementBusinessunitActivityplanRunsJobs: Run an activity plan manually
+//
+// Triggers a job running the activity plan. The activity plan cannot be updated until the job completes
 func PostWorkforcemanagementBusinessunitActivityplanRunsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -5863,6 +5973,8 @@ func PostWorkforcemanagementBusinessunitCapacityplansBulkRemove(
 }
 
 // PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan
+//
+// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
 func PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls(
 	ctx context.Context,
 	c *client.Client,
@@ -6017,6 +6129,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd(
 }
 
 // PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish: Bulk publish opportunities
+//
+// Published opportunities become available for agent enrollment when they open. Returns partial success if some opportunities cannot be published.
 func PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish(
 	ctx context.Context,
 	c *client.Client,
@@ -6035,6 +6149,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish(
 }
 
 // PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove: Bulk remove opportunities
+//
+// This operation is permanent and cannot be undone. Returns partial success if some opportunities cannot be removed.
 func PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -6053,6 +6169,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove(
 }
 
 // PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate: Bulk update opportunities status
+//
+// If status is Closed, pending enrollments are automatically denied; approved enrollments remain in schedules. Returns partial success if some opportunities cannot be updated.
 func PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -6071,6 +6189,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesBulkStatusesUpdate(
 }
 
 // PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsBulkStatusesUpdate: Bulk update enrollment status
+//
+// Updates the status of enrollments (approve/deny). Returns partial success if some enrollments cannot be updated.
 func PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsBulkStatusesUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -6094,6 +6214,8 @@ type PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQueryOptions str
 }
 
 // PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery: Query enrollments
+//
+// For more information about opportunities, use the expand parameter.
 func PostWorkforcemanagementBusinessunitOpportunitiesEnrollmentsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -6167,6 +6289,8 @@ func PostWorkforcemanagementBusinessunitOpportunitiesQuery(
 }
 
 // PostWorkforcemanagementBusinessunitPlanninggroups: Adds a new planning group
+//
+// If the request body contains queue references in route paths, routing:queue:view is required in each referenced queue's division.
 func PostWorkforcemanagementBusinessunitPlanninggroups(
 	ctx context.Context,
 	c *client.Client,
@@ -6519,6 +6643,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion(
 }
 
 // PostWorkforcemanagementBusinessunitTimeofflimitValuesImport: Starts importing the uploaded time-off limit values
+//
+// Call after uploading the time-off limit values data to the url supplied by the /import/uploadurl route
 func PostWorkforcemanagementBusinessunitTimeofflimitValuesImport(
 	ctx context.Context,
 	c *client.Client,
@@ -6539,6 +6665,8 @@ func PostWorkforcemanagementBusinessunitTimeofflimitValuesImport(
 }
 
 // PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl: Creates a signed upload URL for importing values into time-off limit
+//
+// Once the upload is complete, call the /import route to start the import process
 func PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl(
 	ctx context.Context,
 	c *client.Client,
@@ -6795,6 +6923,8 @@ func PostWorkforcemanagementBusinessunitWeekScheduleReschedule(
 }
 
 // PostWorkforcemanagementBusinessunitWeekScheduleUpdate: Starts processing a schedule update
+//
+// Call after uploading the schedule data to the url supplied by the /update/uploadurl route
 func PostWorkforcemanagementBusinessunitWeekScheduleUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -6817,6 +6947,8 @@ func PostWorkforcemanagementBusinessunitWeekScheduleUpdate(
 }
 
 // PostWorkforcemanagementBusinessunitWeekScheduleUpdateUploadurl: Creates a signed upload URL for updating a schedule
+//
+// Once the upload is complete, call the /{scheduleId}/update route to start the schedule update process
 func PostWorkforcemanagementBusinessunitWeekScheduleUpdateUploadurl(
 	ctx context.Context,
 	c *client.Client,
@@ -6879,6 +7011,8 @@ func PostWorkforcemanagementBusinessunitWeekSchedulesGenerate(
 }
 
 // PostWorkforcemanagementBusinessunitWeekSchedulesImport: Starts processing a schedule import
+//
+// Call after uploading the schedule data to the url supplied by the /import/uploadurl route
 func PostWorkforcemanagementBusinessunitWeekSchedulesImport(
 	ctx context.Context,
 	c *client.Client,
@@ -6899,6 +7033,8 @@ func PostWorkforcemanagementBusinessunitWeekSchedulesImport(
 }
 
 // PostWorkforcemanagementBusinessunitWeekSchedulesImportUploadurl: Creates a signed upload URL for importing a schedule
+//
+// Once the upload is complete, call the /import route to start the schedule import process
 func PostWorkforcemanagementBusinessunitWeekSchedulesImportUploadurl(
 	ctx context.Context,
 	c *client.Client,
@@ -6981,6 +7117,8 @@ func PostWorkforcemanagementBusinessunitWeekShorttermforecastsGenerate(
 }
 
 // PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport: Starts importing the uploaded short term forecast
+//
+// Call after uploading the forecast data to the url supplied by the /import/uploadurl route
 func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport(
 	ctx context.Context,
 	c *client.Client,
@@ -7001,6 +7139,8 @@ func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImport(
 }
 
 // PostWorkforcemanagementBusinessunitWeekShorttermforecastsImportUploadurl: Creates a signed upload URL for importing a short term forecast
+//
+// Once the upload is complete, call the /import route to start the short term forecast import process
 func PostWorkforcemanagementBusinessunitWeekShorttermforecastsImportUploadurl(
 	ctx context.Context,
 	c *client.Client,
@@ -7083,6 +7223,8 @@ type PostWorkforcemanagementBusinessunitsOptions struct {
 }
 
 // PostWorkforcemanagementBusinessunits: Add a new business unit
+//
+// It may take a minute or two for a new business unit to be available for api operations
 func PostWorkforcemanagementBusinessunits(
 	ctx context.Context,
 	c *client.Client,
@@ -7239,6 +7381,8 @@ func PostWorkforcemanagementManagementunitAgentschedulesSearch(
 }
 
 // PostWorkforcemanagementManagementunitHistoricaladherencequery: Request a historical adherence report
+//
+// The maximum supported range for historical adherence queries is 31 days, or 7 days with includeExceptions = true
 func PostWorkforcemanagementManagementunitHistoricaladherencequery(
 	ctx context.Context,
 	c *client.Client,
@@ -7257,6 +7401,8 @@ func PostWorkforcemanagementManagementunitHistoricaladherencequery(
 }
 
 // PostWorkforcemanagementManagementunitMove: Move the requested management unit to a new business unit
+//
+// Returns status 200 if the management unit is already in the requested business unit
 func PostWorkforcemanagementManagementunitMove(
 	ctx context.Context,
 	c *client.Client,
@@ -7295,6 +7441,8 @@ func PostWorkforcemanagementManagementunitSchedulesSearch(
 }
 
 // PostWorkforcemanagementManagementunitShrinkageJobs: Request a historical shrinkage report
+//
+// The maximum supported range for historical shrinkage queries is up to 32 days. Historical Shrinkage for a given date range can be queried in two modes - granular and aggregated. To see granular shrinkage information, provide granularity in the request body.
 func PostWorkforcemanagementManagementunitShrinkageJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -7313,6 +7461,8 @@ func PostWorkforcemanagementManagementunitShrinkageJobs(
 }
 
 // PostWorkforcemanagementManagementunitTimeofflimits: Creates a new time off limit object under management unit.
+//
+// Only one limit object is allowed under management unit, so an attempt to create second object will fail. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitTimeofflimits(
@@ -7431,6 +7581,8 @@ type PostWorkforcemanagementManagementunitTimeoffrequestsQueryOptions struct {
 }
 
 // PostWorkforcemanagementManagementunitTimeoffrequestsQuery: Fetches time off requests matching the conditions specified in the request body
+//
+// Request body requires one of the following: statuses == [Pending] or date range to be specified and less than or equal to 33 days. All other fields are filters
 func PostWorkforcemanagementManagementunitTimeoffrequestsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -7545,6 +7697,8 @@ func PostWorkforcemanagementManagementunitUserTimeoffrequestsEstimate(
 
 // PostWorkforcemanagementManagementunitWeekShifttradeMatch: Matches a shift trade. This route can only be called by the receiving agent
 //
+// Deprecated. Use new route instead (/shifttrading/trades/{tradeId}/match/jobs)
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitWeekShifttradeMatch(
 	ctx context.Context,
@@ -7568,6 +7722,8 @@ func PostWorkforcemanagementManagementunitWeekShifttradeMatch(
 }
 
 // PostWorkforcemanagementManagementunitWeekShifttrades: Adds a shift trade
+//
+// Deprecated. Use new route instead (/shifttrading/trades/jobs)
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitWeekShifttrades(
@@ -7594,6 +7750,8 @@ type PostWorkforcemanagementManagementunitWeekShifttradesSearchOptions struct {
 }
 
 // PostWorkforcemanagementManagementunitWeekShifttradesSearch: Searches for potential shift trade matches for the current agent
+//
+// Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/unmatched/search/jobs)
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitWeekShifttradesSearch(
@@ -7626,6 +7784,8 @@ type PostWorkforcemanagementManagementunitWeekShifttradesStateBulkOptions struct
 }
 
 // PostWorkforcemanagementManagementunitWeekShifttradesStateBulk: Updates the state of a batch of shift trades
+//
+// Admin functionality is not supported with "mine". Deprecated. Use new route instead (/businessunits/{buId}/shifttrading/trades/state/bulk/jobs)
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostWorkforcemanagementManagementunitWeekShifttradesStateBulk(
@@ -7772,6 +7932,8 @@ func PostWorkforcemanagementManagementunitWorkplans(
 }
 
 // PostWorkforcemanagementManagementunits: Add a management unit
+//
+// It may take a minute or two for a new management unit to be available for api operations
 func PostWorkforcemanagementManagementunits(
 	ctx context.Context,
 	c *client.Client,
@@ -7994,6 +8156,8 @@ func PostWorkforcemanagementShifttradingTradesMineQueryJobs(
 }
 
 // PostWorkforcemanagementTeamAdherenceHistorical: Request a teams historical adherence report
+//
+// The maximum supported range for historical adherence queries is 31 days, or 7 days with includeExceptions = true
 func PostWorkforcemanagementTeamAdherenceHistorical(
 	ctx context.Context,
 	c *client.Client,
@@ -8012,6 +8176,8 @@ func PostWorkforcemanagementTeamAdherenceHistorical(
 }
 
 // PostWorkforcemanagementTeamShrinkageJobs: Request a historical shrinkage report
+//
+// The maximum supported range for historical shrinkage queries is up to 32 days
 func PostWorkforcemanagementTeamShrinkageJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -8186,6 +8352,8 @@ func PutWorkforcemanagementAgentIntegrationsHris(
 }
 
 // PutWorkforcemanagementBusinessunitTimeofflimitValues: Sets daily values for a date range of time-off limit object
+//
+// Note that only limit daily values can be set through API, allocated and waitlisted values are read-only for time-off limit API
 func PutWorkforcemanagementBusinessunitTimeofflimitValues(
 	ctx context.Context,
 	c *client.Client,
@@ -8206,6 +8374,8 @@ func PutWorkforcemanagementBusinessunitTimeofflimitValues(
 }
 
 // PutWorkforcemanagementManagementunitTimeofflimitValues: Sets daily values for a date range of time off limit object
+//
+// Note that only limit daily values can be set through API, allocated and waitlisted values are read-only for time off limit API. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values instead
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutWorkforcemanagementManagementunitTimeofflimitValues(

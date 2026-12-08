@@ -102,6 +102,8 @@ func GetOauthClient(
 
 // GetOauthClientUsageQueryResult: Get the results of a usage query
 //
+// Deprecated - use GET /api/v2/usage/client/{clientId}/aggregates/query/jobs/{jobId} instead.
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetOauthClientUsageQueryResult(
 	ctx context.Context,
@@ -126,6 +128,8 @@ type GetOauthClientUsageSummaryOptions struct {
 }
 
 // GetOauthClientUsageSummary: Get a summary of OAuth client API usage
+//
+// Deprecated - use POST /api/v2/usage/client/{clientId}/aggregates/query/jobs instead. After calling this method, you will then need to poll for the query results based on the returned execution Id
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetOauthClientUsageSummary(
@@ -226,6 +230,8 @@ func GetOauthScopes(
 }
 
 // PostOauthClientSecret: Regenerate Client Secret
+//
+// This operation will set the client secret to a randomly generated cryptographically random value. All clients must be updated with the new secret. This operation should be used with caution.
 func PostOauthClientSecret(
 	ctx context.Context,
 	c *client.Client,
@@ -243,6 +249,8 @@ func PostOauthClientSecret(
 }
 
 // PostOauthClientUsageQuery: Query for OAuth client API usage
+//
+// Deprecated - use POST /api/v2/usage/client/{clientId}/aggregates/query/jobs instead. After calling this method, you will then need to poll for the query results based on the returned execution Id
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostOauthClientUsageQuery(
@@ -263,6 +271,12 @@ func PostOauthClientUsageQuery(
 }
 
 // PostOauthClients: Create OAuth client
+//
+// The OAuth Grant/Client is required in order to create an authentication token and gain access to PureCloud.
+// The preferred authorizedGrantTypes is 'CODE' which requires applications to send a client ID and client secret. This is typically a web server.
+// If the client is unable to secure the client secret then the 'TOKEN' grant type aka IMPLICIT should be used. This is would be for browser or mobile apps.
+// If a client is to be used outside of the context of a user then the 'CLIENT-CREDENTIALS' grant may be used. In this case the client must be granted roles
+// via the 'roleIds' field.
 func PostOauthClients(
 	ctx context.Context,
 	c *client.Client,

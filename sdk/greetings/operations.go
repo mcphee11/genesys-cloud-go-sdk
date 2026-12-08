@@ -98,6 +98,8 @@ type GetGreetingMediaOptions struct {
 }
 
 // GetGreetingMedia: Get media playback URI for this greeting
+//
+// API should migrate to use GET api/v2/greetings/{greetingId}/downloads
 func GetGreetingMedia(
 	ctx context.Context,
 	c *client.Client,

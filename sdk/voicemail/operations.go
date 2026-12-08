@@ -10,6 +10,8 @@ import (
 )
 
 // DeleteVoicemailMessage: Delete a voicemail message.
+//
+// A user voicemail can only be deleted by its associated user. A group voicemail can only be deleted by a user that is a member of the group. A queue voicemail can only be deleted by a user with the acd voicemail delete permission.
 func DeleteVoicemailMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -206,6 +208,8 @@ type GetVoicemailMessageMediaOptions struct {
 }
 
 // GetVoicemailMessageMedia: Get media playback URI for this voicemail message
+//
+// API should migrate to use GET api/v2/voicemail/messages/{messageId}/downloads
 func GetVoicemailMessageMedia(
 	ctx context.Context,
 	c *client.Client,
@@ -436,6 +440,8 @@ func PatchVoicemailMePolicy(
 }
 
 // PatchVoicemailMessage: Update a voicemail message
+//
+// A user voicemail can only be modified by its associated user. A group voicemail can only be modified by a user that is a member of the group. A queue voicemail can only be modified by a participant of the conversation the voicemail is associated with.
 func PatchVoicemailMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -504,6 +510,8 @@ func PostVoicemailSearch(
 }
 
 // PutVoicemailMessage: Update a voicemail message
+//
+// A user voicemail can only be modified by its associated user. A group voicemail can only be modified by a user that is a member of the group. A queue voicemail can only be modified by a participant of the conversation the voicemail is associated with.
 func PutVoicemailMessage(
 	ctx context.Context,
 	c *client.Client,

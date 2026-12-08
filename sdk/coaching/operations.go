@@ -10,6 +10,8 @@ import (
 )
 
 // DeleteCoachingAppointment: Delete an existing appointment
+//
+// Permission not required if you are the creator of the appointment
 func DeleteCoachingAppointment(
 	ctx context.Context,
 	c *client.Client,
@@ -27,6 +29,8 @@ func DeleteCoachingAppointment(
 }
 
 // DeleteCoachingAppointmentAnnotation: Delete an existing annotation
+//
+// You must have the appropriate permission for the type of annotation you are updating. Permission not required if you are the creator or facilitator of the appointment
 func DeleteCoachingAppointmentAnnotation(
 	ctx context.Context,
 	c *client.Client,
@@ -42,6 +46,8 @@ func DeleteCoachingAppointmentAnnotation(
 }
 
 // GetCoachingAppointment: Retrieve an appointment
+//
+// Permission not required if you are the attendee, creator or facilitator of the appointment
 func GetCoachingAppointment(
 	ctx context.Context,
 	c *client.Client,
@@ -59,6 +65,8 @@ func GetCoachingAppointment(
 }
 
 // GetCoachingAppointmentAnnotation: Retrieve an annotation.
+//
+// You must have the appropriate permission for the type of annotation you are creating. Permission not required if you are related to the appointment (only the creator or facilitator can view private annotations).
 func GetCoachingAppointmentAnnotation(
 	ctx context.Context,
 	c *client.Client,
@@ -83,6 +91,8 @@ type GetCoachingAppointmentAnnotationsOptions struct {
 }
 
 // GetCoachingAppointmentAnnotations: Get a list of annotations.
+//
+// You must have the appropriate permission for the type of annotation you are creating. Permission not required if you are related to the appointment (only the creator or facilitator can view private annotations).
 func GetCoachingAppointmentAnnotations(
 	ctx context.Context,
 	c *client.Client,
@@ -114,6 +124,8 @@ type GetCoachingAppointmentStatusesOptions struct {
 }
 
 // GetCoachingAppointmentStatuses: Get the list of status changes for a coaching appointment.
+//
+// Permission not required if you are an attendee, creator or facilitator of the appointment
 func GetCoachingAppointmentStatuses(
 	ctx context.Context,
 	c *client.Client,
@@ -284,6 +296,8 @@ type GetCoachingNotificationOptions struct {
 }
 
 // GetCoachingNotification: Get an existing notification
+//
+// Permission not required if you are the owner of the notification.
 func GetCoachingNotification(
 	ctx context.Context,
 	c *client.Client,
@@ -361,6 +375,8 @@ func GetCoachingScheduleslotsJob(
 }
 
 // PatchCoachingAppointment: Update an existing appointment
+//
+// Permission not required if you are the creator or facilitator of the appointment
 func PatchCoachingAppointment(
 	ctx context.Context,
 	c *client.Client,
@@ -379,6 +395,8 @@ func PatchCoachingAppointment(
 }
 
 // PatchCoachingAppointmentAnnotation: Update an existing annotation.
+//
+// You must have the appropriate permission for the type of annotation you are updating. Permission not required if you are the creator or facilitator of the appointment
 func PatchCoachingAppointmentAnnotation(
 	ctx context.Context,
 	c *client.Client,
@@ -399,6 +417,8 @@ func PatchCoachingAppointmentAnnotation(
 }
 
 // PatchCoachingAppointmentStatus: Update the status of a coaching appointment
+//
+// Permission not required if you are an attendee, creator or facilitator of the appointment
 func PatchCoachingAppointmentStatus(
 	ctx context.Context,
 	c *client.Client,
@@ -417,6 +437,8 @@ func PatchCoachingAppointmentStatus(
 }
 
 // PatchCoachingNotification: Update an existing notification.
+//
+// Can only update your own notifications.
 func PatchCoachingNotification(
 	ctx context.Context,
 	c *client.Client,
@@ -435,6 +457,8 @@ func PatchCoachingNotification(
 }
 
 // PostCoachingAppointmentAnnotations: Create a new annotation.
+//
+// You must have the appropriate permission for the type of annotation you are creating. Permission not required if you are related to the appointment (only the creator or facilitator can create private annotations).
 func PostCoachingAppointmentAnnotations(
 	ctx context.Context,
 	c *client.Client,
@@ -453,6 +477,8 @@ func PostCoachingAppointmentAnnotations(
 }
 
 // PostCoachingAppointmentConversations: Add a conversation to an appointment
+//
+// Permission not required if you are the creator or facilitator of the appointment
 func PostCoachingAppointmentConversations(
 	ctx context.Context,
 	c *client.Client,

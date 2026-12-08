@@ -140,6 +140,8 @@ type GetAuthorizationDivisionGrantsOptions struct {
 }
 
 // GetAuthorizationDivisionGrants: Gets all grants for a given division.
+//
+// Returns all grants assigned to a given division. Maximum page size is 500.
 func GetAuthorizationDivisionGrants(
 	ctx context.Context,
 	c *client.Client,
@@ -178,6 +180,9 @@ type GetAuthorizationDivisionsOptions struct {
 }
 
 // GetAuthorizationDivisions: Retrieve a list of all divisions defined for the organization
+//
+// Request specific divisions by id using a query param "id", e.g.
+// ?id=5f777167-63be-4c24-ad41-374155d9e28b&id=72e9fb25-c484-488d-9312-7acba82435b3
 func GetAuthorizationDivisions(
 	ctx context.Context,
 	c *client.Client,
@@ -256,6 +261,8 @@ func GetAuthorizationDivisionsDeleted(
 }
 
 // GetAuthorizationDivisionsHome: Retrieve the home division for the organization.
+//
+// Will not include object counts.
 func GetAuthorizationDivisionsHome(
 	ctx context.Context,
 	c *client.Client,
@@ -294,6 +301,8 @@ type GetAuthorizationDivisionsQueryOptions struct {
 }
 
 // GetAuthorizationDivisionsQuery: Retrieve a list of all divisions defined for the organization with cursor
+//
+// Use "after" and "before" param to fetch next/previous page}
 func GetAuthorizationDivisionsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -333,6 +342,8 @@ type GetAuthorizationDivisionspermittedMeOptions struct {
 }
 
 // GetAuthorizationDivisionspermittedMe: Returns which divisions the current user has the given permission in.
+//
+// This route is deprecated, use authorization/divisionspermitted/paged/me instead.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetAuthorizationDivisionspermittedMe(
@@ -399,6 +410,8 @@ type GetAuthorizationDivisionspermittedPagedSubjectIdOptions struct {
 
 // GetAuthorizationDivisionspermittedPagedSubjectId: Returns which divisions the specified user has the given permission in.
 //
+// This route is deprecated, use authorization/divisionspermitted/paged/me instead.
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetAuthorizationDivisionspermittedPagedSubjectId(
 	ctx context.Context,
@@ -437,6 +450,8 @@ type GetAuthorizationPermissionsOptions struct {
 }
 
 // GetAuthorizationPermissions: Get all permissions.
+//
+// Retrieve a list of all permission defined in the system.
 func GetAuthorizationPermissions(
 	ctx context.Context,
 	c *client.Client,
@@ -626,6 +641,8 @@ func GetAuthorizationPolicyAttributes(
 }
 
 // GetAuthorizationProducts: Get the list of enabled products
+//
+// Gets the list of enabled products. Some example product names are: collaborateFree, collaboratePro, communicate, and engage.
 func GetAuthorizationProducts(
 	ctx context.Context,
 	c *client.Client,
@@ -646,6 +663,8 @@ type GetAuthorizationRoleOptions struct {
 }
 
 // GetAuthorizationRole: Get a single organization role.
+//
+// Get the organization role specified by its ID.
 func GetAuthorizationRole(
 	ctx context.Context,
 	c *client.Client,
@@ -674,6 +693,8 @@ func GetAuthorizationRole(
 }
 
 // GetAuthorizationRoleComparedefaultRightRoleId: Get an org role to default role comparison
+//
+// Compares any organization role to a default role id and show differences
 func GetAuthorizationRoleComparedefaultRightRoleId(
 	ctx context.Context,
 	c *client.Client,
@@ -702,6 +723,8 @@ type GetAuthorizationRoleSubjectgrantsOptions struct {
 }
 
 // GetAuthorizationRoleSubjectgrants: Get the subjects' granted divisions in the specified role.
+//
+// Includes the divisions for which the subject has a grant.
 func GetAuthorizationRoleSubjectgrants(
 	ctx context.Context,
 	c *client.Client,
@@ -747,6 +770,8 @@ type GetAuthorizationRoleUsersOptions struct {
 }
 
 // GetAuthorizationRoleUsers: Get a list of the users in a specified role.
+//
+// Get an array of the UUIDs of the users in the specified role.
 func GetAuthorizationRoleUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -1032,6 +1057,11 @@ func PostAuthorizationCustomattributesItemtype(
 }
 
 // PostAuthorizationDivisionObject: Assign a list of objects to a division
+//
+// Set the division of a specified list of objects. The objects must all be of the same type, one of:
+// CAMPAIGN, MANAGEMENTUNIT, FLOW, QUEUE, DATATABLES or USER.
+// The body of the request is a list of object IDs, which are expected to be
+// GUIDs, e.g. ["206ce31f-61ec-40ed-a8b1-be6f06303998","250a754e-f5e4-4f51-800f-a92f09d3bf8c"]
 func PostAuthorizationDivisionObject(
 	ctx context.Context,
 	c *client.Client,
@@ -1170,6 +1200,8 @@ func PostAuthorizationRole(
 }
 
 // PostAuthorizationRoleComparedefaultRightRoleId: Get an unsaved org role to default role comparison
+//
+// Allows users to compare their existing roles in an unsaved state to its default role
 func PostAuthorizationRoleComparedefaultRightRoleId(
 	ctx context.Context,
 	c *client.Client,
@@ -1210,6 +1242,8 @@ type PostAuthorizationRolesDefaultOptions struct {
 }
 
 // PostAuthorizationRolesDefault: Restores all default roles
+//
+// This endpoint serves several purposes. 1. It provides the org with default roles. This is important for default roles that will be added after go-live (they can retroactively add the new default-role). Note: When not using a query param of force=true, it only adds the default roles not configured for the org; it does not overwrite roles. 2. Using the query param force=true, you can restore all default roles. Note: This does not have an effect on custom roles.
 func PostAuthorizationRolesDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -1273,6 +1307,8 @@ type PostAuthorizationSubjectBulkreplaceOptions struct {
 }
 
 // PostAuthorizationSubjectBulkreplace: Replace subject's roles and divisions with the exact list supplied in the request.
+//
+// This operation will not remove grants that are inherited from group membership. It will only set the grants directly applied to the subject.
 func PostAuthorizationSubjectBulkreplace(
 	ctx context.Context,
 	c *client.Client,
@@ -1412,6 +1448,8 @@ func PutAuthorizationPolicy(
 }
 
 // PutAuthorizationRole: Update an organization role.
+//
+// Update
 func PutAuthorizationRole(
 	ctx context.Context,
 	c *client.Client,
@@ -1482,6 +1520,8 @@ func PutAuthorizationRolesDefault(
 }
 
 // PutAuthorizationRolesSettings: Change authorization role settings
+//
+// Change role settings
 func PutAuthorizationRolesSettings(
 	ctx context.Context,
 	c *client.Client,

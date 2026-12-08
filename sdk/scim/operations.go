@@ -315,6 +315,8 @@ type GetScimUsersOptions struct {
 }
 
 // GetScimUsers: Get a list of users
+//
+// To return all active users, do not use the filter parameter. To return inactive users, set the filter parameter to "active eq false". By default, returns SCIM attributes "externalId", "enterprise-user:manager", and "roles". To exclude these attributes, set the attributes parameter to "id,active" or the excludeAttributes parameter to "externalId,roles,urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:division".
 func GetScimUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -594,6 +596,8 @@ type GetScimV2UsersOptions struct {
 }
 
 // GetScimV2Users: Get a list of users
+//
+// To return all active users, do not use the filter parameter. To return inactive users, set the filter parameter to "active eq false". By default, returns SCIM attributes "externalId", "enterprise-user:manager", and "roles". To exclude these attributes, set the attributes parameter to "id,active" or the excludeAttributes parameter to "externalId,roles,urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:division".
 func GetScimV2Users(
 	ctx context.Context,
 	c *client.Client,

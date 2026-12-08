@@ -124,6 +124,8 @@ type GetGroupProfileOptions struct {
 
 // GetGroupProfile: Get group profile
 //
+// This api is deprecated. Use /api/v2/groups instead
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetGroupProfile(
 	ctx context.Context,
@@ -232,6 +234,8 @@ type GetProfilesGroupsOptions struct {
 }
 
 // GetProfilesGroups: Get group profile listing
+//
+// This api is deprecated. Use /api/v2/groups instead.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetProfilesGroups(

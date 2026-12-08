@@ -1013,6 +1013,8 @@ func PostSocialmediaTopicDataingestionrulesOpen(
 }
 
 // PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk: Ingest a list of Open Social Messages
+//
+// Ingest a list of open social messages to an ingestion rule on a topic. This endpoint will ingest and enrich these messages.  In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least social scope.
 func PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -1033,6 +1035,8 @@ func PostSocialmediaTopicDataingestionrulesOpenRuleIdMessagesBulk(
 }
 
 // PostSocialmediaTopicDataingestionrulesOpenRuleIdReactionsBulk: Ingest a list of Open Social Reactions
+//
+// Ingest a list of open social reactions to an ingestion rule on a topic. This endpoint will ingest these reactions.  In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least social scope.
 func PostSocialmediaTopicDataingestionrulesOpenRuleIdReactionsBulk(
 	ctx context.Context,
 	c *client.Client,

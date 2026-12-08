@@ -81,6 +81,8 @@ type GetLicenseUsersOptions struct {
 }
 
 // GetLicenseUsers: Get a page of users and their licenses
+//
+// Retrieve a page of users in an organization along with the licenses they possess.
 func GetLicenseUsers(
 	ctx context.Context,
 	c *client.Client,
@@ -136,7 +138,7 @@ func PostLicenseOrganization(
 	return out, nil
 }
 
-// PostLicenseToggle: No alternative required - this endpoint has no effect
+// PostLicenseToggle: Deprecated. No alternative required - this endpoint has no effect
 func PostLicenseToggle(
 	ctx context.Context,
 	c *client.Client,

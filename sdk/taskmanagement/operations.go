@@ -1362,6 +1362,8 @@ func PostTaskmanagementWorkitemsBulkTerminateJobs(
 }
 
 // PostTaskmanagementWorkitemsQuery: Query for workitems
+//
+// This query requires at least one EQ filter on the workbinId, assigneeId, queueId or typeId attributes. A maximum of three filters are allowed.
 func PostTaskmanagementWorkitemsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -1498,6 +1500,8 @@ func PostTaskmanagementWorktypes(
 }
 
 // PostTaskmanagementWorktypesQuery: Query for worktypes
+//
+// Optional request field 'expands' may include 'schema' to populate the name on each worktype's schema reference.
 func PostTaskmanagementWorktypesQuery(
 	ctx context.Context,
 	c *client.Client,

@@ -168,7 +168,7 @@ func DeleteRoutingQueueMember(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteRoutingQueueUser: use DELETE /routing/queues/{queueId}/members/{memberId}.  Delete queue member.
+// DeleteRoutingQueueUser: DEPRECATED: use DELETE /routing/queues/{queueId}/members/{memberId}.  Delete queue member.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteRoutingQueueUser(
@@ -1427,7 +1427,7 @@ type GetRoutingQueueUsersOptions struct {
 	Presence      []string
 }
 
-// GetRoutingQueueUsers: use GET /routing/queues/{queueId}/members.  Get the members of this queue.
+// GetRoutingQueueUsers: DEPRECATED: use GET /routing/queues/{queueId}/members.  Get the members of this queue.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetRoutingQueueUsers(
@@ -2094,6 +2094,8 @@ type GetRoutingSmsAvailablephonenumbersOptions struct {
 }
 
 // GetRoutingSmsAvailablephonenumbers: Get a list of available phone numbers for SMS provisioning.
+//
+// This request will return up to 30 random phone numbers matching the criteria specified.  To get additional phone numbers repeat the request.
 func GetRoutingSmsAvailablephonenumbers(
 	ctx context.Context,
 	c *client.Client,
@@ -2156,6 +2158,8 @@ type GetRoutingSmsPhonenumberOptions struct {
 }
 
 // GetRoutingSmsPhonenumber: Get a phone number provisioned for SMS.
+//
+// When no supported content profile is explicitly set on an MMS-capable phone number, the system uses the "SMS Default" profile. This default profile allows all media types (*/*) for inbound messages and specific image types (image/gif, image/jpeg, image/png) for outbound messages. The "SMS Default" profile does not have an ID and cannot be modified. To customize media filtering, create and assign a custom supported content profile using the PATCH endpoint.
 func GetRoutingSmsPhonenumber(
 	ctx context.Context,
 	c *client.Client,
@@ -2194,6 +2198,8 @@ type GetRoutingSmsPhonenumbersOptions struct {
 }
 
 // GetRoutingSmsPhonenumbers: Get a list of provisioned phone numbers.
+//
+// When no supported content profile is explicitly set, the system uses the "SMS Default" profile. This default profile allows all media types (*/*) for inbound messages and specific image types (image/gif, image/jpeg, image/png) for outbound messages. The "SMS Default" profile does not have an ID and cannot be modified. To customize media filtering, create and assign a custom supported content profile.
 func GetRoutingSmsPhonenumbers(
 	ctx context.Context,
 	c *client.Client,
@@ -2472,6 +2478,8 @@ type GetRoutingWrapupcodesDivisionviewsOptions struct {
 }
 
 // GetRoutingWrapupcodesDivisionviews: Get a paged listing of simplified wrapup code objects, filterable by name, wrapup code ID(s), or division ID(s).
+//
+// Specifying both name and ID parameters is not supported.
 func GetRoutingWrapupcodesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2588,6 +2596,8 @@ func GetUserSkillgroups(
 }
 
 // PatchRoutingConversation: Update attributes of an in-queue conversation
+//
+// Returns an object indicating the updated values of all settable attributes. Supported attributes: skillIds, skillExpression, languageId, and priority.
 func PatchRoutingConversation(
 	ctx context.Context,
 	c *client.Client,
@@ -2730,6 +2740,8 @@ func PatchRoutingQueueMember(
 }
 
 // PatchRoutingQueueMembers: Join or unjoin a set of up to 100 users for a queue
+//
+// Users can only be joined to queues where they have membership. Non-member user-queue pairs in the request will be disregarded. Note: This operation is processed asynchronously and the response data may not reflect the final state. Changes may take time to propagate. Query the GET endpoint after a delay to retrieve the current membership status.
 func PatchRoutingQueueMembers(
 	ctx context.Context,
 	c *client.Client,
@@ -2747,7 +2759,7 @@ func PatchRoutingQueueMembers(
 	return out, nil
 }
 
-// PatchRoutingQueueUser: use PATCH /routing/queues/{queueId}/members/{memberId}.  Update the ring number OR joined status for a User in a Queue.
+// PatchRoutingQueueUser: DEPRECATED: use PATCH /routing/queues/{queueId}/members/{memberId}.  Update the ring number OR joined status for a User in a Queue.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchRoutingQueueUser(
@@ -2765,7 +2777,7 @@ func PatchRoutingQueueUser(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
-// PatchRoutingQueueUsers: use PATCH /routing/queues/{queueId}/members.  Join or unjoin a set of users for a queue.
+// PatchRoutingQueueUsers: DEPRECATED: use PATCH /routing/queues/{queueId}/members.  Join or unjoin a set of users for a queue.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchRoutingQueueUsers(
@@ -2850,6 +2862,8 @@ func PatchRoutingSkillgroup(
 }
 
 // PatchRoutingSmsPhonenumber: Update a phone number provisioned for SMS.
+//
+// Use this endpoint to assign a custom supported content profile to an MMS-capable phone number. If no supported content profile is set, the phone number uses the "SMS Default" profile, which allows all media types (*/*) for inbound messages and specific image types (image/gif, image/jpeg, image/png) for outbound messages. To customize media filtering, provide a supported content profile ID in the request body.
 func PatchRoutingSmsPhonenumber(
 	ctx context.Context,
 	c *client.Client,
@@ -2892,6 +2906,8 @@ type PatchUserQueuesOptions struct {
 }
 
 // PatchUserQueues: Join or unjoin a set of queues for a user
+//
+// Users can only be joined to queues where they have membership. Non-member user-queue pairs in the request will be disregarded. Note: This operation is processed asynchronously and the response data may not reflect the final state. Changes may take time to propagate. Query the GET endpoint after a delay to retrieve the current membership status.
 func PatchUserQueues(
 	ctx context.Context,
 	c *client.Client,
@@ -2934,6 +2950,8 @@ func PostRoutingAssessments(
 }
 
 // PostRoutingAssessmentsJobs: Create a benefit assessment job.
+//
+// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
 func PostRoutingAssessmentsJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -3003,6 +3021,8 @@ func PostRoutingEmailDomainRoutes(
 }
 
 // PostRoutingEmailDomainTestconnection: Tests the custom SMTP server integration connection set on this ACD domain
+//
+// The request body is optional. If omitted, this endpoint will just test the connection of the Custom SMTP Server used by the ACD domain. If the body is specified, there will be an attempt to send an email message to the server.
 func PostRoutingEmailDomainTestconnection(
 	ctx context.Context,
 	c *client.Client,
@@ -3054,6 +3074,8 @@ func PostRoutingEmailDomains(
 }
 
 // PostRoutingEmailOutboundDomainTestconnection: Tests the custom SMTP server integration connection set on this outbound domain
+//
+// The request body is optional. If omitted, this endpoint will just test the connection of the Custom SMTP Server for the outbound domain. If the body is specified, there will be an attempt to send an email message to the server.
 func PostRoutingEmailOutboundDomainTestconnection(
 	ctx context.Context,
 	c *client.Client,
@@ -3195,7 +3217,7 @@ type PostRoutingQueueUsersOptions struct {
 	Delete *bool
 }
 
-// PostRoutingQueueUsers: use POST /routing/queues/{queueId}/members.  Bulk add or delete up to 100 queue members.
+// PostRoutingQueueUsers: DEPRECATED: use POST /routing/queues/{queueId}/members.  Bulk add or delete up to 100 queue members.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostRoutingQueueUsers(
@@ -3330,6 +3352,8 @@ func PostRoutingSmsAddresses(
 }
 
 // PostRoutingSmsPhonenumbers: Provision a phone number for SMS
+//
+// When provisioning an MMS-capable phone number, if no supported content profile is specified in the request, the system automatically assigns the "SMS Default" profile. This default profile allows all media types (*/*) for inbound messages and specific image types (image/gif, image/jpeg, image/png) for outbound messages. To use custom media filtering, specify a supported content profile ID in the request body.
 func PostRoutingSmsPhonenumbers(
 	ctx context.Context,
 	c *client.Client,

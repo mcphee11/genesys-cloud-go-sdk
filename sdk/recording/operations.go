@@ -44,6 +44,8 @@ func DeleteOrphanrecording(
 }
 
 // DeleteRecordingCrossplatformMediaretentionpolicies: Delete media retention policies
+//
+// Bulk delete of media retention policies, this will only delete the polices that match the ids specified in the query param.
 func DeleteRecordingCrossplatformMediaretentionpolicies(
 	ctx context.Context,
 	c *client.Client,
@@ -85,6 +87,8 @@ func DeleteRecordingJob(
 }
 
 // DeleteRecordingMediaretentionpolicies: Delete media retention policies
+//
+// Bulk delete of media retention policies, this will only delete the polices that match the ids specified in the query param.
 func DeleteRecordingMediaretentionpolicies(
 	ctx context.Context,
 	c *client.Client,
@@ -124,6 +128,8 @@ type GetConversationRecordingOptions struct {
 }
 
 // GetConversationRecording: Gets a specific recording.
+//
+// Bookmark annotations will be excluded if recording:annotation:view permission is missing. If the recording:recording:viewSensitiveData permission is missing and the organization has sensitive data redaction enabled, recordings with sensitive data will be redacted.
 func GetConversationRecording(
 	ctx context.Context,
 	c *client.Client,
@@ -256,6 +262,8 @@ type GetConversationRecordingsOptions struct {
 }
 
 // GetConversationRecordings: Get all of a Conversation's Recordings.
+//
+// Bookmark annotations will be excluded if recording:annotation:view permission is missing. If the recording:recording:viewSensitiveData permission is missing and the organization has sensitive data redaction enabled, recordings with sensitive data will be redacted.
 func GetConversationRecordings(
 	ctx context.Context,
 	c *client.Client,
@@ -321,6 +329,8 @@ type GetOrphanrecordingMediaOptions struct {
 }
 
 // GetOrphanrecordingMedia: Gets the media of a single orphan recording
+//
+// A 202 response means the orphaned media is currently transcoding and will be available shortly.A 200 response denotes the transcoded orphan media is available now and is contained in the response body.
 func GetOrphanrecordingMedia(
 	ctx context.Context,
 	c *client.Client,
@@ -453,6 +463,8 @@ type GetRecordingCrossplatformMediaretentionpoliciesOptions struct {
 }
 
 // GetRecordingCrossplatformMediaretentionpolicies: Gets media retention policy list with query options to filter on name and enabled.
+//
+// for a less verbose response, add summary=true to this endpoint
 func GetRecordingCrossplatformMediaretentionpolicies(
 	ctx context.Context,
 	c *client.Client,
@@ -678,6 +690,8 @@ type GetRecordingMediaretentionpoliciesOptions struct {
 }
 
 // GetRecordingMediaretentionpolicies: Gets media retention policy list with query options to filter on name and enabled.
+//
+// for a less verbose response, add summary=true to this endpoint
 func GetRecordingMediaretentionpolicies(
 	ctx context.Context,
 	c *client.Client,
@@ -931,6 +945,8 @@ func PatchRecordingMediaretentionpolicy(
 }
 
 // PostConversationRecordingAnnotations: Create annotation
+//
+// If the annotation does not exist on the recording, it is created. If it already exists, it is updated. The recording:annotation:add permission is required for creates, and recording:annotation:edit is required for updates.
 func PostConversationRecordingAnnotations(
 	ctx context.Context,
 	c *client.Client,
@@ -967,6 +983,8 @@ func PostRecordingBatchrequests(
 }
 
 // PostRecordingCrossplatformMediaretentionpolicies: Create media retention policy
+//
+// Policy does not work retroactively
 func PostRecordingCrossplatformMediaretentionpolicies(
 	ctx context.Context,
 	c *client.Client,
@@ -983,6 +1001,8 @@ func PostRecordingCrossplatformMediaretentionpolicies(
 }
 
 // PostRecordingJobs: Create a recording bulk job.
+//
+// Each organization can run up to a maximum of two concurrent jobs that are either in pending or processing state. Furthermore, the recording:recording:viewSensitiveData permission is required to access recordings with PCI DSS and/or PII data when redaction is enabled for their organization. If the requester does not have that permission and includeRecordingsWithSensitiveData is set to true, then their request will be rejected. It is recommended to query over smaller time periods so your request does not time out.
 func PostRecordingJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -1047,6 +1067,8 @@ func PostRecordingLocalkeys(
 }
 
 // PostRecordingMediaretentionpolicies: Create media retention policy
+//
+// Policy does not work retroactively
 func PostRecordingMediaretentionpolicies(
 	ctx context.Context,
 	c *client.Client,
@@ -1138,6 +1160,8 @@ type PutConversationRecordingOptions struct {
 }
 
 // PutConversationRecording: Updates the retention records on a recording.
+//
+// Currently supports updating and removing both archive and delete dates for eligible recordings. A request to change the archival date of an archived recording will result in a restoration of the recording until the new date set. Required permissions depend on the operation: view (recording, screenRecording, or snippetRecording) is always required; editRetention is required when updating retention dates except for restoration; restore is required when restoring an archived recording.
 func PutConversationRecording(
 	ctx context.Context,
 	c *client.Client,
@@ -1164,6 +1188,8 @@ func PutConversationRecording(
 }
 
 // PutConversationRecordingAnnotation: Update annotation
+//
+// If the annotation does not exist on the recording, it is created. If it already exists, it is updated. The recording:annotation:add permission is required for creates, and recording:annotation:edit is required for updates.
 func PutConversationRecordingAnnotation(
 	ctx context.Context,
 	c *client.Client,
@@ -1186,6 +1212,8 @@ func PutConversationRecordingAnnotation(
 }
 
 // PutOrphanrecording: Updates an orphan recording to a regular recording with retention values
+//
+// If this operation is successful the orphan will no longer exist. It will be replaced by the resulting recording in the response. This replacement recording is accessible by the normal Recording api.
 func PutOrphanrecording(
 	ctx context.Context,
 	c *client.Client,
@@ -1204,6 +1232,8 @@ func PutOrphanrecording(
 }
 
 // PutRecordingCrossplatformMediaretentionpolicy: Update a media retention policy
+//
+// Policy does not work retroactively
 func PutRecordingCrossplatformMediaretentionpolicy(
 	ctx context.Context,
 	c *client.Client,
@@ -1222,6 +1252,8 @@ func PutRecordingCrossplatformMediaretentionpolicy(
 }
 
 // PutRecordingJob: Execute the recording bulk job.
+//
+// Each organization can run up to a maximum of two concurrent jobs that are either in pending or processing state. A job must be executed by the same user whom originally created the job.  In addition, the user must have permission to update the recording's retention.
 func PutRecordingJob(
 	ctx context.Context,
 	c *client.Client,
@@ -1258,6 +1290,8 @@ func PutRecordingKeyconfiguration(
 }
 
 // PutRecordingMediaretentionpolicy: Update a media retention policy
+//
+// Policy does not work retroactively. In the conditions.forUsers section, each user object can include the 'id' field containing the user's unique identifier. Example: [{"id":"<userId>"}].
 func PutRecordingMediaretentionpolicy(
 	ctx context.Context,
 	c *client.Client,

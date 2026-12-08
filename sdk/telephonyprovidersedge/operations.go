@@ -313,6 +313,8 @@ type GetTelephonyProvidersEdgeLogicalinterfacesOptions struct {
 }
 
 // GetTelephonyProvidersEdgeLogicalinterfaces: Get edge logical interfaces.
+//
+// Retrieve a list of all configured logical interfaces from a specific edge.
 func GetTelephonyProvidersEdgeLogicalinterfaces(
 	ctx context.Context,
 	c *client.Client,
@@ -374,6 +376,8 @@ func GetTelephonyProvidersEdgeMetrics(
 }
 
 // GetTelephonyProvidersEdgePhysicalinterface: Get edge physical interface.
+//
+// Retrieve a physical interface from a specific edge.
 func GetTelephonyProvidersEdgePhysicalinterface(
 	ctx context.Context,
 	c *client.Client,
@@ -470,6 +474,8 @@ type GetTelephonyProvidersEdgeTrunksOptions struct {
 }
 
 // GetTelephonyProvidersEdgeTrunks: Get the list of available trunks for the given Edge.
+//
+// Trunks are created by assigning trunk base settings to an Edge or Edge Group.
 func GetTelephonyProvidersEdgeTrunks(
 	ctx context.Context,
 	c *client.Client,
@@ -882,6 +888,8 @@ func GetTelephonyProvidersEdgesEdgegroups(
 }
 
 // GetTelephonyProvidersEdgesEdgeversionreport: Get the edge version report.
+//
+// The report will not have consistent data about the edge version(s) until all edges have been reset.
 func GetTelephonyProvidersEdgesEdgeversionreport(
 	ctx context.Context,
 	c *client.Client,
@@ -999,6 +1007,8 @@ type GetTelephonyProvidersEdgesExtensionpoolsDivisionviewsOptions struct {
 }
 
 // GetTelephonyProvidersEdgesExtensionpoolsDivisionviews: Get a pageable list of basic extension pool objects filterable by query parameters.
+//
+// This returns extension pools consisting of name and division. If one or more IDs are specified, the search will fetch extension pools that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetTelephonyProvidersEdgesExtensionpoolsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1226,6 +1236,8 @@ type GetTelephonyProvidersEdgesLogicalinterfacesOptions struct {
 }
 
 // GetTelephonyProvidersEdgesLogicalinterfaces: Get edge logical interfaces.
+//
+// Retrieve the configured logical interfaces for a list edges. Only 100 edges can be requested at a time.
 func GetTelephonyProvidersEdgesLogicalinterfaces(
 	ctx context.Context,
 	c *client.Client,
@@ -1558,6 +1570,8 @@ func GetTelephonyProvidersEdgesPhonesTemplate(
 }
 
 // GetTelephonyProvidersEdgesPhysicalinterfaces: Get physical interfaces for edges.
+//
+// Retrieves a list of all configured physical interfaces for a list of edges. Only 100 edges can be requested at a time.
 func GetTelephonyProvidersEdgesPhysicalinterfaces(
 	ctx context.Context,
 	c *client.Client,
@@ -1889,6 +1903,8 @@ type GetTelephonyProvidersEdgesTrunkbasesettingOptions struct {
 }
 
 // GetTelephonyProvidersEdgesTrunkbasesetting: Get a Trunk Base Settings object by ID
+//
+// Managed properties will not be returned unless the user is assigned the internal:trunk:edit permission.
 func GetTelephonyProvidersEdgesTrunkbasesetting(
 	ctx context.Context,
 	c *client.Client,
@@ -1924,6 +1940,8 @@ type GetTelephonyProvidersEdgesTrunkbasesettingsOptions struct {
 }
 
 // GetTelephonyProvidersEdgesTrunkbasesettings: Get Trunk Base Settings listing
+//
+// Managed properties will not be returned unless the user is assigned the internal:trunk:edit permission.
 func GetTelephonyProvidersEdgesTrunkbasesettings(
 	ctx context.Context,
 	c *client.Client,
@@ -2011,6 +2029,8 @@ type GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteIdOptions struct {
 }
 
 // GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId: Get Trunk Base Settings listing for site
+//
+// Managed properties will not be returned unless the user is assigned the internal:trunk:edit permission.
 func GetTelephonyProvidersEdgesTrunkbasesettingsSiteSiteId(
 	ctx context.Context,
 	c *client.Client,
@@ -2072,6 +2092,8 @@ type GetTelephonyProvidersEdgesTrunksOptions struct {
 }
 
 // GetTelephonyProvidersEdgesTrunks: Get the list of available trunks.
+//
+// Trunks are created by assigning trunk base settings to an Edge or Edge Group.
 func GetTelephonyProvidersEdgesTrunks(
 	ctx context.Context,
 	c *client.Client,
@@ -2281,6 +2303,8 @@ func PostTelephonyProvidersEdgeDiagnosticTracepath(
 }
 
 // PostTelephonyProvidersEdgeLogicalinterfaces: Create an edge logical interface.
+//
+// Create
 func PostTelephonyProvidersEdgeLogicalinterfaces(
 	ctx context.Context,
 	c *client.Client,
@@ -2641,6 +2665,8 @@ func PostTelephonyProvidersEdgesTrunkbasesettings(
 }
 
 // PostTelephonyProvidersEdgesTrunkbasesettingsSearch: Search Trunk Base Settings
+//
+// Managed properties will not be returned unless the user is assigned the internal:trunk:edit permission.
 func PostTelephonyProvidersEdgesTrunkbasesettingsSearch(
 	ctx context.Context,
 	c *client.Client,

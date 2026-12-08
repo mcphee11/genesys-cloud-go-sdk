@@ -2103,6 +2103,8 @@ type PostExternalcontactsBulkContactsEnrichOptions struct {
 }
 
 // PostExternalcontactsBulkContactsEnrich: Bulk Enrich Contacts - Run up to 10 Enrich operations per request
+//
+// See the API endpoint /externalcontacts/contacts/enrich for docs on individual Enrich operations.
 func PostExternalcontactsBulkContactsEnrich(
 	ctx context.Context,
 	c *client.Client,
@@ -2289,6 +2291,8 @@ type PostExternalcontactsBulkOrganizationsEnrichOptions struct {
 }
 
 // PostExternalcontactsBulkOrganizationsEnrich: Bulk enrich external organizations - Run up to 10 Enrich operations per request
+//
+// See the API endpoint /externalcontacts/organizations/enrich for docs on individual Enrich operations.
 func PostExternalcontactsBulkOrganizationsEnrich(
 	ctx context.Context,
 	c *client.Client,
@@ -2480,6 +2484,8 @@ type PostExternalcontactsContactsEnrichOptions struct {
 }
 
 // PostExternalcontactsContactsEnrich: Modify or create an External Contact, with powerful behaviors for finding and combining data with pre-existing Contacts.
+//
+// You may also submit multiple Enrich operations in one request via the Bulk Enrich API at /externalcontacts/bulk/contacts. A 201 response status indicates that a new Contact was created, whereas a 200 status indicates that a Contact was updated or a merge occurred.
 func PostExternalcontactsContactsEnrich(
 	ctx context.Context,
 	c *client.Client,
@@ -2518,6 +2524,8 @@ func PostExternalcontactsContactsExports(
 }
 
 // PostExternalcontactsContactsMerge: Merge up to 25 contacts into a new contact record
+//
+// Merge operation may fail if the resulting mergeset exceeds our default limit of 52. The valueOverride field lets you override any of the Contact fields post-merge. If any Contact field is left null in `valueOverride`, it will be taken from the most recently-modified contact in the merge set. Exception for *phone/*email fields: Conflicting data will be moved to any other available phone/email fields in the merged contact.
 func PostExternalcontactsContactsMerge(
 	ctx context.Context,
 	c *client.Client,
@@ -2587,6 +2595,8 @@ type PostExternalcontactsIdentifierlookupOptions struct {
 
 // PostExternalcontactsIdentifierlookup: Fetch a contact using an identifier type and value.
 //
+// NOTE: Deprecated. Please use /api/v2/externalcontacts/identifierlookup/contacts as an alternative endpoint instead. Phone number identifier values must be provided with the country code and a leading '+' symbol. Example: "+1 704 298 4733"
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostExternalcontactsIdentifierlookup(
 	ctx context.Context,
@@ -2616,6 +2626,8 @@ type PostExternalcontactsIdentifierlookupContactsOptions struct {
 }
 
 // PostExternalcontactsIdentifierlookupContacts: Fetch a contact using an identifier type and value.
+//
+// Phone number identifier values must be provided with the country code and a leading '+' symbol. Example: "+1 704 298 4733"
 func PostExternalcontactsIdentifierlookupContacts(
 	ctx context.Context,
 	c *client.Client,
@@ -2644,6 +2656,8 @@ type PostExternalcontactsIdentifierlookupOrganizationsOptions struct {
 }
 
 // PostExternalcontactsIdentifierlookupOrganizations: Fetch an external organization using an identifier type and value.
+//
+// This endpoint will only accept ExternalId type identifiers.
 func PostExternalcontactsIdentifierlookupOrganizations(
 	ctx context.Context,
 	c *client.Client,
@@ -2749,6 +2763,8 @@ func PostExternalcontactsImportSettings(
 
 // PostExternalcontactsMergeContacts: Merge two contacts into a new contact record
 //
+// Two curated contacts cannot be merged. Refer to the Contact Merging article on the Developer Center for details. Deprecated: This API has been superseded by a new merge API. You are encouraged to instead use /api/v2/externalcontacts/contacts/merge, which supports merging up to 25 Contacts of any type, and overriding specific fields in the resulting Contact.
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostExternalcontactsMergeContacts(
 	ctx context.Context,
@@ -2820,6 +2836,8 @@ type PostExternalcontactsOrganizationsEnrichOptions struct {
 }
 
 // PostExternalcontactsOrganizationsEnrich: Modify or create an External Org, with powerful behaviors for finding and combining data with pre-existing External Orgs.
+//
+// You may also submit multiple Enrich operations in one request via the Bulk Enrich API at /externalcontacts/bulk/organizations. A 201 response status indicates that a new External Organization was created, whereas a 200 status indicates that an External Organization was updated
 func PostExternalcontactsOrganizationsEnrich(
 	ctx context.Context,
 	c *client.Client,
@@ -2962,6 +2980,8 @@ func PutExternalcontactsContactsSchema(
 }
 
 // PutExternalcontactsConversation: Associate/disassociate an external contact with a conversation
+//
+// To associate, supply a value for the externalContactId.  To disassociate, do not include the property at all.
 func PutExternalcontactsConversation(
 	ctx context.Context,
 	c *client.Client,

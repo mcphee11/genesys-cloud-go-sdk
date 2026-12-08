@@ -11,6 +11,8 @@ import (
 
 // DeleteLanguage: Delete Language (Deprecated)
 //
+// This endpoint is deprecated. Please see the Routing API (DELETE /api/v2/routing/languages/{languageId})
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteLanguage(
 	ctx context.Context,
@@ -25,6 +27,8 @@ func DeleteLanguage(
 }
 
 // GetLanguage: Get Language (Deprecated)
+//
+// This endpoint is deprecated. Please see the Routing API (GET /api/v2/routing/languages/{languageId})
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetLanguage(
@@ -51,6 +55,8 @@ type GetLanguagesOptions struct {
 }
 
 // GetLanguages: Get the list of supported languages. (Deprecated)
+//
+// This endpoint is deprecated. Please see the Routing API (GET /api/v2/routing/languages)
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetLanguages(
@@ -153,6 +159,8 @@ func GetLanguagesTranslationsUser(
 }
 
 // PostLanguages: Create Language (Deprecated)
+//
+// This endpoint is deprecated. Please see the Routing API. (POST /api/v2/routing/languages
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostLanguages(

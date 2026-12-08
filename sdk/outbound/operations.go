@@ -229,6 +229,8 @@ type DeleteOutboundDnclistCustomexclusioncolumnsOptions struct {
 }
 
 // DeleteOutboundDnclistCustomexclusioncolumns: Deletes all or expired custom exclusion column entries from a DNC list.
+//
+// This operation is only for Internal DNC lists of custom exclusion column entries
 func DeleteOutboundDnclistCustomexclusioncolumns(
 	ctx context.Context,
 	c *client.Client,
@@ -252,6 +254,8 @@ type DeleteOutboundDnclistEmailaddressesOptions struct {
 }
 
 // DeleteOutboundDnclistEmailaddresses: Deletes all or expired email addresses from a DNC list.
+//
+// This operation is Only for Internal DNC lists of email addresses
 func DeleteOutboundDnclistEmailaddresses(
 	ctx context.Context,
 	c *client.Client,
@@ -275,6 +279,8 @@ type DeleteOutboundDnclistPhonenumbersOptions struct {
 }
 
 // DeleteOutboundDnclistPhonenumbers: Deletes all or expired phone numbers from a DNC list.
+//
+// This operation is Only for Internal DNC lists of phone numbers
 func DeleteOutboundDnclistPhonenumbers(
 	ctx context.Context,
 	c *client.Client,
@@ -298,6 +304,8 @@ type DeleteOutboundDnclistWhatsappnumbersOptions struct {
 }
 
 // DeleteOutboundDnclistWhatsappnumbers: Deletes all or expired whatsApp numbers from a DNC list.
+//
+// This operation is only for Internal DNC lists of whatsApp numbers
 func DeleteOutboundDnclistWhatsappnumbers(
 	ctx context.Context,
 	c *client.Client,
@@ -394,6 +402,8 @@ func DeleteOutboundMessagingcampaign(
 }
 
 // DeleteOutboundMessagingcampaignProgress: Reset messaging campaign progress and recycle the messaging campaign
+//
+// Documented permissions are applicable based on campaign type.
 func DeleteOutboundMessagingcampaignProgress(
 	ctx context.Context,
 	c *client.Client,
@@ -1129,6 +1139,8 @@ func GetOutboundCampaignsAllDivisionviews(
 }
 
 // GetOutboundCampaignsDivisionview: Get a basic Campaign information object
+//
+// This returns a simplified version of a Campaign, consisting of name and division.
 func GetOutboundCampaignsDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -1156,6 +1168,8 @@ type GetOutboundCampaignsDivisionviewsOptions struct {
 }
 
 // GetOutboundCampaignsDivisionviews: Query a list of basic Campaign information objects
+//
+// This returns a simplified version of a Campaign, consisting of name and division.
 func GetOutboundCampaignsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1430,6 +1444,8 @@ type GetOutboundContactlistsOptions struct {
 }
 
 // GetOutboundContactlists: Query a list of contact lists.
+//
+// Any ContactList field can be used as a query parameter to filter results. Multiple values can be specified for a field, and filter type prefixes can be used inline. Example: dateCreated=greaterthan:2025-01-01T00:00:00.000Z&dateCreated=lessthan:2027-01-01T00:00:00.000Z. See https://developer.genesys.cloud/routing/outbound/filter-type for available filter types.
 func GetOutboundContactlists(
 	ctx context.Context,
 	c *client.Client,
@@ -1498,6 +1514,8 @@ type GetOutboundContactlistsDivisionviewOptions struct {
 }
 
 // GetOutboundContactlistsDivisionview: Get a basic ContactList information object
+//
+// This returns a simplified version of a ContactList, consisting of the name, division, column names, phone columns, import status, and size.
 func GetOutboundContactlistsDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -1536,6 +1554,8 @@ type GetOutboundContactlistsDivisionviewsOptions struct {
 }
 
 // GetOutboundContactlistsDivisionviews: Query a list of simplified contact list objects.
+//
+// This return a simplified version of contact lists, consisting of the name, division, column names, phone columns, import status, and size.
 func GetOutboundContactlistsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -1906,6 +1926,8 @@ type GetOutboundDnclistsDivisionviewOptions struct {
 }
 
 // GetOutboundDnclistsDivisionview: Get a basic DncList information object
+//
+// This returns a simplified version of a DncList, consisting of the name, division, import status, and size.
 func GetOutboundDnclistsDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -1945,6 +1967,8 @@ type GetOutboundDnclistsDivisionviewsOptions struct {
 }
 
 // GetOutboundDnclistsDivisionviews: Query a list of simplified dnc list objects.
+//
+// This return a simplified version of dnc lists, consisting of the name, division, import status, and size.
 func GetOutboundDnclistsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2368,6 +2392,8 @@ func GetOutboundMessagingcampaigns(
 }
 
 // GetOutboundMessagingcampaignsDivisionview: Get a basic Messaging Campaign information object
+//
+// This returns a simplified version of a Messaging Campaign, consisting of id, name, and division.
 func GetOutboundMessagingcampaignsDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -2397,6 +2423,8 @@ type GetOutboundMessagingcampaignsDivisionviewsOptions struct {
 }
 
 // GetOutboundMessagingcampaignsDivisionviews: Query a list of basic Messaging Campaign information objects
+//
+// This returns a listing of simplified Messaging Campaigns, each consisting of id, name, and division.
 func GetOutboundMessagingcampaignsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2780,6 +2808,8 @@ func PatchOutboundCampaign(
 }
 
 // PatchOutboundDnclistCustomexclusioncolumns: Add entries to or delete entries from a DNC list.
+//
+// Only Internal DNC lists may be deleted from
 func PatchOutboundDnclistCustomexclusioncolumns(
 	ctx context.Context,
 	c *client.Client,
@@ -2794,6 +2824,8 @@ func PatchOutboundDnclistCustomexclusioncolumns(
 }
 
 // PatchOutboundDnclistEmailaddresses: Add emails to or Delete emails from a DNC list.
+//
+// Only Internal DNC lists may be added to or deleted from
 func PatchOutboundDnclistEmailaddresses(
 	ctx context.Context,
 	c *client.Client,
@@ -2808,6 +2840,8 @@ func PatchOutboundDnclistEmailaddresses(
 }
 
 // PatchOutboundDnclistPhonenumbers: Add numbers to or delete numbers from a DNC list.
+//
+// Only Internal DNC lists may be added to deleted from
 func PatchOutboundDnclistPhonenumbers(
 	ctx context.Context,
 	c *client.Client,
@@ -2822,6 +2856,8 @@ func PatchOutboundDnclistPhonenumbers(
 }
 
 // PatchOutboundDnclistWhatsappnumbers: Add entries to or delete entries from a DNC list.
+//
+// Only Internal DNC lists may be deleted from
 func PatchOutboundDnclistWhatsappnumbers(
 	ctx context.Context,
 	c *client.Client,
@@ -2923,6 +2959,8 @@ func PostOutboundCampaignAgentownedmappingpreview(
 }
 
 // PostOutboundCampaignCallbackSchedule: Schedule a Callback for a Dialer Campaign (Deprecated)
+//
+// This endpoint is deprecated and may have unexpected results. Please use "/conversations/{conversationId}/participants/{participantId}/callbacks instead."
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostOutboundCampaignCallbackSchedule(
@@ -3182,6 +3220,8 @@ func PostOutboundContactlistContactsSearchCounts(
 }
 
 // PostOutboundContactlistExport: Initiate the export of a contact list.
+//
+// Returns 200 if received OK.
 func PostOutboundContactlistExport(
 	ctx context.Context,
 	c *client.Client,
@@ -3264,6 +3304,8 @@ func PostOutboundContactlists(
 }
 
 // PostOutboundContactlistsBulkUpdate: Bulk update contact lists.
+//
+// A maximum of 100 contact lists can be updated per request.
 func PostOutboundContactlistsBulkUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -3389,6 +3431,8 @@ func PostOutboundDigitalrulesets(
 }
 
 // PostOutboundDnclistEmailaddresses: Add email addresses to a DNC list.
+//
+// Only Internal DNC lists may be appended to
 func PostOutboundDnclistEmailaddresses(
 	ctx context.Context,
 	c *client.Client,
@@ -3403,6 +3447,8 @@ func PostOutboundDnclistEmailaddresses(
 }
 
 // PostOutboundDnclistExport: Initiate the export of a dnc list.
+//
+// Returns 200 if received OK.
 func PostOutboundDnclistExport(
 	ctx context.Context,
 	c *client.Client,
@@ -3424,6 +3470,8 @@ type PostOutboundDnclistPhonenumbersOptions struct {
 }
 
 // PostOutboundDnclistPhonenumbers: Add phone numbers to a DNC list.
+//
+// Only Internal DNC lists may be appended to
 func PostOutboundDnclistPhonenumbers(
 	ctx context.Context,
 	c *client.Client,
@@ -3524,6 +3572,8 @@ func PostOutboundImporttemplatesBulkAdd(
 }
 
 // PostOutboundMessagingcampaignStart: Start the campaign
+//
+// Documented permissions are applicable based on campaign type.
 func PostOutboundMessagingcampaignStart(
 	ctx context.Context,
 	c *client.Client,
@@ -3537,6 +3587,8 @@ func PostOutboundMessagingcampaignStart(
 }
 
 // PostOutboundMessagingcampaignStop: Stop the campaign
+//
+// Documented permissions are applicable based on campaign type.
 func PostOutboundMessagingcampaignStop(
 	ctx context.Context,
 	c *client.Client,
@@ -3696,6 +3748,8 @@ func PutOutboundCampaign(
 }
 
 // PutOutboundCampaignAgent: Send notification that an agent's state changed
+//
+// New agent state.
 func PutOutboundCampaignAgent(
 	ctx context.Context,
 	c *client.Client,

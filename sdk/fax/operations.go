@@ -86,6 +86,8 @@ func GetFaxDocuments(
 }
 
 // GetFaxFaxIdStatus: Get fax status
+//
+// Retrieves status for an outbound (sent) fax. Only the authenticated user who sent the fax can fetch its status; this operation does not expose inbound or other users' faxes. When the `result` field is present on the response body, it describes the terminal outcome of **transmitting** the fax to the remote endpoint (e.g. SUCCESS or FAILURE).
 func GetFaxFaxIdStatus(
 	ctx context.Context,
 	c *client.Client,

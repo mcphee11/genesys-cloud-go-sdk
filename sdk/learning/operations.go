@@ -23,6 +23,8 @@ func DeleteLearningAssignment(
 }
 
 // DeleteLearningModule: Delete a learning module
+//
+// This will delete a learning module if it is unpublished or it will delete a published and archived learning module
 func DeleteLearningModule(
 	ctx context.Context,
 	c *client.Client,
@@ -40,6 +42,8 @@ type GetLearningAssignmentOptions struct {
 }
 
 // GetLearningAssignment: Get Learning Assignment
+//
+// Permission not required if you are the assigned user of the learning assignment
 func GetLearningAssignment(
 	ctx context.Context,
 	c *client.Client,
@@ -71,6 +75,8 @@ type GetLearningAssignmentStepOptions struct {
 }
 
 // GetLearningAssignmentStep: Get Learning Assignment Step
+//
+// Permission not required if you are the assigned user of the learning assignment
 func GetLearningAssignmentStep(
 	ctx context.Context,
 	c *client.Client,
@@ -122,6 +128,8 @@ type GetLearningAssignmentsOptions struct {
 }
 
 // GetLearningAssignments: List of Learning module Assignments
+//
+// Either moduleId or user value is required
 func GetLearningAssignments(
 	ctx context.Context,
 	c *client.Client,
@@ -596,6 +604,8 @@ func PatchLearningAssignmentReschedule(
 }
 
 // PatchLearningAssignmentStep: Update Learning Assignment Step
+//
+// Permission not required if you are the assigned user of the learning assignment
 func PatchLearningAssignmentStep(
 	ctx context.Context,
 	c *client.Client,
@@ -652,6 +662,8 @@ func PostLearningAssessmentsScoring(
 }
 
 // PostLearningAssignmentReassign: Reassign Learning Assignment
+//
+// This will reassign the state of the assignment to 'Assigned' and update the assignment to the latest version of the module
 func PostLearningAssignmentReassign(
 	ctx context.Context,
 	c *client.Client,
@@ -669,6 +681,8 @@ func PostLearningAssignmentReassign(
 }
 
 // PostLearningAssignmentReset: Reset Learning Assignment
+//
+// This will reset the state of the assignment to 'Assigned' and remove the version of Learning module associated with the assignment
 func PostLearningAssignmentReset(
 	ctx context.Context,
 	c *client.Client,
@@ -750,6 +764,8 @@ func PostLearningAssignmentsBulkremove(
 }
 
 // PostLearningModuleJobs: Starts a specified operation on learning module
+//
+// This will initiate operation specified in the request body for a learning module
 func PostLearningModuleJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -786,6 +802,8 @@ func PostLearningModulePublish(
 }
 
 // PostLearningModules: Create a new learning module
+//
+// This will create a new unpublished learning module with the specified fields.
 func PostLearningModules(
 	ctx context.Context,
 	c *client.Client,
@@ -802,6 +820,8 @@ func PostLearningModules(
 }
 
 // PostLearningRulesQuery: Get users for learning module rule
+//
+// This will get the users who matches the given rule.
 func PostLearningRulesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -870,6 +890,8 @@ func PostLearningScorm(
 }
 
 // PutLearningModule: Update a learning module
+//
+// This will update the name, description, completion time in days and inform steps for a learning module
 func PutLearningModule(
 	ctx context.Context,
 	c *client.Client,
@@ -888,6 +910,8 @@ func PutLearningModule(
 }
 
 // PutLearningModulePreview: Update a learning module preview
+//
+// This will update a learning module preview
 func PutLearningModulePreview(
 	ctx context.Context,
 	c *client.Client,
@@ -910,6 +934,8 @@ type PutLearningModuleRuleOptions struct {
 }
 
 // PutLearningModuleRule: Update a learning module rule
+//
+// This will update a learning module rule with the specified fields.
 func PutLearningModuleRule(
 	ctx context.Context,
 	c *client.Client,

@@ -442,6 +442,8 @@ type GetAnalyticsBotflowDivisionsReportingturnsOptions struct {
 }
 
 // GetAnalyticsBotflowDivisionsReportingturns: Get Reporting Turns (division aware).
+//
+// Returns the reporting turns for the specified flow, filtered by the clients divisions and grouped by session, in reverse chronological order from the date the session was created, with the reporting turns from the most recent session appearing at the start of the list. It is expected that the client will URL encode the request URI once only. For pagination, clients should keep sending requests using the value of 'nextUri' in the response, until it's no longer present, only then have all items have been returned. The 'nextUri' value in the response is already URL encoded (so it doesn't need to be encoded again). Note: resources returned by this endpoint are not persisted indefinitely, as they are deleted after approximately, but not before, 10 days.
 func GetAnalyticsBotflowDivisionsReportingturns(
 	ctx context.Context,
 	c *client.Client,
@@ -494,6 +496,8 @@ type GetAnalyticsBotflowReportingturnsOptions struct {
 
 // GetAnalyticsBotflowReportingturns: Get Reporting Turns.
 //
+// Deprecated: Please use GET /analytics/botflows/{botFlowId}/divisions/reportingturns instead. Returns the reporting turns grouped by session, in reverse chronological order from the date the session was created, with the reporting turns from the most recent session appearing at the start of the list. It is expected that the client will URL encode the request URI once only. For pagination, clients should keep sending requests using the value of 'nextUri' in the response, until it's no longer present, only then have all items have been returned. The 'nextUri' value in the response is already URL encoded (so it doesn't need to be encoded again). Note: resources returned by this endpoint are not persisted indefinitely, as they are deleted after approximately, but not before, 10 days.
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetAnalyticsBotflowReportingturns(
 	ctx context.Context,
@@ -544,6 +548,8 @@ type GetAnalyticsBotflowSessionsOptions struct {
 }
 
 // GetAnalyticsBotflowSessions: Get Bot Flow Sessions.
+//
+// Returns the bot flow sessions in reverse chronological order from the date they were created. It is expected that the client will URL encode the request URI once only. For pagination, clients should keep sending requests using the value of 'nextUri' in the response, until it's no longer present, only then have all items have been returned. The 'nextUri' value in the response is already URL encoded (so it doesn't need to be encoded again). Note: resources returned by this endpoint are not persisted indefinitely, as they are deleted after approximately, but not before, 10 days.
 func GetAnalyticsBotflowSessions(
 	ctx context.Context,
 	c *client.Client,
@@ -2383,6 +2389,8 @@ func PostAnalyticsQueuesObservationsQuery(
 }
 
 // PostAnalyticsRatelimitsAggregatesQuery: Query for limits rate limit aggregates. Data populated when limits reach 90% of the maximum. Not a source of truth for limits hit but a best effort estimate.
+//
+// The 'max' property can be used to determine estimated rate limit value hit. See https://developer.genesys.cloud/organization/organization/limits#available-limits for limits that are trackable (Operational Events Enabled).
 func PostAnalyticsRatelimitsAggregatesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -2411,6 +2419,8 @@ func PostAnalyticsReportingDashboardsUsersBulkRemove(
 }
 
 // PostAnalyticsReportingExports: Generate a view export request
+//
+// This API creates a reporting export but the desired way to export analytics data is to use the analytics query APIs instead
 func PostAnalyticsReportingExports(
 	ctx context.Context,
 	c *client.Client,

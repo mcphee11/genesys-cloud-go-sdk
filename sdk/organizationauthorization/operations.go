@@ -190,6 +190,8 @@ func GetOrgauthorizationTrustee(
 }
 
 // GetOrgauthorizationTrusteeClonedusers: The list of cloned users from the trustee organization (i.e. users with a native user record).
+//
+// There can be no more than 5 cloned users per organization, so results are represented as simple list and not paged
 func GetOrgauthorizationTrusteeClonedusers(
 	ctx context.Context,
 	c *client.Client,

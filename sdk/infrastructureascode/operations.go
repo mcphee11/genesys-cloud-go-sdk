@@ -14,6 +14,8 @@ type GetInfrastructureascodeAcceleratorOptions struct {
 }
 
 // GetInfrastructureascodeAccelerator: Get information about an accelerator
+//
+// Get the complete metadata specification for an accelerator, including requirements and parameters.
 func GetInfrastructureascodeAccelerator(
 	ctx context.Context,
 	c *client.Client,
@@ -50,6 +52,8 @@ type GetInfrastructureascodeAcceleratorsOptions struct {
 }
 
 // GetInfrastructureascodeAccelerators: Get a list of available accelerators
+//
+// Search for accelerators that can be run.
 func GetInfrastructureascodeAccelerators(
 	ctx context.Context,
 	c *client.Client,
@@ -102,6 +106,8 @@ type GetInfrastructureascodeJobOptions struct {
 }
 
 // GetInfrastructureascodeJob: Get job status and results
+//
+// Get the execution status of a submitted job, optionally including results and error details.
 func GetInfrastructureascodeJob(
 	ctx context.Context,
 	c *client.Client,
@@ -135,6 +141,8 @@ type GetInfrastructureascodeJobsOptions struct {
 }
 
 // GetInfrastructureascodeJobs: Get job history
+//
+// Get a history of submitted jobs, optionally including error messages.
 func GetInfrastructureascodeJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -174,6 +182,8 @@ func GetInfrastructureascodeJobs(
 }
 
 // PostInfrastructureascodeJobs: Create a Job
+//
+// Create and submit a job for remote execution or see job planning results.
 func PostInfrastructureascodeJobs(
 	ctx context.Context,
 	c *client.Client,

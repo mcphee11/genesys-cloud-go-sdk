@@ -78,6 +78,8 @@ func DeleteBusinessrulesDecisiontableVersion(
 }
 
 // DeleteBusinessrulesDecisiontableVersionRow: Delete a decision table row
+//
+// Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func DeleteBusinessrulesDecisiontableVersionRow(
 	ctx context.Context,
 	c *client.Client,
@@ -564,6 +566,8 @@ func GetBusinessrulesSchemasCoretypes(
 }
 
 // PatchBusinessrulesDecisiontable: Update a decision table
+//
+// Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PatchBusinessrulesDecisiontable(
 	ctx context.Context,
 	c *client.Client,
@@ -582,6 +586,8 @@ func PatchBusinessrulesDecisiontable(
 }
 
 // PatchBusinessrulesDecisiontableImport: Update decision table row import job
+//
+// Cancels an in-progress import job by supplying a status of Cancelled. Cancellation is idempotent: cancelling a job that is already Cancelled returns 200 with the cancelled job. Cancelling a job that is still Uploading or Processing returns 200. A job that has already finished (Complete or Failed) can no longer be cancelled.
 func PatchBusinessrulesDecisiontableImport(
 	ctx context.Context,
 	c *client.Client,
@@ -622,6 +628,8 @@ func PatchBusinessrulesDecisiontableVersion(
 }
 
 // PostBusinessrulesDecisiontableExecute: Execute a published decision table
+//
+// Example request payload: {"inputs":{"schemaPropertykey1":"inputValue1","schemaPropertykey2":"inputValue2"}}
 func PostBusinessrulesDecisiontableExecute(
 	ctx context.Context,
 	c *client.Client,
@@ -696,6 +704,8 @@ func PostBusinessrulesDecisiontableVersionCopy(
 }
 
 // PostBusinessrulesDecisiontableVersionExecute: Execute a decision table version
+//
+// Example request payload: {"inputs":{"schemaPropertykey1":"inputValue1","schemaPropertykey2":"inputValue2"}}
 func PostBusinessrulesDecisiontableVersionExecute(
 	ctx context.Context,
 	c *client.Client,
@@ -736,6 +746,8 @@ func PostBusinessrulesDecisiontableVersionRollback(
 }
 
 // PostBusinessrulesDecisiontableVersionRows: Create a decision table row
+//
+// Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontableVersionRows(
 	ctx context.Context,
 	c *client.Client,
@@ -756,6 +768,8 @@ func PostBusinessrulesDecisiontableVersionRows(
 }
 
 // PostBusinessrulesDecisiontableVersionRowsBulkAdd: Bulk add decision table rows
+//
+// Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontableVersionRowsBulkAdd(
 	ctx context.Context,
 	c *client.Client,
@@ -776,6 +790,8 @@ func PostBusinessrulesDecisiontableVersionRowsBulkAdd(
 }
 
 // PostBusinessrulesDecisiontableVersionRowsBulkRemove: Bulk delete decision table rows
+//
+// Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontableVersionRowsBulkRemove(
 	ctx context.Context,
 	c *client.Client,
@@ -792,6 +808,8 @@ func PostBusinessrulesDecisiontableVersionRowsBulkRemove(
 }
 
 // PostBusinessrulesDecisiontableVersionRowsBulkUpdate: Bulk update decision table rows
+//
+// Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontableVersionRowsBulkUpdate(
 	ctx context.Context,
 	c *client.Client,
@@ -903,6 +921,8 @@ func PostBusinessrulesDecisiontableVersions(
 }
 
 // PostBusinessrulesDecisiontables: Create a decision table
+//
+// Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PostBusinessrulesDecisiontables(
 	ctx context.Context,
 	c *client.Client,
@@ -954,6 +974,8 @@ func PutBusinessrulesDecisiontableVersionPublish(
 }
 
 // PutBusinessrulesDecisiontableVersionRow: Full update a decision table row
+//
+// Required permissions depend on table content: if the table or row contains queue references, routing:queue:view is required in each queue's division. Future platform objects will require their associated permissions in the relevant divisions when the table or row contains references to them.
 func PutBusinessrulesDecisiontableVersionRow(
 	ctx context.Context,
 	c *client.Client,

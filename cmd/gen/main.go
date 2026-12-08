@@ -1191,6 +1191,7 @@ import (
 )
 
 {{ range .Endpoints }}
+{{- $ep := . }}
 {{- if .OptionsType }}
 type {{ .OptionsType }} struct {
 {{- range .OptionFields }}
@@ -1201,7 +1202,7 @@ type {{ .OptionsType }} struct {
 {{- if .DocLines }}
 {{- range $i, $line := .DocLines }}
 {{- if eq $i 0 }}
-// {{ $.FuncName }}: {{ $line }}
+// {{ $ep.FuncName }}: {{ $line }}
 {{- else if eq $line "" }}
 //
 {{- else }}

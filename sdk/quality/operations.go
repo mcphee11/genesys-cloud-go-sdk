@@ -135,6 +135,8 @@ type GetQualityAgentsActivityOptions struct {
 }
 
 // GetQualityAgentsActivity: Gets a list of Agent Activities
+//
+// Each item on the list shows one agent's evaluation activity comprised of the number of evaluations and the highest, average, and lowest standard and critical scores, as well as a sub list showing the number and average score of evaluations for each evaluator for that agent.  evaluatorUserId, startTime, and endTime are all filtering criteria. If specified, the only evaluations used to compile the agent activity response will be ones that match the filtering criteria. agentUserId, name, group, and agentTeamId are all agent selection criteria. criteria.  If one or more agent selection criteria are specified, then the returned activity will include users that match the criteria even if those users did not have any agent activity or evaluations that do not match any filtering criteria.  If no agent selection criteria are specified but an evaluatorUserId is, then the returned activity will be only for those agents that had evaluations where the evaluator is the evaluatorUserId.  If no agent selection criteria are specified and no evaluatorUserId is specified, then the returned activity will be for all users
 func GetQualityAgentsActivity(
 	ctx context.Context,
 	c *client.Client,
@@ -245,6 +247,8 @@ type GetQualityCalibrationsOptions struct {
 }
 
 // GetQualityCalibrations: Get the list of calibrations
+//
+// NOTE: The count for total and pageCount might not be accurate when querying for a large number of calibrations. nextUri, if present, will indicate that there are more calibrations to fetch.
 func GetQualityCalibrations(
 	ctx context.Context,
 	c *client.Client,
@@ -419,6 +423,8 @@ type GetQualityEvaluationsQueryOptions struct {
 }
 
 // GetQualityEvaluationsQuery: Queries Evaluations and returns a paged list
+//
+// Query params must include one of conversationId, evaluatorUserId, agentUserId or assigneeUserId. When querying by agentUserId (and not conversationId or evaluatorUserId), the results are sorted by release date. Evaluations set to 'Never Release' are omitted in this case. When querying by evaluatorUserId or conversationId (including when combined with agentUserId), the results are sorted by assigned date. NOTE: The count for total and pageCount might not be accurate when querying for a large number of evaluations. nextUri, if present, will indicate that there are more evaluations to fetch. The evaluation entities contained in the response might only contain a subset of all the properties listed below. It is often because a given property's value has not yet been populated or is not applicable in the current state of the evaluation. It might also be because the missing property in the response was not requested by the user.
 func GetQualityEvaluationsQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -753,6 +759,9 @@ type GetQualityFormsEvaluationsOptions struct {
 }
 
 // GetQualityFormsEvaluations: Get the list of evaluation forms
+//
+// By default, "published" field is always returned as false for all evaluation forms. If you set "expand=publishHistory", then you will be able to get published versions for each corresponding evaluation form.
+// In addition, "questionGroups", the detailed information about evaluation form, is not returned. We will enhance this field in a future release.
 func GetQualityFormsEvaluations(
 	ctx context.Context,
 	c *client.Client,
@@ -1501,6 +1510,22 @@ func PostQualityEvaluationsScoring(
 }
 
 // PostQualityEvaluationsSearch: Search evaluations based along specified criteria
+//
+// Search Rules:
+// 1. Time Range
+// - Time Range: Max 3 months (required)
+// 2. Question Group Level Query: Use at least one field containing 'questionGroup' in name + exactly one questionGroupId
+// 3. Question Level Query: Use at least one field containing 'question' in name + exactly one questionId
+// 4. Mixed Queries: questionId alone is sufficient
+// 5. Search Logic:
+// - Multiple criteria: AND operation
+// - Multiple values per criterion: OR operation
+// EXAMPLE: (agentId₁ OR agentId₂) AND (evaluatorId₁ OR evaluatorId₂)
+// 5. Aggregations:
+// - Omit or set pageSize = 0
+// - Choose: multiple aggregations OR single aggregation with multiple sub-aggregations
+// - To aggregate against question fields, one must query by either a questionId OR a single top level TERM questionId aggregation AND query by a single formID or questionGroupId, or list of questionIds
+// - To aggregate against question group fields, one must query either a questionId/questionGroupId OR a single top level TERM questionGroupId aggregation AND query by a single formID or list of questionGroupIds
 func PostQualityEvaluationsSearch(
 	ctx context.Context,
 	c *client.Client,
@@ -1567,6 +1592,8 @@ func PostQualityFormsSurveys(
 }
 
 // PostQualityProgramAgentscoringrules: Create an Agent Scoring Rule
+//
+// Creates a new Agent Scoring Rule for AI-powered automated evaluation of agent interactions. The rule defines how interactions should be selected and evaluated using the specified evaluation form.
 func PostQualityProgramAgentscoringrules(
 	ctx context.Context,
 	c *client.Client,
@@ -1689,6 +1716,8 @@ type PutQualityConversationEvaluationOptions struct {
 }
 
 // PutQualityConversationEvaluation: Update an evaluation
+//
+// The quality:evaluation:edit permission allows modification of most fields, while the quality:evaluation:editScore permission allows an evaluator to change just the question scores, and the quality:evaluation:editAgentSignoff permission allows an agent to change the agent comments and sign off on the evaluation. authorizedActions is not returned for this PUT request, and is only returned for GET requests to this endpoint.
 func PutQualityConversationEvaluation(
 	ctx context.Context,
 	c *client.Client,

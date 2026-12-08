@@ -71,7 +71,9 @@ func DeleteJourneyExternaleventsSchema(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
-// DeleteJourneyOutcomesPredictor: Delete an outcome predictor.
+// DeleteJourneyOutcomesPredictor: Deprecated. Delete an outcome predictor.
+//
+// Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func DeleteJourneyOutcomesPredictor(
@@ -100,6 +102,8 @@ func DeleteJourneySegment(
 }
 
 // DeleteJourneyView: Delete a Journey View by ID
+//
+// deletes all versions
 func DeleteJourneyView(
 	ctx context.Context,
 	c *client.Client,
@@ -203,7 +207,9 @@ func GetJourneyActionmaps(
 	return out, nil
 }
 
-// GetJourneyActionmapsEstimatesJob: Get status of job.
+// GetJourneyActionmapsEstimatesJob: Deprecated. Get status of job.
+//
+// Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyActionmapsEstimatesJob(
@@ -222,7 +228,9 @@ func GetJourneyActionmapsEstimatesJob(
 	return out, nil
 }
 
-// GetJourneyActionmapsEstimatesJobResults: Get estimates from completed job.
+// GetJourneyActionmapsEstimatesJobResults: Deprecated. Get estimates from completed job.
+//
+// Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyActionmapsEstimatesJobResults(
@@ -241,7 +249,9 @@ func GetJourneyActionmapsEstimatesJobResults(
 	return out, nil
 }
 
-// GetJourneyActiontarget: Retrieve a single action target.
+// GetJourneyActiontarget: Deprecated. Retrieve a single action target.
+//
+// ACD Chat v2.0 in Genesys Predictive Engagement is deprecated and being removed. See https://community.genesys.com/discussion/deprecation-acd-chat-v20-support-in-genesys-predictive-engagement
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyActiontarget(
@@ -265,7 +275,9 @@ type GetJourneyActiontargetsOptions struct {
 	PageSize   *int
 }
 
-// GetJourneyActiontargets: Retrieve all action targets.
+// GetJourneyActiontargets: Deprecated. Retrieve all action targets.
+//
+// ACD Chat v2.0 in Genesys Predictive Engagement is deprecated and being removed. See https://community.genesys.com/discussion/deprecation-acd-chat-v20-support-in-genesys-predictive-engagement
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyActiontargets(
@@ -565,7 +577,9 @@ func GetJourneyExternaleventsSchemasLimits(
 	return out, nil
 }
 
-// GetJourneyOutcomesPredictor: Retrieve a single outcome predictor.
+// GetJourneyOutcomesPredictor: Deprecated. Retrieve a single outcome predictor.
+//
+// Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyOutcomesPredictor(
@@ -584,7 +598,9 @@ func GetJourneyOutcomesPredictor(
 	return out, nil
 }
 
-// GetJourneyOutcomesPredictors: Retrieve all outcome predictors.
+// GetJourneyOutcomesPredictors: Deprecated. Retrieve all outcome predictors.
+//
+// Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneyOutcomesPredictors(
@@ -729,7 +745,9 @@ func GetJourneySessionEvents(
 	return out, nil
 }
 
-// GetJourneySessionOutcomescores: Retrieve latest outcome score associated with a session for all outcomes.
+// GetJourneySessionOutcomescores: Deprecated. Retrieve latest outcome score associated with a session for all outcomes.
+//
+// Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetJourneySessionOutcomescores(
@@ -749,6 +767,8 @@ func GetJourneySessionOutcomescores(
 }
 
 // GetJourneyView: Get a Journey View by ID
+//
+// returns the latest version
 func GetJourneyView(
 	ctx context.Context,
 	c *client.Client,
@@ -802,6 +822,8 @@ func GetJourneyViewVersion(
 }
 
 // GetJourneyViewVersionChart: Get a Chart by ID
+//
+// returns the latest version
 func GetJourneyViewVersionChart(
 	ctx context.Context,
 	c *client.Client,
@@ -1289,7 +1311,9 @@ func PostJourneyActionmaps(
 	return out, nil
 }
 
-// PostJourneyActionmapsEstimatesJobs: Query for estimates
+// PostJourneyActionmapsEstimatesJobs: Deprecated. Query for estimates
+//
+// Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostJourneyActionmapsEstimatesJobs(
@@ -1439,7 +1463,9 @@ func PostJourneyFlowsPathsQuery(
 	return out, nil
 }
 
-// PostJourneyOutcomesPredictors: Create an outcome predictor.
+// PostJourneyOutcomesPredictors: Deprecated. Create an outcome predictor.
+//
+// Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostJourneyOutcomesPredictors(
@@ -1511,6 +1537,8 @@ func PostJourneyViewVersionJobs(
 }
 
 // PostJourneyViewVersions: Update a Journey View by ID
+//
+// creates a new version
 func PostJourneyViewVersions(
 	ctx context.Context,
 	c *client.Client,
@@ -1545,6 +1573,8 @@ func PostJourneyViews(
 }
 
 // PostJourneyViewsEncodingsValidate: Validate whether an encoding exist for a label/value combination.
+//
+// True indicates a valid encoding
 func PostJourneyViewsEncodingsValidate(
 	ctx context.Context,
 	c *client.Client,
@@ -1597,6 +1627,8 @@ func PutJourneyViewSchedules(
 }
 
 // PutJourneyViewVersion: Update a Journey View by ID and version
+//
+// does not create a new version
 func PutJourneyViewVersion(
 	ctx context.Context,
 	c *client.Client,

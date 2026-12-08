@@ -927,6 +927,8 @@ func GetGamificationMetricdefinition(
 }
 
 // GetGamificationMetricdefinitions: All metric definitions
+//
+// Retrieves the metric definitions and their corresponding default objectives used to create a gamified metric
 func GetGamificationMetricdefinitions(
 	ctx context.Context,
 	c *client.Client,

@@ -33,6 +33,8 @@ func DeleteContentmanagementDocument(
 }
 
 // DeleteContentmanagementShare: Deletes an existing share.
+//
+// This revokes sharing rights specified in the share record
 func DeleteContentmanagementShare(
 	ctx context.Context,
 	c *client.Client,
@@ -97,6 +99,8 @@ func DeleteContentmanagementWorkspaceMember(
 }
 
 // DeleteContentmanagementWorkspaceTagvalue: Delete workspace tag
+//
+// Delete a tag from a workspace. Will remove this tag from all documents.
 func DeleteContentmanagementWorkspaceTagvalue(
 	ctx context.Context,
 	c *client.Client,
@@ -339,6 +343,8 @@ type GetContentmanagementSharedSharedIdOptions struct {
 }
 
 // GetContentmanagementSharedSharedId: Get shared documents. Securely download a shared document.
+//
+// This method requires the download sharing URI obtained in the get document response (downloadSharingUri). Documents may be shared between users in the same workspace. Documents may also be shared between any user by creating a content management share.
 func GetContentmanagementSharedSharedId(
 	ctx context.Context,
 	c *client.Client,
@@ -375,6 +381,8 @@ type GetContentmanagementSharesOptions struct {
 }
 
 // GetContentmanagementShares: Gets a list of shares.  You must specify at least one filter (e.g. entityId).
+//
+// Failing to specify a filter will return 400.
 func GetContentmanagementShares(
 	ctx context.Context,
 	c *client.Client,
@@ -689,6 +697,8 @@ type GetContentmanagementWorkspacesOptions struct {
 }
 
 // GetContentmanagementWorkspaces: Get a list of workspaces.
+//
+// Specifying 'content' access will return all workspaces the user has document access to, while 'admin' access will return all group workspaces the user has administrative rights to.
 func GetContentmanagementWorkspaces(
 	ctx context.Context,
 	c *client.Client,

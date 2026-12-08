@@ -1011,6 +1011,8 @@ func PostCasemanagementCaseplans(
 }
 
 // PostCasemanagementCaseplansQuery: Query for Caseplans.
+//
+// This endpoint supports two filtering modes. The recommended approach uses 'filters' (generic filter model) and 'attributes' (field projection). During the migration period, the legacy fields 'name', 'nameSearchType', and 'divisionIds' remain available as an alternative.
 func PostCasemanagementCaseplansQuery(
 	ctx context.Context,
 	c *client.Client,

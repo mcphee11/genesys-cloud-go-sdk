@@ -840,6 +840,8 @@ type GetIntegrationsCredentialsOptions struct {
 
 // GetIntegrationsCredentials: List multiple sets of credentials
 //
+// This endpoint is deprecated. Please see the Listing API (GET /api/v2/integrations/credentials/listing)
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetIntegrationsCredentials(
 	ctx context.Context,
@@ -1320,6 +1322,8 @@ type GetIntegrationsSpeechNuanceNuanceIntegrationIdBotsOptions struct {
 }
 
 // GetIntegrationsSpeechNuanceNuanceIntegrationIdBots: Get a list of Nuance bots available in the specified Integration
+//
+// If the 'onlyRegisteredBots' param is set, the returned data will only include the Nuance bots which have configured client secrets within the Integration,  otherwise all of the Nuance bots available to the Integration's configured discovery credentials are returned.
 func GetIntegrationsSpeechNuanceNuanceIntegrationIdBots(
 	ctx context.Context,
 	c *client.Client,
@@ -1653,6 +1657,8 @@ func GetIntegrationsTypes(
 }
 
 // GetIntegrationsUnifiedcommunicationsClientapp: UC integration client application configuration.
+//
+// This endpoint returns basic UI configuration data for the specified Unified Communications integration client application.
 func GetIntegrationsUnifiedcommunicationsClientapp(
 	ctx context.Context,
 	c *client.Client,
@@ -1679,6 +1685,8 @@ type GetIntegrationsUnifiedcommunicationsClientappsOptions struct {
 }
 
 // GetIntegrationsUnifiedcommunicationsClientapps: List UC integration client application configurations.
+//
+// This endpoint returns basic UI configuration data for all Unified Communications integrations client applications enabled.
 func GetIntegrationsUnifiedcommunicationsClientapps(
 	ctx context.Context,
 	c *client.Client,
@@ -2234,6 +2242,8 @@ func PutIntegrationsSpeechTtsSettings(
 }
 
 // PutIntegrationsUnifiedcommunicationThirdpartypresences: Bulk integration presence ingestion
+//
+// This endpoint accepts bulk presence updates from a 3rd-party presence integration and maps the 3rd-party user to a Genesys Cloud user via the matching email address. The 3rd-party presence value will be mapped to a Genesys Cloud organization presence definition value.
 func PutIntegrationsUnifiedcommunicationThirdpartypresences(
 	ctx context.Context,
 	c *client.Client,

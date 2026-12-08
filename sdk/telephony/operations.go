@@ -249,6 +249,8 @@ func GetTelephonySettings(
 }
 
 // GetTelephonySipmessagesConversation: Get a SIP message.
+//
+// Get the raw form of the SIP message
 func GetTelephonySipmessagesConversation(
 	ctx context.Context,
 	c *client.Client,
@@ -270,6 +272,8 @@ type GetTelephonySipmessagesConversationHeadersOptions struct {
 }
 
 // GetTelephonySipmessagesConversationHeaders: Get SIP headers.
+//
+// Get parsed SIP headers. Returns specific headers if key query parameters are added.
 func GetTelephonySipmessagesConversationHeaders(
 	ctx context.Context,
 	c *client.Client,
@@ -301,7 +305,7 @@ type GetTelephonySiptracesOptions struct {
 	ConversationId *string
 }
 
-// GetTelephonySiptraces: Fetch SIP metadata
+// GetTelephonySiptraces: Fetch SIP metadata that matches a given parameter. If exactMatch is passed as a parameter only sip records that have exactly that value will be returned. For example, some records contain conversationId but not all relevant records for that call may contain the conversationId so only a partial view of the call will be reflected
 func GetTelephonySiptraces(
 	ctx context.Context,
 	c *client.Client,

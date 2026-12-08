@@ -182,6 +182,8 @@ func DeleteConversationsMessagingIntegrationsInstagramIntegrationId(
 }
 
 // DeleteConversationsMessagingIntegrationsOpenIntegrationId: Delete an Open messaging integration
+//
+// See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func DeleteConversationsMessagingIntegrationsOpenIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -238,6 +240,8 @@ func DeleteConversationsMessagingSetting(
 }
 
 // DeleteConversationsMessagingSettingsDefault: Delete the organization's default setting, a global default will be applied to integrations without settings
+//
+// When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be assigned to it.
 func DeleteConversationsMessagingSettingsDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -869,6 +873,8 @@ func GetConversationsCallbackParticipantWrapupcodes(
 }
 
 // GetConversationsCallbacks: Get the logged-in user's active conversations and their Callback participants state.
+//
+// This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include Callbacks?  - Is the user directly participating in a Callback within that conversation?
 func GetConversationsCallbacks(
 	ctx context.Context,
 	c *client.Client,
@@ -884,6 +890,8 @@ func GetConversationsCallbacks(
 }
 
 // GetConversationsCalls: Get the logged-in user's active conversations and their Call participants state.
+//
+// This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include Calls?  - Is the user directly participating in a Call within that conversation?
 func GetConversationsCalls(
 	ctx context.Context,
 	c *client.Client,
@@ -975,6 +983,8 @@ type GetConversationsCobrowsesessionParticipantCommunicationWrapupOptions struct
 
 // GetConversationsCobrowsesessionParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
 //
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetConversationsCobrowsesessionParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -1008,6 +1018,8 @@ type GetConversationsCobrowsesessionParticipantWrapupOptions struct {
 
 // GetConversationsCobrowsesessionParticipantWrapup: Get the wrap-up for this conversation participant.
 //
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetConversationsCobrowsesessionParticipantWrapup(
 	ctx context.Context,
@@ -1034,6 +1046,8 @@ func GetConversationsCobrowsesessionParticipantWrapup(
 }
 
 // GetConversationsCobrowsesessionParticipantWrapupcodes: Get list of wrapup codes for this conversation participant
+//
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetConversationsCobrowsesessionParticipantWrapupcodes(
@@ -1361,6 +1375,8 @@ func GetConversationsEmailSettings(
 }
 
 // GetConversationsEmails: Get the logged-in user's active conversations and their Email participants state.
+//
+// This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include Emails?  - Is the user directly participating in an Email within that conversation?
 func GetConversationsEmails(
 	ctx context.Context,
 	c *client.Client,
@@ -1393,6 +1409,8 @@ func GetConversationsInternalmessage(
 }
 
 // GetConversationsInternalmessages: Get the logged-in user's active conversations and their InternalMessage participants state.
+//
+// This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include InternalMessages?  - Is the user directly participating in an InternalMessage within that conversation?
 func GetConversationsInternalmessages(
 	ctx context.Context,
 	c *client.Client,
@@ -1494,6 +1512,8 @@ func GetConversationsMessageCommunicationMessagesMedia(
 }
 
 // GetConversationsMessageCommunicationMessagesMediaMediaId: Get media
+//
+// See https://developer.genesys.cloud/commdigital/digital/messagemediaupload/ for example usage.
 func GetConversationsMessageCommunicationMessagesMediaMediaId(
 	ctx context.Context,
 	c *client.Client,
@@ -1630,6 +1650,8 @@ func GetConversationsMessageParticipantWrapupcodes(
 }
 
 // GetConversationsMessages: Get the logged-in user's active conversations and their Message participants state.
+//
+// This endpoint answers three questions:- Is the user involved in any active conversation? - Does that active conversation include Messages?  - Is the user directly participating in a Message within that conversation?
 func GetConversationsMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -2099,6 +2121,8 @@ type GetConversationsMessagingIntegrationsOpenOptions struct {
 }
 
 // GetConversationsMessagingIntegrationsOpen: Get a list of Open messaging integrations
+//
+// See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func GetConversationsMessagingIntegrationsOpen(
 	ctx context.Context,
 	c *client.Client,
@@ -2136,6 +2160,8 @@ type GetConversationsMessagingIntegrationsOpenIntegrationIdOptions struct {
 }
 
 // GetConversationsMessagingIntegrationsOpenIntegrationId: Get an Open messaging integration
+//
+// See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func GetConversationsMessagingIntegrationsOpenIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -2389,6 +2415,8 @@ func GetConversationsMessagingSettings(
 }
 
 // GetConversationsMessagingSettingsDefault: Get the organization's default settings that will be used as the default when creating an integration.
+//
+// When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be assigned to it.
 func GetConversationsMessagingSettingsDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -2433,6 +2461,8 @@ func GetConversationsMessagingSupportedcontent(
 }
 
 // GetConversationsMessagingSupportedcontentDefault: Get the organization's default supported content profile that will be used as the default when creating an integration.
+//
+// When an integration is created a supported content ID may be assigned to it. If the supported content ID is not supplied, the default supported content profile will be assigned to it.
 func GetConversationsMessagingSupportedcontentDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -2465,6 +2495,8 @@ func GetConversationsMessagingSupportedcontentSupportedContentId(
 }
 
 // GetConversationsMessagingThreadingtimeline: Get conversation threading window timeline for each messaging type
+//
+// Conversation messaging threading timeline is a setting defined for each messenger type in your organization. This setting will dictate whether a new message is added to the most recent existing conversation, or creates a new Conversation. If the existing Conversation is still in a connected state the threading timeline setting will never play a role. After the conversation is disconnected, if an inbound message is received or an outbound message is sent after the setting for threading timeline expires, a new conversation is created.
 func GetConversationsMessagingThreadingtimeline(
 	ctx context.Context,
 	c *client.Client,
@@ -2516,6 +2548,8 @@ type GetConversationsScreenshareParticipantCommunicationWrapupOptions struct {
 }
 
 // GetConversationsScreenshareParticipantCommunicationWrapup: Get the wrap-up for this conversation communication.
+//
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetConversationsScreenshareParticipantCommunicationWrapup(
@@ -2671,6 +2705,8 @@ func PatchConversationCustomattributesBulk(
 }
 
 // PatchConversationParticipant: Update a participant.
+//
+// Update conversation participant.
 func PatchConversationParticipant(
 	ctx context.Context,
 	c *client.Client,
@@ -3066,6 +3102,8 @@ func PatchConversationsCallbacks(
 
 // PatchConversationsCobrowsesession: Update a conversation by disconnecting all of the participants
 //
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchConversationsCobrowsesession(
 	ctx context.Context,
@@ -3086,6 +3124,8 @@ func PatchConversationsCobrowsesession(
 
 // PatchConversationsCobrowsesessionParticipant: Update conversation participant
 //
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchConversationsCobrowsesessionParticipant(
 	ctx context.Context,
@@ -3103,6 +3143,8 @@ func PatchConversationsCobrowsesessionParticipant(
 }
 
 // PatchConversationsCobrowsesessionParticipantAttributes: Update the attributes on a conversation participant.
+//
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchConversationsCobrowsesessionParticipantAttributes(
@@ -3125,6 +3167,8 @@ func PatchConversationsCobrowsesessionParticipantAttributes(
 }
 
 // PatchConversationsCobrowsesessionParticipantCommunication: Update conversation participant's communication by disconnecting it.
+//
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PatchConversationsCobrowsesessionParticipantCommunication(
@@ -3167,6 +3211,8 @@ func PatchConversationsEmail(
 }
 
 // PatchConversationsEmailDraft: Update email draft headers or include message history
+//
+// Update email draft recipients (To, CC, BCC), subject, or custom override headers and include message history in the draft. Supports both user context and non-user context (OAuth client credentials). With user context: all operations are supported and the user must be an active participant on the conversation. Without user context: historyIncluded cannot be used.
 func PatchConversationsEmailDraft(
 	ctx context.Context,
 	c *client.Client,
@@ -3437,6 +3483,8 @@ func PatchConversationsMessagingIntegrationsInstagramIntegrationId(
 }
 
 // PatchConversationsMessagingIntegrationsOpenIntegrationId: Update an Open messaging integration
+//
+// See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func PatchConversationsMessagingIntegrationsOpenIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -3473,6 +3521,8 @@ func PatchConversationsMessagingIntegrationsTwitterIntegrationId(
 }
 
 // PatchConversationsMessagingIntegrationsWhatsappEmbeddedsignupIntegrationId: Activate a WhatsApp messaging integration created using the WhatsApp embedded signup flow
+//
+// Supply the two-step verification PIN. Embedded Signup v2: phoneNumber (E.164 from availablePhoneNumbers) and pin. Embedded Signup v4: pin and name are required; the name replaces the temporary name the backend assigned at creation with the desired integration name. Poll GET until status is Active.
 func PatchConversationsMessagingIntegrationsWhatsappEmbeddedsignupIntegrationId(
 	ctx context.Context,
 	c *client.Client,
@@ -3691,6 +3741,8 @@ func PostConversationCommunicationAgentchecklistsFinalize(
 }
 
 // PostConversationCommunicationInternalmessages: Send internal message
+//
+// Send a new internal message for an existing communication.
 func PostConversationCommunicationInternalmessages(
 	ctx context.Context,
 	c *client.Client,
@@ -3760,6 +3812,8 @@ func PostConversationParticipantDigits(
 }
 
 // PostConversationParticipantInternalmessagesUsersCommunications: Setup internal message communication with user
+//
+// The target user of the digital consultation must have the `conversation:internalMessaging:accept` permission.
 func PostConversationParticipantInternalmessagesUsersCommunications(
 	ctx context.Context,
 	c *client.Client,
@@ -3780,6 +3834,8 @@ func PostConversationParticipantInternalmessagesUsersCommunications(
 }
 
 // PostConversationParticipantReplace: Replace this participant (Deprecated)
+//
+// This endpoint is deprecated. Use one of the following endpoints instead: /transfer, /replace/agent, /replace/queue, or /replace/contact/external.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationParticipantReplace(
@@ -3830,6 +3886,8 @@ func PostConversationParticipantReplaceContactExternal(
 }
 
 // PostConversationParticipantReplaceExternal: Replace this participant with the an external contact (Deprecated)
+//
+// This endpoint is deprecated. Use /replace/contact/external endpoint instead.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationParticipantReplaceExternal(
@@ -3920,6 +3978,8 @@ func PostConversationSuggestionEngagement(
 }
 
 // PostConversationSuggestionsFeedback: Suggestion feedback.
+//
+// # Google Agent Assist offering within Genesys will no longer be supported
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationSuggestionsFeedback(
@@ -4041,6 +4101,8 @@ func PostConversationsCallParticipantCommunicationWrapup(
 
 // PostConversationsCallParticipantConsult: Initiate and update consult transfer (Deprecated)
 //
+// This endpoint is deprecated. Use one of the following endpoints instead: /voice/consult, /consult/agent, /consult/queue, or /consult/contact/external.
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsCallParticipantConsult(
 	ctx context.Context,
@@ -4102,6 +4164,8 @@ func PostConversationsCallParticipantConsultContactExternal(
 }
 
 // PostConversationsCallParticipantConsultExternal: Initiate a consult transfer to an external contact (Deprecated)
+//
+// This endpoint is deprecated. Use /consult/contact/external endpoints instead.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsCallParticipantConsultExternal(
@@ -4366,6 +4430,8 @@ func PostConversationsCallsUserUserId(
 
 // PostConversationsCobrowsesessionParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
 //
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsCobrowsesessionParticipantCommunicationWrapup(
 	ctx context.Context,
@@ -4385,6 +4451,8 @@ func PostConversationsCobrowsesessionParticipantCommunicationWrapup(
 }
 
 // PostConversationsCobrowsesessionParticipantReplace: Replace this participant with the specified user and/or address
+//
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsCobrowsesessionParticipantReplace(
@@ -4507,6 +4575,8 @@ func PostConversationsEmailMessagesDraftAttachmentsCopy(
 }
 
 // PostConversationsEmailMessagesDraftAttachmentsUploads: Create a URL to upload a message attachment file
+//
+// See https://developer.genesys.cloud/analyticsdatamanagement/uploads/upload-email-attachment-files for example usage.
 func PostConversationsEmailMessagesDraftAttachmentsUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -4559,6 +4629,8 @@ func PostConversationsEmailParticipantReplace(
 }
 
 // PostConversationsEmailReconnect: Reconnect the user to the most recently disconnected customer on a fully disconnected email conversation
+//
+// This request is not valid when using the Client Credentials OAuth grant.
 func PostConversationsEmailReconnect(
 	ctx context.Context,
 	c *client.Client,
@@ -4590,6 +4662,8 @@ func PostConversationsEmailSummaries(
 }
 
 // PostConversationsEmails: Create an email conversation
+//
+// If the direction of the request is INBOUND, this will create an external conversation with a third party provider. If the direction of the the request is OUTBOUND, this will create a conversation to send outbound emails on behalf of a queue.
 func PostConversationsEmails(
 	ctx context.Context,
 	c *client.Client,
@@ -4669,7 +4743,7 @@ func PostConversationsKeyconfigurationsValidate(
 	return out, nil
 }
 
-// PostConversationsMessageCommunicationMessages: Send message
+// PostConversationsMessageCommunicationMessages: Send message on existing conversation/communication. Only one message body field can be accepted, per request. Example: 1 textBody, 1 mediaId, or 1 messageTemplate.
 func PostConversationsMessageCommunicationMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -4690,6 +4764,8 @@ func PostConversationsMessageCommunicationMessages(
 }
 
 // PostConversationsMessageCommunicationMessagesMediaUploads: Create a URL to upload a message media file
+//
+// See https://developer.genesys.cloud/commdigital/digital/messagemediaupload/ for example usage.
 func PostConversationsMessageCommunicationMessagesMediaUploads(
 	ctx context.Context,
 	c *client.Client,
@@ -4709,7 +4785,7 @@ func PostConversationsMessageCommunicationMessagesMediaUploads(
 	return out, nil
 }
 
-// PostConversationsMessageCommunicationSocialmediaMessages: Send a social media message
+// PostConversationsMessageCommunicationSocialmediaMessages: Send a social media message on existing conversation/communication.
 func PostConversationsMessageCommunicationSocialmediaMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -4729,7 +4805,7 @@ func PostConversationsMessageCommunicationSocialmediaMessages(
 	return out, nil
 }
 
-// PostConversationsMessageCommunicationTyping: Send message typing event
+// PostConversationsMessageCommunicationTyping: Send message typing event for existing conversation/communication.
 func PostConversationsMessageCommunicationTyping(
 	ctx context.Context,
 	c *client.Client,
@@ -4746,6 +4822,8 @@ func PostConversationsMessageCommunicationTyping(
 }
 
 // PostConversationsMessageInboundOpenEvent: Send an inbound Open Event Message
+//
+// Send an inbound event message to an Open Messaging integration. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will either generate a new Conversation, or be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 func PostConversationsMessageInboundOpenEvent(
 	ctx context.Context,
 	c *client.Client,
@@ -4768,6 +4846,8 @@ type PostConversationsMessageInboundOpenMessageOptions struct {
 }
 
 // PostConversationsMessageInboundOpenMessage: Send inbound Open Message
+//
+// Send an inbound message to an Open Messaging integration. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will either generate a new Conversation, or be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 func PostConversationsMessageInboundOpenMessage(
 	ctx context.Context,
 	c *client.Client,
@@ -4792,6 +4872,8 @@ func PostConversationsMessageInboundOpenMessage(
 }
 
 // PostConversationsMessageInboundOpenReceipt: Send an inbound Open Receipt Message
+//
+// Send an inbound open Receipt to an Open Messaging integration. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will either generate a new Conversation, or be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 func PostConversationsMessageInboundOpenReceipt(
 	ctx context.Context,
 	c *client.Client,
@@ -4810,6 +4892,8 @@ func PostConversationsMessageInboundOpenReceipt(
 }
 
 // PostConversationsMessageInboundOpenStructuredResponse: Send inbound Open Response
+//
+// Send an inbound response for a structured message to an Open Messaging integration. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 func PostConversationsMessageInboundOpenStructuredResponse(
 	ctx context.Context,
 	c *client.Client,
@@ -4828,6 +4912,8 @@ func PostConversationsMessageInboundOpenStructuredResponse(
 }
 
 // PostConversationsMessageMessagesBulk: Get messages in batch
+//
+// The path parameter [conversationId] should contain the conversationId of the conversation being filtered. The body should contain the messageId(s) of messages being requested. For example: ["a3069a33b-bbb1-4703-9d68-061d9e9db96e", "55bc6be3-078c-4a49-a4e6-1e05776ed7e8"]. The max messages you can request in the body is 1,000. Best practice is to limit to only the messages you need in each request, rather than request large batches by default.
 func PostConversationsMessageMessagesBulk(
 	ctx context.Context,
 	c *client.Client,
@@ -4917,6 +5003,8 @@ func PostConversationsMessageParticipantReplace(
 }
 
 // PostConversationsMessageParticipantTakeover: The User performing this action will takeover the conversation from the participant specified.
+//
+// This operation allows a user performing the action to take over a conversation from the participant specified. The user must be monitoring the participant and must have the necessary permissions to perform the takeover action.
 func PostConversationsMessageParticipantTakeover(
 	ctx context.Context,
 	c *client.Client,
@@ -4932,6 +5020,8 @@ func PostConversationsMessageParticipantTakeover(
 }
 
 // PostConversationsMessages: Create an outbound messaging conversation.
+//
+// If there is an existing conversation between the remote address and the address associated with the queue specified in createOutboundRequest then the result of this request depends on the state of that conversation and the useExistingConversation field of createOutboundRequest. If the existing conversation is in alerting or connected state, then the request will fail. If the existing conversation is disconnected but still within the conversation window then the request will fail unless useExistingConversation is set to true.
 func PostConversationsMessages(
 	ctx context.Context,
 	c *client.Client,
@@ -4948,6 +5038,8 @@ func PostConversationsMessages(
 }
 
 // PostConversationsMessagesAgentless: Send an agentless outbound message
+//
+// Send an agentless (api participant) outbound message using a client credential grant. In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. If there is already a connected conversation between the 'fromAddress' and recipient specified, the 'useExistingActiveConversation' param can be used to barge in to the ongoing conversation.
 func PostConversationsMessagesAgentless(
 	ctx context.Context,
 	c *client.Client,
@@ -4964,6 +5056,8 @@ func PostConversationsMessagesAgentless(
 }
 
 // PostConversationsMessagesInboundOpen: Send an inbound Open Message
+//
+// [This API is deprecated. Instead, use 1. POST /api/v2/conversations/messages/{integrationId}/inbound/open/event, if you want to send an inbound Open Event Message 2. POST /api/v2/conversations/messages/{integrationId}/inbound/open/message, if you want to send an inbound Open Message 3. POST /api/v2/conversations/messages/{integrationId}/inbound/open/receipt, to send an inbound Open Receipt Message]  In order to call this endpoint you will need OAuth token generated using OAuth client credentials authorized with at least messaging scope. This will either generate a new Conversation, or be a part of an existing conversation. See https://developer.genesys.cloud/api/digital/openmessaging/ for example usage.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsMessagesInboundOpen(
@@ -5030,6 +5124,8 @@ func PostConversationsMessagingIntegrationsInstagram(
 }
 
 // PostConversationsMessagingIntegrationsOpen: Create an Open messaging integration
+//
+// See https://developer.genesys.cloud/api/digital/openmessaging/ for more information.
 func PostConversationsMessagingIntegrationsOpen(
 	ctx context.Context,
 	c *client.Client,
@@ -5063,6 +5159,8 @@ func PostConversationsMessagingIntegrationsTwitter(
 
 // PostConversationsMessagingIntegrationsWhatsapp: [This API is deprecated. Use POST /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup instead] Create a WhatsApp Integration
 //
+// [This API is deprecated. Use POST /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup instead] You must be approved by WhatsApp to use this feature. Your approved e164-formatted phone number and valid WhatsApp certificate for your number are required. Your WhatsApp certificate must have valid base64 encoding. Please paste carefully and do not add any leading or trailing spaces. Do not alter any characters. An integration must be activated within 7 days of certificate generation. If you cannot complete the addition and activation of the number within 7 days, please obtain a new certificate before creating the integration. Integrations created with an invalid number or certificate may immediately incur additional integration fees. Please carefully enter your number and certificate as described.
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsMessagingIntegrationsWhatsapp(
 	ctx context.Context,
@@ -5080,6 +5178,8 @@ func PostConversationsMessagingIntegrationsWhatsapp(
 }
 
 // PostConversationsMessagingIntegrationsWhatsappEmbeddedsignup: Create a WhatsApp Integration using the WhatsApp embedded signup flow
+//
+// Use the access token (Embedded Signup v2) or the OAuth code and session_info IDs (Embedded Signup v4) from the embedded signup flow. Creation is asynchronous; poll GET until createStatus is Completed. Embedded Signup v2: name is required; select an E.164 number from availablePhoneNumbers and pass it to PATCH. Embedded Signup v4: name is optional; activate with pin only.
 func PostConversationsMessagingIntegrationsWhatsappEmbeddedsignup(
 	ctx context.Context,
 	c *client.Client,
@@ -5144,6 +5244,8 @@ func PostConversationsParticipantsAttributesSearch(
 }
 
 // PostConversationsScreenshareParticipantCommunicationWrapup: Apply wrap-up for this conversation communication
+//
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostConversationsScreenshareParticipantCommunicationWrapup(
@@ -5380,6 +5482,8 @@ func PutConversationsCallbackRecordingstate(
 
 // PutConversationsCobrowsesessionRecordingstate: Update a conversation by setting its recording state
 //
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutConversationsCobrowsesessionRecordingstate(
 	ctx context.Context,
@@ -5597,6 +5701,8 @@ func PutConversationsMessagingIdentityresolutionIntegrationsWhatsappIntegrationI
 }
 
 // PutConversationsMessagingSettingsDefault: Set the organization's default setting that may be applied to to integrations without settings
+//
+// When an integration is created a settings ID may be assigned to it. If the settings ID is not supplied, the default settings will be assigned to it.
 func PutConversationsMessagingSettingsDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -5613,6 +5719,8 @@ func PutConversationsMessagingSettingsDefault(
 }
 
 // PutConversationsMessagingSupportedcontentDefault: Set the organization's default supported content profile that may be assigned to an integration when it is created.
+//
+// When an integration is created a supported content ID may be assigned to it. If the supported content ID is not supplied, the default supported content profile will be assigned to it.
 func PutConversationsMessagingSupportedcontentDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -5629,6 +5737,8 @@ func PutConversationsMessagingSupportedcontentDefault(
 }
 
 // PutConversationsMessagingThreadingtimeline: Update conversation threading window timeline for each messaging type
+//
+// PUT Conversation messaging threading timeline is intended to set the conversation threading settings for ALL messengerTypes. If you omit a messengerType in the request body then the setting for that messengerType will use the platform default value. The PUT replaces the existing setting(s) that were previously set for each messengerType.
 func PutConversationsMessagingThreadingtimeline(
 	ctx context.Context,
 	c *client.Client,
@@ -5645,6 +5755,8 @@ func PutConversationsMessagingThreadingtimeline(
 }
 
 // PutConversationsScreenshareRecordingstate: Update a conversation by setting its recording state
+//
+// This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-legacy-co-browse-and-screenshare/
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PutConversationsScreenshareRecordingstate(

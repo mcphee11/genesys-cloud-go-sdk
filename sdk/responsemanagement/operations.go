@@ -10,6 +10,8 @@ import (
 )
 
 // DeleteResponsemanagementLibrary: Delete an existing response library.
+//
+// This will remove any responses associated with the library.
 func DeleteResponsemanagementLibrary(
 	ctx context.Context,
 	c *client.Client,
@@ -23,6 +25,8 @@ func DeleteResponsemanagementLibrary(
 }
 
 // DeleteResponsemanagementResponse: Delete an existing response.
+//
+// This will remove the response from any libraries associated with it.
 func DeleteResponsemanagementResponse(
 	ctx context.Context,
 	c *client.Client,
@@ -452,6 +456,8 @@ func PostResponsemanagementResponsesQuery(
 }
 
 // PutResponsemanagementLibrary: Update an existing response library.
+//
+// Fields that can be updated: name. The most recent version is required for updates.
 func PutResponsemanagementLibrary(
 	ctx context.Context,
 	c *client.Client,
@@ -474,6 +480,8 @@ type PutResponsemanagementResponseOptions struct {
 }
 
 // PutResponsemanagementResponse: Update an existing response.
+//
+// Fields that can be updated: name, libraries, and texts. The most recent version is required for updates.
 func PutResponsemanagementResponse(
 	ctx context.Context,
 	c *client.Client,

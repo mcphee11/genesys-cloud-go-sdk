@@ -166,6 +166,8 @@ func GetUsersRulesSetting(
 }
 
 // PatchUsersRule: Update an existing users rule
+//
+// This will update an existing users rule with the specified fields.
 func PatchUsersRule(
 	ctx context.Context,
 	c *client.Client,
@@ -184,6 +186,8 @@ func PatchUsersRule(
 }
 
 // PostUsersRules: Create a new rule
+//
+// This will create a new rule with the specified fields.
 func PostUsersRules(
 	ctx context.Context,
 	c *client.Client,
@@ -205,6 +209,8 @@ type PostUsersRulesQueryOptions struct {
 }
 
 // PostUsersRulesQuery: Query the result of a users rule
+//
+// This will query the result of a rule.
 func PostUsersRulesQuery(
 	ctx context.Context,
 	c *client.Client,

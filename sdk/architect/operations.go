@@ -151,6 +151,8 @@ func DeleteArchitectPromptResourceAudio(
 }
 
 // DeleteArchitectPrompts: Batch-delete a list of prompts
+//
+// Multiple IDs can be specified, in which case all specified prompts will be deleted.  Asynchronous.  Notification topic: v2.architect.prompts.{promptId}
 func DeleteArchitectPrompts(
 	ctx context.Context,
 	c *client.Client,
@@ -226,6 +228,8 @@ func DeleteFlow(
 }
 
 // DeleteFlowInstancesSettingsLoglevels: Deletes a log level for a flow by flow id.
+//
+// Deletes the associated log level for a flow by flow id
 func DeleteFlowInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
@@ -239,6 +243,8 @@ func DeleteFlowInstancesSettingsLoglevels(
 }
 
 // DeleteFlows: Batch-delete a list of flows
+//
+// Multiple IDs can be specified, in which case all specified flows will be deleted.  Asynchronous.  Notification topic: v2.flows.{flowId}
 func DeleteFlows(
 	ctx context.Context,
 	c *client.Client,
@@ -264,6 +270,8 @@ type DeleteFlowsDatatableOptions struct {
 }
 
 // DeleteFlowsDatatable: deletes a specific datatable by id
+//
+// Deletes an entire datatable (including the schema and data) with a given datatableId
 func DeleteFlowsDatatable(
 	ctx context.Context,
 	c *client.Client,
@@ -283,6 +291,8 @@ func DeleteFlowsDatatable(
 }
 
 // DeleteFlowsDatatableRow: Delete a row entry
+//
+// Deletes a row with a given rowId (the value of the key field).
 func DeleteFlowsDatatableRow(
 	ctx context.Context,
 	c *client.Client,
@@ -804,6 +814,8 @@ type GetArchitectEmergencygroupsDivisionviewsOptions struct {
 }
 
 // GetArchitectEmergencygroupsDivisionviews: Get a pageable list of basic emergency group objects filterable by query parameters.
+//
+// This returns emergency groups consisting of name and division. If one or more IDs are specified, the search will fetch emergency groups that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetArchitectEmergencygroupsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -851,6 +863,8 @@ type GetArchitectGrammarOptions struct {
 }
 
 // GetArchitectGrammar: Get a grammar
+//
+// Returns a specified grammar
 func GetArchitectGrammar(
 	ctx context.Context,
 	c *client.Client,
@@ -905,6 +919,8 @@ type GetArchitectGrammarsOptions struct {
 }
 
 // GetArchitectGrammars: Get a pageable list of grammars, filtered by query parameters
+//
+// Multiple IDs can be specified, in which case all matching grammars will be returned, and no other parameters will be evaluated.
 func GetArchitectGrammars(
 	ctx context.Context,
 	c *client.Client,
@@ -1202,6 +1218,8 @@ type GetArchitectPromptResourcesOptions struct {
 }
 
 // GetArchitectPromptResources: Get a pageable list of user prompt resources
+//
+// The returned list is pageable, and query parameters can be used for filtering.
 func GetArchitectPromptResources(
 	ctx context.Context,
 	c *client.Client,
@@ -1242,6 +1260,8 @@ type GetArchitectPromptsOptions struct {
 }
 
 // GetArchitectPrompts: Get a pageable list of user prompts
+//
+// The returned list is pageable, and query parameters can be used for filtering.  Multiple names can be specified, in which case all matching prompts will be returned, and no other filters will be evaluated.
 func GetArchitectPrompts(
 	ctx context.Context,
 	c *client.Client,
@@ -2069,6 +2089,8 @@ type GetFlowsOptions struct {
 }
 
 // GetFlows: Get a pageable list of flows, filtered by query parameters
+//
+// If one or more IDs are specified, the search will fetch flows that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetFlows(
 	ctx context.Context,
 	c *client.Client,
@@ -2157,6 +2179,8 @@ type GetFlowsDatatableOptions struct {
 }
 
 // GetFlowsDatatable: Returns a specific datatable by id
+//
+// Given a datatableId returns the datatable object and schema associated with it.
 func GetFlowsDatatable(
 	ctx context.Context,
 	c *client.Client,
@@ -2179,7 +2203,7 @@ func GetFlowsDatatable(
 	return out, nil
 }
 
-// GetFlowsDatatableExportJob: Returns the state information about an export job
+// GetFlowsDatatableExportJob: Returns the state information about an export job.
 func GetFlowsDatatableExportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2198,7 +2222,7 @@ func GetFlowsDatatableExportJob(
 	return out, nil
 }
 
-// GetFlowsDatatableImportJob: Returns the state information about an import job
+// GetFlowsDatatableImportJob: Returns the state information about an import job.
 func GetFlowsDatatableImportJob(
 	ctx context.Context,
 	c *client.Client,
@@ -2253,6 +2277,8 @@ type GetFlowsDatatableRowOptions struct {
 }
 
 // GetFlowsDatatableRow: Returns a specific row for the datatable
+//
+// Given a datatableId and a rowId (the value of the key field) this will return the full row contents for that rowId.
 func GetFlowsDatatableRow(
 	ctx context.Context,
 	c *client.Client,
@@ -2285,6 +2311,8 @@ type GetFlowsDatatableRowsOptions struct {
 }
 
 // GetFlowsDatatableRows: Returns the rows for the datatable with the given id
+//
+// Returns all of the rows for the datatable with the given datatableId.  By default this will just be a truncated list returning the key for each row. Set showBrief to false to return all of the row contents.
 func GetFlowsDatatableRows(
 	ctx context.Context,
 	c *client.Client,
@@ -2327,6 +2355,8 @@ type GetFlowsDatatablesOptions struct {
 }
 
 // GetFlowsDatatables: Retrieve a list of datatables for the org
+//
+// Returns a metadata list of the datatables associated with this org, including datatableId, name and description.
 func GetFlowsDatatables(
 	ctx context.Context,
 	c *client.Client,
@@ -2372,6 +2402,8 @@ type GetFlowsDatatablesDivisionviewOptions struct {
 }
 
 // GetFlowsDatatablesDivisionview: Returns a specific datatable by id
+//
+// Given a datatableId returns the datatable object and schema associated with it.
 func GetFlowsDatatablesDivisionview(
 	ctx context.Context,
 	c *client.Client,
@@ -2405,6 +2437,8 @@ type GetFlowsDatatablesDivisionviewsOptions struct {
 }
 
 // GetFlowsDatatablesDivisionviews: Retrieve a list of datatables for the org
+//
+// Returns a metadata list of the datatables associated with this org, including datatableId, name and description.
 func GetFlowsDatatablesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2461,6 +2495,8 @@ type GetFlowsDivisionviewsOptions struct {
 }
 
 // GetFlowsDivisionviews: Get a pageable list of basic flow information objects filterable by query parameters.
+//
+// This returns a simplified version of /flow consisting of name and type. If one or more IDs are specified, the search will fetch flows that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetFlowsDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2571,6 +2607,8 @@ type GetFlowsInstanceOptions struct {
 }
 
 // GetFlowsInstance: Start a process (job) to prepare a download of a singular flow execution data instance by Id
+//
+// Returns a JobResult object that contains an ID that can be used to check status and/or download links when the process (job) is complete.
 func GetFlowsInstance(
 	ctx context.Context,
 	c *client.Client,
@@ -2615,6 +2653,8 @@ type GetFlowsInstancesQuerycapabilitiesOptions struct {
 }
 
 // GetFlowsInstancesQuerycapabilities: Retrieve a list of capabilities that the org can use to query for execution data
+//
+// Returns the queryable parameters that can be used to build a query for execution data.
 func GetFlowsInstancesQuerycapabilities(
 	ctx context.Context,
 	c *client.Client,
@@ -2657,6 +2697,8 @@ type GetFlowsInstancesSettingsLoglevelsOptions struct {
 }
 
 // GetFlowsInstancesSettingsLoglevels: Retrieve a list of LogLevels for the organization.
+//
+// Returns a paged set of LogLevels per flow id
 func GetFlowsInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
@@ -2686,6 +2728,8 @@ func GetFlowsInstancesSettingsLoglevels(
 }
 
 // GetFlowsInstancesSettingsLoglevelsCharacteristics: Gets the available flow log level characteristics for this organization.
+//
+// Log levels can be customized and this returns the set of available characteristics that can be enabled/disabled.
 func GetFlowsInstancesSettingsLoglevelsCharacteristics(
 	ctx context.Context,
 	c *client.Client,
@@ -2705,6 +2749,8 @@ type GetFlowsInstancesSettingsLoglevelsDefaultOptions struct {
 }
 
 // GetFlowsInstancesSettingsLoglevelsDefault: Returns the flow default log level.
+//
+// Returns the flow default log level which will be used if no specific flow id log level is found.
 func GetFlowsInstancesSettingsLoglevelsDefault(
 	ctx context.Context,
 	c *client.Client,
@@ -2764,6 +2810,8 @@ type GetFlowsLookupOptions struct {
 }
 
 // GetFlowsLookup: Look up flows by ID
+//
+// Returns only flows matching the specified ID(s). Returns an empty listing if no flows match the given IDs.
 func GetFlowsLookup(
 	ctx context.Context,
 	c *client.Client,
@@ -2800,6 +2848,8 @@ func GetFlowsLookup(
 }
 
 // GetFlowsMilestone: Get a flow milestone
+//
+// Returns a specified flow milestone
 func GetFlowsMilestone(
 	ctx context.Context,
 	c *client.Client,
@@ -2829,6 +2879,8 @@ type GetFlowsMilestonesOptions struct {
 }
 
 // GetFlowsMilestones: Get a pageable list of flow milestones, filtered by query parameters
+//
+// Multiple IDs can be specified, in which case all matching flow milestones will be returned, and no other parameters will be evaluated.
 func GetFlowsMilestones(
 	ctx context.Context,
 	c *client.Client,
@@ -2888,6 +2940,8 @@ type GetFlowsMilestonesDivisionviewsOptions struct {
 }
 
 // GetFlowsMilestonesDivisionviews: Get a pageable list of basic flow milestone information objects filterable by query parameters.
+//
+// This returns flow milestones consisting of name and division. If one or more IDs are specified, the search will fetch flow milestones that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetFlowsMilestonesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -2931,6 +2985,8 @@ func GetFlowsMilestonesDivisionviews(
 }
 
 // GetFlowsOutcome: Get a flow outcome
+//
+// Returns a specified flow outcome
 func GetFlowsOutcome(
 	ctx context.Context,
 	c *client.Client,
@@ -2960,6 +3016,8 @@ type GetFlowsOutcomesOptions struct {
 }
 
 // GetFlowsOutcomes: Get a pageable list of flow outcomes, filtered by query parameters
+//
+// Multiple IDs can be specified, in which case all matching flow outcomes will be returned, and no other parameters will be evaluated.
 func GetFlowsOutcomes(
 	ctx context.Context,
 	c *client.Client,
@@ -3019,6 +3077,8 @@ type GetFlowsOutcomesDivisionviewsOptions struct {
 }
 
 // GetFlowsOutcomesDivisionviews: Get a pageable list of basic flow outcome information objects filterable by query parameters.
+//
+// This returns flow outcomes consisting of name and division. If one or more IDs are specified, the search will fetch flow outcomes that match the given ID(s) and not use any additional supplied query parameters in the search.
 func GetFlowsOutcomesDivisionviews(
 	ctx context.Context,
 	c *client.Client,
@@ -3145,6 +3205,8 @@ func PatchFlowsInstancesSettingsExecutiondata(
 }
 
 // PostArchitectDependencytrackingBuild: Rebuild Dependency Tracking data for an organization
+//
+// Asynchronous.  Notification topic: v2.architect.dependencytracking.build
 func PostArchitectDependencytrackingBuild(
 	ctx context.Context,
 	c *client.Client,
@@ -3262,6 +3324,8 @@ func PostArchitectIvrs(
 }
 
 // PostArchitectPromptHistory: Generate prompt history
+//
+// Asynchronous.  Notification topic: v2.architect.prompts.{promptId}
 func PostArchitectPromptHistory(
 	ctx context.Context,
 	c *client.Client,
@@ -3345,6 +3409,8 @@ func PostArchitectSchedules(
 }
 
 // PostArchitectSystempromptHistory: Generate system prompt history
+//
+// Asynchronous.  Notification topic: v2.architect.systemprompts.{systemPromptId}
 func PostArchitectSystempromptHistory(
 	ctx context.Context,
 	c *client.Client,
@@ -3380,6 +3446,8 @@ func PostArchitectSystempromptResources(
 }
 
 // PostFlowHistory: Generate flow history
+//
+// Asynchronous.  Notification topic: v2.flows.{flowId}
 func PostFlowHistory(
 	ctx context.Context,
 	c *client.Client,
@@ -3401,6 +3469,8 @@ type PostFlowInstancesSettingsLoglevelsOptions struct {
 }
 
 // PostFlowInstancesSettingsLoglevels: Set the logLevel for a particular flow id
+//
+// Assigns a new loglevel to a flow id
 func PostFlowInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
@@ -3471,6 +3541,8 @@ func PostFlows(
 }
 
 // PostFlowsActionsCheckin: Check-in flow
+//
+// Asynchronous.  Notification topic: v2.flows.{flowId}
 func PostFlowsActionsCheckin(
 	ctx context.Context,
 	c *client.Client,
@@ -3532,6 +3604,8 @@ type PostFlowsActionsPublishOptions struct {
 }
 
 // PostFlowsActionsPublish: Publish flow
+//
+// Asynchronous.  Notification topic: v2.flows.{flowId}
 func PostFlowsActionsPublish(
 	ctx context.Context,
 	c *client.Client,
@@ -3576,6 +3650,8 @@ func PostFlowsActionsRevert(
 }
 
 // PostFlowsActionsUnlock: Unlock flow
+//
+// Allows for unlocking a flow in the case where there is no flow configuration available, and thus a check-in will not unlock the flow. The user must have Architect Admin permissions to perform this action.
 func PostFlowsActionsUnlock(
 	ctx context.Context,
 	c *client.Client,
@@ -3595,6 +3671,8 @@ func PostFlowsActionsUnlock(
 }
 
 // PostFlowsDatatableExportJobs: Begin an export process for exporting all rows from a datatable
+//
+// Create an export job for exporting rows. The caller can then poll for status of the export using the token returned in the response
 func PostFlowsDatatableExportJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -3612,6 +3690,8 @@ func PostFlowsDatatableExportJobs(
 }
 
 // PostFlowsDatatableImportCsvJobs: Begin an import process for importing rows from a CSV file into a datatable. CSV file is uploaded by performing a PUT request against the URL in the returned 'uploadURI' field. Headers for the PUT request must contain all headers contained in the returned 'uploadHeaders' field.
+//
+// Create an import job for importing rows from a CSV file. The caller can then poll for status of the import using the token returned in the response
 func PostFlowsDatatableImportCsvJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -3630,6 +3710,8 @@ func PostFlowsDatatableImportCsvJobs(
 }
 
 // PostFlowsDatatableImportJobs: Begin an import process for importing rows into a datatable. Apps should migrate to use POST /api/v2/flows/datatables/{datatableId}/import/csv/jobs instead
+//
+// Create an import job for importing rows. The caller can then poll for status of the import using the token returned in the response
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostFlowsDatatableImportJobs(
@@ -3650,6 +3732,13 @@ func PostFlowsDatatableImportJobs(
 }
 
 // PostFlowsDatatableRows: Create a new row entry for the datatable.
+//
+// Will add the passed in row entry to the datatable with the given datatableId after verifying it against the schema.  When building the request body within API Explorer, Pro mode should be used. The DataTableRow should be a json-ized' stream of key -> value pairs
+// {
+// "Field1": "XYZZY",
+// "Field2": false,
+// "KEY": "27272"
+// }
 func PostFlowsDatatableRows(
 	ctx context.Context,
 	c *client.Client,
@@ -3668,6 +3757,8 @@ func PostFlowsDatatableRows(
 }
 
 // PostFlowsDatatables: Create a new datatable with the specified json-schema definition
+//
+// This will create a new datatable with fields that match the property definitions in the JSON schema.  The schema's title field will be overridden by the name field in the DataTable object.  See also http://json-schema.org/
 func PostFlowsDatatables(
 	ctx context.Context,
 	c *client.Client,
@@ -3684,6 +3775,8 @@ func PostFlowsDatatables(
 }
 
 // PostFlowsExecutions: Launch an instance of a flow definition, for flow types that support it such as the 'workflow' type.
+//
+// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
 func PostFlowsExecutions(
 	ctx context.Context,
 	c *client.Client,
@@ -3720,6 +3813,8 @@ type PostFlowsInstancesJobsOptions struct {
 }
 
 // PostFlowsInstancesJobs: Start a process (job) that will prepare a list of execution data IDs for download.
+//
+// Returns a JobResult object that contains an ID that can be used to check status and/or download links when the process (job) is complete.
 func PostFlowsInstancesJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -3747,6 +3842,8 @@ type PostFlowsInstancesQueryOptions struct {
 }
 
 // PostFlowsInstancesQuery: Query the database of existing flow histories to look for particular flow criteria
+//
+// Returns a list of matching flow histories up to 200 max.
 func PostFlowsInstancesQuery(
 	ctx context.Context,
 	c *client.Client,
@@ -3804,6 +3901,8 @@ func PostFlowsMilestones(
 }
 
 // PostFlowsOutcomes: Create a flow outcome
+//
+// Asynchronous.  Notification topic: v2.flows.outcomes.{flowOutcomeId}
 func PostFlowsOutcomes(
 	ctx context.Context,
 	c *client.Client,
@@ -4006,6 +4105,8 @@ type PutFlowInstancesSettingsLoglevelsOptions struct {
 }
 
 // PutFlowInstancesSettingsLoglevels: Edit the logLevel for a particular flow id
+//
+// Updates the loglevel for a flow id
 func PutFlowInstancesSettingsLoglevels(
 	ctx context.Context,
 	c *client.Client,
@@ -4036,6 +4137,8 @@ type PutFlowsDatatableOptions struct {
 }
 
 // PutFlowsDatatable: Updates a specific datatable by id
+//
+// Updates a schema for a datatable with the given datatableId -updates allow only new fields to be added in the schema, no changes or removals of existing fields.
 func PutFlowsDatatable(
 	ctx context.Context,
 	c *client.Client,
@@ -4060,6 +4163,13 @@ func PutFlowsDatatable(
 }
 
 // PutFlowsDatatableRow: Update a row entry
+//
+// Updates a row with the given rowId (the value of the key field) to the new values.  When building the request body within API Explorer, Pro mode should be used. The DataTableRow should be a json-ized' stream of key -> value pairs
+// {
+// "Field1": "XYZZY",
+// "Field2": false,
+// "KEY": "27272"
+// }
 func PutFlowsDatatableRow(
 	ctx context.Context,
 	c *client.Client,
@@ -4125,7 +4235,7 @@ func PutFlowsMilestone(
 	return out, nil
 }
 
-// PutFlowsOutcome: Updates a flow outcome
+// PutFlowsOutcome: Updates a flow outcome.  Asynchronous.  Notification topic: v2.flowoutcomes.{flowoutcomeId}
 func PutFlowsOutcome(
 	ctx context.Context,
 	c *client.Client,

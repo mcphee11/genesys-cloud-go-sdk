@@ -75,6 +75,8 @@ func GetUsageClientClientIdAggregatesQueryJob(
 
 // GetUsageQueryExecutionIdResults: Get the results of a usage query
 //
+// Deprecated - use GET /api/v2/usage/aggregates/query/jobs/{jobId} instead.
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetUsageQueryExecutionIdResults(
 	ctx context.Context,
@@ -98,6 +100,8 @@ type GetUsageSimplesearchExecutionIdResultsOptions struct {
 }
 
 // GetUsageSimplesearchExecutionIdResults: Get the results of a usage search. Number of records to be returned is limited to 20,000 results.
+//
+// Deprecated - use GET /api/v2/usage/aggregates/query/jobs/{jobId} instead.
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func GetUsageSimplesearchExecutionIdResults(
@@ -126,6 +130,8 @@ func GetUsageSimplesearchExecutionIdResults(
 }
 
 // PostUsageAggregatesQueryJobs: Query your organization's public api usage.
+//
+// After calling this method, you will need to save the queryExecutionId from the response and use it in a call to the results endpoint to get the results
 func PostUsageAggregatesQueryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -142,6 +148,8 @@ func PostUsageAggregatesQueryJobs(
 }
 
 // PostUsageClientClientIdAggregatesQueryJobs: Query your client's public api usage.
+//
+// After calling this method, you will need to save the queryExecutionId from the response and use it in a call to the results endpoint to get the results
 func PostUsageClientClientIdAggregatesQueryJobs(
 	ctx context.Context,
 	c *client.Client,
@@ -161,6 +169,8 @@ func PostUsageClientClientIdAggregatesQueryJobs(
 
 // PostUsageQuery: Query organization API Usage -
 //
+// Deprecated - use POST /api/v2/usage/aggregates/query/jobs instead. After calling this method, you will then need to poll for the query results based on the returned execution Id
+//
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostUsageQuery(
 	ctx context.Context,
@@ -178,6 +188,8 @@ func PostUsageQuery(
 }
 
 // PostUsageSimplesearch: Search organization API Usage
+//
+// Deprecated - use POST /api/v2/usage/aggregates/query/jobs instead. After calling this method, you will then need to poll for the query results based on the returned execution Id. The number of records is limited to 20,000 results
 //
 // Deprecated: This endpoint is deprecated in Genesys Cloud.
 func PostUsageSimplesearch(
