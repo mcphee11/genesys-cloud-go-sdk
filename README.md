@@ -19,6 +19,7 @@ The below features are baked into the SDK and you don't need to worry about impl
 - Rate Limit handling (429 retry after x)
 - Automatic token refresh
 - Automatic MaxRetries (default 4)
+- Additional `AllPages` Function to allow the SDK to do paging and return a concat response entity
 
 ## Installing:
 
@@ -72,6 +73,18 @@ func main() {
 }
 
 ```
+### Paging:
+
+If like me you deal with endpoints where you have to handle a LOT of paging yourself and concat responses. I have made this easier with additional `AllPages` functions on endpoints that have paging, this returns all the page results into the one response object.
+
+For example with the above if there were multiple pages of users you would need to call each page. Instead all you need to do is update the `GetUsers` function to the below:
+
+```
+resp, err := users.GetUsersAllPages(ctx, c, &users.GetUsersOptions{})
+```
+
+This will then have ALL users in `resp` based on the default `State` etc of the endpoint your calling. This simple changes then handles all the paging requirements in the background.
+
 
 ## Building it yourself locally:
 
