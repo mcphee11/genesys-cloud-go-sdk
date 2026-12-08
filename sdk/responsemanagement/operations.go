@@ -477,6 +477,37 @@ func PostResponsemanagementLibrariesBulk(
 	return out, nil
 }
 
+type PostResponsemanagementLibrariesDivisionviewsQueryOptions struct {
+	PageNumber *int
+	PageSize   *int
+}
+
+// PostResponsemanagementLibrariesDivisionviewsQuery calls the POST /api/v2/responsemanagement/libraries/divisionviews/query endpoint.
+// Query libraries using criteria.
+func PostResponsemanagementLibrariesDivisionviewsQuery(
+	ctx context.Context,
+	c *client.Client,
+	body *QueryCriteriaQuery,
+	opts *PostResponsemanagementLibrariesDivisionviewsQueryOptions,
+) (*LibraryDivisionViewEntityListing, error) {
+	path := "/api/v2/responsemanagement/libraries/divisionviews/query"
+
+	query := url.Values{}
+	if opts != nil {
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+	}
+	var out *LibraryDivisionViewEntityListing
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
 type PostResponsemanagementLibrariesQueryOptions struct {
 	PageNumber *int
 	PageSize   *int

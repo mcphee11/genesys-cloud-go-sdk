@@ -23,6 +23,22 @@ func DeleteWorkforcemanagementAdherenceAdjustment(
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
+// DeleteWorkforcemanagementAgentAdherenceAdjustment calls the DELETE /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId} endpoint.
+// Delete an adherence adjustment for the requested agent
+func DeleteWorkforcemanagementAgentAdherenceAdjustment(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	adjustmentId string,
+) error {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+	path = strings.ReplaceAll(path, "{"+"adjustmentId"+"}", url.PathEscape(fmt.Sprint(adjustmentId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
 // DeleteWorkforcemanagementBusinessunit calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId} endpoint.
 // Delete business unit
 //
@@ -52,6 +68,26 @@ func DeleteWorkforcemanagementBusinessunitActivitycode(
 	path = strings.ReplaceAll(path, "{"+"activityCodeId"+"}", url.PathEscape(fmt.Sprint(activityCodeId)))
 
 	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
+// DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk calls the DELETE /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk endpoint.
+// Delete adherence adjustments in bulk for a business unit
+func DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(
+	ctx context.Context,
+	c *client.Client,
+	businessUnitId string,
+	adjustmentIds []string,
+) error {
+	path := "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk"
+	path = strings.ReplaceAll(path, "{"+"businessUnitId"+"}", url.PathEscape(fmt.Sprint(businessUnitId)))
+
+	query := url.Values{}
+	for _, v := range adjustmentIds {
+		if v != "" {
+			query.Add("adjustmentIds", v)
+		}
+	}
 	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
 }
 
@@ -5423,6 +5459,25 @@ func PostWorkforcemanagementAdherenceHistoricalBulk(
 
 	query := url.Values{}
 	var out *WfmHistoricalAdherenceBulkResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PostWorkforcemanagementAgentAdherenceAdjustments calls the POST /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments endpoint.
+// Submit an adherence adjustment on behalf of the requested agent
+func PostWorkforcemanagementAgentAdherenceAdjustments(
+	ctx context.Context,
+	c *client.Client,
+	agentId string,
+	body *AddAdherenceAdjustmentAdminRequest,
+) (*AdherenceAdjustment, error) {
+	path := "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments"
+	path = strings.ReplaceAll(path, "{"+"agentId"+"}", url.PathEscape(fmt.Sprint(agentId)))
+
+	query := url.Values{}
+	var out *AdherenceAdjustment
 	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
 		return out, err
 	}

@@ -2529,6 +2529,7 @@ type SegmentDetailQueryPredicate struct {
 type SelectedColumns struct {
 	ColumnName  *string `json:"columnName,omitempty"`
 	ColumnOrder *int    `json:"columnOrder,omitempty"`
+	ColumnWidth *int    `json:"columnWidth,omitempty"`
 }
 
 type SessionEndDetails struct {

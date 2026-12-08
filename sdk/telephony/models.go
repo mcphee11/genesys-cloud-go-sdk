@@ -68,6 +68,82 @@ type CallSimulationResult struct {
 	MatchedPrefix *string `json:"matchedPrefix,omitempty"`
 }
 
+type CallerId struct {
+	CustomNumber string `json:"customNumber"`
+}
+
+type CallerIdGroup struct {
+	CallerIds       []*CallerId        `json:"callerIds,omitempty"`
+	CreatedBy       *string            `json:"createdBy,omitempty"`
+	CreatedByApp    *string            `json:"createdByApp,omitempty"`
+	DateCreated     *string            `json:"dateCreated,omitempty"`
+	DateModified    *string            `json:"dateModified,omitempty"`
+	Description     *string            `json:"description,omitempty"`
+	DirectoryGroups []*DomainEntityRef `json:"directoryGroups,omitempty"`
+	Division        *Division          `json:"division,omitempty"`
+	Id              *string            `json:"id,omitempty"`
+	ModifiedBy      *string            `json:"modifiedBy,omitempty"`
+	ModifiedByApp   *string            `json:"modifiedByApp,omitempty"`
+	Name            string             `json:"name"`
+	SelfUri         *string            `json:"selfUri,omitempty"`
+	Users           []*DomainEntityRef `json:"users,omitempty"`
+	Version         *int               `json:"version,omitempty"`
+}
+
+type CallerIdGroupEntityListing struct {
+	Entities              []*CallerIdGroup `json:"entities,omitempty"`
+	FirstUri              *string          `json:"firstUri,omitempty"`
+	LastUri               *string          `json:"lastUri,omitempty"`
+	NextUri               *string          `json:"nextUri,omitempty"`
+	PageCount             *int             `json:"pageCount,omitempty"`
+	PageNumber            *int             `json:"pageNumber,omitempty"`
+	PageSize              *int             `json:"pageSize,omitempty"`
+	PreviousUri           *string          `json:"previousUri,omitempty"`
+	SelfUri               *string          `json:"selfUri,omitempty"`
+	Total                 *int64           `json:"total,omitempty"`
+	TotalNumberOfEntities *int64           `json:"totalNumberOfEntities,omitempty"`
+}
+
+type CallerIdGroupSearchCriteria struct {
+	DateFormat *string                        `json:"dateFormat,omitempty"`
+	EndValue   *string                        `json:"endValue,omitempty"`
+	Fields     []string                       `json:"fields,omitempty"`
+	Group      []*CallerIdGroupSearchCriteria `json:"group,omitempty"`
+	Operator   *string                        `json:"operator,omitempty"`
+	StartValue *string                        `json:"startValue,omitempty"`
+	Type       string                         `json:"type"`
+	Value      *string                        `json:"value,omitempty"`
+	Values     []string                       `json:"values,omitempty"`
+}
+
+type CallerIdGroupSearchRequest struct {
+	PageNumber *int                           `json:"pageNumber,omitempty"`
+	PageSize   *int                           `json:"pageSize,omitempty"`
+	Query      []*CallerIdGroupSearchCriteria `json:"query"`
+	Sort       []*SearchSort                  `json:"sort,omitempty"`
+	SortBy     *string                        `json:"sortBy,omitempty"`
+	SortOrder  *string                        `json:"sortOrder,omitempty"`
+}
+
+type CallerIdGroupsSearchResponse struct {
+	CurrentPage  *string          `json:"currentPage,omitempty"`
+	NextPage     *string          `json:"nextPage,omitempty"`
+	PageCount    int              `json:"pageCount"`
+	PageNumber   int              `json:"pageNumber"`
+	PageSize     int              `json:"pageSize"`
+	PreviousPage *string          `json:"previousPage,omitempty"`
+	Results      []*CallerIdGroup `json:"results"`
+	Total        int64            `json:"total"`
+	Types        []string         `json:"types"`
+}
+
+type CallerIdOwnerDomainEntityRef struct {
+	Id      *string `json:"id,omitempty"`
+	Name    *string `json:"name,omitempty"`
+	SelfUri *string `json:"selfUri,omitempty"`
+	Type    string  `json:"type"`
+}
+
 type Callheader struct {
 	Headers map[string][]string `json:"headers,omitempty"`
 	Id      *string             `json:"id,omitempty"`
@@ -408,6 +484,19 @@ type OutOfOffice struct {
 	User       *User   `json:"user,omitempty"`
 }
 
+type OwnedCallerId struct {
+	CustomNumber string                        `json:"customNumber"`
+	Owner        *CallerIdOwnerDomainEntityRef `json:"owner"`
+}
+
+type OwnedCallerIdPagedEntityListing struct {
+	Entities   []*OwnedCallerId `json:"entities,omitempty"`
+	PageCount  *int             `json:"pageCount,omitempty"`
+	PageNumber *int             `json:"pageNumber,omitempty"`
+	PageSize   *int             `json:"pageSize,omitempty"`
+	Total      *int64           `json:"total,omitempty"`
+}
+
 type Prefix struct {
 	Action      *string `json:"action,omitempty"`
 	CountryCode string  `json:"countryCode"`
@@ -509,6 +598,11 @@ type SIPSearchPublicRequest struct {
 	ParticipantId  *string `json:"participantId,omitempty"`
 	SelfUri        *string `json:"selfUri,omitempty"`
 	ToUser         *string `json:"toUser,omitempty"`
+}
+
+type SearchSort struct {
+	SortBy    *string `json:"sortBy,omitempty"`
+	SortOrder *string `json:"sortOrder,omitempty"`
 }
 
 type SelfAgentGreeting struct {

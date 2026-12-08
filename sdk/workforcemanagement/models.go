@@ -259,6 +259,14 @@ type ActivityPlanViolationDetails struct {
 	Expected string `json:"expected"`
 }
 
+type AddAdherenceAdjustmentAdminRequest struct {
+	LengthMinutes  int     `json:"lengthMinutes"`
+	ReasonCodeId   string  `json:"reasonCodeId"`
+	StartDate      string  `json:"startDate"`
+	Status         *string `json:"status,omitempty"`
+	SubmitterNotes *string `json:"submitterNotes,omitempty"`
+}
+
 type AddAdherenceAdjustmentAgentRequest struct {
 	LengthMinutes  int     `json:"lengthMinutes"`
 	ReasonCodeId   string  `json:"reasonCodeId"`
@@ -659,13 +667,15 @@ type AgentMuScheduleShift struct {
 }
 
 type AgentOpportunityEnrollmentResult struct {
-	DenialCode        *string                     `json:"denialCode,omitempty"`
-	Id                *string                     `json:"id,omitempty"`
-	Metadata          *WfmVersionedEntityMetadata `json:"metadata"`
-	ReviewNote        *string                     `json:"reviewNote,omitempty"`
-	Schedule          *BuScheduleReference        `json:"schedule,omitempty"`
-	Status            string                      `json:"status"`
-	SystemMessageCode *string                     `json:"systemMessageCode,omitempty"`
+	DenialCode                         *string                                        `json:"denialCode,omitempty"`
+	Id                                 *string                                        `json:"id,omitempty"`
+	Metadata                           *WfmVersionedEntityMetadata                    `json:"metadata"`
+	ReviewNote                         *string                                        `json:"reviewNote,omitempty"`
+	Schedule                           *BuScheduleReference                           `json:"schedule,omitempty"`
+	ScheduleChangeConstraintEvaluation *OpportunityScheduleChangeConstraintEvaluation `json:"scheduleChangeConstraintEvaluation,omitempty"`
+	ShiftActivityRuleEvaluation        *OpportunityShiftActivityRuleEvaluation        `json:"shiftActivityRuleEvaluation,omitempty"`
+	Status                             string                                         `json:"status"`
+	SystemMessageCode                  *string                                        `json:"systemMessageCode,omitempty"`
 }
 
 type AgentPossibleWorkShiftsRequest struct {
@@ -686,6 +696,7 @@ type AgentQueryAdherenceAdjustmentsRequest struct {
 	ReasonCodeIds []string `json:"reasonCodeIds,omitempty"`
 	StartDate     string   `json:"startDate"`
 	Statuses      []string `json:"statuses,omitempty"`
+	SubmitterIds  []string `json:"submitterIds,omitempty"`
 }
 
 type AgentQueryAdherenceExplanationsRequest struct {
@@ -1623,6 +1634,7 @@ type BuQueryAdherenceAdjustmentsRequest struct {
 	ReasonCodeIds     []string `json:"reasonCodeIds,omitempty"`
 	StartDate         string   `json:"startDate"`
 	Statuses          []string `json:"statuses,omitempty"`
+	SubmitterIds      []string `json:"submitterIds,omitempty"`
 	UserIds           []string `json:"userIds,omitempty"`
 }
 
@@ -3623,6 +3635,18 @@ type OpportunityResultWithAgentIds struct {
 	SystemMessageCode         *string                      `json:"systemMessageCode,omitempty"`
 }
 
+type OpportunityScheduleChangeConstraintEvaluation struct {
+	EvaluationState            string  `json:"evaluationState"`
+	MissingAssociationBehavior *string `json:"missingAssociationBehavior,omitempty"`
+	Outcome                    *string `json:"outcome,omitempty"`
+}
+
+type OpportunityShiftActivityRuleEvaluation struct {
+	EvaluationState            string  `json:"evaluationState"`
+	MissingAssociationBehavior *string `json:"missingAssociationBehavior,omitempty"`
+	Outcome                    *string `json:"outcome,omitempty"`
+}
+
 type OverrideDate struct {
 	Date string `json:"date"`
 	Type string `json:"type"`
@@ -3874,15 +3898,17 @@ type QueryOpportunityEnrollmentMetadata struct {
 }
 
 type QueryOpportunityEnrollmentResult struct {
-	Agent             *UserReference                      `json:"agent"`
-	DenialCode        *string                             `json:"denialCode,omitempty"`
-	Id                *string                             `json:"id,omitempty"`
-	Metadata          *QueryOpportunityEnrollmentMetadata `json:"metadata"`
-	OpportunityId     string                              `json:"opportunityId"`
-	ReviewNote        *string                             `json:"reviewNote,omitempty"`
-	Schedule          *BuScheduleReference                `json:"schedule,omitempty"`
-	Status            string                              `json:"status"`
-	SystemMessageCode *string                             `json:"systemMessageCode,omitempty"`
+	Agent                              *UserReference                                 `json:"agent"`
+	DenialCode                         *string                                        `json:"denialCode,omitempty"`
+	Id                                 *string                                        `json:"id,omitempty"`
+	Metadata                           *QueryOpportunityEnrollmentMetadata            `json:"metadata"`
+	OpportunityId                      string                                         `json:"opportunityId"`
+	ReviewNote                         *string                                        `json:"reviewNote,omitempty"`
+	Schedule                           *BuScheduleReference                           `json:"schedule,omitempty"`
+	ScheduleChangeConstraintEvaluation *OpportunityScheduleChangeConstraintEvaluation `json:"scheduleChangeConstraintEvaluation,omitempty"`
+	ShiftActivityRuleEvaluation        *OpportunityShiftActivityRuleEvaluation        `json:"shiftActivityRuleEvaluation,omitempty"`
+	Status                             string                                         `json:"status"`
+	SystemMessageCode                  *string                                        `json:"systemMessageCode,omitempty"`
 }
 
 type QueryOpportunityEnrollmentsRequest struct {
@@ -5160,12 +5186,13 @@ type UpdateActivityPlanRequest struct {
 }
 
 type UpdateAdherenceAdjustmentAdminRequest struct {
-	LengthMinutes *int                        `json:"lengthMinutes,omitempty"`
-	Metadata      *WfmVersionedEntityMetadata `json:"metadata"`
-	ReasonCodeId  *string                     `json:"reasonCodeId,omitempty"`
-	ReviewerNotes *string                     `json:"reviewerNotes,omitempty"`
-	StartDate     *string                     `json:"startDate,omitempty"`
-	Status        *string                     `json:"status,omitempty"`
+	LengthMinutes  *int                        `json:"lengthMinutes,omitempty"`
+	Metadata       *WfmVersionedEntityMetadata `json:"metadata"`
+	ReasonCodeId   *string                     `json:"reasonCodeId,omitempty"`
+	ReviewerNotes  *string                     `json:"reviewerNotes,omitempty"`
+	StartDate      *string                     `json:"startDate,omitempty"`
+	Status         *string                     `json:"status,omitempty"`
+	SubmitterNotes *string                     `json:"submitterNotes,omitempty"`
 }
 
 type UpdateAdherenceAdjustmentAgentRequest struct {

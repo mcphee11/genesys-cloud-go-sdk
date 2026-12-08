@@ -9,6 +9,20 @@ import (
 	"github.com/mcphee11/genesys-cloud-go-sdk/sdk/client"
 )
 
+// DeleteTelephonyCalleridgroup calls the DELETE /api/v2/telephony/calleridgroups/{callerIdGroupId} endpoint.
+// Deletes a caller id group.
+func DeleteTelephonyCalleridgroup(
+	ctx context.Context,
+	c *client.Client,
+	callerIdGroupId string,
+) error {
+	path := "/api/v2/telephony/calleridgroups/{callerIdGroupId}"
+	path = strings.ReplaceAll(path, "{"+"callerIdGroupId"+"}", url.PathEscape(fmt.Sprint(callerIdGroupId)))
+
+	query := url.Values{}
+	return c.DoJSON(ctx, "DELETE", path, query, nil, nil)
+}
+
 // DeleteTelephonyOrganizationLinkTargetOrganizationId calls the DELETE /api/v2/telephony/organization/link/{targetOrganizationId} endpoint.
 // Delete a link
 func DeleteTelephonyOrganizationLinkTargetOrganizationId(
@@ -55,6 +69,194 @@ func GetTelephonyAgentsGreetingsMe(
 		return out, err
 	}
 	return out, nil
+}
+
+// GetTelephonyCalleridgroup calls the GET /api/v2/telephony/calleridgroups/{callerIdGroupId} endpoint.
+// Gets a caller id group.
+func GetTelephonyCalleridgroup(
+	ctx context.Context,
+	c *client.Client,
+	callerIdGroupId string,
+) (*CallerIdGroup, error) {
+	path := "/api/v2/telephony/calleridgroups/{callerIdGroupId}"
+	path = strings.ReplaceAll(path, "{"+"callerIdGroupId"+"}", url.PathEscape(fmt.Sprint(callerIdGroupId)))
+
+	query := url.Values{}
+	var out *CallerIdGroup
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+type GetTelephonyCalleridgroupsOptions struct {
+	PageSize   *int
+	PageNumber *int
+	DivisionId []string
+}
+
+// GetTelephonyCalleridgroups calls the GET /api/v2/telephony/calleridgroups endpoint.
+// Lists caller id groups.
+func GetTelephonyCalleridgroups(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyCalleridgroupsOptions,
+) (*CallerIdGroupEntityListing, error) {
+	path := "/api/v2/telephony/calleridgroups"
+
+	query := url.Values{}
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+	}
+	var out *CallerIdGroupEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTelephonyCalleridgroupsAllPages fetches all pages from GetTelephonyCalleridgroups and concatenates Entities into a single *CallerIdGroupEntityListing.
+func GetTelephonyCalleridgroupsAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyCalleridgroupsOptions,
+) (*CallerIdGroupEntityListing, error) {
+	var reqOpts GetTelephonyCalleridgroupsOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyCalleridgroups(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyCalleridgroups(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
+}
+
+type GetTelephonyCalleridgroupsEffectiveMeOptions struct {
+	PageSize   *int
+	PageNumber *int
+}
+
+// GetTelephonyCalleridgroupsEffectiveMe calls the GET /api/v2/telephony/calleridgroups/effective/me endpoint.
+// Gets current user's effective list of caller ids.
+//
+// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+func GetTelephonyCalleridgroupsEffectiveMe(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyCalleridgroupsEffectiveMeOptions,
+) (*OwnedCallerIdPagedEntityListing, error) {
+	path := "/api/v2/telephony/calleridgroups/effective/me"
+
+	query := url.Values{}
+	if opts != nil {
+		if opts.PageSize != nil {
+			query.Set("pageSize", fmt.Sprint(*opts.PageSize))
+		}
+		if opts.PageNumber != nil {
+			query.Set("pageNumber", fmt.Sprint(*opts.PageNumber))
+		}
+	}
+	var out *OwnedCallerIdPagedEntityListing
+	if err := c.DoJSON(ctx, "GET", path, query, nil, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// GetTelephonyCalleridgroupsEffectiveMeAllPages fetches all pages from GetTelephonyCalleridgroupsEffectiveMe and concatenates Entities into a single *OwnedCallerIdPagedEntityListing.
+func GetTelephonyCalleridgroupsEffectiveMeAllPages(
+	ctx context.Context,
+	c *client.Client,
+	opts *GetTelephonyCalleridgroupsEffectiveMeOptions,
+) (*OwnedCallerIdPagedEntityListing, error) {
+	var reqOpts GetTelephonyCalleridgroupsEffectiveMeOptions
+	if opts != nil {
+		reqOpts = *opts
+	}
+	reqOpts.PageNumber = client.Ptr(1)
+
+	first, err := GetTelephonyCalleridgroupsEffectiveMe(
+		ctx,
+		c,
+		&reqOpts,
+	)
+	if err != nil || first == nil {
+		return first, err
+	}
+
+	pageCount := client.Deref(first.PageCount)
+	if pageCount <= 1 || len(first.Entities) == 0 {
+		first.PageNumber = client.Ptr(1)
+		return first, nil
+	}
+
+	for page := 2; page <= pageCount; page++ {
+		if err := ctx.Err(); err != nil {
+			return first, err
+		}
+		reqOpts.PageNumber = client.Ptr(page)
+
+		nextPage, err := GetTelephonyCalleridgroupsEffectiveMe(
+			ctx,
+			c,
+			&reqOpts,
+		)
+		if err != nil {
+			return first, err
+		}
+		if nextPage == nil || len(nextPage.Entities) == 0 {
+			break
+		}
+		first.Entities = append(first.Entities, nextPage.Entities...)
+	}
+	first.PageNumber = client.Ptr(1)
+	first.PageCount = client.Ptr(1)
+	return first, nil
 }
 
 type GetTelephonyCallsMetricsOptions struct {
@@ -390,6 +592,52 @@ func PatchTelephonyOrganizationLinkApproveRequestingOrganizationId(
 	return c.DoJSON(ctx, "PATCH", path, query, body, nil)
 }
 
+// PostTelephonyCalleridgroups calls the POST /api/v2/telephony/calleridgroups endpoint.
+// Creates a caller id group.
+func PostTelephonyCalleridgroups(
+	ctx context.Context,
+	c *client.Client,
+	body *CallerIdGroup,
+) (*CallerIdGroup, error) {
+	path := "/api/v2/telephony/calleridgroups"
+
+	query := url.Values{}
+	var out *CallerIdGroup
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+type PostTelephonyCalleridgroupsSearchOptions struct {
+	DivisionId []string
+}
+
+// PostTelephonyCalleridgroupsSearch calls the POST /api/v2/telephony/calleridgroups/search endpoint.
+// Searches caller id groups.
+func PostTelephonyCalleridgroupsSearch(
+	ctx context.Context,
+	c *client.Client,
+	body *CallerIdGroupSearchRequest,
+	opts *PostTelephonyCalleridgroupsSearchOptions,
+) (*CallerIdGroupsSearchResponse, error) {
+	path := "/api/v2/telephony/calleridgroups/search"
+
+	query := url.Values{}
+	if opts != nil {
+		for _, v := range opts.DivisionId {
+			if v != "" {
+				query.Add("divisionId", v)
+			}
+		}
+	}
+	var out *CallerIdGroupsSearchResponse
+	if err := c.DoJSON(ctx, "POST", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
 // PostTelephonyNumbersRouting calls the POST /api/v2/telephony/numbers/routing endpoint.
 // Update the routing of numbers for one or multiple organizations
 func PostTelephonyNumbersRouting(
@@ -510,6 +758,25 @@ func PutTelephonyAgentsGreetingsMe(
 
 	query := url.Values{}
 	var out *SelfAgentGreeting
+	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
+		return out, err
+	}
+	return out, nil
+}
+
+// PutTelephonyCalleridgroup calls the PUT /api/v2/telephony/calleridgroups/{callerIdGroupId} endpoint.
+// Updates a caller id group.
+func PutTelephonyCalleridgroup(
+	ctx context.Context,
+	c *client.Client,
+	callerIdGroupId string,
+	body *CallerIdGroup,
+) (*CallerIdGroup, error) {
+	path := "/api/v2/telephony/calleridgroups/{callerIdGroupId}"
+	path = strings.ReplaceAll(path, "{"+"callerIdGroupId"+"}", url.PathEscape(fmt.Sprint(callerIdGroupId)))
+
+	query := url.Values{}
+	var out *CallerIdGroup
 	if err := c.DoJSON(ctx, "PUT", path, query, body, &out); err != nil {
 		return out, err
 	}
