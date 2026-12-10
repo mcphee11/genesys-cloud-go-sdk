@@ -21,6 +21,18 @@ The below features are baked into the SDK and you don't need to worry about impl
 - Automatic MaxRetries (default 4)
 - Additional `AllPages` Function to allow the SDK to do paging and return a concat response entity
 
+One of my core reasons for building this is making a feature rich SDK that's light weight and removes supply chain attack with removing ALL dependencies...
+
+In my testing the below results are from my linux machine from the GO '~/go/pkg/mod/github.com' directory based on the specific individual folder for that version of the SDK as below:
+
+Genesys Cloud Official Platform SDK:
+`v203 - Size: 103M - 6913 files - Basic Example built 12M - 16 indirect dependencies`
+
+My Genesys Cloud SDK:
+`v0.1.0 - Size: 8.3M - 261 files - Basic Example built 9.3M - 0 dependencies`
+
+One of the main reasons I built this SDK is because of 'build' time... in the later versions of the official SDK I'm unable to use it in a Google Cloud function as a default image size runs out of CPU & RAM when just trying to build the cloud function...
+
 ## Installing:
 
 To use and install this SDK you can run:
